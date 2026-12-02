@@ -294,6 +294,39 @@ export const FIXTURE_PROFILES: FixtureProfile[] = [
     },
   },
   {
+    id: 'eurolite_tmh_w555_24ch',
+    name: 'Eurolite LED TMH-W555 Wash Zoom (24CH)',
+    manufacturer: 'Eurolite',
+    category: 'washes',
+    channelCount: 24,
+    sslLibraryKey: 'robin300',
+    sslPath: 'Eurolite/LED TMH-W555 24CH.ssl2',
+    description: 'Cabeza móvil Wash Zoom 37x15W RGBW (1°-38°) en modo 24 canales: Pan/Tilt 16-bit CH1-4, Zoom CH6, Dimmer CH7, Strobe CH8, RGBW CH9-12.',
+    channels: {
+      pan: 1,
+      panFine: 2,
+      tilt: 3,
+      tiltFine: 4,
+      zoom: 6,
+      dimmer: 7,
+      strobe: 8,
+      red: 9,
+      green: 10,
+      blue: 11,
+      white: 12,
+    },
+    dmxRules: {
+      shutterOpen: 0,
+      shutterClosed: 0,
+      strobeSlow: 35,
+      strobeMed: 95,
+      strobeFast: 150,
+      prismOn: 0,
+      prismOff: 0,
+      prismRotCw: 0,
+    },
+  },
+  {
     id: 'strobo_ip65_18ch',
     name: 'Strobo Híbrido IP65 RGBW + Tubo (18CH)',
     manufacturer: 'LH-H034 / Varied',
@@ -317,6 +350,35 @@ export const FIXTURE_PROFILES: FixtureProfile[] = [
       strobeSlow: 65,
       strobeMed: 150,
       strobeFast: 242,
+      prismOn: 0,
+      prismOff: 0,
+      prismRotCw: 0,
+    },
+  },
+  {
+    id: 'dgr_strobe_630_12ch',
+    name: 'DGR Strobe LED 630 (12CH)',
+    manufacturer: 'DGR',
+    category: 'strobes',
+    channelCount: 12,
+    sslLibraryKey: 'stroboIP65',
+    sslPath: 'DGR/Strobe LED 630 12CH.ssl2',
+    description: 'Strobe LED 630 (12CH): Dimmer CH1, Shutter/Strobe CH2, RGB CH3-5, Strobe Blanco Intensidad CH6 y Duración/Shutter CH7.',
+    channels: {
+      dimmer: 1,
+      strobe: 2,
+      red: 3,
+      green: 4,
+      blue: 5,
+      whiteTubeDimmer: 6,
+      whiteTubeStrobe: 7,
+    },
+    dmxRules: {
+      shutterOpen: 0,
+      shutterClosed: 0,
+      strobeSlow: 55,
+      strobeMed: 145,
+      strobeFast: 240,
       prismOn: 0,
       prismOff: 0,
       prismRotCw: 0,
@@ -1363,6 +1425,8 @@ export function buildPatchedRigFromSpecs(
     namePrefix: string;
     universe: number;
     startAddress: number;
+    locationZone?: LocationZoneId;
+    startIndex?: number;
   }>
 ): PatchedFixture[] {
   const result: PatchedFixture[] = [];
@@ -1388,18 +1452,20 @@ export function buildPatchedRigFromSpecs(
     const profile = FIXTURE_PROFILES.find((p) => p.id === spec.profileId) || FIXTURE_PROFILES[0];
     let currentAddr = spec.startAddress;
     let currentUni = spec.universe;
+    const baseNum = spec.startIndex ?? 1;
 
     for (let i = 0; i < spec.count; i++) {
       if (currentAddr + profile.channelCount - 1 > 512) {
         currentUni++;
         currentAddr = 1;
       }
+      const num = baseNum + i;
       result.push({
-        id: `${spec.groupId}_${spec.profileId}_${i + 1}_${Math.random().toString(36).slice(2, 6)}`,
-        name: `${spec.namePrefix} #${i + 1}`,
+        id: `${spec.groupId}_${spec.profileId}_${num}_${Math.random().toString(36).slice(2, 6)}`,
+        name: `${spec.namePrefix} #${num}`,
         profileId: spec.profileId,
         groupId: spec.groupId,
-        locationZone: defaultZoneByGroup[spec.groupId],
+        locationZone: spec.locationZone || defaultZoneByGroup[spec.groupId],
         universe: currentUni,
         address: currentAddr,
         orderInGroup: i,
@@ -1442,6 +1508,21 @@ export function normalizeGroupOrders(fixtures: PatchedFixture[]): PatchedFixture
 }
 
 export const RIG_PRESETS: RigPresetTemplate[] = [
+  {
+    id: 'rig_puentes_28',
+    name: 'Montaje 2 Puentes + Suelo (28 Focos · Sharpy · Robin · TMH-W555 · Strobe 630)',
+    subtitle: '12x Sharpy 16CH (6 Trasero + 6 Suelo) · 6x Robin 300 15CH (Trasero) · 4x Strobe 630 12CH · 6x Eurolite TMH-W555 24CH (Delantero) · U1 CH 1-483',
+    badge: '28 Focos · 1 Universo',
+    fixtures: buildPatchedRigFromSpecs([
+      { count: 6, profileId: 'sharpy_7r_16ch', groupId: 'beams', namePrefix: 'Beam Trasero', universe: 1, startAddress: 1, locationZone: 'back_truss', startIndex: 1 },
+      { count: 2, profileId: 'sharpy_7r_16ch', groupId: 'beams', namePrefix: 'Beam Suelo', universe: 1, startAddress: 97, locationZone: 'floor_totems', startIndex: 7 },
+      { count: 6, profileId: 'robin_300_15ch', groupId: 'washes', namePrefix: 'Wash Back Robin', universe: 1, startAddress: 129, locationZone: 'back_truss', startIndex: 1 },
+      { count: 4, profileId: 'sharpy_7r_16ch', groupId: 'beams', namePrefix: 'Beam Suelo', universe: 1, startAddress: 219, locationZone: 'floor_totems', startIndex: 9 },
+      { count: 2, profileId: 'dgr_strobe_630_12ch', groupId: 'strobes', namePrefix: 'Strobe 630 Trasero', universe: 1, startAddress: 283, locationZone: 'back_truss', startIndex: 1 },
+      { count: 2, profileId: 'dgr_strobe_630_12ch', groupId: 'strobes', namePrefix: 'Strobe 630 Delantero', universe: 1, startAddress: 307, locationZone: 'front_truss', startIndex: 3 },
+      { count: 6, profileId: 'eurolite_tmh_w555_24ch', groupId: 'washes', namePrefix: 'Wash Frontal TMH', universe: 1, startAddress: 340, locationZone: 'front_truss', startIndex: 1 },
+    ]),
+  },
   {
     id: 'rig_discomovil_10',
     name: 'Montaje Discomóvil (4x Beam + 6x Barras LED)',
