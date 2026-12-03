@@ -278,8 +278,25 @@ public class MainActivity extends Activity {
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setBackground(boxBg(fillColor, strokeColor, 8));
         b.setPadding(dp(12), dp(8), dp(12), dp(8));
+        b.setMinWidth(0);
+        b.setMinimumWidth(0);
         b.setMinHeight(dp(40));
         b.setMinimumHeight(dp(40));
+        return b;
+    }
+
+    private Button makeTopActionBtn(String label, int fillColor, int textColor, int strokeColor, boolean hasRightGap, View.OnClickListener onClick) {
+        Button b = makeBtn(label, fillColor, textColor, strokeColor);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        b.setSingleLine(true);
+        b.setMinHeight(dp(36));
+        b.setMinimumHeight(dp(36));
+        b.setPadding(dp(4), dp(6), dp(4), dp(6));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        if (hasRightGap) lp.rightMargin = dp(4);
+        b.setLayoutParams(lp);
+        b.setOnClickListener(onClick);
         return b;
     }
 
@@ -306,73 +323,67 @@ public class MainActivity extends Activity {
         managerContainer = new LinearLayout(this);
         managerContainer.setOrientation(LinearLayout.VERTICAL);
 
-        // Cabecera
+        // Cabecera en 2 filas compactas (evita que los botones aplasten el título en vertical)
         LinearLayout topBar = new LinearLayout(this);
-        topBar.setOrientation(LinearLayout.HORIZONTAL);
-        topBar.setGravity(Gravity.CENTER_VERTICAL);
+        topBar.setOrientation(LinearLayout.VERTICAL);
         topBar.setBackgroundColor(Color.parseColor("#0B111E"));
-        topBar.setPadding(dp(14), dp(12), dp(14), dp(12));
+        topBar.setPadding(dp(12), dp(10), dp(12), dp(10));
 
-        LinearLayout titleCol = new LinearLayout(this);
-        titleCol.setOrientation(LinearLayout.VERTICAL);
-        titleCol.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout titleRow = new LinearLayout(this);
+        titleRow.setOrientation(LinearLayout.HORIZONTAL);
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView appTitle = new TextView(this);
-        appTitle.setText("AETHER-VJ MANAGER");
+        appTitle.setText("AETHER-VJ");
         appTitle.setTextColor(Color.parseColor("#00E5FF"));
         appTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         appTitle.setTypeface(Typeface.DEFAULT_BOLD);
-        titleCol.addView(appTitle);
+        appTitle.setSingleLine(true);
+        appTitle.setEllipsize(TextUtils.TruncateAt.END);
+        titleRow.addView(appTitle);
 
         TextView appSub = new TextView(this);
-        appSub.setText("v" + getInstalledVersionName() + " · Hotspot Wi-Fi o Red Local");
+        appSub.setText("v" + getInstalledVersionName() + " · Hotspot / Red Local");
         appSub.setTextColor(Color.parseColor("#94A3B8"));
         appSub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        titleCol.addView(appSub);
-        topBar.addView(titleCol);
+        appSub.setSingleLine(true);
+        appSub.setEllipsize(TextUtils.TruncateAt.END);
+        appSub.setGravity(Gravity.END);
+        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        subLp.leftMargin = dp(8);
+        appSub.setLayoutParams(subLp);
+        titleRow.addView(appSub);
+        topBar.addView(titleRow);
 
-        Button btnScan = makeBtn("🔄", Color.parseColor("#132A3E"), Color.parseColor("#00E5FF"), Color.parseColor("#00E5FF"));
-        btnScan.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        btnScan.setPadding(dp(7), dp(6), dp(7), dp(6));
-        LinearLayout.LayoutParams bScanLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        bScanLp.rightMargin = dp(4);
-        btnScan.setLayoutParams(bScanLp);
-        btnScan.setOnClickListener(v -> refreshAllScans());
-        topBar.addView(btnScan);
+        LinearLayout actionsRow = new LinearLayout(this);
+        actionsRow.setOrientation(LinearLayout.HORIZONTAL);
+        actionsRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams actLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        actLp.topMargin = dp(8);
+        actionsRow.setLayoutParams(actLp);
 
-        Button btnWifiSys = makeBtn("⚙️ Wi-Fi", Color.parseColor("#1E293B"), Color.parseColor("#CBD5E1"), Color.parseColor("#475569"));
-        btnWifiSys.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        btnWifiSys.setPadding(dp(7), dp(6), dp(7), dp(6));
-        LinearLayout.LayoutParams bWifiLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        bWifiLp.rightMargin = dp(4);
-        btnWifiSys.setLayoutParams(bWifiLp);
-        btnWifiSys.setOnClickListener(v -> {
-            try {
-                startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
-            } catch (Exception e) {
-                Toast.makeText(MainActivity.this, "Abre Ajustes -> Wi-Fi manualmente", Toast.LENGTH_SHORT).show();
-            }
-        });
-        topBar.addView(btnWifiSys);
+        actionsRow.addView(makeTopActionBtn(
+                "🔄 Buscar", Color.parseColor("#132A3E"), Color.parseColor("#00E5FF"),
+                Color.parseColor("#00E5FF"), true, v -> refreshAllScans()));
+        actionsRow.addView(makeTopActionBtn(
+                "⚙️ Wi-Fi", Color.parseColor("#1E293B"), Color.parseColor("#CBD5E1"),
+                Color.parseColor("#475569"), true, v -> {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
+                    } catch (Exception e) {
+                        Toast.makeText(MainActivity.this, "Abre Ajustes -> Wi-Fi manualmente", Toast.LENGTH_SHORT).show();
+                    }
+                }));
+        actionsRow.addView(makeTopActionBtn(
+                "⬆️ App", Color.parseColor("#14532D"), Color.parseColor("#BBF7D0"),
+                Color.parseColor("#22C55E"), true, v -> showApkUpdateDialog()));
+        actionsRow.addView(makeTopActionBtn(
+                "➕ IP", Color.parseColor("#1E293B"), Color.WHITE,
+                Color.parseColor("#475569"), false, v -> showAddManualDialog()));
 
-        Button btnUpd = makeBtn("⬆️", Color.parseColor("#14532D"), Color.parseColor("#BBF7D0"), Color.parseColor("#22C55E"));
-        btnUpd.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        btnUpd.setPadding(dp(7), dp(6), dp(7), dp(6));
-        LinearLayout.LayoutParams bUpdLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        bUpdLp.rightMargin = dp(4);
-        btnUpd.setLayoutParams(bUpdLp);
-        btnUpd.setOnClickListener(v -> showApkUpdateDialog());
-        topBar.addView(btnUpd);
-
-        Button btnAdd = makeBtn("➕ IP", Color.parseColor("#1E293B"), Color.WHITE, Color.parseColor("#475569"));
-        btnAdd.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        btnAdd.setPadding(dp(7), dp(6), dp(7), dp(6));
-        btnAdd.setOnClickListener(v -> showAddManualDialog());
-        topBar.addView(btnAdd);
-
+        topBar.addView(actionsRow);
         managerContainer.addView(topBar);
 
         // Barra de estado
@@ -1399,19 +1410,25 @@ public class MainActivity extends Activity {
 
         LinearLayout txtCol = new LinearLayout(this);
         txtCol.setOrientation(LinearLayout.VERTICAL);
-        txtCol.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout.LayoutParams txtLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        txtLp.rightMargin = dp(6);
+        txtCol.setLayoutParams(txtLp);
 
         TextView tvTitle = new TextView(this);
         tvTitle.setText(title);
         tvTitle.setTextColor(Color.WHITE);
         tvTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        tvTitle.setMaxLines(2);
+        tvTitle.setEllipsize(TextUtils.TruncateAt.END);
         txtCol.addView(tvTitle);
 
         TextView tvSub = new TextView(this);
         tvSub.setText(subtitle);
         tvSub.setTextColor(Color.parseColor("#94A3B8"));
         tvSub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        tvSub.setSingleLine(true);
+        tvSub.setEllipsize(TextUtils.TruncateAt.END);
         txtCol.addView(tvSub);
         card.addView(txtCol);
 
@@ -1423,6 +1440,7 @@ public class MainActivity extends Activity {
 
     private Button makeLightsQuickBtn(View.OnClickListener onClick) {
         Button btn = makeBtn("💡", Color.parseColor("#3B2606"), Color.parseColor("#FBBF24"), Color.parseColor("#F59E0B"));
+        btn.setPadding(dp(10), dp(8), dp(10), dp(8));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lp.leftMargin = dp(6);
@@ -1658,7 +1676,7 @@ public class MainActivity extends Activity {
             }
             return pi.versionCode;
         } catch (Exception e) {
-            return 3;
+            return 4;
         }
     }
 
@@ -1668,7 +1686,7 @@ public class MainActivity extends Activity {
             if (!TextUtils.isEmpty(pi.versionName)) return pi.versionName;
         } catch (Exception ignored) {
         }
-        return "1.2";
+        return "1.3";
     }
 
     private String resolveMiniPcApkUrl() {
