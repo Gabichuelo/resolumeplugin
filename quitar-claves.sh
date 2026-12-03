@@ -266,6 +266,12 @@ echo "[5/6] Reparando auto-conexión Ethernet (eno1) sin duplicados y preparando
 rm -f /etc/udev/rules.d/99-hahan-sl04-usb.rules /etc/NetworkManager/dispatcher.d/99-sl04-usb-dmx 2>/dev/null || true
 
 # Reemplazar sl04-usb-net.sh y granddas-hahan-ip.sh para que SOLO toquen adaptadores USB (enx* / usb* / MAC 00:13:26:*) y JAMÁS toquen eno1
+mkdir -p /etc/NetworkManager/conf.d
+cat > /etc/NetworkManager/conf.d/99-hahan-sl04-unmanaged.conf <<'EOF'
+[keyfile]
+unmanaged-device=interface-name:usb*;interface-name:enx001326*
+EOF
+
 cat > /usr/local/bin/sl04-usb-net.sh <<'EOF'
 #!/usr/bin/env bash
 # Quitar 2.0.0.10/8 de eno1 si estuviera puesta por error
@@ -273,12 +279,22 @@ ip addr del 2.0.0.10/8 dev eno1 2>/dev/null || true
 for devpath in /sys/class/net/*; do
   iface="$(basename "$devpath")"
   case "$iface" in
-    lo|eno*|enp*|eth*|wl*|wlan*|docker*|veth*|br*) continue ;;
+    lo|wl*|wlan*|docker*|veth*|br*) continue ;;
   esac
   mac="$(cat "$devpath/address" 2>/dev/null | tr '[:upper:]' '[:lower:]')"
-  if [[ "$mac" == 00:13:26* ]] || [[ "$iface" == usb* ]] || [[ "$iface" == enx* ]]; then
+  bus_path="$(readlink -f "$devpath/device" 2>/dev/null || true)"
+  case "$iface" in
+    eno*|enp*|eth*)
+      if [[ "$mac" != 00:13:26* ]] && [[ "$bus_path" != *"/usb"* ]]; then
+        continue
+      fi
+      ;;
+  esac
+  if [[ "$mac" == 00:13:26* ]] || [[ "$iface" == usb* ]] || [[ "$iface" == enx* ]] || [[ "$bus_path" == *"/usb"* ]]; then
+    nmcli device set "$iface" managed no 2>/dev/null || true
     ip link set "$iface" up 2>/dev/null || true
-    if ! ip -4 addr show dev "$iface" | grep -q "2.0.0."; then
+    ip addr del 2.0.0.1/24 dev "$iface" 2>/dev/null || true
+    if ! ip -4 addr show dev "$iface" | grep -q "2.0.0.10"; then
       ip addr add 2.0.0.10/8 broadcast 2.255.255.255 dev "$iface" 2>/dev/null || true
     fi
   fi

@@ -8,6 +8,7 @@
 
 set -e
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REAL_USER="${SUDO_USER:-$(logname 2>/dev/null || echo "")}"
 if [ -z "$REAL_USER" ] || [ "$REAL_USER" = "root" ]; then
   REAL_USER="$(ls -1 /home 2>/dev/null | head -n 1)"
@@ -66,6 +67,40 @@ if [ ! -f "$LUCES_DIR/shows/remote_pin.txt" ]; then
 fi
 chown -R "$REAL_USER:$REAL_USER" "$LUCES_DIR" 2>/dev/null || true
 
+# Driver DKMS específico para la caja Hahan SL04 (USB 2024:1029) en kernels Linux 6.x/7.0+
+# Evita el rechazo "bad CDC descriptors" de cdc_ether por bmCapabilities=0x02
+if [ -f "$SCRIPT_DIR/drivers/hahan-sl04/hahan_sl04_rndis.c" ]; then
+  echo "🔧 Verificando driver USB kernel para Hahan SL04 (2024:1029)..."
+  HAHAN_VER="1.0"
+  HAHAN_SRC="/usr/src/hahan-sl04-$HAHAN_VER"
+  HAHAN_KVER="$(uname -r)"
+  NEED_DKMS_BUILD=0
+  if ! find "/lib/modules/$HAHAN_KVER" -name 'hahan_sl04_rndis.ko*' 2>/dev/null | grep -q .; then
+    NEED_DKMS_BUILD=1
+  elif [ ! -d "$HAHAN_SRC" ] || ! diff -q "$SCRIPT_DIR/drivers/hahan-sl04/hahan_sl04_rndis.c" "$HAHAN_SRC/hahan_sl04_rndis.c" >/dev/null 2>&1; then
+    NEED_DKMS_BUILD=1
+  fi
+  if [ "$NEED_DKMS_BUILD" = "1" ]; then
+    if ! command -v dkms >/dev/null 2>&1 || [ ! -d "/lib/modules/$HAHAN_KVER/build" ]; then
+      apt-get update -qq 2>/dev/null || true
+      apt-get install -y dkms build-essential "linux-headers-$HAHAN_KVER" 2>/dev/null || true
+    fi
+    rm -rf "$HAHAN_SRC"
+    mkdir -p "$HAHAN_SRC"
+    cp -a "$SCRIPT_DIR/drivers/hahan-sl04/." "$HAHAN_SRC/"
+    dkms remove -m hahan-sl04 -v "$HAHAN_VER" --all >/dev/null 2>&1 || true
+    if dkms add -m hahan-sl04 -v "$HAHAN_VER" && dkms build -m hahan-sl04 -v "$HAHAN_VER" && dkms install -m hahan-sl04 -v "$HAHAN_VER"; then
+      depmod -a "$HAHAN_KVER" 2>/dev/null || true
+      echo "✅ Driver hahan_sl04_rndis DKMS instalado para $HAHAN_KVER."
+    else
+      echo "⚠️  No se pudo compilar hahan_sl04_rndis DKMS (revisa linux-headers-$HAHAN_KVER); la consola web seguirá arrancando."
+    fi
+  fi
+  mkdir -p /etc/modules-load.d
+  echo "hahan_sl04_rndis" > /etc/modules-load.d/hahan-sl04.conf
+  modprobe hahan_sl04_rndis 2>/dev/null || true
+fi
+
 # Quitar IP 2.0.0.x de eno1 si estaba fijada, para que jamás robe tráfico ni bloquee Internet DHCP
 for eth_pci in eno1 eno0 enp1s0 enp2s0 enp3s0 eth0; do
   ip addr del 2.0.0.10/8 dev "$eth_pci" 2>/dev/null || true
@@ -73,20 +108,35 @@ for eth_pci in eno1 eno0 enp1s0 enp2s0 enp3s0 eth0; do
 done
 rm -f /etc/udev/rules.d/99-hahan-sl04-usb.rules /etc/NetworkManager/dispatcher.d/99-sl04-usb-dmx /etc/NetworkManager/dispatcher.d/99-hahan-sl04 2>/dev/null || true
 
+# Evitar que NetworkManager quite o pise la IP 2.0.0.10/8 de la interfaz USB SL04
+mkdir -p /etc/NetworkManager/conf.d
+cat > /etc/NetworkManager/conf.d/99-hahan-sl04-unmanaged.conf << 'EOF'
+[keyfile]
+unmanaged-device=interface-name:usb*;interface-name:enx001326*
+EOF
+
 # Script oficial USB-ONLY para la caja Hahan SL04 (2.0.0.10/8 -> 2.0.0.44, broadcast 2.255.255.255)
 cat > /usr/local/bin/sl04-usb-net.sh << 'EOF'
 #!/usr/bin/env bash
 # Asigna 2.0.0.10/8 SOLO a interfaces de red USB (Hahan SL04 MAC 00:13:26:*, enx*, usb*)
-# NUNCA toca eno1 / enp* / eth* (cable de Internet / Router)
+# NUNCA toca eno1 / adaptadores PCI de Internet
 ip addr del 2.0.0.10/8 dev eno1 2>/dev/null || true
 for devpath in /sys/class/net/*; do
   iface="$(basename "$devpath")"
   case "$iface" in
-    lo|eno*|enp*|eth*|wl*|wlan*|docker*|veth*|br*) continue ;;
+    lo|wl*|wlan*|docker*|veth*|br*) continue ;;
   esac
   mac="$(cat "$devpath/address" 2>/dev/null | tr '[:upper:]' '[:lower:]')"
   bus_path="$(readlink -f "$devpath/device" 2>/dev/null || true)"
+  case "$iface" in
+    eno*|enp*|eth*)
+      if [[ "$mac" != 00:13:26* ]] && [[ "$bus_path" != *"/usb"* ]]; then
+        continue
+      fi
+      ;;
+  esac
   if [[ "$mac" == 00:13:26* ]] || [[ "$iface" == usb* ]] || [[ "$iface" == enx* ]] || [[ "$bus_path" == *"/usb"* ]]; then
+    nmcli device set "$iface" managed no 2>/dev/null || true
     ip link set "$iface" up 2>/dev/null || true
     ip addr del 2.0.0.1/24 dev "$iface" 2>/dev/null || true
     if ! ip -4 addr show dev "$iface" | grep -q "2.0.0.10"; then
@@ -98,12 +148,15 @@ EOF
 chmod +x /usr/local/bin/sl04-usb-net.sh
 cp -f /usr/local/bin/sl04-usb-net.sh /usr/local/bin/granddas-hahan-ip.sh 2>/dev/null || true
 
-# Regla udev EXCLUSIVA para dispositivos USB (ENV{ID_BUS}=="usb" o MAC 00:13:26:*)
+# Regla udev EXCLUSIVA para dispositivos USB (ENV{ID_BUS}=="usb", MAC 00:13:26:*, o VID:PID 2024:1029)
 cat > /etc/udev/rules.d/99-granddas-hahan.rules << 'EOF'
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="2024", ATTR{idProduct}=="1029", RUN+="/sbin/modprobe hahan_sl04_rndis"
 ACTION=="add", SUBSYSTEM=="net", ENV{ID_BUS}=="usb", RUN+="/usr/local/bin/sl04-usb-net.sh"
 ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="00:13:26:*", RUN+="/usr/local/bin/sl04-usb-net.sh"
 EOF
 udevadm control --reload-rules 2>/dev/null || true
+udevadm trigger --attr-match=idVendor=2024 --attr-match=idProduct=1029 2>/dev/null || true
+sleep 1
 /usr/local/bin/sl04-usb-net.sh || true
 
 # Desactivar TODOS los servicios antiguos que puedan chocar en los puertos 3000 / 3031 / 5175 / 6454

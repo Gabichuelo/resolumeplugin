@@ -76,7 +76,8 @@ const MIME_TYPES = {
   '.mp4': 'video/mp4',
   '.m4v': 'video/mp4',
   '.webm': 'video/webm',
-  '.mov': 'video/quicktime'
+  '.mov': 'video/quicktime',
+  '.apk': 'application/vnd.android.package-archive'
 };
 
 // Ficheros que nunca se sirven por HTTP (contienen PINs y logos privados)
@@ -767,6 +768,50 @@ const requestHandler = async (req, res) => {
     targetSet.add(res);
     req.on('close', () => {
       targetSet.delete(res);
+    });
+    return;
+  }
+
+  // 1-bis. Metadatos públicos de la APK para auto-descubrimiento en LAN y auto-actualización sin Internet
+  if (req.method === 'GET' && pathname === '/api/apk-info') {
+    let versionCode = 0;
+    let versionName = '';
+    try {
+      const manifestPath = path.join(__dirname, 'android-app', 'AndroidManifest.xml');
+      if (fs.existsSync(manifestPath)) {
+        const xml = fs.readFileSync(manifestPath, 'utf8');
+        const mCode = xml.match(/android:versionCode="(\d+)"/);
+        const mName = xml.match(/android:versionName="([^"]+)"/);
+        if (mCode) versionCode = parseInt(mCode[1], 10) || 0;
+        if (mName) versionName = mName[1];
+      }
+    } catch (_) {
+      /* ignorar error leyendo manifest */
+    }
+    let apkAvailable = false;
+    let apkSize = 0;
+    try {
+      const apkPath = path.join(__dirname, 'AETHER-VJ-Manager.apk');
+      if (fs.existsSync(apkPath)) {
+        const st = fs.statSync(apkPath);
+        if (st.isFile() && st.size > 0) {
+          apkAvailable = true;
+          apkSize = st.size;
+        }
+      }
+    } catch (_) {
+      /* ignorar error leyendo APK */
+    }
+    sendJson(res, 200, {
+      ok: true,
+      hostname: os.hostname(),
+      port: PORT,
+      port80: port80Listening,
+      apkAvailable,
+      versionCode,
+      versionName,
+      apkUrl: '/AETHER-VJ-Manager.apk',
+      apkSize
     });
     return;
   }

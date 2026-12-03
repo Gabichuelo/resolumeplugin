@@ -4,12 +4,15 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -56,7 +59,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
+import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.Inet4Address;
 import java.net.InetAddress;
@@ -73,6 +78,8 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class MainActivity extends Activity {
 
@@ -80,6 +87,9 @@ public class MainActivity extends Activity {
     private static final String KEY_SAVED_LIST = "saved_minipcs_v1";
     private static final String KEY_LAST_ENTRY = "last_minipc_v1";
     private static final String DEFAULT_HOTSPOT_PASS = "aethervj2026";
+    private static final String ACTION_INSTALL_APK_RESULT = "com.aethervj.manager.INSTALL_APK_RESULT";
+    private static final String GITHUB_MANIFEST_URL = "https://raw.githubusercontent.com/Gabichuelo/resolumeplugin/main/android-app/AndroidManifest.xml";
+    private static final String GITHUB_APK_URL = "https://raw.githubusercontent.com/Gabichuelo/resolumeplugin/main/AETHER-VJ-Manager.apk";
     private static final int REQ_LOCATION_PERMS = 1001;
     private static final int REQ_FILE_CHOOSER = 1002;
 
@@ -101,7 +111,18 @@ public class MainActivity extends Activity {
     private LinearLayout wifiListLayout;
     private LinearLayout savedListLayout;
     private TextView statusBanner;
+    private TextView updateBanner;
     private CheckBox chkShowAllWifi;
+
+    // Auto-actualización de la APK
+    private volatile int availableApkVersionCode = 0;
+    private volatile String availableApkVersionName = "";
+    private volatile String availableApkUrl = "";
+    private volatile String availableApkSource = "";
+    private volatile boolean availableApkUseWifi = false;
+    private String pendingInstallApkUrl = null;
+    private boolean pendingInstallUseWifi = false;
+    private volatile boolean downloadingApk = false;
 
     // WebView
     private WebView webView;
@@ -162,9 +183,41 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (pendingInstallApkUrl != null && !downloadingApk) {
+            if (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls()) {
+                String url = pendingInstallApkUrl;
+                boolean useWifi = pendingInstallUseWifi;
+                pendingInstallApkUrl = null;
+                startApkDownloadAndInstall(url, useWifi);
+            }
+        }
         if (webContainer != null && webContainer.getVisibility() == View.VISIBLE) {
             ensureBoundToWifiNetwork();
             acquireWifiLock();
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent != null && ACTION_INSTALL_APK_RESULT.equals(intent.getAction())) {
+            int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, -1);
+            if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
+                if (confirm != null) {
+                    try {
+                        startActivity(confirm);
+                    } catch (Exception e) {
+                        Toast.makeText(this, "No se pudo abrir el instalador: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                }
+            } else if (status == PackageInstaller.STATUS_SUCCESS) {
+                Toast.makeText(this, "✅ AETHER-VJ actualizada correctamente", Toast.LENGTH_LONG).show();
+            } else {
+                String msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
+                Toast.makeText(this, "❌ Error instalando actualización: " + (msg != null ? msg : ("código " + status)), Toast.LENGTH_LONG).show();
+            }
         }
     }
 
@@ -272,7 +325,7 @@ public class MainActivity extends Activity {
         titleCol.addView(appTitle);
 
         TextView appSub = new TextView(this);
-        appSub.setText("Mini-PCs por Hotspot Wi-Fi o Red Local");
+        appSub.setText("v" + getInstalledVersionName() + " · Hotspot Wi-Fi o Red Local");
         appSub.setTextColor(Color.parseColor("#94A3B8"));
         appSub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         titleCol.addView(appSub);
@@ -280,20 +333,20 @@ public class MainActivity extends Activity {
 
         Button btnScan = makeBtn("🔄", Color.parseColor("#132A3E"), Color.parseColor("#00E5FF"), Color.parseColor("#00E5FF"));
         btnScan.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        btnScan.setPadding(dp(8), dp(6), dp(8), dp(6));
+        btnScan.setPadding(dp(7), dp(6), dp(7), dp(6));
         LinearLayout.LayoutParams bScanLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        bScanLp.rightMargin = dp(5);
+        bScanLp.rightMargin = dp(4);
         btnScan.setLayoutParams(bScanLp);
         btnScan.setOnClickListener(v -> refreshAllScans());
         topBar.addView(btnScan);
 
         Button btnWifiSys = makeBtn("⚙️ Wi-Fi", Color.parseColor("#1E293B"), Color.parseColor("#CBD5E1"), Color.parseColor("#475569"));
         btnWifiSys.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        btnWifiSys.setPadding(dp(8), dp(6), dp(8), dp(6));
+        btnWifiSys.setPadding(dp(7), dp(6), dp(7), dp(6));
         LinearLayout.LayoutParams bWifiLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        bWifiLp.rightMargin = dp(5);
+        bWifiLp.rightMargin = dp(4);
         btnWifiSys.setLayoutParams(bWifiLp);
         btnWifiSys.setOnClickListener(v -> {
             try {
@@ -304,9 +357,19 @@ public class MainActivity extends Activity {
         });
         topBar.addView(btnWifiSys);
 
+        Button btnUpd = makeBtn("⬆️", Color.parseColor("#14532D"), Color.parseColor("#BBF7D0"), Color.parseColor("#22C55E"));
+        btnUpd.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        btnUpd.setPadding(dp(7), dp(6), dp(7), dp(6));
+        LinearLayout.LayoutParams bUpdLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        bUpdLp.rightMargin = dp(4);
+        btnUpd.setLayoutParams(bUpdLp);
+        btnUpd.setOnClickListener(v -> showApkUpdateDialog());
+        topBar.addView(btnUpd);
+
         Button btnAdd = makeBtn("➕ IP", Color.parseColor("#1E293B"), Color.WHITE, Color.parseColor("#475569"));
         btnAdd.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        btnAdd.setPadding(dp(8), dp(6), dp(8), dp(6));
+        btnAdd.setPadding(dp(7), dp(6), dp(7), dp(6));
         btnAdd.setOnClickListener(v -> showAddManualDialog());
         topBar.addView(btnAdd);
 
@@ -320,6 +383,17 @@ public class MainActivity extends Activity {
         statusBanner.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         statusBanner.setPadding(dp(14), dp(8), dp(14), dp(8));
         managerContainer.addView(statusBanner);
+
+        // Aviso táctil cuando hay nueva versión de la APK disponible
+        updateBanner = new TextView(this);
+        updateBanner.setVisibility(View.GONE);
+        updateBanner.setTextColor(Color.parseColor("#BBF7D0"));
+        updateBanner.setBackgroundColor(Color.parseColor("#14532D"));
+        updateBanner.setTypeface(Typeface.DEFAULT_BOLD);
+        updateBanner.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        updateBanner.setPadding(dp(14), dp(8), dp(14), dp(8));
+        updateBanner.setOnClickListener(v -> showApkUpdateDialog());
+        managerContainer.addView(updateBanner);
 
         ScrollView scroll = new ScrollView(this);
         scroll.setLayoutParams(new LinearLayout.LayoutParams(
@@ -707,67 +781,104 @@ public class MainActivity extends Activity {
         return null;
     }
 
+    private HttpURLConnection openHttpConnection(String urlStr, Network net, int connectMs, int readMs) throws Exception {
+        URL targetUrl = new URL(urlStr);
+        HttpURLConnection conn = null;
+        if (net != null) {
+            try {
+                conn = (HttpURLConnection) net.openConnection(targetUrl);
+            } catch (Exception ignored) {
+                conn = (HttpURLConnection) targetUrl.openConnection();
+            }
+        } else {
+            conn = (HttpURLConnection) targetUrl.openConnection();
+        }
+        conn.setConnectTimeout(connectMs);
+        conn.setReadTimeout(readMs);
+        conn.setInstanceFollowRedirects(true);
+        return conn;
+    }
+
+    private String readHttpText(HttpURLConnection conn) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        StringBuilder sb = new StringBuilder();
+        String line;
+        while ((line = br.readLine()) != null) {
+            sb.append(line).append('\n');
+        }
+        br.close();
+        return sb.toString();
+    }
+
+    private void recordAvailableApkUpdate(int verCode, String verName, String apkUrl, String source, boolean useWifi) {
+        if (verCode <= getInstalledVersionCode()) return;
+        if (verCode >= availableApkVersionCode) {
+            availableApkVersionCode = verCode;
+            availableApkVersionName = TextUtils.isEmpty(verName) ? ("v" + verCode) : verName;
+            availableApkUrl = apkUrl;
+            availableApkSource = source;
+            availableApkUseWifi = useWifi;
+            mainHandler.post(() -> {
+                if (updateBanner != null) {
+                    updateBanner.setText("✨ Nueva APK v" + availableApkVersionName + " en " + availableApkSource + " — Toca aquí para actualizar");
+                    updateBanner.setVisibility(View.VISIBLE);
+                }
+            });
+        }
+    }
+
     private void probeHost(String ip, boolean isHotspotIp) {
         int[] ports = isHotspotIp ? new int[]{80, 8080} : new int[]{8080};
         Network wifiNet = findBestWifiNetwork();
+        int timeoutMs = isHotspotIp ? 600 : 350;
         for (int port : ports) {
-            HttpURLConnection conn = null;
-            try {
-                String baseUrl = port == 80
-                        ? "http://" + ip + "/remote.html"
-                        : "http://" + ip + ":" + port + "/remote.html";
-                String infoUrl = port == 80
-                        ? "http://" + ip + "/api/network-info"
-                        : "http://" + ip + ":" + port + "/api/network-info";
-                URL targetUrl = new URL(infoUrl);
-                if (wifiNet != null) {
-                    try {
-                        conn = (HttpURLConnection) wifiNet.openConnection(targetUrl);
-                    } catch (Exception ignored) {
-                        conn = (HttpURLConnection) targetUrl.openConnection();
-                    }
-                } else {
-                    conn = (HttpURLConnection) targetUrl.openConnection();
-                }
-                conn.setConnectTimeout(isHotspotIp ? 550 : 320);
-                conn.setReadTimeout(isHotspotIp ? 650 : 350);
-                if (conn.getResponseCode() == 200) {
-                    BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-                    StringBuilder sb = new StringBuilder();
-                    String line;
-                    while ((line = br.readLine()) != null) sb.append(line);
-                    br.close();
-                    JSONObject obj = new JSONObject(sb.toString());
-                    if (obj.optBoolean("ok", false)) {
-                        DiscoveredHost dh = new DiscoveredHost();
-                        dh.isHotspot = isHotspotIp;
-                        dh.url = baseUrl;
-                        dh.fallbackUrl = "http://" + ip + ":8080/remote.html";
-                        String label = obj.optString("hostname", "aether");
-                        if (isHotspotIp) {
-                            String curSsid = getConnectedWifiSsid();
-                            dh.name = !curSsid.isEmpty() ? ("Hotspot " + curSsid) : "Mini-PC Hotspot (10.42.0.1)";
-                        } else {
-                            dh.name = "Mini-PC (" + ip + ")";
-                        }
-                        dh.detail = label + " · " + ip + (port == 80 ? "" : ":" + port);
-                        synchronized (foundLanList) {
-                            boolean dup = false;
-                            for (DiscoveredHost ex : foundLanList) {
-                                if (ex.fallbackUrl.equals(dh.fallbackUrl)) {
-                                    dup = true;
-                                    break;
-                                }
+            String basePrefix = port == 80 ? ("http://" + ip) : ("http://" + ip + ":" + port);
+            String baseUrl = basePrefix + "/remote.html";
+            String[] endpoints = new String[]{"/api/apk-info", "/api/network-info"};
+            for (String ep : endpoints) {
+                HttpURLConnection conn = null;
+                try {
+                    conn = openHttpConnection(basePrefix + ep, wifiNet, timeoutMs, timeoutMs + 100);
+                    if (conn.getResponseCode() == 200) {
+                        JSONObject obj = new JSONObject(readHttpText(conn));
+                        if (obj.optBoolean("ok", false)) {
+                            if ("/api/apk-info".equals(ep) && obj.optBoolean("apkAvailable", false)) {
+                                int remoteVer = obj.optInt("versionCode", 0);
+                                String remoteName = obj.optString("versionName", "");
+                                String apkPath = obj.optString("apkUrl", "/AETHER-VJ-Manager.apk");
+                                recordAvailableApkUpdate(remoteVer, remoteName, basePrefix + apkPath, "Mini-PC (" + ip + ")", true);
                             }
-                            if (!dup) foundLanList.add(dh);
+
+                            DiscoveredHost dh = new DiscoveredHost();
+                            dh.isHotspot = isHotspotIp;
+                            dh.url = baseUrl;
+                            dh.fallbackUrl = "http://" + ip + ":8080/remote.html";
+                            String label = obj.optString("hostname", "aether");
+                            if (isHotspotIp) {
+                                String curSsid = getConnectedWifiSsid();
+                                dh.name = !curSsid.isEmpty() ? ("Hotspot " + curSsid) : "Mini-PC Hotspot (10.42.0.1)";
+                            } else {
+                                dh.name = "Mini-PC (" + ip + ")";
+                            }
+                            dh.detail = label + " · " + ip + (port == 80 ? "" : ":" + port);
+                            synchronized (foundLanList) {
+                                boolean dup = false;
+                                for (DiscoveredHost ex : foundLanList) {
+                                    if (ex.fallbackUrl.equals(dh.fallbackUrl)) {
+                                        dup = true;
+                                        break;
+                                    }
+                                }
+                                if (!dup) foundLanList.add(dh);
+                            }
+                            mainHandler.post(this::renderLanList);
+                            return;
                         }
-                        mainHandler.post(this::renderLanList);
-                        return;
                     }
+                } catch (Exception ignored) {
+                } finally {
+                    if (conn != null) conn.disconnect();
                 }
-            } catch (Exception ignored) {
-            } finally {
-                if (conn != null) conn.disconnect();
             }
         }
     }
@@ -877,6 +988,35 @@ public class MainActivity extends Activity {
             }
         }
         return net;
+    }
+
+    private Network findInternetNetwork() {
+        if (connectivityManager == null) return null;
+        try {
+            Network[] all = connectivityManager.getAllNetworks();
+            if (all != null) {
+                for (Network net : all) {
+                    NetworkCapabilities caps = connectivityManager.getNetworkCapabilities(net);
+                    if (caps != null
+                            && caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+                            && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                            && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
+                        return net;
+                    }
+                }
+                for (Network net : all) {
+                    NetworkCapabilities caps = connectivityManager.getNetworkCapabilities(net);
+                    if (caps != null
+                            && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                            && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
+                        return net;
+                    }
+                }
+            }
+            return connectivityManager.getActiveNetwork();
+        } catch (Exception ignored) {
+        }
+        return null;
     }
 
     @SuppressWarnings("deprecation")
@@ -1505,5 +1645,297 @@ public class MainActivity extends Activity {
                 })
                 .setNegativeButton("Cancelar", null)
                 .show();
+    }
+
+    // ==================== AUTO-ACTUALIZACIÓN IN-APP DE LA APK ====================
+
+    @SuppressWarnings("deprecation")
+    private int getInstalledVersionCode() {
+        try {
+            PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            if (Build.VERSION.SDK_INT >= 28) {
+                return (int) pi.getLongVersionCode();
+            }
+            return pi.versionCode;
+        } catch (Exception e) {
+            return 3;
+        }
+    }
+
+    private String getInstalledVersionName() {
+        try {
+            PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            if (!TextUtils.isEmpty(pi.versionName)) return pi.versionName;
+        } catch (Exception ignored) {
+        }
+        return "1.2";
+    }
+
+    private String resolveMiniPcApkUrl() {
+        if (!TextUtils.isEmpty(availableApkUrl) && availableApkUseWifi) {
+            return availableApkUrl;
+        }
+        synchronized (foundLanList) {
+            for (DiscoveredHost dh : foundLanList) {
+                String h = extractHostFromUrl(dh.url);
+                if (!TextUtils.isEmpty(h)) {
+                    return "10.42.0.1".equals(h)
+                            ? "http://10.42.0.1/AETHER-VJ-Manager.apk"
+                            : ("http://" + h + ":8080/AETHER-VJ-Manager.apk");
+                }
+            }
+        }
+        return "http://10.42.0.1/AETHER-VJ-Manager.apk";
+    }
+
+    private void showApkUpdateDialog() {
+        final int curCode = getInstalledVersionCode();
+        final String curName = getInstalledVersionName();
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(18), dp(12), dp(18), dp(6));
+
+        final TextView infoTv = new TextView(this);
+        infoTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        if (availableApkVersionCode > curCode) {
+            infoTv.setText("Instalada: v" + curName + " (código " + curCode + ")\n"
+                    + "Disponible: v" + availableApkVersionName + " en " + availableApkSource
+                    + "\n\nComprobando también Mini-PC y GitHub...");
+        } else {
+            infoTv.setText("Instalada: v" + curName + " (código " + curCode + ")\n\n⏳ Buscando actualizaciones en Mini-PC (sin Internet) y GitHub...");
+        }
+        box.addView(infoTv);
+
+        final Button btnInstallFound = makeBtn(
+                availableApkVersionCode > curCode
+                        ? ("⬆️ Instalar v" + availableApkVersionName + " (" + availableApkSource + ")")
+                        : "⬆️ Instalar actualización",
+                Color.parseColor("#14532D"), Color.parseColor("#BBF7D0"), Color.parseColor("#22C55E"));
+        LinearLayout.LayoutParams lpFound = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpFound.topMargin = dp(12);
+        btnInstallFound.setLayoutParams(lpFound);
+        btnInstallFound.setVisibility(availableApkVersionCode > curCode ? View.VISIBLE : View.GONE);
+        box.addView(btnInstallFound);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Actualizar AETHER-VJ")
+                .setView(box)
+                .setPositiveButton("📡 Desde Mini-PC", (d, w) -> startApkDownloadAndInstall(resolveMiniPcApkUrl(), true))
+                .setNeutralButton("🌐 Desde GitHub", (d, w) -> startApkDownloadAndInstall(GITHUB_APK_URL, false))
+                .setNegativeButton("Cerrar", null)
+                .create();
+
+        btnInstallFound.setOnClickListener(v -> {
+            dialog.dismiss();
+            if (!TextUtils.isEmpty(availableApkUrl)) {
+                startApkDownloadAndInstall(availableApkUrl, availableApkUseWifi);
+            }
+        });
+
+        dialog.show();
+        checkUpdatesFromAllSources(curCode, infoTv, btnInstallFound);
+    }
+
+    private void checkUpdatesFromAllSources(final int curCode, final TextView infoTv, final Button btnInstallFound) {
+        new Thread(() -> {
+            final List<String> checks = new ArrayList<>();
+            Network wifiNet = findBestWifiNetwork();
+            List<String> hostPrefixes = new ArrayList<>();
+            hostPrefixes.add("http://10.42.0.1");
+            hostPrefixes.add("http://10.42.0.1:8080");
+            synchronized (foundLanList) {
+                for (DiscoveredHost dh : foundLanList) {
+                    String h = extractHostFromUrl(dh.url);
+                    String p1 = "http://" + h + ":8080";
+                    String p2 = "http://" + h;
+                    if (!hostPrefixes.contains(p1)) hostPrefixes.add(p1);
+                    if (!hostPrefixes.contains(p2)) hostPrefixes.add(p2);
+                }
+            }
+
+            // 1) Comprobar Mini-PC por Wi-Fi/LAN (funciona sin Internet)
+            boolean miniPcChecked = false;
+            for (String prefix : hostPrefixes) {
+                HttpURLConnection conn = null;
+                try {
+                    conn = openHttpConnection(prefix + "/api/apk-info", wifiNet, 900, 1200);
+                    if (conn.getResponseCode() == 200) {
+                        JSONObject obj = new JSONObject(readHttpText(conn));
+                        if (obj.optBoolean("ok", false) && obj.optBoolean("apkAvailable", false)) {
+                            miniPcChecked = true;
+                            int vCode = obj.optInt("versionCode", 0);
+                            String vName = obj.optString("versionName", "?");
+                            String apkPath = obj.optString("apkUrl", "/AETHER-VJ-Manager.apk");
+                            String hostLabel = extractHostFromUrl(prefix);
+                            checks.add("• Mini-PC (" + hostLabel + "): v" + vName + " (código " + vCode + ")");
+                            recordAvailableApkUpdate(vCode, vName, prefix + apkPath, "Mini-PC (" + hostLabel + ")", true);
+                            break;
+                        }
+                    }
+                } catch (Exception ignored) {
+                } finally {
+                    if (conn != null) conn.disconnect();
+                }
+            }
+            if (!miniPcChecked) {
+                checks.add("• Mini-PC: no responde en red actual");
+            }
+
+            // 2) Comprobar GitHub (usando red con Internet validado si existe)
+            Network netInternet = findInternetNetwork();
+            HttpURLConnection ghConn = null;
+            try {
+                ghConn = openHttpConnection(GITHUB_MANIFEST_URL, netInternet, 3500, 4000);
+                if (ghConn.getResponseCode() == 200) {
+                    String xml = readHttpText(ghConn);
+                    Matcher mc = Pattern.compile("android:versionCode=\"(\\d+)\"").matcher(xml);
+                    Matcher mn = Pattern.compile("android:versionName=\"([^\"]+)\"").matcher(xml);
+                    if (mc.find()) {
+                        int ghCode = Integer.parseInt(mc.group(1));
+                        String ghName = mn.find() ? mn.group(1) : ("v" + ghCode);
+                        checks.add("• GitHub: v" + ghName + " (código " + ghCode + ")");
+                        recordAvailableApkUpdate(ghCode, ghName, GITHUB_APK_URL, "GitHub", false);
+                    } else {
+                        checks.add("• GitHub: respuesta sin versión");
+                    }
+                } else {
+                    checks.add("• GitHub: HTTP " + ghConn.getResponseCode());
+                }
+            } catch (Exception e) {
+                checks.add("• GitHub: sin conexión a Internet");
+            } finally {
+                if (ghConn != null) ghConn.disconnect();
+            }
+
+            mainHandler.post(() -> {
+                StringBuilder sb = new StringBuilder();
+                sb.append("Instalada: v").append(getInstalledVersionName())
+                        .append(" (código ").append(curCode).append(")\n\n");
+                for (String c : checks) {
+                    sb.append(c).append('\n');
+                }
+                if (availableApkVersionCode > curCode) {
+                    sb.append("\n✅ Hay nueva versión v").append(availableApkVersionName)
+                            .append(" en ").append(availableApkSource).append('.');
+                    btnInstallFound.setText("⬆️ Instalar v" + availableApkVersionName + " (" + availableApkSource + ")");
+                    btnInstallFound.setVisibility(View.VISIBLE);
+                } else {
+                    sb.append("\n✅ Ya tienes la última versión instalada.");
+                    btnInstallFound.setVisibility(View.GONE);
+                }
+                infoTv.setText(sb.toString().trim());
+            });
+        }).start();
+    }
+
+    private void startApkDownloadAndInstall(final String apkUrl, final boolean useWifiNetwork) {
+        if (downloadingApk) {
+            Toast.makeText(this, "Ya hay una descarga en curso...", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+            pendingInstallApkUrl = apkUrl;
+            pendingInstallUseWifi = useWifiNetwork;
+            new AlertDialog.Builder(this)
+                    .setTitle("Permiso para instalar")
+                    .setMessage("Activa 'Permitir desde esta fuente' para AETHER-VJ y pulsa atrás. La actualización seguirá automáticamente.")
+                    .setPositiveButton("Abrir permiso", (d, w) -> {
+                        try {
+                            Intent i = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                    Uri.parse("package:" + getPackageName()));
+                            startActivity(i);
+                        } catch (Exception e) {
+                            Toast.makeText(MainActivity.this, "Activa orígenes desconocidos en Ajustes", Toast.LENGTH_LONG).show();
+                        }
+                    })
+                    .setNegativeButton("Cancelar", (d, w) -> pendingInstallApkUrl = null)
+                    .show();
+            return;
+        }
+
+        downloadingApk = true;
+        statusBanner.setText("⬇️ Descargando actualización de AETHER-VJ...");
+        Toast.makeText(this, "⬇️ Descargando APK...", Toast.LENGTH_SHORT).show();
+
+        new Thread(() -> {
+            HttpURLConnection conn = null;
+            PackageInstaller.Session session = null;
+            try {
+                Network net = useWifiNetwork ? findBestWifiNetwork() : findInternetNetwork();
+                String tryUrl = apkUrl;
+                conn = openHttpConnection(tryUrl, net, 15000, 30000);
+                int code = conn.getResponseCode();
+                if (code != 200 && useWifiNetwork && tryUrl.startsWith("http://10.42.0.1/")) {
+                    conn.disconnect();
+                    tryUrl = "http://10.42.0.1:8080/AETHER-VJ-Manager.apk";
+                    conn = openHttpConnection(tryUrl, net, 15000, 30000);
+                    code = conn.getResponseCode();
+                }
+                if (code != 200) {
+                    throw new IllegalStateException("HTTP " + code + " al descargar " + tryUrl);
+                }
+
+                long total = conn.getContentLengthLong();
+                PackageInstaller pi = getPackageManager().getPackageInstaller();
+                PackageInstaller.SessionParams params =
+                        new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+                params.setAppPackageName(getPackageName());
+                if (total > 0) params.setSize(total);
+
+                int sessionId = pi.createSession(params);
+                session = pi.openSession(sessionId);
+
+                try (InputStream in = conn.getInputStream();
+                     OutputStream out = session.openWrite("aether-vj-update.apk", 0, total > 0 ? total : -1)) {
+                    byte[] buf = new byte[16384];
+                    long readSum = 0;
+                    int lastPct = -1;
+                    int n;
+                    while ((n = in.read(buf)) != -1) {
+                        out.write(buf, 0, n);
+                        readSum += n;
+                        if (total > 0) {
+                            int pct = (int) ((readSum * 100L) / total);
+                            if (pct != lastPct && (pct % 10 == 0 || pct == 100)) {
+                                lastPct = pct;
+                                final int showPct = pct;
+                                mainHandler.post(() -> statusBanner.setText("⬇️ Descargando APK... " + showPct + "%"));
+                            }
+                        }
+                    }
+                    session.fsync(out);
+                }
+
+                Intent callbackIntent = new Intent(MainActivity.this, MainActivity.class);
+                callbackIntent.setAction(ACTION_INSTALL_APK_RESULT);
+                int piFlags = Build.VERSION.SDK_INT >= 31
+                        ? (PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE)
+                        : PendingIntent.FLAG_UPDATE_CURRENT;
+                PendingIntent pendingIntent = PendingIntent.getActivity(
+                        MainActivity.this, sessionId, callbackIntent, piFlags);
+
+                mainHandler.post(() -> statusBanner.setText("📦 Abriendo instalador de Android..."));
+                session.commit(pendingIntent.getIntentSender());
+                session.close();
+                session = null;
+            } catch (Exception e) {
+                if (session != null) {
+                    try {
+                        session.abandon();
+                    } catch (Exception ignored) {
+                    }
+                }
+                final String errMsg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+                mainHandler.post(() -> {
+                    statusBanner.setText("❌ Error actualizando APK: " + errMsg);
+                    Toast.makeText(MainActivity.this, "Error descargando APK: " + errMsg, Toast.LENGTH_LONG).show();
+                });
+            } finally {
+                if (conn != null) conn.disconnect();
+                downloadingApk = false;
+            }
+        }).start();
     }
 }
