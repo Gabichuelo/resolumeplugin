@@ -269,7 +269,7 @@ rm -f /etc/udev/rules.d/99-hahan-sl04-usb.rules /etc/NetworkManager/dispatcher.d
 mkdir -p /etc/NetworkManager/conf.d
 cat > /etc/NetworkManager/conf.d/99-hahan-sl04-unmanaged.conf <<'EOF'
 [keyfile]
-unmanaged-device=interface-name:usb*;interface-name:enx001326*
+unmanaged-device=interface-name:usb*;interface-name:enx001326*;interface-name:enx00152a*
 EOF
 
 cat > /usr/local/bin/sl04-usb-net.sh <<'EOF'
@@ -285,12 +285,12 @@ for devpath in /sys/class/net/*; do
   bus_path="$(readlink -f "$devpath/device" 2>/dev/null || true)"
   case "$iface" in
     eno*|enp*|eth*)
-      if [[ "$mac" != 00:13:26* ]] && [[ "$bus_path" != *"/usb"* ]]; then
+      if [[ "$mac" != 00:13:26* ]] && [[ "$mac" != 00:15:2a* ]] && [[ "$bus_path" != *"/usb"* ]]; then
         continue
       fi
       ;;
   esac
-  if [[ "$mac" == 00:13:26* ]] || [[ "$iface" == usb* ]] || [[ "$iface" == enx* ]] || [[ "$bus_path" == *"/usb"* ]]; then
+  if [[ "$mac" == 00:13:26* ]] || [[ "$mac" == 00:15:2a* ]] || [[ "$iface" == usb* ]] || [[ "$iface" == enx* ]] || [[ "$bus_path" == *"/usb"* ]]; then
     nmcli device set "$iface" managed no 2>/dev/null || true
     ip link set "$iface" up 2>/dev/null || true
     ip addr del 2.0.0.1/24 dev "$iface" 2>/dev/null || true

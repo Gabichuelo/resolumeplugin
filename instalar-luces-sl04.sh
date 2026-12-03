@@ -112,13 +112,13 @@ rm -f /etc/udev/rules.d/99-hahan-sl04-usb.rules /etc/NetworkManager/dispatcher.d
 mkdir -p /etc/NetworkManager/conf.d
 cat > /etc/NetworkManager/conf.d/99-hahan-sl04-unmanaged.conf << 'EOF'
 [keyfile]
-unmanaged-device=interface-name:usb*;interface-name:enx001326*
+unmanaged-device=interface-name:usb*;interface-name:enx001326*;interface-name:enx00152a*
 EOF
 
 # Script oficial USB-ONLY para la caja Hahan SL04 (2.0.0.10/8 -> 2.0.0.44, broadcast 2.255.255.255)
 cat > /usr/local/bin/sl04-usb-net.sh << 'EOF'
 #!/usr/bin/env bash
-# Asigna 2.0.0.10/8 SOLO a interfaces de red USB (Hahan SL04 MAC 00:13:26:*, enx*, usb*)
+# Asigna 2.0.0.10/8 SOLO a interfaces de red USB (Hahan SL04 MAC 00:13:26* / 00:15:2a*, enx*, usb*)
 # NUNCA toca eno1 / adaptadores PCI de Internet
 ip addr del 2.0.0.10/8 dev eno1 2>/dev/null || true
 for devpath in /sys/class/net/*; do
@@ -130,12 +130,12 @@ for devpath in /sys/class/net/*; do
   bus_path="$(readlink -f "$devpath/device" 2>/dev/null || true)"
   case "$iface" in
     eno*|enp*|eth*)
-      if [[ "$mac" != 00:13:26* ]] && [[ "$bus_path" != *"/usb"* ]]; then
+      if [[ "$mac" != 00:13:26* ]] && [[ "$mac" != 00:15:2a* ]] && [[ "$bus_path" != *"/usb"* ]]; then
         continue
       fi
       ;;
   esac
-  if [[ "$mac" == 00:13:26* ]] || [[ "$iface" == usb* ]] || [[ "$iface" == enx* ]] || [[ "$bus_path" == *"/usb"* ]]; then
+  if [[ "$mac" == 00:13:26* ]] || [[ "$mac" == 00:15:2a* ]] || [[ "$iface" == usb* ]] || [[ "$iface" == enx* ]] || [[ "$bus_path" == *"/usb"* ]]; then
     nmcli device set "$iface" managed no 2>/dev/null || true
     ip link set "$iface" up 2>/dev/null || true
     ip addr del 2.0.0.1/24 dev "$iface" 2>/dev/null || true
@@ -148,11 +148,12 @@ EOF
 chmod +x /usr/local/bin/sl04-usb-net.sh
 cp -f /usr/local/bin/sl04-usb-net.sh /usr/local/bin/granddas-hahan-ip.sh 2>/dev/null || true
 
-# Regla udev EXCLUSIVA para dispositivos USB (ENV{ID_BUS}=="usb", MAC 00:13:26:*, o VID:PID 2024:1029)
+# Regla udev EXCLUSIVA para dispositivos USB (ENV{ID_BUS}=="usb", MAC Hahan, o VID:PID 2024:1029)
 cat > /etc/udev/rules.d/99-granddas-hahan.rules << 'EOF'
 ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="2024", ATTR{idProduct}=="1029", RUN+="/sbin/modprobe hahan_sl04_rndis"
 ACTION=="add", SUBSYSTEM=="net", ENV{ID_BUS}=="usb", RUN+="/usr/local/bin/sl04-usb-net.sh"
 ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="00:13:26:*", RUN+="/usr/local/bin/sl04-usb-net.sh"
+ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="00:15:2a:*", RUN+="/usr/local/bin/sl04-usb-net.sh"
 EOF
 udevadm control --reload-rules 2>/dev/null || true
 udevadm trigger --attr-match=idVendor=2024 --attr-match=idProduct=1029 2>/dev/null || true
