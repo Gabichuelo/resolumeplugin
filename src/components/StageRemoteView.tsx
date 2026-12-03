@@ -22,7 +22,7 @@ import {
   Trash2,
   AlertTriangle,
 } from 'lucide-react';
-import { FIXTURE_PROFILES } from '../constants/defaultShowData';
+import { FIXTURE_PROFILES, RIG_PRESETS } from '../constants/defaultShowData';
 import { generateQrMatrix } from '../utils/qrCodeGenerator';
 import { getRemotePin, remoteFetch, saveRemotePin } from '../utils/remotePin';
 import type {
@@ -32,6 +32,7 @@ import type {
   GroupId,
   PatchedFixture,
   PositionPaletteId,
+  RigPresetTemplate,
   StrobeOverrideMode,
 } from '../types/dmx';
 
@@ -63,7 +64,8 @@ export interface RemoteCommandPayload {
     | 'update_fixture_patch'
     | 'batch_patch_group'
     | 'add_fixture'
-    | 'delete_fixture';
+    | 'delete_fixture'
+    | 'apply_rig_preset';
   value?: any;
   groupId?: GroupId;
   field?: 'panLeftDmx' | 'panRightDmx' | 'tiltFloorDmx' | 'tiltSkyDmx';
@@ -71,6 +73,8 @@ export interface RemoteCommandPayload {
   fixtureId?: string | null;
   patch?: Partial<PatchedFixture>;
   fixture?: PatchedFixture;
+  fixtures?: PatchedFixture[];
+  presetName?: string;
   universe?: number;
   startAddress?: number;
   profileId?: string;
@@ -95,8 +99,13 @@ interface StageRemoteViewProps {
   groupCalibrations: Record<GroupId, GroupCalibration>;
   fixtures: PatchedFixture[];
   profiles?: FixtureProfile[];
+  customRigs?: RigPresetTemplate[];
   onExecuteCommand: (cmd: RemoteCommandPayload) => void;
   onLanIpsChange?: (next: LanIpEntry[]) => void;
+}
+
+function rigSignature(list: PatchedFixture[]): string {
+  return list.map((f) => `${f.profileId}:${f.universe}:${f.address}`).join('|');
 }
 
 const MACRO_LOOKS = [
@@ -225,6 +234,7 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
   groupCalibrations: propGroupCals,
   fixtures: propFixtures,
   profiles: propProfiles,
+  customRigs: propCustomRigs,
   onExecuteCommand,
   onLanIpsChange,
 }) => {
@@ -258,6 +268,8 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
   // Remote synced state when running on a mobile phone (?remote=1)
   const [remoteState, setRemoteState] = useState<any>(null);
   const [sysInfo, setSysInfo] = useState<any>(null);
+  const [artnetInfo, setArtnetInfo] = useState<any>(null);
+  const [artnetNodes, setArtnetNodes] = useState<any[]>([]);
   const [updateMsg, setUpdateMsg] = useState<string>('');
   const [updatingNow, setUpdatingNow] = useState<boolean>(false);
   const [pinRequired, setPinRequired] = useState<boolean>(false);
@@ -306,6 +318,8 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
         if (mounted && data?.ok && data.state) {
           setRemoteState(data.state);
           if (data.system) setSysInfo(data.system);
+          if (data.artnet) setArtnetInfo(data.artnet);
+          if (Array.isArray(data.nodes)) setArtnetNodes(data.nodes);
         }
       } catch {}
     };
@@ -334,6 +348,9 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
         next.fixtures = [...next.fixtures, cmd.fixture];
       } else if (cmd.type === 'delete_fixture' && cmd.fixtureId && Array.isArray(next.fixtures)) {
         next.fixtures = next.fixtures.filter((f: PatchedFixture) => f.id !== cmd.fixtureId);
+      } else if (cmd.type === 'apply_rig_preset' && Array.isArray(cmd.fixtures)) {
+        next.fixtures = JSON.parse(JSON.stringify(cmd.fixtures));
+        next.highlightedFixtureId = null;
       }
       return next;
     });
@@ -524,6 +541,18 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
             </p>
           </div>
         </div>
+
+        {mode === 'fullscreen' && !onClose && (
+          <button
+            onClick={() => {
+              window.location.href = '/';
+            }}
+            className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 text-xs font-black flex items-center gap-1 cursor-pointer shrink-0"
+            title="Abrir consola completa GrandDas"
+          >
+            🖥️ Consola
+          </button>
+        )}
 
         {onClose && (
           <button
@@ -1548,6 +1577,113 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
                 </span>
               )}
             </div>
+
+            {/* 1-CLICK MONTAGE / RIG PRESETS + LIVE HAHAN SL04 STATUS */}
+            {(() => {
+              const allRigs = [...RIG_PRESETS, ...(propCustomRigs || [])];
+              const curSig = rigSignature(fixtures);
+              const sl04Online = artnetNodes.length > 0 || Boolean(artnetInfo?.hahanUsbAdapter);
+              const firstNode = artnetNodes[0];
+              return (
+                <div className="space-y-3">
+                  {/* Live Hahan SL04 Status Strip */}
+                  <div
+                    className={`rounded-2xl border p-3 flex flex-wrap items-center justify-between gap-2 ${
+                      sl04Online
+                        ? 'bg-emerald-950/35 border-emerald-500/50'
+                        : 'bg-amber-950/25 border-amber-500/40'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                          sl04Online ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                        }`}
+                      />
+                      <div className="min-w-0">
+                        <div className="text-xs font-black text-white truncate">
+                          {sl04Online
+                            ? `🟢 Hahan SL04 Conectada (${firstNode?.ip || artnetInfo?.targetIp || '2.0.0.44'})`
+                            : '🟠 Hahan SL04 sin detectar por USB'}
+                        </div>
+                        <div className="text-[10px] font-mono text-slate-300 truncate">
+                          {artnetInfo?.hahanUsbAdapter
+                            ? `${artnetInfo.hahanUsbAdapter} · ${artnetInfo.packetsSent ?? 0} pkts`
+                            : `Target ${artnetInfo?.targetIp || '2.0.0.44'} · ${artnetInfo?.packetsSent ?? 0} pkts`}
+                        </div>
+                      </div>
+                    </div>
+                    {firstNode?.universes && (
+                      <span className="px-2 py-0.5 rounded-lg bg-slate-950/80 border border-emerald-500/40 text-[10px] font-mono font-bold text-emerald-300">
+                        XLR: {firstNode.universes.map((u: number) => u + 1).join('·')}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* 1-Click Quick Rig Presets */}
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-xs font-black uppercase text-amber-400">
+                        ⚡ Cambiar Montaje Rápido (1 Clic)
+                      </div>
+                      <span className="text-[10px] font-mono text-slate-400">
+                        Actual: {fixtures.length} focos
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {allRigs.map((preset) => {
+                        const isCustom = (propCustomRigs || []).some((r) => r.id === preset.id);
+                        const isCurrent = rigSignature(preset.fixtures) === curSig;
+                        return (
+                          <button
+                            key={preset.id}
+                            onClick={() => {
+                              if (isCurrent) return;
+                              sendCommand({
+                                type: 'apply_rig_preset',
+                                fixtures: JSON.parse(JSON.stringify(preset.fixtures)),
+                                presetName: preset.name,
+                              });
+                              showPatchToast(
+                                `✅ Montaje «${preset.name}» cargado (${preset.fixtures.length} focos)`
+                              );
+                            }}
+                            className={`px-3 py-2.5 rounded-xl border text-left transition flex items-center justify-between gap-2 cursor-pointer ${
+                              isCurrent
+                                ? 'bg-amber-500 text-slate-950 border-white shadow-lg shadow-amber-500/20'
+                                : 'bg-slate-950 text-slate-200 border-slate-800 hover:border-amber-500/50 active:scale-[0.99]'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="text-xs font-black truncate">
+                                {isCustom ? '⭐ ' : ''}
+                                {preset.name}
+                              </div>
+                              {preset.subtitle && (
+                                <div
+                                  className={`text-[10px] truncate ${
+                                    isCurrent ? 'text-slate-900 font-semibold' : 'text-slate-400'
+                                  }`}
+                                >
+                                  {preset.subtitle}
+                                </div>
+                              )}
+                            </div>
+                            <span
+                              className={`px-2 py-0.5 rounded-lg text-[10px] font-mono font-black shrink-0 ${
+                                isCurrent ? 'bg-slate-950 text-amber-300' : 'bg-slate-800 text-slate-300'
+                              }`}
+                            >
+                              {preset.fixtures.length}u
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* 1-CLICK SERIAL AUTO-PATCH FOR AN ENTIRE GROUP + ADD NEW FIXTURE */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">

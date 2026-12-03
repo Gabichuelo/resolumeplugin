@@ -823,6 +823,14 @@ const requestHandler = (req, res) => {
         ok: true,
         state: latestConsoleState,
         lanIps: getLanAddresses(),
+        artnet: {
+          enabled: artnetConfig.enabled,
+          targetIp: artnetConfig.targetIp,
+          packetsSent: artnetConfig.packetsSent,
+          hahanUsbAdapter: artnetConfig.hahanUsbAdapter,
+          lastError: artnetConfig.lastError,
+        },
+        nodes: Array.from(discoveredNodes.values()),
         system: getSystemStatsSnapshot(),
       })
     );
@@ -1007,7 +1015,8 @@ const requestHandler = (req, res) => {
             cmd.type === 'update_fixture_patch' ||
             cmd.type === 'batch_patch_group' ||
             cmd.type === 'add_fixture' ||
-            cmd.type === 'delete_fixture'
+            cmd.type === 'delete_fixture' ||
+            cmd.type === 'apply_rig_preset'
           ) {
             const diskShow = getCachedShowData();
             let curFixtures = Array.isArray(latestConsoleState.fixtures) && latestConsoleState.fixtures.length > 0
@@ -1051,6 +1060,12 @@ const requestHandler = (req, res) => {
               curFixtures.push(cmd.fixture);
             } else if (cmd.type === 'delete_fixture' && cmd.fixtureId) {
               curFixtures = curFixtures.filter((f) => f.id !== cmd.fixtureId);
+            } else if (cmd.type === 'apply_rig_preset' && Array.isArray(cmd.fixtures) && cmd.fixtures.length > 0) {
+              if (diskShow && typeof diskShow === 'object') {
+                writeShowBackup(diskShow, 'remote_rig_preset');
+              }
+              curFixtures = JSON.parse(JSON.stringify(cmd.fixtures));
+              latestConsoleState.highlightedFixtureId = null;
             }
 
             const counts = {};

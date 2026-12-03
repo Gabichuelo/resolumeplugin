@@ -55,7 +55,7 @@ export const BottomFaderDock: React.FC<BottomFaderDockProps> = ({
   setGlobalFxSize,
 }) => {
   return (
-    <div className="px-3 pb-2 shrink-0">
+    <div className="px-2 lg:px-3 pb-2 shrink-0 overflow-x-auto lg:overflow-visible">
       {!showBottomFaderDock ? (
         <div className="bg-slate-900/95 border border-slate-800 rounded-xl px-3 py-1.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-slate-300">

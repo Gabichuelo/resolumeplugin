@@ -665,6 +665,14 @@ export function App() {
         }
         break;
       }
+      case 'apply_rig_preset': {
+        if (Array.isArray(cmd.fixtures) && cmd.fixtures.length > 0) {
+          requestSafetyBackup('antes_cambiar_montaje_remoto');
+          setFixtures(JSON.parse(JSON.stringify(cmd.fixtures)));
+          setHighlightFixtureId(null);
+        }
+        break;
+      }
     }
   };
   const executeRemoteCommandRef = useRef(handleExecuteRemoteCommand);
@@ -2161,6 +2169,7 @@ export function App() {
         groupCalibrations={groupCalibrations}
         fixtures={fixtures}
         profiles={profiles}
+        customRigs={customRigs}
         onExecuteCommand={handleExecuteRemoteCommand}
       />
     );
@@ -2172,7 +2181,7 @@ export function App() {
   const selectedScene = scenes.find((s) => s.id === selectedSceneIdForEdit) || null;
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-slate-950 text-slate-100 select-none overflow-hidden">
+    <div className="min-h-screen lg:h-screen w-full lg:w-screen flex flex-col bg-slate-950 text-slate-100 select-none overflow-y-auto overflow-x-hidden lg:overflow-hidden">
       {/* Backdrop to close any open top dropdown menu when clicking outside */}
       {openTopMenu && (
         <div
@@ -2327,7 +2336,7 @@ export function App() {
               </button>
 
               {openTopMenu === 'file' && (
-                <div className="absolute left-0 mt-1.5 w-64 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-1.5 space-y-1 z-50">
+                <div className="absolute left-0 mt-1.5 w-64 max-w-[calc(100vw-1rem)] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-1.5 space-y-1 z-50">
                   <button
                     onClick={() => {
                       setOpenTopMenu(null);
@@ -2443,7 +2452,7 @@ export function App() {
               </button>
 
               {openTopMenu === 'patch' && (
-                <div className="absolute left-0 mt-1.5 w-80 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-2 space-y-1.5 z-50">
+                <div className="absolute left-0 mt-1.5 w-80 max-w-[calc(100vw-1rem)] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-2 space-y-1.5 z-50">
                   {/* 1-Click Quick Rig Presets (factory + your own saved rigs) */}
                   <div className="bg-slate-950 border border-slate-800 rounded-xl p-2 space-y-1.5">
                     <div className="text-[10px] font-black uppercase text-amber-400">
@@ -2704,7 +2713,7 @@ export function App() {
               </button>
 
               {openTopMenu === 'tools' && (
-                <div className="absolute left-0 mt-1.5 w-72 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-1.5 space-y-1 z-50">
+                <div className="absolute left-0 mt-1.5 w-72 max-w-[calc(100vw-1rem)] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-1.5 space-y-1 z-50">
                   <button
                     onClick={() => {
                       setOpenTopMenu(null);
@@ -2836,7 +2845,7 @@ export function App() {
               </button>
 
               {openTopMenu === 'windows' && (
-                <div className="absolute left-0 mt-1.5 w-72 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-1.5 space-y-1 z-50">
+                <div className="absolute left-0 mt-1.5 w-72 max-w-[calc(100vw-1rem)] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-1.5 space-y-1 z-50">
                   <button
                     onClick={() => {
                       setOpenTopMenu(null);
@@ -3133,6 +3142,22 @@ export function App() {
           >
             <Smartphone className="w-3.5 h-3.5" />
             Mando QR
+          </button>
+
+          {/* Mobile-only 1-Click shortcut directly to touch-optimized Remote UI (?remote=1) */}
+          <button
+            onClick={() => {
+              const pin =
+                (typeof window !== 'undefined' &&
+                  window.localStorage.getItem('granddas_remote_pin')) ||
+                '1234';
+              window.location.href = `/?remote=1&pin=${encodeURIComponent(pin)}`;
+            }}
+            className="lg:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-200 font-black text-xs transition cursor-pointer"
+            title="Cambiar a vista móvil táctil optimizada"
+          >
+            <Smartphone className="w-3.5 h-3.5" />
+            📱 Remote
           </button>
 
           {/* 1-Click Worklight / Luz de Cortesía */}
@@ -4180,15 +4205,15 @@ export function App() {
           }}
         />
       ) : (
-        <div className="flex-1 min-h-0 flex gap-2.5 p-3 overflow-hidden">
+        <div className="flex-1 lg:min-h-0 flex flex-col lg:flex-row gap-2.5 p-2 lg:p-3 overflow-visible lg:overflow-hidden">
           {/* 6-Column Dedicated Executor Matrix */}
-        <div className="flex-1 min-w-0 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 h-full overflow-hidden">
+        <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 h-auto lg:h-full overflow-visible lg:overflow-hidden">
           {banks.map((bank) => {
             const bankScenes = scenes.filter((s) => s.bankId === bank.id);
             return (
               <div
                 key={bank.id}
-                className="bg-slate-900/75 border border-slate-800/90 rounded-2xl p-2.5 flex flex-col h-full overflow-hidden shadow-inner"
+                className="bg-slate-900/75 border border-slate-800/90 rounded-2xl p-2.5 flex flex-col max-h-[360px] lg:max-h-none lg:h-full overflow-hidden shadow-inner"
               >
                 {/* Bank Header */}
                 <div
@@ -4329,7 +4354,7 @@ export function App() {
 
         {/* Collapsible Right Drawer: MA2 Preset Pool & Recipe Editor */}
         {isRightDrawerOpen && (
-          <div className="w-[390px] shrink-0 h-full flex flex-col gap-2 bg-slate-900/95 border border-slate-800 rounded-2xl p-2.5 shadow-2xl">
+          <div className="w-full lg:w-[390px] shrink-0 h-auto lg:h-full flex flex-col gap-2 bg-slate-900/95 border border-slate-800 rounded-2xl p-2.5 shadow-2xl">
             <div className="grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
               <button
                 onClick={() => setRightPanelMode('preset_pool')}
@@ -4456,6 +4481,7 @@ export function App() {
           groupCalibrations={groupCalibrations}
           fixtures={fixtures}
           profiles={profiles}
+          customRigs={customRigs}
           onExecuteCommand={handleExecuteRemoteCommand}
         />
       )}
