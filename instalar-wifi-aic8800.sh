@@ -30,7 +30,9 @@ echo "===================================================================="
 KVER="$(uname -r)"
 info "Kernel detectado: $KVER"
 
-# 1. Dependencias de compilación DKMS + expulsión modo disco + OpenCV
+# 1. Reparar dpkg si quedó interrumpido por un reinicio/corte previo + dependencias DKMS/OpenCV
+$SUDO env DEBIAN_FRONTEND=noninteractive dpkg --configure -a --force-confold 2>/dev/null || true
+$SUDO env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=120 install -f -y 2>/dev/null || true
 $SUDO apt-get -o DPkg::Lock::Timeout=120 update -y
 if ! $SUDO apt-get -o DPkg::Lock::Timeout=120 install -y --no-upgrade \
   dkms build-essential git eject iw sg3-utils usb-modeswitch mokutil openssl \
