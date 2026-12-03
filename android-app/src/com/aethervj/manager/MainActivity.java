@@ -28,11 +28,13 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.JsResult;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -84,8 +86,12 @@ public class MainActivity extends Activity {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private SharedPreferences prefs;
     private WifiManager wifiManager;
+    private WifiManager.WifiLock wifiLock;
     private ConnectivityManager connectivityManager;
     private ConnectivityManager.NetworkCallback activeHotspotCallback;
+    private ConnectivityManager.NetworkCallback passiveWifiCallback;
+    private volatile Network currentSystemWifiNetwork;
+    private volatile Network activeSpecifierNetwork;
 
     // UI raiz: gestor vs mando webview
     private LinearLayout managerContainer;
@@ -100,8 +106,14 @@ public class MainActivity extends Activity {
     // WebView
     private WebView webView;
     private TextView webTitleText;
+    private Button btnSwitchApp;
+    private String activeName = "";
+    private String activeHost = "";
+    private String activeVisualUrl = "";
+    private String activeVisualFallbackUrl = "";
     private String activeBaseUrl = "";
     private String activeFallbackUrl = "";
+    private boolean showingLightsFull = false;
     private boolean fallbackTried = false;
     private ValueCallback<Uri[]> filePathCallback;
 
@@ -143,7 +155,17 @@ public class MainActivity extends Activity {
         renderSavedList();
         renderLastUsedCard();
         registerWifiReceiver();
+        registerPassiveWifiCallback();
         refreshAllScans();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webContainer != null && webContainer.getVisibility() == View.VISIBLE) {
+            ensureBoundToWifiNetwork();
+            acquireWifiLock();
+        }
     }
 
     @Override
@@ -155,6 +177,8 @@ public class MainActivity extends Activity {
             }
             wifiReceiverRegistered = false;
         }
+        unregisterPassiveWifiCallback();
+        releaseWifiLock();
         unbindProcessNetwork();
         if (webView != null) {
             webView.destroy();
@@ -254,15 +278,35 @@ public class MainActivity extends Activity {
         titleCol.addView(appSub);
         topBar.addView(titleCol);
 
-        Button btnScan = makeBtn("🔄 BUSCAR", Color.parseColor("#132A3E"), Color.parseColor("#00E5FF"), Color.parseColor("#00E5FF"));
+        Button btnScan = makeBtn("🔄", Color.parseColor("#132A3E"), Color.parseColor("#00E5FF"), Color.parseColor("#00E5FF"));
+        btnScan.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        btnScan.setPadding(dp(8), dp(6), dp(8), dp(6));
         LinearLayout.LayoutParams bScanLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        bScanLp.rightMargin = dp(6);
+        bScanLp.rightMargin = dp(5);
         btnScan.setLayoutParams(bScanLp);
         btnScan.setOnClickListener(v -> refreshAllScans());
         topBar.addView(btnScan);
 
+        Button btnWifiSys = makeBtn("⚙️ Wi-Fi", Color.parseColor("#1E293B"), Color.parseColor("#CBD5E1"), Color.parseColor("#475569"));
+        btnWifiSys.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        btnWifiSys.setPadding(dp(8), dp(6), dp(8), dp(6));
+        LinearLayout.LayoutParams bWifiLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        bWifiLp.rightMargin = dp(5);
+        btnWifiSys.setLayoutParams(bWifiLp);
+        btnWifiSys.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
+            } catch (Exception e) {
+                Toast.makeText(MainActivity.this, "Abre Ajustes -> Wi-Fi manualmente", Toast.LENGTH_SHORT).show();
+            }
+        });
+        topBar.addView(btnWifiSys);
+
         Button btnAdd = makeBtn("➕ IP", Color.parseColor("#1E293B"), Color.WHITE, Color.parseColor("#475569"));
+        btnAdd.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        btnAdd.setPadding(dp(8), dp(6), dp(8), dp(6));
         btnAdd.setOnClickListener(v -> showAddManualDialog());
         topBar.addView(btnAdd);
 
@@ -332,29 +376,50 @@ public class MainActivity extends Activity {
         webBar.setBackgroundColor(Color.parseColor("#0B111E"));
         webBar.setPadding(dp(8), dp(6), dp(8), dp(6));
 
-        Button btnBack = makeBtn("⬅ MINI-PCs", Color.parseColor("#1E293B"), Color.parseColor("#00E5FF"), Color.parseColor("#334155"));
+        Button btnBack = makeBtn("⬅ PCs", Color.parseColor("#1E293B"), Color.parseColor("#00E5FF"), Color.parseColor("#334155"));
         btnBack.setMinHeight(dp(34));
         btnBack.setMinimumHeight(dp(34));
-        btnBack.setPadding(dp(10), dp(4), dp(10), dp(4));
+        btnBack.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        btnBack.setPadding(dp(8), dp(4), dp(8), dp(4));
         btnBack.setOnClickListener(v -> showManagerScreen());
         webBar.addView(btnBack);
 
         webTitleText = new TextView(this);
         webTitleText.setText("Mando Remoto");
         webTitleText.setTextColor(Color.WHITE);
-        webTitleText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        webTitleText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         webTitleText.setTypeface(Typeface.DEFAULT_BOLD);
         webTitleText.setSingleLine(true);
         webTitleText.setEllipsize(TextUtils.TruncateAt.END);
-        webTitleText.setPadding(dp(10), 0, dp(10), 0);
+        webTitleText.setPadding(dp(8), 0, dp(8), 0);
         webTitleText.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         webBar.addView(webTitleText);
+
+        btnSwitchApp = makeBtn("💡 LUCES", Color.parseColor("#3B2606"), Color.parseColor("#FBBF24"), Color.parseColor("#F59E0B"));
+        btnSwitchApp.setMinHeight(dp(34));
+        btnSwitchApp.setMinimumHeight(dp(34));
+        btnSwitchApp.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        btnSwitchApp.setPadding(dp(8), dp(4), dp(8), dp(4));
+        LinearLayout.LayoutParams bSwLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        bSwLp.rightMargin = dp(6);
+        btnSwitchApp.setLayoutParams(bSwLp);
+        btnSwitchApp.setOnClickListener(v -> {
+            if (showingLightsFull) {
+                openVisualsForActiveHost();
+            } else {
+                openLightsFullForActiveHost();
+            }
+        });
+        webBar.addView(btnSwitchApp);
 
         Button btnReload = makeBtn("🔄", Color.parseColor("#1E293B"), Color.WHITE, Color.parseColor("#334155"));
         btnReload.setMinHeight(dp(34));
         btnReload.setMinimumHeight(dp(34));
-        btnReload.setPadding(dp(10), dp(4), dp(10), dp(4));
+        btnReload.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        btnReload.setPadding(dp(8), dp(4), dp(8), dp(4));
         btnReload.setOnClickListener(v -> {
+            ensureBoundToWifiNetwork();
             if (webView != null) webView.reload();
         });
         webBar.addView(btnReload);
@@ -374,12 +439,32 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (request != null && request.getUrl() != null) {
+                    String scheme = request.getUrl().getScheme();
+                    if ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
+                        return false;
+                    }
+                }
+                return super.shouldOverrideUrlLoading(view, request);
+            }
+
+            @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request != null && request.isForMainFrame() && !fallbackTried
+                if (request == null || !request.isForMainFrame()) return;
+                if (!fallbackTried
                         && activeFallbackUrl != null && !activeFallbackUrl.isEmpty()
                         && !activeFallbackUrl.equals(activeBaseUrl)) {
                     fallbackTried = true;
-                    mainHandler.post(() -> webView.loadUrl(activeFallbackUrl));
+                    mainHandler.post(() -> {
+                        ensureBoundToWifiNetwork();
+                        webView.loadUrl(activeFallbackUrl);
+                    });
+                } else if (showingLightsFull) {
+                    mainHandler.post(() -> Toast.makeText(
+                            MainActivity.this,
+                            "No responde GrandDas en :5175. Comprueba que la consola de luces esté abierta.",
+                            Toast.LENGTH_LONG).show());
                 }
             }
         });
@@ -417,10 +502,15 @@ public class MainActivity extends Activity {
                 Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("*/*");
-                intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
+                if (!showingLightsFull) {
+                    intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
+                }
                 intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
                 try {
-                    startActivityForResult(Intent.createChooser(intent, "Elegir fotos, logos o vídeos"), REQ_FILE_CHOOSER);
+                    String chooserTitle = showingLightsFull
+                            ? "Elegir archivo para GrandDas"
+                            : "Elegir fotos, logos o vídeos";
+                    startActivityForResult(Intent.createChooser(intent, chooserTitle), REQ_FILE_CHOOSER);
                 } catch (Exception e) {
                     filePathCallback = null;
                     Toast.makeText(MainActivity.this, "No se pudo abrir el selector de archivos", Toast.LENGTH_SHORT).show();
@@ -619,6 +709,7 @@ public class MainActivity extends Activity {
 
     private void probeHost(String ip, boolean isHotspotIp) {
         int[] ports = isHotspotIp ? new int[]{80, 8080} : new int[]{8080};
+        Network wifiNet = findBestWifiNetwork();
         for (int port : ports) {
             HttpURLConnection conn = null;
             try {
@@ -628,7 +719,16 @@ public class MainActivity extends Activity {
                 String infoUrl = port == 80
                         ? "http://" + ip + "/api/network-info"
                         : "http://" + ip + ":" + port + "/api/network-info";
-                conn = (HttpURLConnection) new URL(infoUrl).openConnection();
+                URL targetUrl = new URL(infoUrl);
+                if (wifiNet != null) {
+                    try {
+                        conn = (HttpURLConnection) wifiNet.openConnection(targetUrl);
+                    } catch (Exception ignored) {
+                        conn = (HttpURLConnection) targetUrl.openConnection();
+                    }
+                } else {
+                    conn = (HttpURLConnection) targetUrl.openConnection();
+                }
                 conn.setConnectTimeout(isHotspotIp ? 550 : 320);
                 conn.setReadTimeout(isHotspotIp ? 650 : 350);
                 if (conn.getResponseCode() == 200) {
@@ -698,28 +798,177 @@ public class MainActivity extends Activity {
 
     // ==================== CONEXIÓN A HOTSPOT & WEBVIEW ====================
 
+    private void registerPassiveWifiCallback() {
+        if (connectivityManager == null || passiveWifiCallback != null) return;
+        try {
+            NetworkRequest req = new NetworkRequest.Builder()
+                    .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+                    .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    .build();
+            passiveWifiCallback = new ConnectivityManager.NetworkCallback() {
+                @Override
+                public void onAvailable(Network network) {
+                    currentSystemWifiNetwork = network;
+                    if (webContainer != null && webContainer.getVisibility() == View.VISIBLE
+                            && activeSpecifierNetwork == null) {
+                        try {
+                            connectivityManager.bindProcessToNetwork(network);
+                        } catch (Exception ignored) {
+                        }
+                    }
+                }
+
+                @Override
+                public void onLost(Network network) {
+                    if (network != null && network.equals(currentSystemWifiNetwork)) {
+                        currentSystemWifiNetwork = null;
+                    }
+                }
+            };
+            connectivityManager.registerNetworkCallback(req, passiveWifiCallback);
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void unregisterPassiveWifiCallback() {
+        if (connectivityManager != null && passiveWifiCallback != null) {
+            try {
+                connectivityManager.unregisterNetworkCallback(passiveWifiCallback);
+            } catch (Exception ignored) {
+            }
+            passiveWifiCallback = null;
+        }
+        currentSystemWifiNetwork = null;
+    }
+
+    private Network findBestWifiNetwork() {
+        if (connectivityManager == null) return null;
+        if (activeSpecifierNetwork != null) {
+            return activeSpecifierNetwork;
+        }
+        try {
+            if (currentSystemWifiNetwork != null) {
+                NetworkCapabilities caps = connectivityManager.getNetworkCapabilities(currentSystemWifiNetwork);
+                if (caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+                    return currentSystemWifiNetwork;
+                }
+            }
+            Network[] all = connectivityManager.getAllNetworks();
+            if (all != null) {
+                for (Network net : all) {
+                    NetworkCapabilities caps = connectivityManager.getNetworkCapabilities(net);
+                    if (caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+                        currentSystemWifiNetwork = net;
+                        return net;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
+    private Network ensureBoundToWifiNetwork() {
+        Network net = findBestWifiNetwork();
+        if (net != null && connectivityManager != null) {
+            try {
+                connectivityManager.bindProcessToNetwork(net);
+            } catch (Exception ignored) {
+            }
+        }
+        return net;
+    }
+
+    @SuppressWarnings("deprecation")
+    private void acquireWifiLock() {
+        if (wifiManager == null) return;
+        try {
+            if (wifiLock == null) {
+                int mode = (Build.VERSION.SDK_INT >= 29)
+                        ? WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+                        : WifiManager.WIFI_MODE_FULL_HIGH_PERF;
+                wifiLock = wifiManager.createWifiLock(mode, "AetherVJ:HotspotLock");
+                wifiLock.setReferenceCounted(false);
+            }
+            if (!wifiLock.isHeld()) {
+                wifiLock.acquire();
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void releaseWifiLock() {
+        if (wifiLock != null) {
+            try {
+                if (wifiLock.isHeld()) {
+                    wifiLock.release();
+                }
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    private void releaseHotspotSpecifier() {
+        activeSpecifierNetwork = null;
+        if (connectivityManager != null && activeHotspotCallback != null) {
+            try {
+                connectivityManager.unregisterNetworkCallback(activeHotspotCallback);
+            } catch (Exception ignored) {
+            }
+            activeHotspotCallback = null;
+        }
+    }
+
     private void unbindProcessNetwork() {
+        releaseHotspotSpecifier();
         if (connectivityManager != null) {
             try {
                 connectivityManager.bindProcessToNetwork(null);
             } catch (Exception ignored) {
             }
-            if (activeHotspotCallback != null) {
-                try {
-                    connectivityManager.unregisterNetworkCallback(activeHotspotCallback);
-                } catch (Exception ignored) {
-                }
-                activeHotspotCallback = null;
-            }
         }
     }
 
+    private String extractHostFromUrl(String url) {
+        if (!TextUtils.isEmpty(url)) {
+            try {
+                String h = Uri.parse(url).getHost();
+                if (!TextUtils.isEmpty(h)) return h;
+            } catch (Exception ignored) {
+            }
+        }
+        return "10.42.0.1";
+    }
+
+    private boolean isLocalHostUrl(String url) {
+        String h = extractHostFromUrl(url).toLowerCase(Locale.ROOT);
+        return h.startsWith("10.")
+                || h.startsWith("192.168.")
+                || h.startsWith("172.")
+                || "localhost".equals(h)
+                || h.endsWith(".local");
+    }
+
     private void connectToHotspot(String ssid, String pass) {
+        connectToHotspot(ssid, pass, false);
+    }
+
+    private void connectToHotspot(String ssid, String pass, boolean openLightsFull) {
         final String usePass = TextUtils.isEmpty(pass) ? DEFAULT_HOTSPOT_PASS : pass;
+        String connectedSsid = getConnectedWifiSsid();
+        if (!TextUtils.isEmpty(connectedSsid) && connectedSsid.equalsIgnoreCase(ssid)) {
+            ensureBoundToWifiNetwork();
+            acquireWifiLock();
+            saveMiniPcEntry(ssid, "hotspot", ssid, usePass, "http://10.42.0.1/remote.html");
+            statusBanner.setText("✅ Ya conectado a " + ssid + " (Wi-Fi bloqueada sin cortes)");
+            openLanEntryInternal(ssid, "http://10.42.0.1/remote.html", "http://10.42.0.1:8080/remote.html", openLightsFull, false);
+            return;
+        }
+
         statusBanner.setText("📡 Conectando a Wi-Fi '" + ssid + "'...");
 
         if (Build.VERSION.SDK_INT >= 29 && connectivityManager != null) {
-            unbindProcessNetwork();
+            releaseHotspotSpecifier();
             try {
                 WifiNetworkSpecifier spec = new WifiNetworkSpecifier.Builder()
                         .setSsid(ssid)
@@ -734,19 +983,45 @@ public class MainActivity extends Activity {
                 activeHotspotCallback = new ConnectivityManager.NetworkCallback() {
                     @Override
                     public void onAvailable(Network network) {
-                        connectivityManager.bindProcessToNetwork(network);
+                        activeSpecifierNetwork = network;
+                        try {
+                            connectivityManager.bindProcessToNetwork(network);
+                        } catch (Exception ignored) {
+                        }
                         mainHandler.postDelayed(() -> {
+                            acquireWifiLock();
                             saveMiniPcEntry(ssid, "hotspot", ssid, usePass, "http://10.42.0.1/remote.html");
                             statusBanner.setText("✅ Conectado a " + ssid + " (10.42.0.1)");
-                            openRemoteUrl(ssid, "http://10.42.0.1/remote.html", "http://10.42.0.1:8080/remote.html");
+                            openLanEntryInternal(ssid, "http://10.42.0.1/remote.html", "http://10.42.0.1:8080/remote.html", openLightsFull, false);
                         }, 700);
                     }
 
                     @Override
                     public void onUnavailable() {
+                        activeSpecifierNetwork = null;
                         mainHandler.post(() -> {
                             statusBanner.setText("❌ No se pudo conectar a '" + ssid + "'. Revisa clave (defecto: " + DEFAULT_HOTSPOT_PASS + ") o pulsa 🔑.");
                             Toast.makeText(MainActivity.this, "No conectó con " + ssid, Toast.LENGTH_LONG).show();
+                        });
+                    }
+
+                    @Override
+                    public void onLost(Network network) {
+                        activeSpecifierNetwork = null;
+                        Network fallback = findBestWifiNetwork();
+                        if (fallback != null) {
+                            try {
+                                connectivityManager.bindProcessToNetwork(fallback);
+                                return;
+                            } catch (Exception ignored) {
+                            }
+                        }
+                        mainHandler.post(() -> {
+                            statusBanner.setText("⚠️ Wi-Fi Hotspot cortada por Android. Pulsa 🔄 o conéctate fijo en ⚙️ Wi-Fi.");
+                            Toast.makeText(
+                                    MainActivity.this,
+                                    "⚠️ Wi-Fi Hotspot cortada por Android. Pulsa 🔄 o conéctate fijo en ⚙️ Wi-Fi",
+                                    Toast.LENGTH_LONG).show();
                         });
                     }
                 };
@@ -766,8 +1041,9 @@ public class MainActivity extends Activity {
                     wifiManager.enableNetwork(netId, true);
                     wifiManager.reconnect();
                     mainHandler.postDelayed(() -> {
+                        acquireWifiLock();
                         saveMiniPcEntry(ssid, "hotspot", ssid, usePass, "http://10.42.0.1/remote.html");
-                        openRemoteUrl(ssid, "http://10.42.0.1/remote.html", "http://10.42.0.1:8080/remote.html");
+                        openLanEntryInternal(ssid, "http://10.42.0.1/remote.html", "http://10.42.0.1:8080/remote.html", openLightsFull, false);
                     }, 3500);
                 }
             } catch (Exception e) {
@@ -777,24 +1053,111 @@ public class MainActivity extends Activity {
     }
 
     private void openLanEntry(String name, String url, String fallbackUrl) {
-        if (!url.contains("10.42.0.1")) {
-            unbindProcessNetwork();
-        }
-        saveMiniPcEntry(name, "lan", "", "", url);
-        openRemoteUrl(name, url, fallbackUrl);
+        openLanEntry(name, url, fallbackUrl, false);
     }
 
-    private void openRemoteUrl(String name, String url, String fallbackUrl) {
+    private void openLanEntry(String name, String url, String fallbackUrl, boolean openLightsFull) {
+        openLanEntryInternal(name, url, fallbackUrl, openLightsFull, true);
+    }
+
+    private void openLanEntryInternal(String name, String url, String fallbackUrl, boolean openLightsFull, boolean persistLan) {
+        String host = extractHostFromUrl(url);
+        boolean isHotspot = "10.42.0.1".equals(host);
+        if (!isHotspot && activeHotspotCallback != null) {
+            releaseHotspotSpecifier();
+        }
+        if (isLocalHostUrl(url)) {
+            ensureBoundToWifiNetwork();
+        }
+
+        String visualUrl = url;
+        String visualFallback = fallbackUrl;
+        if (url.contains(":5175")) {
+            visualUrl = isHotspot
+                    ? ("http://" + host + "/remote.html")
+                    : ("http://" + host + ":8080/remote.html");
+            visualFallback = "http://" + host + ":8080/remote.html";
+        } else if (TextUtils.isEmpty(visualFallback)) {
+            visualFallback = "http://" + host + ":8080/remote.html";
+        }
+
+        if (persistLan) {
+            saveMiniPcEntry(name, "lan", "", "", visualUrl);
+        }
+
+        activeName = name;
+        activeHost = host;
+        activeVisualUrl = visualUrl;
+        activeVisualFallbackUrl = visualFallback;
+
+        if (openLightsFull) {
+            openLightsFullForActiveHost();
+        } else {
+            openVisualsForActiveHost();
+        }
+    }
+
+    private void applyWebViewMode(boolean lightsFull) {
+        showingLightsFull = lightsFull;
+        if (webView != null) {
+            WebSettings ws = webView.getSettings();
+            ws.setUseWideViewPort(lightsFull);
+            ws.setLoadWithOverviewMode(lightsFull);
+            ws.setSupportZoom(lightsFull);
+            ws.setBuiltInZoomControls(lightsFull);
+            ws.setDisplayZoomControls(false);
+        }
+        if (btnSwitchApp != null) {
+            if (lightsFull) {
+                btnSwitchApp.setText("📺 VISUALES");
+                btnSwitchApp.setTextColor(Color.parseColor("#00E5FF"));
+                btnSwitchApp.setBackground(boxBg(Color.parseColor("#083344"), Color.parseColor("#00E5FF"), 8));
+            } else {
+                btnSwitchApp.setText("💡 LUCES");
+                btnSwitchApp.setTextColor(Color.parseColor("#FBBF24"));
+                btnSwitchApp.setBackground(boxBg(Color.parseColor("#3B2606"), Color.parseColor("#F59E0B"), 8));
+            }
+        }
+    }
+
+    private void openLightsFullForActiveHost() {
+        String host = TextUtils.isEmpty(activeHost) ? "10.42.0.1" : activeHost;
+        String lightsUrl = "http://" + host + ":5175/";
+        applyWebViewMode(true);
+        openRemoteUrl("💡 LUCES · " + activeName, lightsUrl, lightsUrl);
+    }
+
+    private void openVisualsForActiveHost() {
+        String host = TextUtils.isEmpty(activeHost) ? "10.42.0.1" : activeHost;
+        String visUrl = TextUtils.isEmpty(activeVisualUrl)
+                ? ("http://" + host + "/remote.html")
+                : activeVisualUrl;
+        String visFallback = TextUtils.isEmpty(activeVisualFallbackUrl)
+                ? ("http://" + host + ":8080/remote.html")
+                : activeVisualFallbackUrl;
+        applyWebViewMode(false);
+        String label = activeName + " · " + visUrl.replace("http://", "").replace("/remote.html", "");
+        openRemoteUrl(label, visUrl, visFallback);
+    }
+
+    private void openRemoteUrl(String titleLabel, String url, String fallbackUrl) {
+        if (isLocalHostUrl(url)) {
+            ensureBoundToWifiNetwork();
+        }
+        acquireWifiLock();
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         activeBaseUrl = url;
         activeFallbackUrl = TextUtils.isEmpty(fallbackUrl) ? url : fallbackUrl;
         fallbackTried = false;
-        webTitleText.setText(name + " · " + url.replace("http://", "").replace("/remote.html", ""));
+        webTitleText.setText(titleLabel);
         managerContainer.setVisibility(View.GONE);
         webContainer.setVisibility(View.VISIBLE);
         webView.loadUrl(url);
     }
 
     private void showManagerScreen() {
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        releaseWifiLock();
         webContainer.setVisibility(View.GONE);
         managerContainer.setVisibility(View.VISIBLE);
         renderLastUsedCard();
@@ -918,6 +1281,16 @@ public class MainActivity extends Activity {
         return card;
     }
 
+    private Button makeLightsQuickBtn(View.OnClickListener onClick) {
+        Button btn = makeBtn("💡", Color.parseColor("#3B2606"), Color.parseColor("#FBBF24"), Color.parseColor("#F59E0B"));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = dp(6);
+        btn.setLayoutParams(lp);
+        btn.setOnClickListener(onClick);
+        return btn;
+    }
+
     private void renderLastUsedCard() {
         lastUsedCardWrap.removeAllViews();
         try {
@@ -934,11 +1307,18 @@ public class MainActivity extends Activity {
             String sub = "hotspot".equals(type) ? ("Wi-Fi " + ssid + " · 10.42.0.1") : url;
             LinearLayout card = makeCardRow("▶ " + name, sub, "ABRIR", v -> {
                 if ("hotspot".equals(type) && !TextUtils.isEmpty(ssid)) {
-                    connectToHotspot(ssid, pass);
+                    connectToHotspot(ssid, pass, false);
                 } else {
-                    openLanEntry(name, url, url.replace("/remote.html", ":8080/remote.html"));
+                    openLanEntry(name, url, url.replace("/remote.html", ":8080/remote.html"), false);
                 }
             });
+            card.addView(makeLightsQuickBtn(v -> {
+                if ("hotspot".equals(type) && !TextUtils.isEmpty(ssid)) {
+                    connectToHotspot(ssid, pass, true);
+                } else {
+                    openLanEntry(name, url, url.replace("/remote.html", ":8080/remote.html"), true);
+                }
+            }));
             card.setBackground(boxBg(Color.parseColor("#091B26"), Color.parseColor("#00E5FF"), 10));
             lastUsedCardWrap.addView(card);
         } catch (Exception ignored) {
@@ -958,19 +1338,21 @@ public class MainActivity extends Activity {
             return;
         }
         for (DiscoveredHost dh : copy) {
-            lanListLayout.addView(makeCardRow(
+            LinearLayout card = makeCardRow(
                     (dh.isHotspot ? "🟢 " : "🖥 ") + dh.name,
                     dh.detail,
-                    "ABRIR MANDO",
-                    v -> openLanEntry(dh.name, dh.url, dh.fallbackUrl)
-            ));
+                    "ABRIR",
+                    v -> openLanEntry(dh.name, dh.url, dh.fallbackUrl, false)
+            );
+            card.addView(makeLightsQuickBtn(v -> openLanEntry(dh.name, dh.url, dh.fallbackUrl, true)));
+            lanListLayout.addView(card);
         }
     }
 
     private void renderWifiList() {
         wifiListLayout.removeAllViews();
         if (!hasLocationPermission()) {
-            addEmptyHint(wifiListLayout, "Concede permiso de Ubicación (obligatorio en Android para ver redes Wi-Fi cercanas) y pulsa 🔄 BUSCAR.");
+            addEmptyHint(wifiListLayout, "Concede permiso de Ubicación (obligatorio en Android para ver redes Wi-Fi cercanas) y pulsa 🔄.");
             return;
         }
         List<WifiFound> list = new ArrayList<>(foundWifiMap.values());
@@ -984,7 +1366,7 @@ public class MainActivity extends Activity {
             }
         }
         if (filtered.isEmpty()) {
-            addEmptyHint(wifiListLayout, "No se ven redes Wi-Fi 'AETHER*' cerca. Activa la casilla de arriba si usaste otro nombre o pulsa 🔄 BUSCAR.");
+            addEmptyHint(wifiListLayout, "No se ven redes Wi-Fi 'AETHER*' cerca. Activa la casilla de arriba si usaste otro nombre o pulsa 🔄.");
             return;
         }
         for (WifiFound wf : filtered) {
@@ -993,8 +1375,9 @@ public class MainActivity extends Activity {
                     "📡 " + wf.ssid,
                     sigLabel + " (" + wf.level + " dBm)",
                     "CONECTAR",
-                    v -> connectToHotspot(wf.ssid, getSavedPassForSsid(wf.ssid))
+                    v -> connectToHotspot(wf.ssid, getSavedPassForSsid(wf.ssid), false)
             );
+            card.addView(makeLightsQuickBtn(v -> connectToHotspot(wf.ssid, getSavedPassForSsid(wf.ssid), true)));
             Button keyBtn = makeBtn("🔑", Color.parseColor("#1E293B"), Color.WHITE, Color.parseColor("#334155"));
             LinearLayout.LayoutParams klp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -1030,12 +1413,19 @@ public class MainActivity extends Activity {
                     "▶ ABRIR",
                     v -> {
                         if ("hotspot".equals(type) && !TextUtils.isEmpty(ssid)) {
-                            connectToHotspot(ssid, pass);
+                            connectToHotspot(ssid, pass, false);
                         } else {
-                            openLanEntry(name, url, url);
+                            openLanEntry(name, url, url, false);
                         }
                     }
             );
+            card.addView(makeLightsQuickBtn(v -> {
+                if ("hotspot".equals(type) && !TextUtils.isEmpty(ssid)) {
+                    connectToHotspot(ssid, pass, true);
+                } else {
+                    openLanEntry(name, url, url, true);
+                }
+            }));
             Button delBtn = makeBtn("🗑", Color.parseColor("#3B0A0A"), Color.parseColor("#FCA5A5"), Color.parseColor("#7F1D1D"));
             LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -1093,9 +1483,19 @@ public class MainActivity extends Activity {
                     if (TextUtils.isEmpty(name)) name = val;
                     boolean looksLikeIpOrUrl = val.startsWith("http") || val.matches("^[0-9]{1,3}(\\.[0-9]{1,3}){3}(:[0-9]+)?$") || val.endsWith(".local");
                     if (looksLikeIpOrUrl) {
-                        String u = val.startsWith("http") ? val : ("http://" + (val.contains(":") ? val : (val + ":8080")) + "/remote.html");
-                        if (!u.endsWith(".html") && !u.endsWith("/")) u += "/remote.html";
-                        openLanEntry(name, u, u);
+                        boolean wantsLights = val.contains(":5175");
+                        String u;
+                        if (val.startsWith("http")) {
+                            u = val;
+                        } else if (wantsLights) {
+                            u = "http://" + val + (val.endsWith("/") ? "" : "/");
+                        } else {
+                            u = "http://" + (val.contains(":") ? val : (val + ":8080")) + "/remote.html";
+                        }
+                        if (!wantsLights && !u.endsWith(".html") && !u.endsWith("/")) {
+                            u += "/remote.html";
+                        }
+                        openLanEntry(name, u, u, wantsLights);
                     } else {
                         String pass = inpPass.getText().toString().trim();
                         if (TextUtils.isEmpty(pass)) pass = DEFAULT_HOTSPOT_PASS;
