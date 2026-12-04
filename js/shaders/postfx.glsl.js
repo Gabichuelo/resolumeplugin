@@ -730,7 +730,7 @@ void main() {
       float vEdge = smoothstep(0.002, 0.055, cylUv.y) * smoothstep(0.998, 0.945, cylUv.y);
       vec3 frontWall = sampleCompositeLayer(cylUv, totalChroma, glitchColorTear);
       float normalLight = 0.58 + 0.52 * cylZ;
-      vec3 specHighlight = uLogoAccentCol * pow(max(cylZ, 0.0), 4.0) * 0.18 * amt3D;
+      vec3 specHighlight = uLogoAccentCol * pow(max(cylZ, 0.0001), 4.0) * 0.18 * amt3D;
       color = max(color, (frontWall * normalLight + specHighlight) * vEdge);
 
       float backRawX = rawX + 0.5;
