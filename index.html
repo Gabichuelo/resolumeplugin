@@ -515,9 +515,17 @@
             </button>
           </div>
 
-          <div class="sub-label">¿QUÉ FAMILIAS MEZCLA EL PILOTO AUTOMÁTICO? (48 LOOPS)</div>
+          <div class="sub-label">¿QUÉ FAMILIAS MEZCLA EL PILOTO AUTOMÁTICO? (56 LOOPS)</div>
+          <div class="ap-pool-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 4px;">
+            <button type="button" class="btn-ap-pool active" data-pool="PRO" style="border-color: var(--accent-amber); color: var(--accent-amber);" title="8 Loops Masterpiece Visual Lab: Color pleno, 3D volumétrico y diseño gráfico nítido">
+              ★ PRO (VISUAL LAB)
+            </button>
+            <button type="button" class="btn-ap-pool" data-pool="PRO_MIX" style="border-color: var(--accent-cyan); color: var(--accent-cyan);" title="Auto Director de Arte: alterna los 8 PRO + mejores 3D + gráficos limpios con paletas curadas">
+              🎨 MIX DIRECTOR AUTO
+            </button>
+          </div>
           <div class="ap-pool-row six-cols">
-            <button type="button" class="btn-ap-pool active" data-pool="FLT" title="Solo usa los 8 visuales de Geometría 100% Plana (Sin brillo ni efectos)">
+            <button type="button" class="btn-ap-pool" data-pool="FLT" title="Solo usa los 8 visuales de Geometría 100% Plana (Sin brillo ni efectos)">
               1. PLANOS
             </button>
             <button type="button" class="btn-ap-pool" data-pool="MIN" title="Arcos partidos, eclipses, metrónomo, escalera Bauhaus y ondas de columnas">
@@ -538,10 +546,10 @@
           </div>
           <div class="ap-pool-row" style="grid-template-columns: 1fr 1fr; margin-top: 3px;">
             <button type="button" class="btn-ap-pool" data-pool="FLAT_GEO_KIN" title="Mezcla los 40 Loops Planos, Minimal, Escenario, Formas y Barridos (Sin 3D)">
-              ★ MEZCLAR 40 PLANOS/2D
+              40 PLANOS / 2D
             </button>
-            <button type="button" class="btn-ap-pool" data-pool="ALL" title="Mezcla absolutamente todos los 48 Loops incluyendo los 8 Objetos 3D">
-              🌐 MEZCLAR TODOS (48)
+            <button type="button" class="btn-ap-pool" data-pool="ALL" title="Mezcla absolutamente todos los 56 Loops">
+              🌐 TODOS (56)
             </button>
           </div>
 
@@ -599,8 +607,9 @@
             <span id="crossfader-val" class="module-tag">A:100% / B:0%</span>
           </div>
 
-          <div class="bank-switch-row six-cols">
-            <button type="button" class="btn-bank-tab active" data-bank="FLT">1:PLANOS</button>
+          <div class="bank-switch-row seven-cols">
+            <button type="button" class="btn-bank-tab active" data-bank="PRO" style="color: var(--accent-amber);">★ PRO</button>
+            <button type="button" class="btn-bank-tab" data-bank="FLT">1:PLANOS</button>
             <button type="button" class="btn-bank-tab" data-bank="MIN">2:ARCOS</button>
             <button type="button" class="btn-bank-tab" data-bank="MOT">3:ESCENA</button>
             <button type="button" class="btn-bank-tab" data-bank="GEO">4:FORMAS</button>
@@ -1215,9 +1224,10 @@
       <!-- 48 GENERADORES EN 6 FAMILIAS -->
       <section class="scene-matrix-section">
         <div class="section-strip-title">
-          <span id="matrix-bank-title">FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)</span>
+          <span id="matrix-bank-title">★ FAMILIA PRO: VISUAL LAB — COLOR LLENO, 3D Y DISEÑO GRÁFICO</span>
           <div class="matrix-bank-pills">
-            <button type="button" class="btn-bank-tab active" data-bank="FLT">⏹ 1. PLANOS</button>
+            <button type="button" class="btn-bank-tab active" data-bank="PRO" style="border-color: var(--accent-amber); color: var(--accent-amber);">★ PRO</button>
+            <button type="button" class="btn-bank-tab" data-bank="FLT">⏹ 1. PLANOS</button>
             <button type="button" class="btn-bank-tab" data-bank="MIN">◯ 2. ARCOS/MIN</button>
             <button type="button" class="btn-bank-tab" data-bank="MOT">◫ 3. ESCENARIO</button>
             <button type="button" class="btn-bank-tab" data-bank="GEO">□ 4. FORMAS 2D</button>

@@ -15,7 +15,8 @@ import {
   LOGO_FX_MODES,
   TEXT_FX_MODES,
   MEDIA_FX_MODES,
-  BAR_STEP_SEQUENCES
+  BAR_STEP_SEQUENCES,
+  CURATED_ART_LOOKS
 } from '../state.js';
 import { PALETTES } from '../palettes.js';
 
@@ -269,9 +270,13 @@ export class AutopilotBrain {
    * Devuelve la lista de IDs de loops activos según la familia seleccionada en el Piloto Automático
    */
   _getAllowedGenerators() {
-    const bankPool = this.state.autopilotBankPool || 'FLT';
+    const bankPool = this.state.autopilotBankPool || 'PRO';
     return GENERATORS.filter((g) => {
-      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC'; // 40 Loops Planos, Minimal, Escenario, Formas y Barridos (Sin 3D)
+      if (bankPool === 'PRO') return g.bank === 'PRO';
+      if (bankPool === 'PRO_MIX') {
+        return g.bank === 'PRO' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
+      }
+      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO'; // 40 Loops Planos, Minimal, Escenario, Formas y Barridos
       if (bankPool === 'FLT') return g.bank === 'FLT';
       if (bankPool === 'MIN') return g.bank === 'MIN';
       if (bankPool === 'MOT') return g.bank === 'MOT';
@@ -305,7 +310,8 @@ export class AutopilotBrain {
   }
 
   /**
-   * Activa o desactiva "🤖 PONER TODO EN AUTO" con un solo clic
+   * Activa o desactiva "🤖 PONER TODO EN AUTO" con un solo clic (Modo Director de Arte:
+   * cero RGB shifts, cero estrobos raros, cero blur sucio por feedback).
    */
   setAllAutoMods(enable) {
     const st = this.state;
@@ -315,6 +321,25 @@ export class AutopilotBrain {
     if (on) {
       st.autopilot.enabled = true;
       st.autopilot.lfoMasterEnabled = true;
+      st.calmColor = true;
+      if (st.fx) {
+        st.fx.safeStrobe = true;
+        if (st.fx.rgbShift) st.fx.rgbShift.enabled = false;
+        if (st.fx.glitch) st.fx.glitch.enabled = false;
+        if (st.fx.pixelate) st.fx.pixelate.enabled = false;
+        if (st.fx.feedback) st.fx.feedback.enabled = false;
+        if (st.fx.kaleidoscope) st.fx.kaleidoscope.enabled = false;
+      }
+      if (st.macros && st.macros.strobe) {
+        st.macros.strobe.base = 0.0;
+        st.macros.strobe.modulated = 0.0;
+        st.macros.strobe.lfoWave = 'OFF';
+        this.macroBaseTargets.strobe = 0.0;
+      }
+      if (st.autopilotBankPool === 'FLT') {
+        st.autopilotBankPool = 'PRO_MIX';
+        st.activeBankTab = 'PRO';
+      }
     }
     st.autoRotatePalette = on;
     am.shape = on;
@@ -329,29 +354,34 @@ export class AutopilotBrain {
   }
 
   /**
-   * Avanza al siguiente valor cada opción que tenga su botón "🤖 AUTO" activado.
-   * Por defecto se ejecuta automáticamente cada vez que el Piloto Automático completa
-   * una vuelta entera de todos los loops de la familia activa, haciendo que cada vuelta
-   * sea totalmente única durante horas.
+   * Avanza al siguiente valor cada opción que tenga su botón "🤖 AUTO" activado,
+   * respetando las reglas del Director de Arte (sin apilar 3D sobre loops 3D, sin rgbShift/blur destructivo).
    */
   stepAutoModifiers(forceManual = false) {
     const st = this.state;
     const am = st.autoMods || {};
+    const activeGen = st.crossfade >= 0.5 ? st.deckB : st.deckA;
+    const isProGen = activeGen >= 48;
+    const is3dGen = isProGen || (activeGen >= 24 && activeGen <= 31);
 
     // 1. Figura Geométrica (0..5)
     if (am.shape) {
       st.shapeMode = (st.shapeMode + 1) % SHAPE_MODES.length;
     }
 
-    // 2. Acabado Visual (0..3)
+    // 2. Acabado Visual (0..3) — En loops PRO mantenemos siempre 0 (Normal de Estudio)
     if (am.style) {
-      st.styleMode = (st.styleMode + 1) % STYLE_MODES.length;
-      if (st.styleMode === 1 && !am.postFx) {
-        st.fx.kaleidoscope.enabled = false;
-        st.fx.rgbShift.enabled = false;
-        st.fx.feedback.enabled = false;
-        st.fx.glitch.enabled = false;
-        st.fx.pixelate.enabled = false;
+      if (isProGen) {
+        st.styleMode = 0;
+      } else {
+        st.styleMode = (st.styleMode + 1) % STYLE_MODES.length;
+        if (st.styleMode === 1 && !am.postFx) {
+          st.fx.kaleidoscope.enabled = false;
+          st.fx.rgbShift.enabled = false;
+          st.fx.feedback.enabled = false;
+          st.fx.glitch.enabled = false;
+          st.fx.pixelate.enabled = false;
+        }
       }
     }
 
@@ -365,18 +395,22 @@ export class AutopilotBrain {
       st.sweepMode = (st.sweepMode + 1) % SWEEP_MODES.length;
     }
 
-    // 5. Efecto 3D en Vivo (0..3)
+    // 5. Efecto 3D en Vivo (0..3) — Nunca apilar deformación 3D encima de loops que ya son 3D/PRO
     if (am.effect3d) {
       if (!st.fx.effect3d) st.fx.effect3d = { mode: 0, amount: 0.55 };
-      st.fx.effect3d.mode = (st.fx.effect3d.mode + 1) % EFFECT_3D_MODES.length;
-      if (st.fx.effect3d.mode > 0) {
-        st.fx.effect3d.amount = Math.round((0.40 + Math.random() * 0.35) * 100) / 100;
+      if (is3dGen) {
+        st.fx.effect3d.mode = 0;
+      } else {
+        st.fx.effect3d.mode = (st.fx.effect3d.mode + 1) % EFFECT_3D_MODES.length;
+        if (st.fx.effect3d.mode > 0) {
+          st.fx.effect3d.amount = Math.round((0.40 + Math.random() * 0.30) * 100) / 100;
+        }
       }
     }
 
-    // 6. Efectos Opcionales Post-FX (ciclo limpio de 7 combinaciones)
+    // 6. Post-FX limpio de estudio (3 pasos: Limpio -> Espejo 2X sutil solo en 2D -> Limpio)
     if (am.postFx) {
-      am.postFxStep = ((am.postFxStep || 0) + 1) % 7;
+      am.postFxStep = ((am.postFxStep || 0) + 1) % 3;
       const step = am.postFxStep;
       st.fx.kaleidoscope.enabled = false;
       st.fx.rgbShift.enabled = false;
@@ -384,46 +418,28 @@ export class AutopilotBrain {
       st.fx.glitch.enabled = false;
       st.fx.pixelate.enabled = false;
 
-      if (step === 0) {
-        // 100% Limpio sin efectos
-        st.pureFlatBypassFx = true;
-      } else {
+      if (step === 1 && !is3dGen) {
         st.pureFlatBypassFx = false;
-        if (step === 1) {
-          st.fx.kaleidoscope.enabled = true;
-          st.fx.kaleidoscope.axes = 2;
-          st.fx.kaleidoscope.wet = 0.55;
-        } else if (step === 2) {
-          st.fx.feedback.enabled = true;
-          st.fx.feedback.wet = 0.28;
-        } else if (step === 3) {
-          st.fx.kaleidoscope.enabled = true;
-          st.fx.kaleidoscope.axes = 4;
-          st.fx.kaleidoscope.wet = 0.65;
-        } else if (step === 4) {
-          st.fx.rgbShift.enabled = true;
-          st.fx.rgbShift.wet = 0.18;
-        } else if (step === 5) {
-          st.fx.kaleidoscope.enabled = true;
-          st.fx.kaleidoscope.axes = 2;
-          st.fx.kaleidoscope.wet = 0.45;
-          st.fx.feedback.enabled = true;
-          st.fx.feedback.wet = 0.24;
-        } else if (step === 6) {
-          st.fx.pixelate.enabled = true;
-          st.fx.pixelate.wet = 0.24;
-        }
+        st.fx.kaleidoscope.enabled = true;
+        st.fx.kaleidoscope.axes = 2;
+        st.fx.kaleidoscope.wet = 0.50;
+      } else {
+        st.pureFlatBypassFx = true;
       }
     }
 
-    // 7. Efecto Dinámico del Logo DJ (0..4)
+    // 7. Efecto Dinámico del Logo DJ (sin Neón+Glitch aleatorio si estamos en Director de Arte)
     if (am.logoFx && st.fx.logo) {
-      st.fx.logo.fxMode = (st.fx.logo.fxMode + 1) % LOGO_FX_MODES.length;
+      const safeLogoModes = [0, 1, 2, 4];
+      const nextIdx = (safeLogoModes.indexOf(st.fx.logo.fxMode) + 1) % safeLogoModes.length;
+      st.fx.logo.fxMode = safeLogoModes[nextIdx];
     }
 
-    // 8. Efecto del Texto (0..6)
+    // 8. Efecto del Texto (evitar Glitch RGB en automático)
     if (am.textFx && st.text) {
-      st.text.fxMode = (st.text.fxMode + 1) % TEXT_FX_MODES.length;
+      const safeTextModes = [0, 1, 3, 4, 5, 6];
+      const nextIdx = (safeTextModes.indexOf(st.text.fxMode) + 1) % safeTextModes.length;
+      st.text.fxMode = safeTextModes[nextIdx];
     }
 
     // 9. Efecto de Vídeo / Cámara (0..6)
@@ -431,10 +447,17 @@ export class AutopilotBrain {
       st.media.fx = (st.media.fx + 1) % MEDIA_FX_MODES.length;
     }
 
-    // 10. Paleta de Color (si se pulsa manualmente "Girar opciones Auto ahora" o al completar vuelta)
+    // 10. Paleta de Color curada
     if (forceManual && st.autoRotatePalette) {
+      const look = CURATED_ART_LOOKS[activeGen];
       st.paletteActive = st.paletteTarget;
-      st.paletteTarget = (st.paletteActive + 1) % PALETTES.length;
+      if (look && Array.isArray(look.palettes) && look.palettes.length > 0) {
+        const candidates = look.palettes.filter((p) => p !== st.paletteActive);
+        const pool = candidates.length > 0 ? candidates : look.palettes;
+        st.paletteTarget = pool[Math.floor(Math.random() * pool.length)];
+      } else {
+        st.paletteTarget = (st.paletteActive + 1) % PALETTES.length;
+      }
       st.paletteMix = 0.0;
       this._lastPaletteChangeSec = st.renderTime || 0;
     }
@@ -525,14 +548,24 @@ export class AutopilotBrain {
     st.crossfadeDuration = modeCfg.crossfadeDurationSec;
     st.autoCrossfading = true;
 
-    // Rotate Palette if autoRotatePalette is active
-    // Si changeEvery === 'LAP', puede rotar en cada vuelta o suavemente cada >=25s
+    // Rotate Palette if autoRotatePalette is active (using curated palettes when available)
     if (st.autoRotatePalette) {
       const calm = st.calmColor !== false;
       const nowSec = st.renderTime || 0;
       const sinceLastPal = nowSec - (this._lastPaletteChangeSec || -999);
       const stillBlending = st.paletteActive !== st.paletteTarget && st.paletteMix < 0.95;
-      if (lapCompletedNow || !calm || (!stillBlending && sinceLastPal >= 25.0)) {
+      const look = CURATED_ART_LOOKS[nextGen];
+
+      if (look && Array.isArray(look.palettes) && look.palettes.length > 0) {
+        if (!look.palettes.includes(st.paletteTarget) || lapCompletedNow || (!stillBlending && sinceLastPal >= 20.0)) {
+          st.paletteActive = st.paletteTarget;
+          const candidates = look.palettes.filter((p) => p !== st.paletteActive);
+          const pool = candidates.length > 0 ? candidates : look.palettes;
+          st.paletteTarget = pool[Math.floor(Math.random() * pool.length)];
+          st.paletteMix = 0.0;
+          this._lastPaletteChangeSec = nowSec;
+        }
+      } else if (lapCompletedNow || !calm || (!stillBlending && sinceLastPal >= 25.0)) {
         st.paletteActive = st.paletteTarget;
         let nextPal = calm
           ? (st.paletteActive + 1) % PALETTES.length
@@ -558,13 +591,29 @@ export class AutopilotBrain {
 
   /**
    * Mutates Macro base targets & Post-FX Rack according to the active 8-hour Evolution Mode
-   * En modos suaves/evento mantiene la pantalla 100% nivelada (rotation = 0), pocas figuras grandes y cero parpadeo.
+   * Prioritizes curated Art Director boundaries for PRO & showcase loops (zero blurry/strobe chaos).
    */
   _mutateSceneParameters(modeCfg, nextGen) {
     const st = this.state;
     const isCalm = st.autopilot.mode === 'HYPNOTIC_SLOW' || st.autopilot.mode === 'CLUB_DYNAMIC';
+    const isProGen = nextGen >= 48;
+    const is3dGen = isProGen || (nextGen >= 24 && nextGen <= 31);
+    const look = CURATED_ART_LOOKS[nextGen];
 
-    if (isCalm) {
+    if (look) {
+      const randRange = (pair) => pair[0] + Math.random() * (pair[1] - pair[0]);
+      const energyBoost = isCalm ? 1.0 : 1.25;
+      this.macroBaseTargets.speed = Math.min(0.65, randRange(look.speed) * energyBoost);
+      this.macroBaseTargets.scale = randRange(look.scale);
+      this.macroBaseTargets.complexity = randRange(look.complexity);
+      this.macroBaseTargets.thickness = randRange(look.thickness);
+      this.macroBaseTargets.rotation = 0.00;
+      this.macroBaseTargets.chaos = randRange(look.chaos);
+      this.macroBaseTargets.strobe = 0.00;
+      this.macroBaseTargets.colorShift = 0.08 + Math.random() * 0.10;
+      if (isProGen) st.styleMode = 0;
+      if (is3dGen && st.fx.effect3d) st.fx.effect3d.mode = 0;
+    } else if (isCalm) {
       this.macroBaseTargets.speed = 0.16 + Math.random() * 0.16;
       this.macroBaseTargets.scale = 0.14 + Math.random() * 0.26;      // Pocas figuras grandes
       this.macroBaseTargets.complexity = 0.15 + Math.random() * 0.28; // Capas limpias
@@ -574,23 +623,28 @@ export class AutopilotBrain {
       this.macroBaseTargets.strobe = 0.00;                            // Cero parpadeo
       this.macroBaseTargets.colorShift = 0.06 + Math.random() * 0.12; // Deriva de color muy lenta
     } else {
-      this.macroBaseTargets.speed = 0.25 + Math.random() * 0.38;
-      this.macroBaseTargets.scale = 0.22 + Math.random() * 0.45;
-      this.macroBaseTargets.complexity = 0.20 + Math.random() * 0.50;
-      this.macroBaseTargets.thickness = 0.32 + Math.random() * 0.42;
-      this.macroBaseTargets.rotation = st.autopilot.mode === 'FULL_RANDOM_CHAOS' ? (Math.random() * 0.5) : 0.0;
-      this.macroBaseTargets.chaos = Math.min(modeCfg.chaosCeiling, 0.10 + Math.random() * 0.40);
-      this.macroBaseTargets.strobe = Math.min(modeCfg.strobeCeiling, Math.random() * modeCfg.strobeCeiling * 0.5);
-      this.macroBaseTargets.colorShift = st.calmColor !== false ? (0.08 + Math.random() * 0.16) : (0.20 + Math.random() * 0.45);
+      this.macroBaseTargets.speed = 0.22 + Math.random() * 0.30;
+      this.macroBaseTargets.scale = 0.22 + Math.random() * 0.42;
+      this.macroBaseTargets.complexity = 0.22 + Math.random() * 0.45;
+      this.macroBaseTargets.thickness = 0.32 + Math.random() * 0.40;
+      this.macroBaseTargets.rotation = st.autopilot.mode === 'FULL_RANDOM_CHAOS' ? (Math.random() * 0.35) : 0.0;
+      this.macroBaseTargets.chaos = Math.min(modeCfg.chaosCeiling, 0.08 + Math.random() * 0.32);
+      this.macroBaseTargets.strobe = 0.00;
+      this.macroBaseTargets.colorShift = st.calmColor !== false ? (0.08 + Math.random() * 0.14) : (0.16 + Math.random() * 0.24);
     }
 
-    // Si los Efectos Opcionales tienen activado su propio modo 🤖 AUTO por vuelta, respetamos su ciclo
+    // Mantener la nitidez en PRO/curated o cuando el modo limpio/AUTO esté activo
+    const isFlatGen = (nextGen >= 16 && nextGen <= 23) || st.pureFlatBypassFx || st.styleMode === 1 || isCalm || isProGen || Boolean(look);
     if (st.autoMods && st.autoMods.postFx) {
+      if (isProGen) {
+        st.fx.kaleidoscope.enabled = false;
+        st.fx.rgbShift.enabled = false;
+        st.fx.feedback.enabled = false;
+        st.fx.glitch.enabled = false;
+        st.fx.pixelate.enabled = false;
+      }
       return;
     }
-
-    // Si el bloqueo sin efectos está activo o estamos en el banco PLANO (16..23), mantener todos los FX apagados
-    const isFlatGen = (nextGen >= 16 && nextGen <= 23) || st.pureFlatBypassFx || st.styleMode === 1 || isCalm;
     if (isFlatGen) {
       st.fx.kaleidoscope.enabled = false;
       st.fx.rgbShift.enabled = false;
@@ -601,13 +655,15 @@ export class AutopilotBrain {
     }
 
     const p = modeCfg.fxProbability;
-    st.fx.kaleidoscope.enabled = false;
-    st.fx.rgbShift.enabled = Math.random() < p * 0.5;
-    st.fx.rgbShift.wet = 0.12 + Math.random() * 0.22;
-    st.fx.feedback.enabled = Math.random() < p * 0.6;
-    st.fx.feedback.wet = 0.18 + Math.random() * 0.25;
-    st.fx.glitch.enabled = Math.random() < p * 0.35;
-    st.fx.glitch.wet = 0.15 + Math.random() * 0.25;
+    const allowChaosFx = st.autopilot.mode === 'FULL_RANDOM_CHAOS';
+    st.fx.kaleidoscope.enabled = !is3dGen && Math.random() < p * 0.45;
+    st.fx.kaleidoscope.axes = 2;
+    st.fx.kaleidoscope.wet = 0.45;
+    st.fx.rgbShift.enabled = allowChaosFx && Math.random() < 0.25;
+    st.fx.rgbShift.wet = 0.12;
+    st.fx.feedback.enabled = false;
+    st.fx.glitch.enabled = allowChaosFx && Math.random() < 0.20;
+    st.fx.glitch.wet = 0.14;
     st.fx.pixelate.enabled = false;
   }
 

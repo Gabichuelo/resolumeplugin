@@ -98,6 +98,51 @@ vec3 iqPalette(float t) {
   return clamp(uPalA + uPalB * cos(TAU * (uPalC * shifted + uPalD)), 0.0, 1.0);
 }
 
+/**
+ * Curated Designer Palette Evaluator for PRO bank:
+ * Uses the full multi-tone palette richness without harsh strobing or narrow washout.
+ */
+vec3 proPalette(float t) {
+  float shifted = fract(t * 0.65 + uColorPhase * 0.55);
+  vec3 col = clamp(uPalA + uPalB * cos(TAU * (uPalC * shifted + uPalD)), 0.0, 1.0);
+  float luma = dot(col, vec3(0.299, 0.587, 0.114));
+  return clamp(mix(vec3(luma), col, 1.15), 0.0, 1.0);
+}
+
+/**
+ * Studio Filmic Color Grading & Vibrance Boost for LED walls
+ */
+vec3 proGrade(vec3 col) {
+  vec3 c = max(col, vec3(0.0));
+  float luma = dot(c, vec3(0.299, 0.587, 0.114));
+  c = mix(vec3(luma), c, 1.18);
+  c = (c / (c + vec3(0.22))) * 1.22;
+  return clamp(c, 0.0, 1.0);
+}
+
+float proNoise2D(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = hash21(i);
+  float b = hash21(i + vec2(1.0, 0.0));
+  float c = hash21(i + vec2(0.0, 1.0));
+  float d = hash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float proFbm(vec2 p) {
+  float val = 0.0;
+  float amp = 0.5;
+  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+  for (int i = 0; i < 4; i++) {
+    val += amp * proNoise2D(p);
+    p = rot * p * 2.02 + vec2(17.1, 31.7);
+    amp *= 0.5;
+  }
+  return val;
+}
+
 // ============================================================================
 // SUB-PIXEL ANTI-ALIASED FLAT VECTOR RENDERING (SVG / ILLUSTRATOR CRISPNESS)
 // ============================================================================

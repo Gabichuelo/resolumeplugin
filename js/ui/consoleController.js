@@ -699,7 +699,9 @@ export class ConsoleController {
 
     const titleEl = document.getElementById('matrix-bank-title');
     if (titleEl) {
-      if (activeBank === 'FLT') {
+      if (activeBank === 'PRO') {
+        titleEl.textContent = '★ FAMILIA PRO: VISUAL LAB — COLOR LLENO, 3D Y DISEÑO GRÁFICO';
+      } else if (activeBank === 'FLT') {
         titleEl.textContent = 'FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)';
       } else if (activeBank === 'MIN') {
         titleEl.textContent = 'FAMILIA 2: ARCOS, ECLIPSES, METRÓNOMO Y MINIMALISMO';
@@ -915,7 +917,7 @@ export class ConsoleController {
     d.apPoolBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         st.autopilotBankPool = btn.getAttribute('data-pool');
-        if (['GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
+        if (['PRO', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
           st.activeBankTab = st.autopilotBankPool;
           this._buildGeneratorBanks();
         }
@@ -1391,7 +1393,7 @@ export class ConsoleController {
       } else if (key === 'r') {
         this.autopilot.randomizeMacrosNow();
       } else if (key >= '1' && key <= '8') {
-        const bankOffsets = { GEO: 0, KIN: 8, FLT: 16, SPC: 24, MIN: 32, MOT: 40 };
+        const bankOffsets = { GEO: 0, KIN: 8, FLT: 16, SPC: 24, MIN: 32, MOT: 40, PRO: 48 };
         const bankOffset = bankOffsets[this.state.activeBankTab] || 0;
         const genIdx = bankOffset + (parseInt(key, 10) - 1);
         this.autopilot.triggerNextScene(genIdx);

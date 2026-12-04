@@ -1328,14 +1328,16 @@
         <span>📚 ¿QUÉ FAMILIAS MEZCLA EL PILOTO AUTO?</span>
       </div>
       <div class="grid-3" id="m-ap-pool-grid" style="margin-bottom:6px">
-        <button type="button" class="btn-pad active" data-pool="FLT">1. Planos (8)</button>
+        <button type="button" class="btn-pad active" data-pool="PRO" style="grid-column: span 2; border-color: var(--amber); color: var(--amber);">★ PRO (Visual Lab)</button>
+        <button type="button" class="btn-pad" data-pool="PRO_MIX" style="border-color: var(--cyan); color: var(--cyan);">🎨 Mix Director</button>
+        <button type="button" class="btn-pad" data-pool="FLT">1. Planos (8)</button>
         <button type="button" class="btn-pad" data-pool="MIN">2. Arcos (8)</button>
         <button type="button" class="btn-pad" data-pool="MOT">3. Escena (8)</button>
         <button type="button" class="btn-pad" data-pool="GEO">4. Formas (8)</button>
         <button type="button" class="btn-pad" data-pool="KIN">5. Barrido (8)</button>
         <button type="button" class="btn-pad" data-pool="SPC">6. 🧊 3D (8)</button>
-        <button type="button" class="btn-pad" data-pool="FLAT_GEO_KIN">★ 40 Planos/2D</button>
-        <button type="button" class="btn-pad" data-pool="ALL" style="grid-column: span 2">🌐 MEZCLAR TODOS LOS 48 LOOPS</button>
+        <button type="button" class="btn-pad" data-pool="FLAT_GEO_KIN">40 Planos/2D</button>
+        <button type="button" class="btn-pad" data-pool="ALL" style="grid-column: span 2">🌐 MEZCLAR TODOS LOS 56 LOOPS</button>
       </div>
 
       <div class="card-title" style="margin-top:10px;margin-bottom:6px">
@@ -1357,13 +1359,14 @@
       </div>
     </div>
 
-    <!-- TARJETA 2: 48 LOOPS MANUALES POR FAMILIA -->
+    <!-- TARJETA 2: 56 LOOPS MANUALES POR FAMILIA -->
     <div class="card">
       <div class="card-title">
-        <span>🌀 ELEGIR LOOP MANUALMENTE (48 GENERADORES)</span>
+        <span>🌀 ELEGIR LOOP MANUALMENTE (56 GENERADORES)</span>
       </div>
       <div class="grid-6" id="m-bank-tabs" style="margin-bottom:10px">
-        <button type="button" class="btn-pad amber-active" data-bank="FLT">1. PLANOS</button>
+        <button type="button" class="btn-pad amber-active" data-bank="PRO" style="grid-column: span 3; border-color: var(--amber);">★ PRO VISUAL LAB (COLOR LLENO &amp; 3D)</button>
+        <button type="button" class="btn-pad" data-bank="FLT">1. PLANOS</button>
         <button type="button" class="btn-pad" data-bank="MIN">2. ARCOS</button>
         <button type="button" class="btn-pad" data-bank="MOT">3. ESCENA</button>
         <button type="button" class="btn-pad" data-bank="GEO">4. FORMAS</button>
@@ -1516,11 +1519,11 @@
   <section id="tab-color" class="tab-pane admin-only">
     <div class="card">
       <div class="card-title">
-        <span>🎨 10 PALETAS DE COLOR</span>
+        <span>🎨 16 PALETAS DE COLOR</span>
         <button type="button" class="btn-auto-badge active" data-auto-mod="palette">🤖 AUTO: SÍ</button>
       </div>
       <div class="grid-2" id="m-palette-grid">
-        <button type="button" class="btn-pad active" data-pal="0">Cyberpunk</button>
+        <button type="button" class="btn-pad" data-pal="0">Cyberpunk</button>
         <button type="button" class="btn-pad" data-pal="1">Techno Blanco/Negro</button>
         <button type="button" class="btn-pad" data-pal="2">Acid Green</button>
         <button type="button" class="btn-pad" data-pal="3">Sunset Ibiza</button>
@@ -1530,6 +1533,12 @@
         <button type="button" class="btn-pad" data-pal="7">Ultraviolet</button>
         <button type="button" class="btn-pad" data-pal="8">Matrix</button>
         <button type="button" class="btn-pad" data-pal="9">Industrial Red</button>
+        <button type="button" class="btn-pad active" data-pal="10">GridFlow Silk</button>
+        <button type="button" class="btn-pad" data-pal="11">CubeCity Pop</button>
+        <button type="button" class="btn-pad" data-pal="12">Chrome Crimson</button>
+        <button type="button" class="btn-pad" data-pal="13">Electric Lagoon</button>
+        <button type="button" class="btn-pad" data-pal="14">Acid Candy Pop</button>
+        <button type="button" class="btn-pad" data-pal="15">Royal Amethyst</button>
       </div>
       <button type="button" id="btn-m-calm-color" class="btn-pad active" style="width:100%;margin-top:10px">
         🐢 COLOR SUAVE (ANTI-FERIA): ACTIVO
@@ -1942,11 +1951,21 @@
           { id: 29, code: 'SPC-30', name: 'PÓRTICOS 3D' },
           { id: 30, code: 'SPC-31', name: 'TERRENO 3D LÁSER' },
           { id: 31, code: 'SPC-32', name: 'PISTONES 3D' }
+        ],
+        PRO: [
+          { id: 48, code: 'PRO-49', name: 'LIQUID SILK / MARBLE' },
+          { id: 49, code: 'PRO-50', name: 'CUBE CITY 3D' },
+          { id: 50, code: 'PRO-51', name: 'CHROME VORTEX 2.0' },
+          { id: 51, code: 'PRO-52', name: 'CRYSTAL SHARDS 3D' },
+          { id: 52, code: 'PRO-53', name: 'PARTICLE VORTEX' },
+          { id: 53, code: 'PRO-54', name: 'NEON LED MATRIX' },
+          { id: 54, code: 'PRO-55', name: 'POP SWIRL 100%' },
+          { id: 55, code: 'PRO-56', name: 'CYBER CORRIDOR 3D' }
         ]
       };
 
-      let currentBank = 'FLT';
-      let currentActiveGen = 18;
+      let currentBank = 'PRO';
+      let currentActiveGen = 48;
       let currentSlot = 0;
       let logoEnabled = false;
       let logoTint = false;

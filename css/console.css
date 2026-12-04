@@ -454,6 +454,7 @@ body.clean-output-active:hover .minimal-restore-pill {
 
 .matrix-bank-pills {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 
@@ -1642,6 +1643,10 @@ body.clean-output-active:hover .minimal-restore-pill {
 
 .bank-switch-row.six-cols {
   grid-template-columns: repeat(6, 1fr);
+}
+
+.bank-switch-row.seven-cols {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .ap-pool-row.six-cols {

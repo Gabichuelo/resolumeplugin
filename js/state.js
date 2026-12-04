@@ -595,8 +595,106 @@ export const GENERATORS = [
     shortName: 'TÓTEM CENTRAL',
     category: 'COLUMNA LED',
     description: 'Columna central imponente de bloques simétricos respirantes con laterales negros puros.'
+  },
+
+  // ================= BANK G (48..55) [PRO]: STUDIO MASTERPIECES (VISUAL LAB) =================
+  {
+    id: 48,
+    bank: 'PRO',
+    code: 'PRO-49',
+    name: 'LIQUID SILK / MARBLE (GRIDFLOW)',
+    shortName: 'LIQUID SILK 3D',
+    category: 'COLOR LLENO / SEDA',
+    description: 'Pliegues líquidos 3D marmolados a pantalla completa con relieve satinado y color rico.'
+  },
+  {
+    id: 49,
+    bank: 'PRO',
+    code: 'PRO-50',
+    name: 'CUBE CITY 3D ISOMÉTRICA',
+    shortName: 'CUBE CITY 3D',
+    category: 'COLOR LLENO / 3D',
+    description: 'Ciudad 3D isométrica de cubos y cilindros vibrantes con luces, sombras y relieve.'
+  },
+  {
+    id: 50,
+    bank: 'PRO',
+    code: 'PRO-51',
+    name: 'CHROME VORTEX 2.0',
+    shortName: 'CHROME VORTEX',
+    category: 'CROMO 3D / LÁSER',
+    description: 'Túnel 3D de marcos metálicos cromados retorcidos con aristas láser nítidas.'
+  },
+  {
+    id: 51,
+    bank: 'PRO',
+    code: 'PRO-52',
+    name: 'CRYSTAL SHARDS 3D (BLENDZ)',
+    shortName: 'CRYSTAL SHARDS',
+    category: 'CRISTAL 3D / COLOR',
+    description: 'Explosión radial de cristales facetados 3D con reflejos especulares de estudio.'
+  },
+  {
+    id: 52,
+    bank: 'PRO',
+    code: 'PRO-53',
+    name: 'PARTICLE VORTEX / EMBERS',
+    shortName: 'PARTICLE VORTEX',
+    category: 'PARTÍCULAS 3D',
+    description: 'Vórtice multicapa de partículas luminosas y núcleo vivo en profundidad 3D.'
+  },
+  {
+    id: 53,
+    bank: 'PRO',
+    code: 'PRO-54',
+    name: 'NEON LED MATRIX (SQR2)',
+    shortName: 'NEON LED MATRIX',
+    category: 'PANTALLA LED / SQR2',
+    description: 'Rejilla arquitectónica subdividida con bordes nítidos, paneles sombreados y bandas cristalinas.'
+  },
+  {
+    id: 54,
+    bank: 'PRO',
+    code: 'PRO-55',
+    name: 'PSYCHEDELIC POP SWIRL',
+    shortName: 'POP SWIRL 100%',
+    category: 'DISEÑO GRÁFICO / COLOR',
+    description: 'Remolino orgánico a pantalla llena en bandas de color sólido y contorno vectorial limpio.'
+  },
+  {
+    id: 55,
+    bank: 'PRO',
+    code: 'PRO-56',
+    name: 'CYBER CORRIDOR 3D (NIGHTFORCE)',
+    shortName: 'CYBER CORRIDOR',
+    category: 'PASILLO 3D / LÁSER',
+    description: 'Pasillo brutalista 3D con relieves metálicos, haces láser y orbe luminoso al fondo.'
   }
 ];
+
+/**
+ * Curated Art-Director looks pairing each flagship loop with flattering designer palettes
+ * and clean macro boundaries (no muddy feedback, no random RGB clash, no chaotic strobes).
+ */
+export const CURATED_ART_LOOKS = {
+  48: { palettes: [10, 15, 3, 6], speed: [0.18, 0.34], scale: [0.22, 0.48], complexity: [0.35, 0.65], thickness: [0.40, 0.62], chaos: [0.10, 0.25] },
+  49: { palettes: [11, 14, 0, 15], speed: [0.18, 0.36], scale: [0.28, 0.55], complexity: [0.40, 0.70], thickness: [0.40, 0.60], chaos: [0.05, 0.18] },
+  50: { palettes: [12, 9, 13, 1], speed: [0.22, 0.42], scale: [0.25, 0.50], complexity: [0.35, 0.65], thickness: [0.35, 0.65], chaos: [0.05, 0.20] },
+  51: { palettes: [15, 10, 11, 14], speed: [0.18, 0.35], scale: [0.26, 0.52], complexity: [0.38, 0.68], thickness: [0.38, 0.62], chaos: [0.08, 0.22] },
+  52: { palettes: [5, 13, 10, 4], speed: [0.20, 0.40], scale: [0.28, 0.56], complexity: [0.40, 0.68], thickness: [0.38, 0.60], chaos: [0.10, 0.25] },
+  53: { palettes: [7, 13, 12, 11], speed: [0.22, 0.40], scale: [0.24, 0.50], complexity: [0.40, 0.72], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  54: { palettes: [14, 11, 10, 3], speed: [0.18, 0.34], scale: [0.25, 0.50], complexity: [0.32, 0.58], thickness: [0.32, 0.55], chaos: [0.08, 0.22] },
+  55: { palettes: [12, 13, 0, 9], speed: [0.22, 0.42], scale: [0.28, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
+  4:  { palettes: [14, 10, 6, 3], speed: [0.16, 0.30], scale: [0.18, 0.36], complexity: [0.25, 0.50], thickness: [0.35, 0.58], chaos: [0.04, 0.14] },
+  17: { palettes: [11, 14, 6, 10], speed: [0.16, 0.28], scale: [0.20, 0.40], complexity: [0.25, 0.52], thickness: [0.35, 0.58], chaos: [0.04, 0.12] },
+  24: { palettes: [12, 13, 6, 1], speed: [0.18, 0.32], scale: [0.22, 0.45], complexity: [0.30, 0.60], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
+  25: { palettes: [13, 15, 4, 6], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  27: { palettes: [12, 6, 13, 1], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.32, 0.60], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  29: { palettes: [12, 13, 15, 0], speed: [0.20, 0.38], scale: [0.24, 0.48], complexity: [0.35, 0.62], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
+  30: { palettes: [10, 3, 13, 7], speed: [0.18, 0.34], scale: [0.26, 0.50], complexity: [0.35, 0.62], thickness: [0.35, 0.58], chaos: [0.08, 0.22] },
+  33: { palettes: [10, 6, 5, 13], speed: [0.16, 0.30], scale: [0.20, 0.40], complexity: [0.25, 0.50], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
+  37: { palettes: [12, 6, 13, 10], speed: [0.16, 0.30], scale: [0.22, 0.42], complexity: [0.28, 0.54], thickness: [0.36, 0.60], chaos: [0.04, 0.14] }
+};
 
 export const MACRO_DEFS = [
   {
@@ -899,16 +997,16 @@ export function createInitialState() {
 
     // Global Shape, Render Style, Kinetic Sweep & Line-Weight Modulators
     shapeMode: 0,             // 0: AUTO, 1: SQUARES, 2: TRIANGLES, 3: HEXAGONS, 4: DIAMONDS, 5: LINES
-    styleMode: 1,             // Arranca en 1: 100% PLANO (SIN BRILLO) para que sea ultra limpio
+    styleMode: 0,             // 0: Normal (Estudio / PRO con color e iluminación)
     sweepMode: 0,             // 0: OFF, 1: L->R, 2: R->L, 3: PING-PONG, 4: SPLIT, 5: CURTAIN WIPE
     weightMode: 1,            // 1: Respira suavemente entre línea fina y gruesa
-    pureFlatBypassFx: true,   // Bloquea cualquier efecto de distorsión por defecto
-    activeBankTab: 'FLT',     // 'FLT' (16..23) | 'GEO' (0..7) | 'KIN' (8..15) | 'SPC' (24..31)
-    autopilotBankPool: 'FLT', // Arranca rotando solo por el banco PLANO MINIMALISTA (FLT-17 a FLT-24)
+    pureFlatBypassFx: true,   // Mantiene la imagen nítida sin borrosidades ni RGBs aleatorios
+    activeBankTab: 'PRO',     // Arranca en el banco 'PRO' (Visual Lab) para máximo impacto gráfico
+    autopilotBankPool: 'PRO', // Rota por los 8 loops Studio Masterpiece PRO
 
     // Dual-Deck A/B Generator & Crossfade State
-    deckA: 18,                // Arranca en FLT-19: FIGURA CENTRAL (LÍNEA ⟷ SÓLIDO), súper limpio y fácil de entender
-    deckB: 16,                // Deck B en FLT-17: MARCOS PLANOS MINIMALISTAS
+    deckA: 48,                // Arranca en PRO-49: LIQUID SILK / MARBLE (color pleno con relieve)
+    deckB: 49,                // Deck B en PRO-50: CUBE CITY 3D
     crossfade: 0.0,
     autoCrossfading: false,
     crossfadeStartVal: 0.0,
@@ -917,8 +1015,8 @@ export function createInitialState() {
     crossfadeDuration: 6.5,
 
     // Palette State
-    paletteActive: 0,
-    paletteTarget: 0,
+    paletteActive: 10,        // GRIDFLOW SILK (Terracota, Carmesí y Oro)
+    paletteTarget: 10,
     paletteMix: 0.0,
     autoRotatePalette: true,
 
@@ -1046,7 +1144,7 @@ export function createInitialState() {
       sceneProgress: 0.0,
       lastBarNumber: 1,
       scenesPlayed: 1,
-      historyQueue: [18]
+      historyQueue: [48]
     },
 
     // Mutación Automática por Vuelta de Loops ("AUTO" individual en cada familia de efectos)
@@ -1055,7 +1153,7 @@ export function createInitialState() {
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
       loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 48)
       lapTotalLoops: 8,        // Total de loops en la vuelta actual (8, 40 o 48)
-      visitedInLap: [18],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
+      visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
       style: false,            // 🤖 AUTO Acabado Visual (Normal, 100% Plano, Solo Línea Fina, Bloques Sólidos)

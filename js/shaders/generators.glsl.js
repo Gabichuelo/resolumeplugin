@@ -2021,6 +2021,553 @@ void main() {
 }
 `;
 
+// ============================================================================
+// BANK G (48..55) [PRO]: STUDIO MASTERPIECES (FULL COLOR, 3D & VISUAL LAB)
+// Inspirados en packs VisualLab (GridFlow, CubeCity, Two.Point.Zero, BlendZ,
+// AstroPulse, ParticleParty, SQR2, NightForce) y Pop Swirl grafico nitido.
+// ============================================================================
+
+/**
+ * 48. PRO-49: LIQUID SILK / MARBLE FLOW (Estilo GridFlow)
+ * Pliegues liquidos 3D marmolados a pantalla completa con relieve satinado y color rico.
+ */
+const SHADER_PRO_LIQUID_SILK = `${COMMON_GLSL_HEADER}
+float silkField(vec2 q, float t, out float w1x, out float w2x) {
+  vec2 w1 = vec2(
+    proFbm(q + vec2(t * 0.14, -t * 0.10)),
+    proFbm(q + vec2(5.2 - t * 0.09, 1.3 + t * 0.12))
+  );
+  vec2 w2 = vec2(
+    proFbm(q + 1.85 * w1 + vec2(1.7 + t * 0.07, 9.2 - t * 0.06)),
+    proFbm(q + 1.85 * w1 + vec2(8.3 - t * 0.08, 2.8 + t * 0.10))
+  );
+  w1x = w1.x;
+  w2x = w2.x;
+  return proFbm(q + 1.65 * w2 + vec2(t * 0.04, -t * 0.05));
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.45 + uSpeed * 0.85) + uEntropy * 0.02;
+  float zoom = mix(1.15, 2.45, uScale);
+  vec2 q = p * zoom;
+
+  float w1x, w2x, d1, d2;
+  float h = silkField(q, t, w1x, w2x);
+  float eps = 0.018;
+  float hx = silkField(q + vec2(eps, 0.0), t, d1, d2);
+  float hy = silkField(q + vec2(0.0, eps), t, d1, d2);
+
+  vec3 n = normalize(vec3((h - hx) / eps, (h - hy) / eps, 0.42));
+  vec3 viewDir = vec3(0.0, 0.0, 1.0);
+  vec3 keyLight = normalize(vec3(0.55, 0.70, 0.65));
+  vec3 rimLight = normalize(vec3(-0.70, -0.45, 0.48));
+
+  float diff = clamp(dot(n, keyLight), 0.0, 1.0);
+  float rim = pow(clamp(dot(n, rimLight), 0.0, 1.0), 2.0);
+  vec3 halfV = normalize(keyLight + viewDir);
+  float spec = pow(clamp(dot(n, halfV), 0.0, 1.0), 22.0);
+
+  vec3 darkTone = proPalette(0.05 + w1x * 0.35) * 0.32;
+  vec3 midTone = proPalette(h * 0.90 + w2x * 0.45);
+  vec3 hiTone = mix(proPalette(0.75 + w1x * 0.3), vec3(1.0, 0.96, 0.90), 0.45);
+
+  float foldTone = smoothstep(0.18, 0.82, h);
+  vec3 color = mix(darkTone, midTone, smoothstep(0.08, 0.92, diff * 0.85 + foldTone * 0.45));
+  color += midTone * rim * 0.42;
+  color += hiTone * spec * (0.55 + uBeatPulse * 0.25);
+  color = proGrade(color);
+
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 49. PRO-50: CUBE CITY 3D (Estilo CubeCity Isometric)
+ * Ciudad 3D isometrica a pantalla completa de cubos y cilindros llenos de color con luces y sombras.
+ */
+const SHADER_PRO_CUBE_CITY = `${COMMON_GLSL_HEADER}
+float cityHeight(vec2 cell, float t) {
+  float r = hash21(cell);
+  float w1 = sin(cell.x * 0.42 + t * 0.85) * cos(cell.y * 0.38 - t * 0.72);
+  float w2 = sin((cell.x + cell.y) * 0.28 - t * 1.10);
+  float baseH = mix(0.28, 1.45, r);
+  float dyn = (0.5 + 0.5 * (w1 * 0.65 + w2 * 0.35)) * (0.45 + 0.55 * uComplexity);
+  return clamp(baseH * (0.55 + 0.65 * dyn) + uBeatPulse * 0.16 * r, 0.15, 1.85);
+}
+
+bool insideCityColumn(vec3 pos, float t, out vec2 outCell, out float outH, out float outRnd, out bool outIsCyl) {
+  outCell = floor(pos.xy);
+  outH = cityHeight(outCell, t);
+  outRnd = hash21(outCell + vec2(3.1, 7.7));
+  outIsCyl = outRnd > 0.70;
+  if (pos.z > outH) return false;
+  vec2 f = fract(pos.xy) - 0.5;
+  if (outIsCyl) {
+    return length(f) <= 0.37;
+  }
+  float halfW = mix(0.32, 0.42, fract(outRnd * 7.3));
+  return max(abs(f.x), abs(f.y)) <= halfW;
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.45 + uSpeed * 0.75);
+  float gridScale = mix(2.8, 5.2, uScale);
+
+  // Proyeccion isometrica ortografica sobre una cuadricula 2D extruida
+  vec2 isoBase = vec2(p.x * 0.7071 + p.y * 1.25, -p.x * 0.7071 + p.y * 1.25) * gridScale;
+  isoBase += vec2(t * 0.28, -t * 0.16);
+
+  vec3 rd = normalize(vec3(0.54, 0.54, -0.78));
+  vec3 ro = vec3(isoBase, 0.0) - rd * 3.1;
+
+  bool hit = false;
+  float hitT = 0.0;
+  vec2 hitCell = vec2(0.0);
+  float hitH = 0.0;
+  float hitRnd = 0.0;
+  bool hitCyl = false;
+
+  float prevT = 0.0;
+  for (int i = 0; i < 34; i++) {
+    float marchT = 0.15 + float(i) * 0.125;
+    vec3 pos = ro + rd * marchT;
+    if (pos.z <= 0.0) {
+      break;
+    }
+    vec2 c;
+    float h, rnd;
+    bool cyl;
+    if (insideCityColumn(pos, t, c, h, rnd, cyl)) {
+      hit = true;
+      hitT = marchT;
+      hitCell = c;
+      hitH = h;
+      hitRnd = rnd;
+      hitCyl = cyl;
+      break;
+    }
+    prevT = marchT;
+  }
+
+  vec3 color;
+  if (hit) {
+    // Refinado binario para bordes nitidos sin ruido de pasos
+    float lo = prevT;
+    float hi = hitT;
+    for (int j = 0; j < 4; j++) {
+      float mid = 0.5 * (lo + hi);
+      vec2 c;
+      float h, rnd;
+      bool cyl;
+      if (insideCityColumn(ro + rd * mid, t, c, h, rnd, cyl)) {
+        hi = mid;
+        hitCell = c;
+        hitH = h;
+        hitRnd = rnd;
+        hitCyl = cyl;
+      } else {
+        lo = mid;
+      }
+    }
+
+    vec3 hp = ro + rd * hi;
+    vec2 cf = fract(hp.xy) - 0.5;
+    float topDist = abs(hp.z - hitH);
+    vec3 baseCol = proPalette(hitRnd * 1.15 + hitH * 0.22);
+    float edgeHighlight = 0.0;
+    float shade = 0.72;
+
+    if (topDist < 0.055) {
+      // Cara superior brillante + bisel luminoso
+      shade = 1.15;
+      float edgeMetric = hitCyl ? (0.37 - length(cf)) : (mix(0.32, 0.42, fract(hitRnd * 7.3)) - max(abs(cf.x), abs(cf.y)));
+      edgeHighlight = smoothstep(0.07, 0.0, edgeMetric) * 0.35;
+    } else if (hitCyl) {
+      vec2 radialN = normalize(cf + vec2(0.0001));
+      float sideLight = clamp(dot(radialN, normalize(vec2(-0.75, -0.35))), -1.0, 1.0);
+      shade = 0.62 + 0.42 * sideLight;
+    } else {
+      // Caras laterales izquierda vs derecha del cubo isometrico
+      bool xFace = abs(cf.x) > abs(cf.y);
+      shade = xFace ? 0.84 : 0.48;
+      edgeHighlight = smoothstep(0.08, 0.0, abs(abs(cf.x) - abs(cf.y))) * 0.16;
+    }
+
+    float heightAO = smoothstep(0.0, 0.6, hp.z) * 0.30 + 0.70;
+    color = baseCol * shade * heightAO + vec3(edgeHighlight);
+  } else {
+    // Suelo arquitectonico de la ciudad (color intenso de escena)
+    float planeT = -ro.z / rd.z;
+    vec3 gp = ro + rd * max(planeT, 0.0);
+    vec2 gCell = floor(gp.xy);
+    vec2 gf = abs(fract(gp.xy) - 0.5);
+    float seam = smoothstep(0.45, 0.50, max(gf.x, gf.y));
+    vec3 floorCol = proPalette(hash21(gCell) * 0.5 + 0.2) * 0.42;
+    color = mix(floorCol, floorCol * 0.55, seam);
+  }
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 50. PRO-51: CHROME VORTEX 2.0 (Estilo Two.Point.Zero)
+ * Tunel 3D de marcos metalicos cromados retorcidos con aristas laser nitidas.
+ */
+const SHADER_PRO_CHROME_VORTEX = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.45 + uSpeed * 0.85);
+
+  float r = length(p);
+  float a = atan(p.y, p.x);
+
+  // Fondo metalico oscuro con reflejo anisótropo suave
+  float envSpec = 0.5 + 0.5 * cos(a * 4.0 + t * 0.5);
+  vec3 color = mix(vec3(0.03, 0.04, 0.06), proPalette(0.10) * 0.18, envSpec * 0.65);
+  color *= smoothstep(0.02, 0.55, r);
+
+  float twistAmp = 0.8 + uComplexity * 1.4;
+  float frameThick = mix(0.055, 0.095, uThickness);
+
+  for (int i = 0; i < 14; i++) {
+    float fi = float(i);
+    float z = fract(fi / 14.0 - t * 0.22);
+    float depthScale = 0.14 + z * 1.95;
+    float spin = z * twistAmp + t * 0.24 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0);
+
+    vec2 q = (p / depthScale) * rot2D(spin);
+    float dPoly = (uShapeMode == 3)
+      ? sdHexagon(q, 0.62)
+      : (uShapeMode == 2 ? sdEquilateralTriangle(q, 0.65) : sdSquare(q, 0.62));
+
+    // Cuerpo metalico cromado ancho + filo laser nitido
+    float bodyBand = flatStroke(dPoly, frameThick);
+    float rimLaser = flatStroke(abs(dPoly) - frameThick * 0.88, 0.0085);
+
+    if (bodyBand > 0.001 || rimLaser > 0.001) {
+      float qAng = atan(q.y, q.x);
+      float chromeSheen = 0.35 + 0.65 * pow(0.5 + 0.5 * cos(qAng * 2.0 + z * 6.0 - t * 0.9), 2.5);
+      float bevel = smoothstep(frameThick, 0.0, abs(dPoly));
+      vec3 chromeCol = mix(vec3(0.14, 0.16, 0.20), vec3(0.92, 0.95, 1.0), chromeSheen * bevel);
+      vec3 laserCol = proPalette(0.08 + fi * 0.06) * (1.25 + uBeatPulse * 0.30);
+
+      float depthFade = smoothstep(0.02, 0.26, z) * smoothstep(1.0, 0.82, z);
+      vec3 ringCol = chromeCol * (0.45 + 0.55 * depthFade);
+      color = mix(color, ringCol, bodyBand * depthFade);
+      color += laserCol * rimLaser * depthFade;
+    }
+  }
+
+  // Destello sutil en el nucleo del tunel
+  color += proPalette(0.25) * exp(-r * 6.5) * 0.45;
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 51. PRO-52: CRYSTAL SHARDS 3D (Estilo BlendZ)
+ * Explosion radial de cristales facetados 3D con brillos metalicos y colores complementarios.
+ */
+const SHADER_PRO_CRYSTAL_SHARDS = `${COMMON_GLSL_HEADER}
+void evalCrystalVoronoi(vec2 uv, float t, out float outEdge, out float outCellId, out vec2 outGrad) {
+  vec2 iSt = floor(uv);
+  vec2 fSt = fract(uv);
+  float minD1 = 8.0;
+  float minD2 = 8.0;
+  vec2 bestOffset = vec2(0.0);
+  vec2 bestSeed = vec2(0.0);
+
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      vec2 nb = vec2(float(x), float(y));
+      vec2 pt = hash22(iSt + nb);
+      pt = 0.5 + 0.42 * sin(t * 0.75 + TAU * pt);
+      vec2 diff = nb + pt - fSt;
+      float d = dot(diff, diff);
+      if (d < minD1) {
+        minD2 = minD1;
+        minD1 = d;
+        bestOffset = diff;
+        bestSeed = pt;
+      } else if (d < minD2) {
+        minD2 = d;
+      }
+    }
+  }
+  outEdge = sqrt(minD2) - sqrt(minD1);
+  outCellId = hash21(bestSeed * 19.3);
+  outGrad = normalize(bestOffset + vec2(0.0001));
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.40 + uSpeed * 0.70);
+
+  float r = length(p);
+  float ang = atan(p.y, p.x);
+
+  // Coordenadas comprimidas radialmente para generar astillas/cristales que nacen del centro
+  float scaleN = mix(2.2, 4.4, uScale);
+  vec2 radialShardUv = vec2(ang * 2.546479, log(max(r, 0.04)) * scaleN - t * 0.65);
+
+  float edge1, id1, edge2, id2;
+  vec2 grad1, grad2;
+  evalCrystalVoronoi(radialShardUv, t, edge1, id1, grad1);
+  evalCrystalVoronoi(p * (scaleN * 0.75) + vec2(t * 0.12, -t * 0.08), t * 0.7, edge2, id2, grad2);
+
+  // Normal 3D facetada por cada astilla de cristal
+  vec3 normal = normalize(vec3(grad1.x * 0.85 + grad2.x * 0.35, grad1.y * 0.85 + grad2.y * 0.35, 0.55));
+  vec3 l1 = normalize(vec3(0.65, 0.55, 0.60));
+  vec3 l2 = normalize(vec3(-0.75, -0.35, 0.50));
+  float spec1 = pow(max(dot(normal, normalize(l1 + vec3(0.0, 0.0, 1.0))), 0.0), 16.0);
+  float spec2 = pow(max(dot(normal, normalize(l2 + vec3(0.0, 0.0, 1.0))), 0.0), 12.0);
+  float diff = clamp(dot(normal, l1), 0.15, 1.0);
+
+  vec3 colA = proPalette(id1 * 0.85 + (ang / TAU) * 0.25);
+  vec3 colB = proPalette(id2 * 0.85 + 0.52);
+  vec3 crystal = mix(colA, colB, 0.32 + 0.25 * uComplexity);
+
+  float ridge = smoothstep(0.08, 0.008, min(edge1, edge2 * 1.2));
+  vec3 color = crystal * (0.45 + 0.75 * diff);
+  color += mix(colB, vec3(1.0), 0.65) * spec1 * 0.70;
+  color += colA * spec2 * 0.40;
+  color += mix(crystal, vec3(1.0), 0.72) * ridge * 0.65;
+
+  // Vineteado minimo para profundizar el centro sin perder cobertura de color
+  color *= mix(0.62, 1.08, smoothstep(0.05, 0.95, r));
+  color = proGrade(color);
+
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 52. PRO-53: PARTICLE VORTEX / EMBERS (Estilo AstroPulse & ParticleParty)
+ * Vortice 3D multicapa de particulas luminosas orbitando un nucleo vivo.
+ */
+const SHADER_PRO_PARTICLE_VORTEX = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.45 + uSpeed * 0.85);
+  float r = length(p);
+  float a = atan(p.y, p.x);
+
+  // Nebulosa envolvente sutil para evitar negro plano
+  float swirlFog = proFbm(p * 2.1 + vec2(cos(t * 0.25), sin(t * 0.20)) * 1.4);
+  vec3 color = proPalette(0.12 + swirlFog * 0.35) * (0.14 + 0.20 * swirlFog) * exp(-r * 0.85);
+  color += mix(proPalette(0.65), vec3(1.0, 0.95, 0.85), 0.5) * exp(-r * 3.8) * (0.55 + uBeatPulse * 0.25);
+
+  float density = mix(10.0, 20.0, uScale);
+  for (int layer = 0; layer < 5; layer++) {
+    float fl = float(layer);
+    float spiralSpin = t * (0.28 + fl * 0.07) * (mod(fl, 2.0) < 0.5 ? 1.0 : -0.85);
+    float swirlAngle = a + (1.35 + uComplexity * 0.8) / (r + 0.32) - spiralSpin;
+    float radialFlow = r * (density + fl * 3.2) - t * (1.2 + fl * 0.35);
+
+    vec2 polarGrid = vec2(swirlAngle * (6.0 + fl * 2.0) / TAU * 6.0, radialFlow);
+    vec2 cell = floor(polarGrid);
+    vec2 f = fract(polarGrid) - 0.5;
+
+    vec2 rnd = hash22(cell + vec2(fl * 17.3, fl * 9.1));
+    if (rnd.x > 0.24) {
+      vec2 jitter = (rnd - 0.5) * 0.62;
+      float d = length(f - jitter);
+      float pSize = mix(0.06, 0.22, rnd.y) * (0.75 + uThickness * 0.65);
+
+      float coreDot = smoothstep(pSize, pSize * 0.12, d);
+      float bokehHalo = exp(-d / max(pSize * 0.85, 0.02)) * 0.55;
+      float energy = (coreDot + bokehHalo) * smoothstep(0.05, 0.30, r);
+
+      vec3 pCol = mix(vec3(1.0, 0.96, 0.90), proPalette(rnd.y * 0.95 + fl * 0.18), smoothstep(0.05, 0.70, r));
+      color += pCol * energy * (0.65 + 0.35 * (fl / 4.0));
+    }
+  }
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 53. PRO-54: NEON LED MATRIX (Estilo SQR2 & Intric8)
+ * Rejilla arquitectonica subdivide 2D/LED de bordes nitidos, paneles sombreados y pulsos.
+ */
+const SHADER_PRO_NEON_LED_MATRIX = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.45 + uSpeed * 0.80);
+  float gridSize = floor(mix(2.5, 5.5, uScale));
+
+  vec2 uv = p * gridSize * 0.5;
+  vec2 id1 = floor(uv);
+  vec2 f1 = fract(uv) - 0.5;
+  float r1 = hash21(id1);
+
+  // Subdivision inteligente en 2x2 para bloques activos (estilo SQR2)
+  float doSub = step(0.42 - uComplexity * 0.25, fract(r1 * 5.7));
+  vec2 f = f1;
+  vec2 cellId = id1;
+  if (doSub > 0.5) {
+    vec2 sub = step(vec2(0.0), f1);
+    cellId = id1 * 2.0 + sub;
+    f = fract(uv * 2.0) - 0.5;
+  }
+
+  float cellRnd = hash21(cellId + vec2(2.3, 8.9));
+  float wave = 0.5 + 0.5 * sin(t * 1.45 + cellRnd * TAU + (cellId.x - cellId.y) * 0.45);
+  float pulseStep = smoothstep(0.20, 0.85, wave);
+
+  // Marco nitido + panel interior con degradado diagonal
+  float dPanel = sdBox2D(f, vec2(0.41));
+  float panelFill = flatFill(dPanel);
+  float borderGlow = flatStroke(dPanel + 0.025, mix(0.014, 0.042, uThickness));
+  float innerStrip = flatFill(sdBox2D(f, vec2(0.22 * (0.4 + 0.6 * wave))));
+
+  // Barra cristalina diagonal estilo Intric8 en paneles alternos
+  float diagBand = flatStroke(f.x + f.y, 0.085) * step(0.55, cellRnd);
+
+  vec3 colMain = proPalette(cellRnd * 0.90);
+  vec3 colAccent = proPalette(cellRnd * 0.90 + 0.42);
+
+  vec3 color = vec3(0.025, 0.03, 0.045);
+  color += colMain * panelFill * (0.24 + 0.55 * pulseStep);
+  color += mix(colAccent, vec3(1.0), 0.35) * borderGlow * (0.65 + 0.55 * pulseStep);
+  color += colAccent * innerStrip * (0.35 + uBeatPulse * 0.25);
+  color += mix(colAccent, vec3(1.0), 0.45) * diagBand * panelFill * 0.50;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 54. PRO-55: PSYCHEDELIC POP SWIRL (Estilo remolino de manchas de color nitido)
+ * Remolino organico a pantalla completa en bandas solidas con contornos vectoriales limpios.
+ */
+const SHADER_PRO_POP_SWIRL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.40 + uSpeed * 0.70);
+
+  float r = length(p);
+  float a = atan(p.y, p.x);
+
+  // Deformacion liquida suave + giro en remolino continuo
+  float twist = 1.65 / (r + 0.45) - t * 0.55;
+  vec2 q = p * rot2D(twist);
+  q += 0.28 * sin(q.yx * (1.8 + uScale * 1.4) + vec2(t * 0.85, -t * 0.65));
+  q += 0.14 * cos(q.yx * 3.1 - t * 0.55);
+
+  float field = atan(q.y, q.x) / TAU + length(q) * (0.42 + uScale * 0.45) + 0.22 * sin(q.x * 2.2 + q.y * 1.7 + t * 0.5);
+  float bands = floor(4.0 + uComplexity * 4.0);
+  float bandScaled = field * bands;
+  float bandIdx = floor(bandScaled);
+  float seamDist = abs(fract(bandScaled) - 0.5);
+
+  // Contorno vectorial nitido sin difuminado (fwidth anti-aliased)
+  float outlineW = mix(0.035, 0.095, uThickness);
+  float aa = max(fwidth(bandScaled), 0.004);
+  float outlineMask = smoothstep(outlineW + aa, max(outlineW - aa, 0.0), seamDist);
+
+  vec3 bandCol = proPalette(bandIdx / bands + 0.12);
+  vec3 contourCol = (mod(abs(bandIdx), 2.0) < 0.5) ? vec3(0.04, 0.04, 0.06) : mix(bandCol, vec3(1.0), 0.75);
+
+  vec3 color = mix(bandCol, contourCol, outlineMask);
+  color = proGrade(color);
+
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 55. PRO-56: CYBER CORRIDOR 3D (Estilo NightForce & Brutalism)
+ * Pasillo arquitectonico 3D con relieves metalicos, haces laser y nucleo luminoso al fondo.
+ */
+const SHADER_PRO_CYBER_CORRIDOR = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.65 + uSpeed * 1.15);
+
+  vec3 ro = vec3(sin(t * 0.35) * 0.10, cos(t * 0.28) * 0.07, t * 2.4);
+  vec3 rd = normalize(vec3(p, 1.18));
+
+  float dist = 0.0;
+  float minD = 999.0;
+  bool hit = false;
+  vec3 hp = ro;
+  float ribVal = 0.0;
+
+  for (int i = 0; i < 28; i++) {
+    hp = ro + rd * dist;
+    vec2 q = abs(hp.xy);
+    // Tunel octogonal/rectangular brutalista con costillas periodicas en Z
+    float zPeriod = fract(hp.z * (0.45 + uScale * 0.35)) - 0.5;
+    float rib = 0.14 * smoothstep(0.28, 0.08, abs(zPeriod));
+    float chamfer = (q.x + q.y) * 0.7071;
+    float box = max(q.x, q.y);
+    float wall = mix(box, max(box, chamfer * 0.92), 0.65) - (1.05 - rib);
+    float d = -wall;
+    minD = min(minD, abs(d));
+    if (d < 0.015) {
+      hit = true;
+      ribVal = rib;
+      break;
+    }
+    dist += max(d * 0.75, 0.04);
+    if (dist > 16.0) break;
+  }
+
+  vec3 cPrimary = proPalette(0.15);
+  vec3 cSecondary = proPalette(0.68);
+  vec3 color = vec3(0.02, 0.025, 0.04);
+
+  if (hit) {
+    float fog = exp(-dist * 0.16);
+    float angleWall = atan(hp.y, hp.x);
+    float metalShade = 0.25 + 0.55 * (0.5 + 0.5 * cos(angleWall * 4.0 + hp.z * 0.4));
+    float ribHighlight = smoothstep(0.01, 0.13, ribVal);
+
+    // Franjas laser corriendo por paredes y suelo del pasillo
+    float streakPhase = fract(hp.z * 0.22 - t * 0.9);
+    float laserLine = smoothstep(0.07, 0.01, abs(fract(angleWall * 2.546479) - 0.5));
+    float streakPulse = smoothstep(0.32, 0.02, abs(streakPhase - 0.5));
+
+    vec3 wallCol = mix(vec3(0.07, 0.08, 0.11), cSecondary * 0.38, metalShade) * (0.55 + 0.45 * ribHighlight);
+    vec3 neonStreak = mix(cPrimary, cSecondary, step(0.0, hp.y)) * laserLine * (0.45 + 0.95 * streakPulse);
+    color = (wallCol + neonStreak) * fog;
+  }
+
+  // Orbe luminoso al fondo del corredor + haz central
+  float coreR = length(p - vec2(-sin(t * 0.35) * 0.08, -cos(t * 0.28) * 0.06));
+  color += mix(cPrimary, vec3(1.0), 0.55) * exp(-coreR * 4.8) * (0.85 + uBeatPulse * 0.35);
+  color += cSecondary * exp(-coreR * 2.1) * 0.28;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
 export const GENERATOR_SHADERS = [
   // BANK A (0..7) [GEO]: Orthographic 2D Geometry, Squares, Triangles & Polygons
   SHADER_KINETIC_SQUARES,
@@ -2080,5 +2627,15 @@ export const GENERATOR_SHADERS = [
   SHADER_MOT_SYMMETRIC_HORIZON,
   SHADER_MOT_STAGE_CAROUSEL,
   SHADER_MOT_LASER_FAN,
-  SHADER_MOT_CENTRAL_TOTEM
+  SHADER_MOT_CENTRAL_TOTEM,
+
+  // BANK G (48..55) [PRO]: Studio Masterpieces (Full Color, 3D & Visual Lab)
+  SHADER_PRO_LIQUID_SILK,
+  SHADER_PRO_CUBE_CITY,
+  SHADER_PRO_CHROME_VORTEX,
+  SHADER_PRO_CRYSTAL_SHARDS,
+  SHADER_PRO_PARTICLE_VORTEX,
+  SHADER_PRO_NEON_LED_MATRIX,
+  SHADER_PRO_POP_SWIRL,
+  SHADER_PRO_CYBER_CORRIDOR
 ];
