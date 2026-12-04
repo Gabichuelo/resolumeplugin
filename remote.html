@@ -1312,10 +1312,27 @@
         <button type="button" class="btn-pad" data-wiz-preset="FESTIVAL">🔥 HORA PUNTA DROP</button>
         <button type="button" class="btn-pad" data-wiz-preset="DJ_LOGO">🎧 FONDO LOGO DJ</button>
       </div>
-      <div class="grid-3" id="m-wizard-speed-grid">
+      <div class="grid-3" id="m-wizard-speed-grid" style="margin-bottom:8px">
         <button type="button" class="btn-pad" data-wiz-speed="slow">🐢 Lento</button>
         <button type="button" class="btn-pad active" data-wiz-speed="normal">🎵 Normal</button>
         <button type="button" class="btn-pad" data-wiz-speed="fast">⚡ Rápido</button>
+      </div>
+      <div style="font-size:10px;color:var(--muted);font-weight:800;margin-bottom:4px">🔁 CAMBIAR VISUAL CADA (COMPASES):</div>
+      <div class="grid-3" id="m-wizard-bars-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:8px">
+        <button type="button" class="btn-pad" data-wiz-bars="4">4c</button>
+        <button type="button" class="btn-pad" data-wiz-bars="8">8c</button>
+        <button type="button" class="btn-pad active" data-wiz-bars="16">16c</button>
+        <button type="button" class="btn-pad" data-wiz-bars="32">32c</button>
+        <button type="button" class="btn-pad" data-wiz-bars="64">64c</button>
+      </div>
+      <div style="font-size:10px;color:var(--muted);font-weight:800;margin-bottom:4px">🎨 FONDO / RELLENO EN LOOPS CLÁSICOS:</div>
+      <div class="grid-3" id="m-bgfill-grid">
+        <button type="button" class="btn-pad active" data-bgfill="0">🤖 Auto</button>
+        <button type="button" class="btn-pad" data-bgfill="1">🎨 Reales</button>
+        <button type="button" class="btn-pad" data-bgfill="2">≡ Líneas</button>
+        <button type="button" class="btn-pad" data-bgfill="3">▦ Cuadros</button>
+        <button type="button" class="btn-pad" data-bgfill="4">🌊 Seda</button>
+        <button type="button" class="btn-pad" data-bgfill="5">⬛ Negro</button>
       </div>
     </div>
 
@@ -1374,12 +1391,12 @@
         <button type="button" class="btn-pad" data-apmode="FULL_RANDOM_CHAOS">🔥 Caos Creativo</button>
       </div>
       <div class="grid-3" id="m-ap-trigger-grid">
+        <button type="button" class="btn-pad" data-tunit="BARS" data-tval="4">4 comp.</button>
         <button type="button" class="btn-pad" data-tunit="BARS" data-tval="8">8 comp.</button>
         <button type="button" class="btn-pad" data-tunit="BARS" data-tval="16">16 comp.</button>
         <button type="button" class="btn-pad active" data-tunit="BARS" data-tval="32">32 comp.</button>
         <button type="button" class="btn-pad" data-tunit="BARS" data-tval="64">64 comp.</button>
         <button type="button" class="btn-pad" data-tunit="SECONDS" data-tval="30">30 seg.</button>
-        <button type="button" class="btn-pad" data-tunit="SECONDS" data-tval="60">60 seg.</button>
       </div>
     </div>
 
@@ -2300,6 +2317,22 @@
           const speed = btn.getAttribute('data-wiz-speed') || 'normal';
           document.querySelectorAll('#m-wizard-speed-grid .btn-pad[data-wiz-speed]').forEach((b) => b.classList.toggle('active', b === btn));
           sendCommand({ action: 'SET_WIZARD_SPEED', speed });
+        });
+      });
+
+      document.querySelectorAll('#m-wizard-bars-grid .btn-pad[data-wiz-bars]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const bars = parseInt(btn.getAttribute('data-wiz-bars'), 10) || 16;
+          document.querySelectorAll('#m-wizard-bars-grid .btn-pad[data-wiz-bars]').forEach((b) => b.classList.toggle('active', b === btn));
+          sendCommand({ action: 'SET_WIZARD_BARS', bars });
+        });
+      });
+
+      document.querySelectorAll('#m-bgfill-grid .btn-pad[data-bgfill]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const value = parseInt(btn.getAttribute('data-bgfill'), 10);
+          document.querySelectorAll('#m-bgfill-grid .btn-pad[data-bgfill]').forEach((b) => b.classList.toggle('active', b === btn));
+          sendCommand({ action: 'SET_BG_FILL', value: Number.isFinite(value) ? value : 0 });
         });
       });
 
@@ -4951,6 +4984,12 @@
         }
         if (typeof st.wizardSpeed === 'string') {
           reflectChoiceGrid('m-wizard-speed-grid', 'data-wiz-speed', st.wizardSpeed);
+        }
+        if (typeof st.autopilotTriggerBars === 'number') {
+          reflectChoiceGrid('m-wizard-bars-grid', 'data-wiz-bars', st.autopilotTriggerBars);
+        }
+        if (typeof st.bgFillMode === 'number') {
+          reflectChoiceGrid('m-bgfill-grid', 'data-bgfill', st.bgFillMode);
         }
         if (typeof st.autopilotMode === 'string') {
           reflectChoiceGrid('m-ap-mode-grid', 'data-apmode', st.autopilotMode);

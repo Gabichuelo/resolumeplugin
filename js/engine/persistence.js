@@ -41,6 +41,7 @@ export class Persistence {
       output: st.fx.output,
       safeStrobe: st.fx.safeStrobe !== false,
       calmColor: st.calmColor !== false,
+      bgFillMode: Number(st.bgFillMode) || 0,
       autoRotatePalette: Boolean(st.autoRotatePalette),
       autopilotBankPool: st.autopilotBankPool,
       macroBarSteps,
@@ -215,6 +216,9 @@ export class Persistence {
     }
     if (typeof cfg.calmColor === 'boolean') {
       st.calmColor = cfg.calmColor;
+    }
+    if (typeof cfg.bgFillMode === 'number') {
+      st.bgFillMode = Math.max(0, Math.min(5, cfg.bgFillMode | 0));
     }
     if (typeof cfg.autoRotatePalette === 'boolean') {
       st.autoRotatePalette = cfg.autoRotatePalette;

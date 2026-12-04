@@ -32,11 +32,28 @@
         <div id="wizard-preset-grid" class="wizard-grid"></div>
 
         <div class="wizard-speed-section">
-          <div class="sub-label" style="margin-top:10px;margin-bottom:6px">⏱ RITMO GENERAL DE CAMBIOS Y MOVIMIENTO</div>
+          <div class="sub-label" style="margin-top:10px;margin-bottom:6px">⏱ RITMO GENERAL DE MOVIMIENTO</div>
           <div class="wizard-speed-row">
-            <button type="button" class="wizard-speed-btn" data-wiz-speed="slow">🐢 MÁS LENTO (32 comp.)</button>
-            <button type="button" class="wizard-speed-btn active" data-wiz-speed="normal">🎵 NORMAL (16 comp.)</button>
-            <button type="button" class="wizard-speed-btn" data-wiz-speed="fast">⚡ MÁS RÁPIDO (8 comp.)</button>
+            <button type="button" class="wizard-speed-btn" data-wiz-speed="slow">🐢 MÁS LENTO</button>
+            <button type="button" class="wizard-speed-btn active" data-wiz-speed="normal">🎵 NORMAL</button>
+            <button type="button" class="wizard-speed-btn" data-wiz-speed="fast">⚡ MÁS RÁPIDO</button>
+          </div>
+          <div class="sub-label" style="margin-top:10px;margin-bottom:6px">🔁 CAMBIAR DE VISUAL CADA (COMPASES)</div>
+          <div class="wizard-bars-row">
+            <button type="button" class="wizard-bars-btn" data-wiz-bars="4">4 COMP.</button>
+            <button type="button" class="wizard-bars-btn" data-wiz-bars="8">8 COMP.</button>
+            <button type="button" class="wizard-bars-btn active" data-wiz-bars="16">16 COMP.</button>
+            <button type="button" class="wizard-bars-btn" data-wiz-bars="32">32 COMP.</button>
+            <button type="button" class="wizard-bars-btn" data-wiz-bars="64">64 COMP.</button>
+          </div>
+          <div class="sub-label" style="margin-top:10px;margin-bottom:6px">🎨 ESTILO DE FONDO Y RELLENO EN LOOPS CLÁSICOS</div>
+          <div id="wizard-bgfill-grid" class="wizard-bgfill-row">
+            <button type="button" class="wizard-bgfill-btn active" data-wiz-bgfill="0">🤖 Auto Variado</button>
+            <button type="button" class="wizard-bgfill-btn" data-wiz-bgfill="1">🎨 Colores Reales</button>
+            <button type="button" class="wizard-bgfill-btn" data-wiz-bgfill="2">≡ Líneas + Degradado</button>
+            <button type="button" class="wizard-bgfill-btn" data-wiz-bgfill="3">▦ Cuadros Sólidos</button>
+            <button type="button" class="wizard-bgfill-btn" data-wiz-bgfill="4">🌊 Acuarela / Seda</button>
+            <button type="button" class="wizard-bgfill-btn" data-wiz-bgfill="5">⬛ Negro Puro LED</button>
           </div>
         </div>
 
@@ -479,6 +496,11 @@
             <button type="button" class="btn-mini btn-auto-mod" data-auto-mod="style" title="Si está en AUTO, cambia automáticamente entre Normal, 100% Plano, Línea Fina y Bloques Sólidos al dar una vuelta de loops">🤖 AUTO</button>
           </div>
           <div id="style-mode-grid" class="weight-selector-grid"></div>
+
+          <div class="sub-label" style="display:flex;align-items:center;justify-content:space-between">
+            <span>2B. FONDO / RELLENO DE COLOR (LOOPS CLÁSICOS)</span>
+          </div>
+          <div id="bg-fill-mode-grid" class="weight-selector-grid"></div>
 
           <div class="sub-label" style="display:flex;align-items:center;justify-content:space-between">
             <span>3. ¿CÓMO CAMBIA EL GROSOR DE LÍNEA? [TECLA: W]</span>

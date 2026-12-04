@@ -50,6 +50,8 @@ export class SyncBridge {
       weightMode: 1,
       resolutionScale: 1.0,
       bgMode: 'SOLID',
+      bgFillMode: 0,
+      bgFillAutoResolved: 1,
       deckA: 0,
       deckB: 1,
       crossfade: 0,
@@ -327,6 +329,8 @@ export class SyncBridge {
       paletteTarget: st.paletteTarget,
       bpm: Math.round(st.bpm.value * 10) / 10,
       bgMode: st.bgMode,
+      bgFillMode: Number(st.bgFillMode) || 0,
+      bgFillAutoResolved: Number(st.bgFillAutoResolved) || 1,
       fps: Math.round(st.fps),
       activeWizardPreset: st.activeWizardPreset || '',
       wizardSpeed: st.wizardSpeed || 'normal',
@@ -385,6 +389,12 @@ export class SyncBridge {
         break;
       case 'SET_WIZARD_SPEED':
         if (this.autopilot && cmd.speed) this.autopilot.applyWizardSpeed(String(cmd.speed));
+        break;
+      case 'SET_WIZARD_BARS':
+        if (this.autopilot && cmd.bars !== undefined) this.autopilot.applyWizardBars(Number(cmd.bars));
+        break;
+      case 'SET_BG_FILL':
+        st.bgFillMode = clampNum(cmd.value, 0, 5, 0) | 0;
         break;
       case 'NEXT_SCENE':
         if (this.autopilot) this.autopilot.triggerNextScene(cmd.genId);
@@ -450,7 +460,7 @@ export class SyncBridge {
         st.autopilot.enabled = Boolean(cmd.value);
         break;
       case 'SET_AUTOPILOT_MODE':
-        if (cmd.value) st.autopilot.mode = cmd.value;
+        if (cmd.mode || cmd.value) st.autopilot.mode = cmd.mode || cmd.value;
         break;
       case 'SET_LFO_MASTER':
         st.autopilot.lfoMasterEnabled = Boolean(cmd.value);
@@ -462,9 +472,13 @@ export class SyncBridge {
         if (typeof cmd.value === 'number' && Number.isFinite(cmd.value)) {
           if (st.autopilot.triggerUnit === 'BARS') {
             st.autopilot.triggerBars = Math.max(1, Math.min(256, Math.round(cmd.value)));
+            st.wizardSpeed = st.autopilot.triggerBars <= 8 ? 'fast' : (st.autopilot.triggerBars >= 32 ? 'slow' : 'normal');
           } else {
             st.autopilot.triggerSeconds = Math.max(4, Math.min(600, Math.round(cmd.value)));
           }
+          st.autopilot.barsElapsedInScene = 0;
+          st.autopilot.secondsElapsedInScene = 0;
+          st.autopilot.sceneProgress = 0.0;
         }
         break;
       case 'SET_AUTO_MOD':
@@ -1035,6 +1049,8 @@ export class SyncBridge {
     p.weightMode = st.weightMode;
     p.resolutionScale = st.resolutionScale;
     p.bgMode = st.bgMode;
+    p.bgFillMode = Number(st.bgFillMode) || 0;
+    p.bgFillAutoResolved = Number(st.bgFillAutoResolved) || 1;
     p.deckA = st.deckA;
     p.deckB = st.deckB;
     p.crossfade = st.crossfade;
@@ -1140,6 +1156,8 @@ export class SyncBridge {
     st.weightMode = p.weightMode !== undefined ? p.weightMode : 1;
     st.resolutionScale = p.resolutionScale;
     st.bgMode = p.bgMode;
+    if (typeof p.bgFillMode === 'number') st.bgFillMode = p.bgFillMode;
+    if (typeof p.bgFillAutoResolved === 'number') st.bgFillAutoResolved = p.bgFillAutoResolved;
     st.deckA = p.deckA;
     st.deckB = p.deckB;
     st.crossfade = p.crossfade;

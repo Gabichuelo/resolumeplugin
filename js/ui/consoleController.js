@@ -26,6 +26,7 @@ import {
   MEDIA_FX_MODES,
   TRANSITION_BARS,
   EDGE_BLEND_MODES,
+  BG_FILL_MODES,
   WIZARD_PRESETS
 } from '../state.js';
 import { PALETTES } from '../palettes.js';
@@ -42,6 +43,7 @@ export class ConsoleController {
     this.macroDom = {};
     this.shapeButtons = [];
     this.styleButtons = [];
+    this.bgFillButtons = [];
     this.weightButtons = [];
     this.sweepButtons = [];
     this.effect3dButtons = [];
@@ -80,6 +82,7 @@ export class ConsoleController {
 
     this._buildShapeSelector();
     this._buildStyleSelector();
+    this._buildBgFillSelector();
     this._buildWeightSelector();
     this._buildSweepSelector();
     this._buildEffect3DSelector();
@@ -140,6 +143,27 @@ export class ConsoleController {
       });
       grid.appendChild(btn);
       this.styleButtons.push({ id: mode.id, el: btn });
+    });
+  }
+
+  _buildBgFillSelector() {
+    const grid = document.getElementById('bg-fill-mode-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    this.bgFillButtons = [];
+
+    BG_FILL_MODES.forEach((mode) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `btn-style-mode ${(this.state.bgFillMode || 0) === mode.id ? 'active' : ''}`;
+      btn.textContent = mode.name;
+      btn.title = `Estilo de fondo / relleno: ${mode.name}`;
+      btn.addEventListener('click', () => {
+        this.state.bgFillMode = mode.id;
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
+      grid.appendChild(btn);
+      this.bgFillButtons.push({ id: mode.id, el: btn });
     });
   }
 
@@ -903,6 +927,8 @@ export class ConsoleController {
       btnWizardToggleUi: $('btn-wizard-toggle-ui'),
       wizardModalBackdrop: $('wizard-modal-backdrop'),
       wizardSpeedBtns: Array.from(document.querySelectorAll('.wizard-speed-btn')),
+      wizardBarsBtns: Array.from(document.querySelectorAll('.wizard-bars-btn')),
+      wizardBgFillBtns: Array.from(document.querySelectorAll('.wizard-bgfill-btn')),
       bgModeBtns: Array.from(document.querySelectorAll('.btn-bg-mode')),
       resScaleBtns: Array.from(document.querySelectorAll('.btn-res-scale'))
     };
@@ -972,6 +998,21 @@ export class ConsoleController {
         const lvl = btn.getAttribute('data-wiz-speed') || 'normal';
         this.autopilot.applyWizardSpeed(lvl);
         this._populateTriggerOptions();
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
+    });
+    d.wizardBarsBtns?.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bars = parseInt(btn.getAttribute('data-wiz-bars'), 10) || 16;
+        this.autopilot.applyWizardBars(bars);
+        this._populateTriggerOptions();
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
+    });
+    d.wizardBgFillBtns?.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.getAttribute('data-wiz-bgfill'), 10);
+        st.bgFillMode = Number.isFinite(val) ? val : 0;
         this.syncBridge?._pushStatusToRemoteServer?.();
       });
     });
@@ -1382,7 +1423,7 @@ export class ConsoleController {
     sel.innerHTML = '';
 
     if (this.state.autopilot.triggerUnit === 'BARS') {
-      const barOptions = [8, 16, 32, 64];
+      const barOptions = [4, 8, 16, 32, 64];
       barOptions.forEach((b) => {
         const opt = document.createElement('option');
         opt.value = b;
@@ -1530,6 +1571,11 @@ export class ConsoleController {
     for (let i = 0; i < this.styleButtons.length; i++) {
       const stb = this.styleButtons[i];
       stb.el.classList.toggle('active', st.styleMode === stb.id);
+    }
+    const bgFillVal = Number(st.bgFillMode) || 0;
+    for (let i = 0; i < this.bgFillButtons.length; i++) {
+      const bfb = this.bgFillButtons[i];
+      bfb.el.classList.toggle('active', bgFillVal === bfb.id);
     }
     for (let i = 0; i < this.weightButtons.length; i++) {
       const wb = this.weightButtons[i];
@@ -1770,6 +1816,11 @@ export class ConsoleController {
     d.triggerUnitBtns.forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-unit') === st.autopilot.triggerUnit);
     });
+    const trigSig = `${st.autopilot.triggerUnit}|${st.autopilot.triggerBars}|${st.autopilot.triggerSeconds}`;
+    if (trigSig !== this._trigSig) {
+      this._trigSig = trigSig;
+      this._populateTriggerOptions();
+    }
 
     if (d.sceneProgressFill) {
       d.sceneProgressFill.style.width = `${(st.autopilot.sceneProgress * 100).toFixed(1)}%`;
@@ -3576,7 +3627,7 @@ export class ConsoleController {
       this._setText(d.apLapReadout, `VUELTA #${lapNum} · LOOP ${loopIdx} / ${totalLoops}`);
     }
 
-    const wizSig = `${st.activeWizardPreset || ''}|${st.wizardSpeed || 'normal'}`;
+    const wizSig = `${st.activeWizardPreset || ''}|${st.wizardSpeed || 'normal'}|${st.autopilot.triggerBars}|${st.bgFillMode || 0}`;
     if (wizSig !== this._wizSig) {
       this._wizSig = wizSig;
       this.wizardCards?.forEach((c) => {
@@ -3586,6 +3637,12 @@ export class ConsoleController {
       });
       d.wizardSpeedBtns?.forEach((btn) => {
         btn.classList.toggle('active', btn.getAttribute('data-wiz-speed') === (st.wizardSpeed || 'normal'));
+      });
+      d.wizardBarsBtns?.forEach((btn) => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-wiz-bars'), 10) === Number(st.autopilot.triggerBars));
+      });
+      d.wizardBgFillBtns?.forEach((btn) => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-wiz-bgfill'), 10) === (Number(st.bgFillMode) || 0));
       });
     }
 

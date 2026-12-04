@@ -2273,3 +2273,35 @@ body.simple-ui-mode .fader-sub {
   border-color: var(--accent-cyan);
   color: var(--accent-cyan);
 }
+
+.wizard-bars-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.wizard-bgfill-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.wizard-bars-btn,
+.wizard-bgfill-btn {
+  background: #0e111a;
+  border: 1px solid var(--border-bright);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 8px 6px;
+  cursor: pointer;
+}
+
+.wizard-bars-btn.active,
+.wizard-bgfill-btn.active {
+  background: rgba(255, 157, 0, 0.18);
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}

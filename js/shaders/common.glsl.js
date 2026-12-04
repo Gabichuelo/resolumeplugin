@@ -33,6 +33,7 @@ uniform float uRawTime;         // Wall-clock wrapped time (safe for 8+ hours)
 uniform float uEntropy;         // Long-period drift seed for 8-hour non-repetition
 uniform int uShapeMode;         // 0: AUTO, 1: SQUARES, 2: TRIANGLES, 3: HEXAGONS, 4: DIAMONDS, 5: LINES
 uniform int uStyleMode;         // 0: NATIVE, 1: 100% FLAT (NO GLOW), 2: CRISP WIREFRAME, 3: HARD COLOR BLOCKS
+uniform int uBgFillMode;        // 1: Colores Reales (Dentro/Fuera), 2: Líneas+Degradado Virtual, 3: Cuadros Sólidos, 4: Acuarela/Seda, 5: Negro Puro
 uniform int uSweepMode;         // 0: OFF, 1: L->R, 2: R->L, 3: PING-PONG, 4: SPLIT, 5: CURTAIN WIPE
 uniform int uWeightMode;        // 0: UNIFORM, 1: PULSE THIN<->THICK, 2: WAVE L->R, 3: ALT THIN/GIANT
 
@@ -144,36 +145,6 @@ float proFbm(vec2 p) {
   return val;
 }
 
-/**
- * Studio Stage Finish for Classic Generators (0..47):
- * Replaces dead pure-black voids with a deep luminous architectural studio backdrop
- * tinted harmoniously by the active designer palette, boosts specular highlights,
- * and applies filmic grading while preserving crisp foreground contrast.
- */
-vec3 proStageFinish(vec3 fg, vec2 uv) {
-  vec2 p = uv - 0.5;
-  float radial = exp(-dot(p, p) * 2.1);
-  float flow = proFbm(uv * 2.1 + vec2(uTime * 0.045, -uTime * 0.035));
-  float sweep = 0.5 + 0.5 * sin(uv.x * 2.4 - uv.y * 1.7 + uTime * 0.20 + flow * 2.2);
-
-  vec3 bgA = proPalette(0.08 + flow * 0.24);
-  vec3 bgB = proPalette(0.56 + sweep * 0.28);
-  vec3 studioBg = mix(bgA, bgB, sweep) * (0.14 + 0.15 * radial + 0.04 * uBeatPulse);
-
-  // Preserve ultra-crisp dark backdrop in Wireframe mode
-  if (uStyleMode == 2) {
-    studioBg *= 0.28;
-  }
-
-  float fgLuma = clamp(max(fg.r, max(fg.g, fg.b)), 0.0, 1.0);
-  float fgMask = smoothstep(0.02, 0.22, fgLuma);
-  float specPop = pow(max(fgLuma, 0.0001), 2.2) * (0.28 + 0.16 * uBeatPulse);
-  vec3 fgBoost = fg * (1.12 + 0.10 * uBeatPulse) + vec3(specPop) * (0.45 + 0.55 * proPalette(0.75));
-
-  vec3 comp = mix(studioBg, fgBoost, fgMask) + fgBoost * 0.22;
-  return proGrade(comp);
-}
-
 // ============================================================================
 // SUB-PIXEL ANTI-ALIASED FLAT VECTOR RENDERING (SVG / ILLUSTRATOR CRISPNESS)
 // ============================================================================
@@ -274,6 +245,90 @@ float sdShape(vec2 p, float r, int defaultShape) {
 }
 
 /**
+ * Studio Stage Finish for Classic Generators (0..47):
+ * Soporta 5 fondos de diseño gráfico reales seleccionables (y rotables en Auto):
+ *   1 = Colores Reales Sólidos (un color fuera, otro color dentro del encuadre/panel)
+ *   2 = Líneas Paralelas + Degradado Virtual direccional desde cada línea
+ *   3 = Cuadros y Bloques Sólidos en malla gráfica con degradado limpio
+ *   4 = Acuarela / Seda fluida luminosa
+ *   5 = Negro Puro LED con primer plano realzado
+ */
+vec3 proStageFinish(vec3 fg, vec2 uv) {
+  vec2 aspectVec = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
+  vec2 pCentered = (uv - 0.5) * 2.0 * aspectVec;
+  int bgMode = (uBgFillMode >= 1 && uBgFillMode <= 5) ? uBgFillMode : 1;
+
+  vec3 studioBg = vec3(0.0);
+
+  if (bgMode == 1) {
+    // 1. COLORES REALES (Dentro / Fuera sin niebla acuarela)
+    vec3 outerCol = proPalette(0.10) * (0.42 + 0.08 * sin(uTime * 0.22));
+    vec2 boxSize = vec2(0.76 * aspectVec.x, 0.72) * (0.94 + 0.05 * sin(uTime * 0.35));
+    float dInner = sdBox2D(pCentered, boxSize);
+    float insidePanel = flatFill(dInner);
+    float panelRim = flatStroke(dInner, 0.010);
+    vec3 innerCol = proPalette(0.52) * (0.56 + 0.10 * uBeatPulse);
+    vec3 rimCol = proPalette(0.84) * 0.85;
+    studioBg = mix(outerCol, innerCol, insidePanel) + rimCol * panelRim * 0.45;
+  } else if (bgMode == 2) {
+    // 2. LÍNEAS ARQUITECTÓNICAS + DEGRADADO VIRTUAL DESDE LAS LÍNEAS
+    float tiltA = floor(mod(uEntropy * 0.37, 3.0)) * 0.52;
+    vec2 lp = pCentered * rot2D(tiltA);
+    float freq = mix(2.5, 6.5, uScale);
+    float coord = lp.x * freq - uTime * 0.18;
+    float lineId = floor(coord);
+    float distLine = abs(fract(coord) - 0.5) * 2.0; // 0 en línea .. 1 en el centro
+    float gradFromLine = pow(max(1.0 - distLine, 0.0001), 2.3);
+    float lineCore = flatFill(distLine - 0.08);
+    vec3 colLine = proPalette(0.16 + mod(abs(lineId), 3.0) * 0.24);
+    vec3 colDeep = proPalette(0.62) * 0.22;
+    studioBg = mix(colDeep, colLine * 0.78, gradFromLine) + colLine * lineCore * 0.32;
+  } else if (bgMode == 3) {
+    // 3. CUADROS Y BLOQUES SÓLIDOS CON COLORES REALES ALTERNOS
+    float gridN = floor(2.0 + uScale * 3.0);
+    vec2 gUv = (uv - 0.5) * gridN;
+    vec2 cid = floor(gUv + 0.5);
+    vec2 f = fract(gUv + 0.5);
+    float ch = hash21(cid);
+    float toneStep = floor(ch * 3.0) / 3.0;
+    vec3 cellCol = proPalette(0.12 + toneStep * 0.78);
+    float cellGrad = mix(0.38, 0.72, f.y * 0.7 + f.x * 0.3);
+    float border = flatStroke(max(abs(f.x - 0.5), abs(f.y - 0.5)) - 0.46, 0.015);
+    studioBg = cellCol * cellGrad + proPalette(0.88) * border * 0.25;
+  } else if (bgMode == 4) {
+    // 4. ACUARELA / SEDA FLUIDA
+    vec2 p = uv - 0.5;
+    float radial = exp(-dot(p, p) * 2.1);
+    float flow = proFbm(uv * 2.1 + vec2(uTime * 0.045, -uTime * 0.035));
+    float sweep = 0.5 + 0.5 * sin(uv.x * 2.4 - uv.y * 1.7 + uTime * 0.20 + flow * 2.2);
+    vec3 bgA = proPalette(0.08 + flow * 0.24);
+    vec3 bgB = proPalette(0.56 + sweep * 0.28);
+    studioBg = mix(bgA, bgB, sweep) * (0.14 + 0.15 * radial + 0.04 * uBeatPulse);
+  } else {
+    // 5. NEGRO PURO LED
+    studioBg = vec3(0.0);
+  }
+
+  if (uStyleMode == 2) {
+    studioBg *= 0.28;
+  }
+
+  float fgLuma = clamp(max(fg.r, max(fg.g, fg.b)), 0.0, 1.0);
+  float fgMask = smoothstep(0.02, 0.20, fgLuma);
+  float specPop = pow(max(fgLuma, 0.0001), 2.2) * (0.28 + 0.16 * uBeatPulse);
+  vec3 fgAccent = proPalette(0.76);
+  vec3 fgBoost = fg * (1.14 + 0.10 * uBeatPulse) + vec3(specPop) * (0.45 + 0.55 * fgAccent);
+
+  // En modo Colores Reales, dar un contraste extra al primer plano respecto al fondo sólido
+  if (bgMode == 1) {
+    fgBoost = mix(fgBoost, fgAccent * fgLuma * 1.35, 0.18);
+  }
+
+  vec3 comp = mix(studioBg, fgBoost, fgMask) + fgBoost * 0.22;
+  return proGrade(comp);
+}
+
+/**
  * DYNAMIC LINE WEIGHT ENGINE ("Líneas que se hacen grandes o finas suavemente")
  */
 float computeDynamicWeight(vec2 p, float indexId, float minW, float maxW) {
@@ -306,6 +361,9 @@ vec3 applyGlobalSweep(vec3 color) {
   float x = vUv.x;
   float speed = 0.25 + uSpeed * 0.65;
   float cycle = fract(uTime * 0.28 * speed);
+  // Ciclo natural quita y pon (aparece con suavidad y se desvanece para no saturar nunca)
+  float sweepDuty = smoothstep(0.28, 0.56, sin(uTime * 0.24 + uEntropy * 0.17));
+  if (sweepDuty <= 0.005) return color;
 
   float scanPos = cycle;
   float wakeDist = 0.0;
@@ -327,18 +385,18 @@ vec3 applyGlobalSweep(vec3 color) {
   } else if (uSweepMode == 5) {
     float wipeGate = smoothstep(cycle - 0.03, cycle + 0.03, x);
     float flatBar = flatStroke(x - cycle, 0.005 + uThickness * 0.015);
-    vec3 edgeCol = iqPalette(0.35) * flatBar;
-    return color * (1.0 - wipeGate * 0.82) + edgeCol;
+    vec3 edgeCol = iqPalette(0.35) * flatBar * (0.45 * sweepDuty);
+    return color * mix(1.0, 1.0 - wipeGate * 0.65, sweepDuty) + edgeCol;
   }
 
   float distToBeam = (uSweepMode == 4) ? abs(abs(x - 0.5) * 2.0 - scanPos) : abs(x - scanPos);
   float beamBar = (uStyleMode == 1)
-    ? flatStroke(distToBeam, 0.004 + uThickness * 0.018)
-    : (0.005 + uThickness * 0.018) / (distToBeam + 0.006);
+    ? flatStroke(distToBeam, 0.004 + uThickness * 0.014)
+    : (0.004 + uThickness * 0.012) / (distToBeam + 0.008);
   float trailEnvelope = smoothstep(0.75, 0.0, wakeDist);
 
   vec3 beamCol = iqPalette(0.35);
-  return color * (0.25 + 0.95 * trailEnvelope) + beamCol * beamBar * 0.55;
+  return color * mix(1.0, 0.62 + 0.42 * trailEnvelope, sweepDuty) + beamCol * beamBar * (0.24 * sweepDuty);
 }
 
 // Ashima 2D Simplex Noise

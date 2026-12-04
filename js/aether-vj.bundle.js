@@ -224,6 +224,14 @@ const STYLE_MODES = [
   { id: 2, code: 'OUTLINE', name: '📐 Solo Línea Fina' },
   { id: 3, code: 'SOLID', name: '🎨 Bloques Sólidos' }
 ];
+const BG_FILL_MODES = [
+  { id: 0, code: 'AUTO', name: '🤖 Auto Variado' },
+  { id: 1, code: 'REAL', name: '🎨 Colores Reales' },
+  { id: 2, code: 'LINES', name: '≡ Líneas + Degradado' },
+  { id: 3, code: 'BLOCKS', name: '▦ Cuadros Sólidos' },
+  { id: 4, code: 'SILK', name: '🌊 Acuarela / Seda' },
+  { id: 5, code: 'BLACK', name: '⬛ Negro Puro LED' }
+];
 const SWEEP_MODES = [
   { id: 0, code: 'OFF', name: 'Sin Barrido' },
   { id: 1, code: 'L2R', name: '➔ Izq a Der' },
@@ -1024,7 +1032,7 @@ const WIZARD_PRESETS = [
     desc: 'Marcos, arcos y fondos equilibrados para que el logo o texto del DJ destaque.',
     pool: 'WIZ_LOGO',
     mode: 'HYPNOTIC_SLOW',
-    triggerBars: 24,
+    triggerBars: 32,
     bpm: 124,
     speed: 0.20,
     styleMode: 0,
@@ -1223,6 +1231,8 @@ function createInitialState() {
     frameTimeMs: 16.6,
     resolutionScale: 1.0,
     bgMode: 'SOLID',          // 'SOLID' | 'ALPHA' | 'CHROMA'
+    bgFillMode: 0,            // 0: Auto Variado, 1: Colores Reales, 2: Líneas+Degradado, 3: Cuadros, 4: Acuarela/Seda, 5: Negro Puro
+    bgFillAutoResolved: 1,    // Valor efectivo cuando bgFillMode === 0 (rota 1 -> 2 -> 3 -> 4)
     uiHidden: (typeof window !== 'undefined' && window.location && window.location.search.includes('kiosk=1')),
     simpleUiMode: true,       // Abre por defecto en MODO FÁCIL / INTUITIVO
     helpModalOpen: false,
@@ -1536,6 +1546,7 @@ uniform float uRawTime;         // Wall-clock wrapped time (safe for 8+ hours)
 uniform float uEntropy;         // Long-period drift seed for 8-hour non-repetition
 uniform int uShapeMode;         // 0: AUTO, 1: SQUARES, 2: TRIANGLES, 3: HEXAGONS, 4: DIAMONDS, 5: LINES
 uniform int uStyleMode;         // 0: NATIVE, 1: 100% FLAT (NO GLOW), 2: CRISP WIREFRAME, 3: HARD COLOR BLOCKS
+uniform int uBgFillMode;        // 1: Colores Reales (Dentro/Fuera), 2: Líneas+Degradado Virtual, 3: Cuadros Sólidos, 4: Acuarela/Seda, 5: Negro Puro
 uniform int uSweepMode;         // 0: OFF, 1: L->R, 2: R->L, 3: PING-PONG, 4: SPLIT, 5: CURTAIN WIPE
 uniform int uWeightMode;        // 0: UNIFORM, 1: PULSE THIN<->THICK, 2: WAVE L->R, 3: ALT THIN/GIANT
 
@@ -1647,36 +1658,6 @@ float proFbm(vec2 p) {
   return val;
 }
 
-/**
- * Studio Stage Finish for Classic Generators (0..47):
- * Replaces dead pure-black voids with a deep luminous architectural studio backdrop
- * tinted harmoniously by the active designer palette, boosts specular highlights,
- * and applies filmic grading while preserving crisp foreground contrast.
- */
-vec3 proStageFinish(vec3 fg, vec2 uv) {
-  vec2 p = uv - 0.5;
-  float radial = exp(-dot(p, p) * 2.1);
-  float flow = proFbm(uv * 2.1 + vec2(uTime * 0.045, -uTime * 0.035));
-  float sweep = 0.5 + 0.5 * sin(uv.x * 2.4 - uv.y * 1.7 + uTime * 0.20 + flow * 2.2);
-
-  vec3 bgA = proPalette(0.08 + flow * 0.24);
-  vec3 bgB = proPalette(0.56 + sweep * 0.28);
-  vec3 studioBg = mix(bgA, bgB, sweep) * (0.14 + 0.15 * radial + 0.04 * uBeatPulse);
-
-  // Preserve ultra-crisp dark backdrop in Wireframe mode
-  if (uStyleMode == 2) {
-    studioBg *= 0.28;
-  }
-
-  float fgLuma = clamp(max(fg.r, max(fg.g, fg.b)), 0.0, 1.0);
-  float fgMask = smoothstep(0.02, 0.22, fgLuma);
-  float specPop = pow(max(fgLuma, 0.0001), 2.2) * (0.28 + 0.16 * uBeatPulse);
-  vec3 fgBoost = fg * (1.12 + 0.10 * uBeatPulse) + vec3(specPop) * (0.45 + 0.55 * proPalette(0.75));
-
-  vec3 comp = mix(studioBg, fgBoost, fgMask) + fgBoost * 0.22;
-  return proGrade(comp);
-}
-
 // ============================================================================
 // SUB-PIXEL ANTI-ALIASED FLAT VECTOR RENDERING (SVG / ILLUSTRATOR CRISPNESS)
 // ============================================================================
@@ -1777,6 +1758,90 @@ float sdShape(vec2 p, float r, int defaultShape) {
 }
 
 /**
+ * Studio Stage Finish for Classic Generators (0..47):
+ * Soporta 5 fondos de diseño gráfico reales seleccionables (y rotables en Auto):
+ *   1 = Colores Reales Sólidos (un color fuera, otro color dentro del encuadre/panel)
+ *   2 = Líneas Paralelas + Degradado Virtual direccional desde cada línea
+ *   3 = Cuadros y Bloques Sólidos en malla gráfica con degradado limpio
+ *   4 = Acuarela / Seda fluida luminosa
+ *   5 = Negro Puro LED con primer plano realzado
+ */
+vec3 proStageFinish(vec3 fg, vec2 uv) {
+  vec2 aspectVec = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
+  vec2 pCentered = (uv - 0.5) * 2.0 * aspectVec;
+  int bgMode = (uBgFillMode >= 1 && uBgFillMode <= 5) ? uBgFillMode : 1;
+
+  vec3 studioBg = vec3(0.0);
+
+  if (bgMode == 1) {
+    // 1. COLORES REALES (Dentro / Fuera sin niebla acuarela)
+    vec3 outerCol = proPalette(0.10) * (0.42 + 0.08 * sin(uTime * 0.22));
+    vec2 boxSize = vec2(0.76 * aspectVec.x, 0.72) * (0.94 + 0.05 * sin(uTime * 0.35));
+    float dInner = sdBox2D(pCentered, boxSize);
+    float insidePanel = flatFill(dInner);
+    float panelRim = flatStroke(dInner, 0.010);
+    vec3 innerCol = proPalette(0.52) * (0.56 + 0.10 * uBeatPulse);
+    vec3 rimCol = proPalette(0.84) * 0.85;
+    studioBg = mix(outerCol, innerCol, insidePanel) + rimCol * panelRim * 0.45;
+  } else if (bgMode == 2) {
+    // 2. LÍNEAS ARQUITECTÓNICAS + DEGRADADO VIRTUAL DESDE LAS LÍNEAS
+    float tiltA = floor(mod(uEntropy * 0.37, 3.0)) * 0.52;
+    vec2 lp = pCentered * rot2D(tiltA);
+    float freq = mix(2.5, 6.5, uScale);
+    float coord = lp.x * freq - uTime * 0.18;
+    float lineId = floor(coord);
+    float distLine = abs(fract(coord) - 0.5) * 2.0; // 0 en línea .. 1 en el centro
+    float gradFromLine = pow(max(1.0 - distLine, 0.0001), 2.3);
+    float lineCore = flatFill(distLine - 0.08);
+    vec3 colLine = proPalette(0.16 + mod(abs(lineId), 3.0) * 0.24);
+    vec3 colDeep = proPalette(0.62) * 0.22;
+    studioBg = mix(colDeep, colLine * 0.78, gradFromLine) + colLine * lineCore * 0.32;
+  } else if (bgMode == 3) {
+    // 3. CUADROS Y BLOQUES SÓLIDOS CON COLORES REALES ALTERNOS
+    float gridN = floor(2.0 + uScale * 3.0);
+    vec2 gUv = (uv - 0.5) * gridN;
+    vec2 cid = floor(gUv + 0.5);
+    vec2 f = fract(gUv + 0.5);
+    float ch = hash21(cid);
+    float toneStep = floor(ch * 3.0) / 3.0;
+    vec3 cellCol = proPalette(0.12 + toneStep * 0.78);
+    float cellGrad = mix(0.38, 0.72, f.y * 0.7 + f.x * 0.3);
+    float border = flatStroke(max(abs(f.x - 0.5), abs(f.y - 0.5)) - 0.46, 0.015);
+    studioBg = cellCol * cellGrad + proPalette(0.88) * border * 0.25;
+  } else if (bgMode == 4) {
+    // 4. ACUARELA / SEDA FLUIDA
+    vec2 p = uv - 0.5;
+    float radial = exp(-dot(p, p) * 2.1);
+    float flow = proFbm(uv * 2.1 + vec2(uTime * 0.045, -uTime * 0.035));
+    float sweep = 0.5 + 0.5 * sin(uv.x * 2.4 - uv.y * 1.7 + uTime * 0.20 + flow * 2.2);
+    vec3 bgA = proPalette(0.08 + flow * 0.24);
+    vec3 bgB = proPalette(0.56 + sweep * 0.28);
+    studioBg = mix(bgA, bgB, sweep) * (0.14 + 0.15 * radial + 0.04 * uBeatPulse);
+  } else {
+    // 5. NEGRO PURO LED
+    studioBg = vec3(0.0);
+  }
+
+  if (uStyleMode == 2) {
+    studioBg *= 0.28;
+  }
+
+  float fgLuma = clamp(max(fg.r, max(fg.g, fg.b)), 0.0, 1.0);
+  float fgMask = smoothstep(0.02, 0.20, fgLuma);
+  float specPop = pow(max(fgLuma, 0.0001), 2.2) * (0.28 + 0.16 * uBeatPulse);
+  vec3 fgAccent = proPalette(0.76);
+  vec3 fgBoost = fg * (1.14 + 0.10 * uBeatPulse) + vec3(specPop) * (0.45 + 0.55 * fgAccent);
+
+  // En modo Colores Reales, dar un contraste extra al primer plano respecto al fondo sólido
+  if (bgMode == 1) {
+    fgBoost = mix(fgBoost, fgAccent * fgLuma * 1.35, 0.18);
+  }
+
+  vec3 comp = mix(studioBg, fgBoost, fgMask) + fgBoost * 0.22;
+  return proGrade(comp);
+}
+
+/**
  * DYNAMIC LINE WEIGHT ENGINE ("Líneas que se hacen grandes o finas suavemente")
  */
 float computeDynamicWeight(vec2 p, float indexId, float minW, float maxW) {
@@ -1809,6 +1874,9 @@ vec3 applyGlobalSweep(vec3 color) {
   float x = vUv.x;
   float speed = 0.25 + uSpeed * 0.65;
   float cycle = fract(uTime * 0.28 * speed);
+  // Ciclo natural quita y pon (aparece con suavidad y se desvanece para no saturar nunca)
+  float sweepDuty = smoothstep(0.28, 0.56, sin(uTime * 0.24 + uEntropy * 0.17));
+  if (sweepDuty <= 0.005) return color;
 
   float scanPos = cycle;
   float wakeDist = 0.0;
@@ -1830,18 +1898,18 @@ vec3 applyGlobalSweep(vec3 color) {
   } else if (uSweepMode == 5) {
     float wipeGate = smoothstep(cycle - 0.03, cycle + 0.03, x);
     float flatBar = flatStroke(x - cycle, 0.005 + uThickness * 0.015);
-    vec3 edgeCol = iqPalette(0.35) * flatBar;
-    return color * (1.0 - wipeGate * 0.82) + edgeCol;
+    vec3 edgeCol = iqPalette(0.35) * flatBar * (0.45 * sweepDuty);
+    return color * mix(1.0, 1.0 - wipeGate * 0.65, sweepDuty) + edgeCol;
   }
 
   float distToBeam = (uSweepMode == 4) ? abs(abs(x - 0.5) * 2.0 - scanPos) : abs(x - scanPos);
   float beamBar = (uStyleMode == 1)
-    ? flatStroke(distToBeam, 0.004 + uThickness * 0.018)
-    : (0.005 + uThickness * 0.018) / (distToBeam + 0.006);
+    ? flatStroke(distToBeam, 0.004 + uThickness * 0.014)
+    : (0.004 + uThickness * 0.012) / (distToBeam + 0.008);
   float trailEnvelope = smoothstep(0.75, 0.0, wakeDist);
 
   vec3 beamCol = iqPalette(0.35);
-  return color * (0.25 + 0.95 * trailEnvelope) + beamCol * beamBar * 0.55;
+  return color * mix(1.0, 0.62 + 0.42 * trailEnvelope, sweepDuty) + beamCol * beamBar * (0.24 * sweepDuty);
 }
 
 // Ashima 2D Simplex Noise
@@ -6086,7 +6154,7 @@ class WebGLRenderer {
     // 2. Compile all 32 Generator Programs
     const genUniformNames = [
       'uResolution', 'uTime', 'uRawTime', 'uEntropy',
-      'uShapeMode', 'uStyleMode', 'uSweepMode', 'uWeightMode',
+      'uShapeMode', 'uStyleMode', 'uBgFillMode', 'uSweepMode', 'uWeightMode',
       'uSpeed', 'uScale', 'uComplexity', 'uThickness',
       'uRotation', 'uChaos', 'uStrobe', 'uColorShift',
       'uBeatPhase', 'uBarPhase', 'uBeatPulse', 'uAudioFFT',
@@ -6490,6 +6558,8 @@ class WebGLRenderer {
     gl.uniform1f(u.uEntropy, state.entropySeed);
     gl.uniform1i(u.uShapeMode, state.shapeMode || 0);
     gl.uniform1i(u.uStyleMode, state.styleMode || 0);
+    const effBgFill = (state.bgFillMode === 0) ? (state.bgFillAutoResolved || 1) : (state.bgFillMode || 1);
+    gl.uniform1i(u.uBgFillMode, effBgFill);
     gl.uniform1i(u.uSweepMode, state.sweepMode || 0);
     gl.uniform1i(u.uWeightMode, state.weightMode || 0);
 
@@ -7490,9 +7560,17 @@ class AutopilotBrain {
       st.weightMode = (st.weightMode + 1) % WEIGHT_MODES.length;
     }
 
-    // 4. Barrido de Escenario (0..5)
+    // 4. Barrido de Escenario (0..5) — Quita y Pon natural para no saturar nunca la imagen
     if (am.sweep) {
-      st.sweepMode = (st.sweepMode + 1) % SWEEP_MODES.length;
+      if (isProGen || (activeGen >= 8 && activeGen <= 15)) {
+        st.sweepMode = 0;
+      } else if (st.sweepMode !== 0) {
+        st.sweepMode = 0;
+      } else if (Math.random() < 0.35) {
+        st.sweepMode = 1 + Math.floor(Math.random() * 5);
+      } else {
+        st.sweepMode = 0;
+      }
     }
 
     // 5. Efecto 3D en Vivo (0..3) — Nunca apilar deformación 3D encima de loops que ya son 3D/PRO
@@ -7595,6 +7673,7 @@ class AutopilotBrain {
     let lapCompletedNow = false;
 
     if (nextGen === null || nextGen === undefined) {
+      const currentBank = GENERATORS[currentGen]?.bank;
       // Buscar loops de la familia activa que aún NO hayan salido en esta vuelta
       const unvisited = allowedGens.filter(
         (id) => id !== currentGen && !am.visitedInLap.includes(id)
@@ -7602,7 +7681,9 @@ class AutopilotBrain {
 
       if (unvisited.length > 0) {
         const recentFiltered = unvisited.filter((id) => !st.autopilot.historyQueue.includes(id));
-        const pool = recentFiltered.length > 0 ? recentFiltered : unvisited;
+        const basePool = recentFiltered.length > 0 ? recentFiltered : unvisited;
+        const diffBank = basePool.filter((id) => GENERATORS[id]?.bank !== currentBank);
+        const pool = diffBank.length > 0 ? diffBank : basePool;
         nextGen = pool[Math.floor(Math.random() * pool.length)];
       } else {
         // ¡Se ha completado una vuelta entera de todos los loops de la familia activa!
@@ -7610,8 +7691,10 @@ class AutopilotBrain {
         am.lapsCompleted = (am.lapsCompleted || 0) + 1;
         am.visitedInLap = [];
         const freshPool = allowedGens.filter((id) => id !== currentGen);
-        nextGen = freshPool.length > 0
-          ? freshPool[Math.floor(Math.random() * freshPool.length)]
+        const diffFresh = freshPool.filter((id) => GENERATORS[id]?.bank !== currentBank);
+        const pool = diffFresh.length > 0 ? diffFresh : freshPool;
+        nextGen = pool.length > 0
+          ? pool[Math.floor(Math.random() * pool.length)]
           : allowedGens[0];
       }
     }
@@ -7620,6 +7703,17 @@ class AutopilotBrain {
       am.visitedInLap.push(nextGen);
     }
     am.loopsInCurrentLap = Math.max(1, am.visitedInLap.length);
+
+    // Si el Auto Barrido está encendido y pasamos a un loop PRO o de Barrido propio, descansar sin barrido extra
+    if (am.sweep && (nextGen >= 48 || (nextGen >= 8 && nextGen <= 15))) {
+      st.sweepMode = 0;
+    }
+
+    // Si el Fondo/Relleno está en "Auto Variado" (0), rotar en cada escena entre Colores Reales, Líneas, Cuadros y Acuarela
+    if ((st.bgFillMode || 0) === 0) {
+      const bgChoices = [1, 2, 3, 4].filter((v) => v !== (st.bgFillAutoResolved || 1));
+      st.bgFillAutoResolved = bgChoices[Math.floor(Math.random() * bgChoices.length)] || 1;
+    }
 
     // Si acabamos de completar la vuelta entera de loops (o si está configurado en cada cambio de loop),
     // rotamos todas las opciones que tengan su botón 🤖 AUTO activado:
@@ -7895,6 +7989,11 @@ class AutopilotBrain {
     st.autoMods.lapsCompleted = 0;
 
     if (st.macros) {
+      for (const def of MACRO_DEFS) {
+        if (st.macros[def.key]) {
+          st.macros[def.key].barStepBars = 0;
+        }
+      }
       if (st.macros.speed) {
         st.macros.speed.base = preset.speed;
         st.macros.speed.modulated = preset.speed;
@@ -7923,6 +8022,9 @@ class AutopilotBrain {
     st.wizardSpeed = preset.id === 'ELEGANTE' ? 'slow' : (preset.id === 'FESTIVAL' ? 'fast' : 'normal');
 
     this.triggerNextScene(preset.startGen);
+    st.autopilot.barsElapsedInScene = 0;
+    st.autopilot.secondsElapsedInScene = 0;
+    st.autopilot.sceneProgress = 0.0;
     return true;
   }
 
@@ -7940,14 +8042,37 @@ class AutopilotBrain {
     if (!cfg) return false;
 
     st.wizardSpeed = level;
+    st.autopilot.enabled = true;
+    st.autopilot.autoSceneEnabled = true;
     st.autopilot.mode = cfg.mode;
     st.autopilot.triggerUnit = 'BARS';
     st.autopilot.triggerBars = cfg.triggerBars;
+    st.autopilot.barsElapsedInScene = 0;
+    st.autopilot.secondsElapsedInScene = 0;
+    st.autopilot.sceneProgress = 0.0;
     if (st.macros && st.macros.speed) {
+      st.macros.speed.barStepBars = 0;
       st.macros.speed.base = cfg.speed;
       st.macros.speed.modulated = cfg.speed;
       this.macroBaseTargets.speed = cfg.speed;
     }
+    return true;
+  }
+
+  /**
+   * Cambia directamente cada cuántos compases cambia el visual desde el Asistente Fácil (4, 8, 16, 32, 64).
+   */
+  applyWizardBars(bars) {
+    const st = this.state;
+    const target = Math.max(4, Math.min(128, Math.round(Number(bars) || 16)));
+    st.autopilot.enabled = true;
+    st.autopilot.autoSceneEnabled = true;
+    st.autopilot.triggerUnit = 'BARS';
+    st.autopilot.triggerBars = target;
+    st.autopilot.barsElapsedInScene = 0;
+    st.autopilot.secondsElapsedInScene = 0;
+    st.autopilot.sceneProgress = 0.0;
+    st.wizardSpeed = target <= 8 ? 'fast' : (target >= 32 ? 'slow' : 'normal');
     return true;
   }
 
@@ -8313,6 +8438,7 @@ class Persistence {
       output: st.fx.output,
       safeStrobe: st.fx.safeStrobe !== false,
       calmColor: st.calmColor !== false,
+      bgFillMode: Number(st.bgFillMode) || 0,
       autoRotatePalette: Boolean(st.autoRotatePalette),
       autopilotBankPool: st.autopilotBankPool,
       macroBarSteps,
@@ -8487,6 +8613,9 @@ class Persistence {
     }
     if (typeof cfg.calmColor === 'boolean') {
       st.calmColor = cfg.calmColor;
+    }
+    if (typeof cfg.bgFillMode === 'number') {
+      st.bgFillMode = Math.max(0, Math.min(5, cfg.bgFillMode | 0));
     }
     if (typeof cfg.autoRotatePalette === 'boolean') {
       st.autoRotatePalette = cfg.autoRotatePalette;
@@ -9781,6 +9910,8 @@ class SyncBridge {
       weightMode: 1,
       resolutionScale: 1.0,
       bgMode: 'SOLID',
+      bgFillMode: 0,
+      bgFillAutoResolved: 1,
       deckA: 0,
       deckB: 1,
       crossfade: 0,
@@ -10058,6 +10189,8 @@ class SyncBridge {
       paletteTarget: st.paletteTarget,
       bpm: Math.round(st.bpm.value * 10) / 10,
       bgMode: st.bgMode,
+      bgFillMode: Number(st.bgFillMode) || 0,
+      bgFillAutoResolved: Number(st.bgFillAutoResolved) || 1,
       fps: Math.round(st.fps),
       activeWizardPreset: st.activeWizardPreset || '',
       wizardSpeed: st.wizardSpeed || 'normal',
@@ -10116,6 +10249,12 @@ class SyncBridge {
         break;
       case 'SET_WIZARD_SPEED':
         if (this.autopilot && cmd.speed) this.autopilot.applyWizardSpeed(String(cmd.speed));
+        break;
+      case 'SET_WIZARD_BARS':
+        if (this.autopilot && cmd.bars !== undefined) this.autopilot.applyWizardBars(Number(cmd.bars));
+        break;
+      case 'SET_BG_FILL':
+        st.bgFillMode = clampNum(cmd.value, 0, 5, 0) | 0;
         break;
       case 'NEXT_SCENE':
         if (this.autopilot) this.autopilot.triggerNextScene(cmd.genId);
@@ -10181,7 +10320,7 @@ class SyncBridge {
         st.autopilot.enabled = Boolean(cmd.value);
         break;
       case 'SET_AUTOPILOT_MODE':
-        if (cmd.value) st.autopilot.mode = cmd.value;
+        if (cmd.mode || cmd.value) st.autopilot.mode = cmd.mode || cmd.value;
         break;
       case 'SET_LFO_MASTER':
         st.autopilot.lfoMasterEnabled = Boolean(cmd.value);
@@ -10193,9 +10332,13 @@ class SyncBridge {
         if (typeof cmd.value === 'number' && Number.isFinite(cmd.value)) {
           if (st.autopilot.triggerUnit === 'BARS') {
             st.autopilot.triggerBars = Math.max(1, Math.min(256, Math.round(cmd.value)));
+            st.wizardSpeed = st.autopilot.triggerBars <= 8 ? 'fast' : (st.autopilot.triggerBars >= 32 ? 'slow' : 'normal');
           } else {
             st.autopilot.triggerSeconds = Math.max(4, Math.min(600, Math.round(cmd.value)));
           }
+          st.autopilot.barsElapsedInScene = 0;
+          st.autopilot.secondsElapsedInScene = 0;
+          st.autopilot.sceneProgress = 0.0;
         }
         break;
       case 'SET_AUTO_MOD':
@@ -10766,6 +10909,8 @@ class SyncBridge {
     p.weightMode = st.weightMode;
     p.resolutionScale = st.resolutionScale;
     p.bgMode = st.bgMode;
+    p.bgFillMode = Number(st.bgFillMode) || 0;
+    p.bgFillAutoResolved = Number(st.bgFillAutoResolved) || 1;
     p.deckA = st.deckA;
     p.deckB = st.deckB;
     p.crossfade = st.crossfade;
@@ -10871,6 +11016,8 @@ class SyncBridge {
     st.weightMode = p.weightMode !== undefined ? p.weightMode : 1;
     st.resolutionScale = p.resolutionScale;
     st.bgMode = p.bgMode;
+    if (typeof p.bgFillMode === 'number') st.bgFillMode = p.bgFillMode;
+    if (typeof p.bgFillAutoResolved === 'number') st.bgFillAutoResolved = p.bgFillAutoResolved;
     st.deckA = p.deckA;
     st.deckB = p.deckB;
     st.crossfade = p.crossfade;
@@ -10988,6 +11135,7 @@ class ConsoleController {
     this.macroDom = {};
     this.shapeButtons = [];
     this.styleButtons = [];
+    this.bgFillButtons = [];
     this.weightButtons = [];
     this.sweepButtons = [];
     this.effect3dButtons = [];
@@ -11026,6 +11174,7 @@ class ConsoleController {
 
     this._buildShapeSelector();
     this._buildStyleSelector();
+    this._buildBgFillSelector();
     this._buildWeightSelector();
     this._buildSweepSelector();
     this._buildEffect3DSelector();
@@ -11086,6 +11235,27 @@ class ConsoleController {
       });
       grid.appendChild(btn);
       this.styleButtons.push({ id: mode.id, el: btn });
+    });
+  }
+
+  _buildBgFillSelector() {
+    const grid = document.getElementById('bg-fill-mode-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    this.bgFillButtons = [];
+
+    BG_FILL_MODES.forEach((mode) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `btn-style-mode ${(this.state.bgFillMode || 0) === mode.id ? 'active' : ''}`;
+      btn.textContent = mode.name;
+      btn.title = `Estilo de fondo / relleno: ${mode.name}`;
+      btn.addEventListener('click', () => {
+        this.state.bgFillMode = mode.id;
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
+      grid.appendChild(btn);
+      this.bgFillButtons.push({ id: mode.id, el: btn });
     });
   }
 
@@ -11849,6 +12019,8 @@ class ConsoleController {
       btnWizardToggleUi: $('btn-wizard-toggle-ui'),
       wizardModalBackdrop: $('wizard-modal-backdrop'),
       wizardSpeedBtns: Array.from(document.querySelectorAll('.wizard-speed-btn')),
+      wizardBarsBtns: Array.from(document.querySelectorAll('.wizard-bars-btn')),
+      wizardBgFillBtns: Array.from(document.querySelectorAll('.wizard-bgfill-btn')),
       bgModeBtns: Array.from(document.querySelectorAll('.btn-bg-mode')),
       resScaleBtns: Array.from(document.querySelectorAll('.btn-res-scale'))
     };
@@ -11918,6 +12090,21 @@ class ConsoleController {
         const lvl = btn.getAttribute('data-wiz-speed') || 'normal';
         this.autopilot.applyWizardSpeed(lvl);
         this._populateTriggerOptions();
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
+    });
+    d.wizardBarsBtns?.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bars = parseInt(btn.getAttribute('data-wiz-bars'), 10) || 16;
+        this.autopilot.applyWizardBars(bars);
+        this._populateTriggerOptions();
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
+    });
+    d.wizardBgFillBtns?.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.getAttribute('data-wiz-bgfill'), 10);
+        st.bgFillMode = Number.isFinite(val) ? val : 0;
         this.syncBridge?._pushStatusToRemoteServer?.();
       });
     });
@@ -12328,7 +12515,7 @@ class ConsoleController {
     sel.innerHTML = '';
 
     if (this.state.autopilot.triggerUnit === 'BARS') {
-      const barOptions = [8, 16, 32, 64];
+      const barOptions = [4, 8, 16, 32, 64];
       barOptions.forEach((b) => {
         const opt = document.createElement('option');
         opt.value = b;
@@ -12476,6 +12663,11 @@ class ConsoleController {
     for (let i = 0; i < this.styleButtons.length; i++) {
       const stb = this.styleButtons[i];
       stb.el.classList.toggle('active', st.styleMode === stb.id);
+    }
+    const bgFillVal = Number(st.bgFillMode) || 0;
+    for (let i = 0; i < this.bgFillButtons.length; i++) {
+      const bfb = this.bgFillButtons[i];
+      bfb.el.classList.toggle('active', bgFillVal === bfb.id);
     }
     for (let i = 0; i < this.weightButtons.length; i++) {
       const wb = this.weightButtons[i];
@@ -12716,6 +12908,11 @@ class ConsoleController {
     d.triggerUnitBtns.forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-unit') === st.autopilot.triggerUnit);
     });
+    const trigSig = `${st.autopilot.triggerUnit}|${st.autopilot.triggerBars}|${st.autopilot.triggerSeconds}`;
+    if (trigSig !== this._trigSig) {
+      this._trigSig = trigSig;
+      this._populateTriggerOptions();
+    }
 
     if (d.sceneProgressFill) {
       d.sceneProgressFill.style.width = `${(st.autopilot.sceneProgress * 100).toFixed(1)}%`;
@@ -14522,7 +14719,7 @@ class ConsoleController {
       this._setText(d.apLapReadout, `VUELTA #${lapNum} · LOOP ${loopIdx} / ${totalLoops}`);
     }
 
-    const wizSig = `${st.activeWizardPreset || ''}|${st.wizardSpeed || 'normal'}`;
+    const wizSig = `${st.activeWizardPreset || ''}|${st.wizardSpeed || 'normal'}|${st.autopilot.triggerBars}|${st.bgFillMode || 0}`;
     if (wizSig !== this._wizSig) {
       this._wizSig = wizSig;
       this.wizardCards?.forEach((c) => {
@@ -14532,6 +14729,12 @@ class ConsoleController {
       });
       d.wizardSpeedBtns?.forEach((btn) => {
         btn.classList.toggle('active', btn.getAttribute('data-wiz-speed') === (st.wizardSpeed || 'normal'));
+      });
+      d.wizardBarsBtns?.forEach((btn) => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-wiz-bars'), 10) === Number(st.autopilot.triggerBars));
+      });
+      d.wizardBgFillBtns?.forEach((btn) => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-wiz-bgfill'), 10) === (Number(st.bgFillMode) || 0));
       });
     }
 

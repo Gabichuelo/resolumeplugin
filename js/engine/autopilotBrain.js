@@ -397,9 +397,17 @@ export class AutopilotBrain {
       st.weightMode = (st.weightMode + 1) % WEIGHT_MODES.length;
     }
 
-    // 4. Barrido de Escenario (0..5)
+    // 4. Barrido de Escenario (0..5) — Quita y Pon natural para no saturar nunca la imagen
     if (am.sweep) {
-      st.sweepMode = (st.sweepMode + 1) % SWEEP_MODES.length;
+      if (isProGen || (activeGen >= 8 && activeGen <= 15)) {
+        st.sweepMode = 0;
+      } else if (st.sweepMode !== 0) {
+        st.sweepMode = 0;
+      } else if (Math.random() < 0.35) {
+        st.sweepMode = 1 + Math.floor(Math.random() * 5);
+      } else {
+        st.sweepMode = 0;
+      }
     }
 
     // 5. Efecto 3D en Vivo (0..3) — Nunca apilar deformación 3D encima de loops que ya son 3D/PRO
@@ -502,6 +510,7 @@ export class AutopilotBrain {
     let lapCompletedNow = false;
 
     if (nextGen === null || nextGen === undefined) {
+      const currentBank = GENERATORS[currentGen]?.bank;
       // Buscar loops de la familia activa que aún NO hayan salido en esta vuelta
       const unvisited = allowedGens.filter(
         (id) => id !== currentGen && !am.visitedInLap.includes(id)
@@ -509,7 +518,9 @@ export class AutopilotBrain {
 
       if (unvisited.length > 0) {
         const recentFiltered = unvisited.filter((id) => !st.autopilot.historyQueue.includes(id));
-        const pool = recentFiltered.length > 0 ? recentFiltered : unvisited;
+        const basePool = recentFiltered.length > 0 ? recentFiltered : unvisited;
+        const diffBank = basePool.filter((id) => GENERATORS[id]?.bank !== currentBank);
+        const pool = diffBank.length > 0 ? diffBank : basePool;
         nextGen = pool[Math.floor(Math.random() * pool.length)];
       } else {
         // ¡Se ha completado una vuelta entera de todos los loops de la familia activa!
@@ -517,8 +528,10 @@ export class AutopilotBrain {
         am.lapsCompleted = (am.lapsCompleted || 0) + 1;
         am.visitedInLap = [];
         const freshPool = allowedGens.filter((id) => id !== currentGen);
-        nextGen = freshPool.length > 0
-          ? freshPool[Math.floor(Math.random() * freshPool.length)]
+        const diffFresh = freshPool.filter((id) => GENERATORS[id]?.bank !== currentBank);
+        const pool = diffFresh.length > 0 ? diffFresh : freshPool;
+        nextGen = pool.length > 0
+          ? pool[Math.floor(Math.random() * pool.length)]
           : allowedGens[0];
       }
     }
@@ -527,6 +540,17 @@ export class AutopilotBrain {
       am.visitedInLap.push(nextGen);
     }
     am.loopsInCurrentLap = Math.max(1, am.visitedInLap.length);
+
+    // Si el Auto Barrido está encendido y pasamos a un loop PRO o de Barrido propio, descansar sin barrido extra
+    if (am.sweep && (nextGen >= 48 || (nextGen >= 8 && nextGen <= 15))) {
+      st.sweepMode = 0;
+    }
+
+    // Si el Fondo/Relleno está en "Auto Variado" (0), rotar en cada escena entre Colores Reales, Líneas, Cuadros y Acuarela
+    if ((st.bgFillMode || 0) === 0) {
+      const bgChoices = [1, 2, 3, 4].filter((v) => v !== (st.bgFillAutoResolved || 1));
+      st.bgFillAutoResolved = bgChoices[Math.floor(Math.random() * bgChoices.length)] || 1;
+    }
 
     // Si acabamos de completar la vuelta entera de loops (o si está configurado en cada cambio de loop),
     // rotamos todas las opciones que tengan su botón 🤖 AUTO activado:
@@ -802,6 +826,11 @@ export class AutopilotBrain {
     st.autoMods.lapsCompleted = 0;
 
     if (st.macros) {
+      for (const def of MACRO_DEFS) {
+        if (st.macros[def.key]) {
+          st.macros[def.key].barStepBars = 0;
+        }
+      }
       if (st.macros.speed) {
         st.macros.speed.base = preset.speed;
         st.macros.speed.modulated = preset.speed;
@@ -830,6 +859,9 @@ export class AutopilotBrain {
     st.wizardSpeed = preset.id === 'ELEGANTE' ? 'slow' : (preset.id === 'FESTIVAL' ? 'fast' : 'normal');
 
     this.triggerNextScene(preset.startGen);
+    st.autopilot.barsElapsedInScene = 0;
+    st.autopilot.secondsElapsedInScene = 0;
+    st.autopilot.sceneProgress = 0.0;
     return true;
   }
 
@@ -847,14 +879,37 @@ export class AutopilotBrain {
     if (!cfg) return false;
 
     st.wizardSpeed = level;
+    st.autopilot.enabled = true;
+    st.autopilot.autoSceneEnabled = true;
     st.autopilot.mode = cfg.mode;
     st.autopilot.triggerUnit = 'BARS';
     st.autopilot.triggerBars = cfg.triggerBars;
+    st.autopilot.barsElapsedInScene = 0;
+    st.autopilot.secondsElapsedInScene = 0;
+    st.autopilot.sceneProgress = 0.0;
     if (st.macros && st.macros.speed) {
+      st.macros.speed.barStepBars = 0;
       st.macros.speed.base = cfg.speed;
       st.macros.speed.modulated = cfg.speed;
       this.macroBaseTargets.speed = cfg.speed;
     }
+    return true;
+  }
+
+  /**
+   * Cambia directamente cada cuántos compases cambia el visual desde el Asistente Fácil (4, 8, 16, 32, 64).
+   */
+  applyWizardBars(bars) {
+    const st = this.state;
+    const target = Math.max(4, Math.min(128, Math.round(Number(bars) || 16)));
+    st.autopilot.enabled = true;
+    st.autopilot.autoSceneEnabled = true;
+    st.autopilot.triggerUnit = 'BARS';
+    st.autopilot.triggerBars = target;
+    st.autopilot.barsElapsedInScene = 0;
+    st.autopilot.secondsElapsedInScene = 0;
+    st.autopilot.sceneProgress = 0.0;
+    st.wizardSpeed = target <= 8 ? 'fast' : (target >= 32 ? 'slow' : 'normal');
     return true;
   }
 

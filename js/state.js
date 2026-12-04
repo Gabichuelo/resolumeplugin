@@ -23,6 +23,15 @@ export const STYLE_MODES = [
   { id: 3, code: 'SOLID', name: '🎨 Bloques Sólidos' }
 ];
 
+export const BG_FILL_MODES = [
+  { id: 0, code: 'AUTO', name: '🤖 Auto Variado' },
+  { id: 1, code: 'REAL', name: '🎨 Colores Reales' },
+  { id: 2, code: 'LINES', name: '≡ Líneas + Degradado' },
+  { id: 3, code: 'BLOCKS', name: '▦ Cuadros Sólidos' },
+  { id: 4, code: 'SILK', name: '🌊 Acuarela / Seda' },
+  { id: 5, code: 'BLACK', name: '⬛ Negro Puro LED' }
+];
+
 export const SWEEP_MODES = [
   { id: 0, code: 'OFF', name: 'Sin Barrido' },
   { id: 1, code: 'L2R', name: '➔ Izq a Der' },
@@ -835,7 +844,7 @@ export const WIZARD_PRESETS = [
     desc: 'Marcos, arcos y fondos equilibrados para que el logo o texto del DJ destaque.',
     pool: 'WIZ_LOGO',
     mode: 'HYPNOTIC_SLOW',
-    triggerBars: 24,
+    triggerBars: 32,
     bpm: 124,
     speed: 0.20,
     styleMode: 0,
@@ -1040,6 +1049,8 @@ export function createInitialState() {
     frameTimeMs: 16.6,
     resolutionScale: 1.0,
     bgMode: 'SOLID',          // 'SOLID' | 'ALPHA' | 'CHROMA'
+    bgFillMode: 0,            // 0: Auto Variado, 1: Colores Reales, 2: Líneas+Degradado, 3: Cuadros, 4: Acuarela/Seda, 5: Negro Puro
+    bgFillAutoResolved: 1,    // Valor efectivo cuando bgFillMode === 0 (rota 1 -> 2 -> 3 -> 4)
     uiHidden: (typeof window !== 'undefined' && window.location && window.location.search.includes('kiosk=1')),
     simpleUiMode: true,       // Abre por defecto en MODO FÁCIL / INTUITIVO
     helpModalOpen: false,
