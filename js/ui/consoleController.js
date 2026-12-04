@@ -160,6 +160,12 @@ export class ConsoleController {
       btn.title = `Estilo de fondo / relleno: ${mode.name}`;
       btn.addEventListener('click', () => {
         this.state.bgFillMode = mode.id;
+        this._wizSig = '';
+        this.bgFillButtons.forEach((b) => b.el.classList.toggle('active', b.id === mode.id));
+        const domGen = this.state.crossfade >= 0.5 ? this.state.deckB : this.state.deckA;
+        if (mode.id >= 1 && mode.id <= 4 && domGen >= 48) {
+          this.autopilot.triggerNextScene(16);
+        }
         this.syncBridge?._pushStatusToRemoteServer?.();
       });
       grid.appendChild(btn);
@@ -766,6 +772,8 @@ export class ConsoleController {
         this.state.paletteActive = this.state.paletteTarget;
         this.state.paletteTarget = pal.id;
         this.state.paletteMix = 0.0;
+        this.state.paletteFastFade = true;
+        this.syncBridge?._pushStatusToRemoteServer?.();
       });
       grid.appendChild(btn);
       this.paletteButtons.push(btn);
@@ -999,7 +1007,8 @@ export class ConsoleController {
       btn.addEventListener('click', () => {
         const lvl = btn.getAttribute('data-wiz-speed') || 'normal';
         this.autopilot.applyWizardSpeed(lvl);
-        this._populateTriggerOptions();
+        this._wizSig = '';
+        d.wizardSpeedBtns.forEach((b) => b.classList.toggle('active', b === btn));
         this.syncBridge?._pushStatusToRemoteServer?.();
       });
     });
@@ -1007,6 +1016,8 @@ export class ConsoleController {
       btn.addEventListener('click', () => {
         const bars = parseInt(btn.getAttribute('data-wiz-bars'), 10) || 16;
         this.autopilot.applyWizardBars(bars);
+        this._wizSig = '';
+        d.wizardBarsBtns.forEach((b) => b.classList.toggle('active', b === btn));
         this._populateTriggerOptions();
         this.syncBridge?._pushStatusToRemoteServer?.();
       });
@@ -1015,6 +1026,12 @@ export class ConsoleController {
       btn.addEventListener('click', () => {
         const val = parseInt(btn.getAttribute('data-wiz-bgfill'), 10);
         st.bgFillMode = Number.isFinite(val) ? val : 0;
+        this._wizSig = '';
+        d.wizardBgFillBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        const domGen = st.crossfade >= 0.5 ? st.deckB : st.deckA;
+        if (st.bgFillMode >= 1 && st.bgFillMode <= 4 && domGen >= 48) {
+          this.autopilot.triggerNextScene(16);
+        }
         this.syncBridge?._pushStatusToRemoteServer?.();
       });
     });

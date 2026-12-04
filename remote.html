@@ -2323,6 +2323,10 @@
           const presetId = btn.getAttribute('data-wiz-preset');
           if (!presetId) return;
           document.querySelectorAll('#m-wizard-preset-grid .btn-pad[data-wiz-preset]').forEach((b) => b.classList.toggle('active', b === btn));
+          markTouched(document.getElementById('m-wizard-preset-grid'));
+          markTouched(document.getElementById('m-wizard-speed-grid'));
+          markTouched(document.getElementById('m-wizard-bars-grid'));
+          markTouched(document.getElementById('m-ap-pool-grid'));
           sendCommand({ action: 'APPLY_WIZARD_PRESET', presetId });
         });
       });
@@ -2331,6 +2335,7 @@
         btn.addEventListener('click', () => {
           const speed = btn.getAttribute('data-wiz-speed') || 'normal';
           document.querySelectorAll('#m-wizard-speed-grid .btn-pad[data-wiz-speed]').forEach((b) => b.classList.toggle('active', b === btn));
+          markTouched(document.getElementById('m-wizard-speed-grid'));
           sendCommand({ action: 'SET_WIZARD_SPEED', speed });
         });
       });
@@ -2339,6 +2344,8 @@
         btn.addEventListener('click', () => {
           const bars = parseInt(btn.getAttribute('data-wiz-bars'), 10) || 16;
           document.querySelectorAll('#m-wizard-bars-grid .btn-pad[data-wiz-bars]').forEach((b) => b.classList.toggle('active', b === btn));
+          markTouched(document.getElementById('m-wizard-bars-grid'));
+          markTouched(document.getElementById('m-ap-trigger-grid'));
           sendCommand({ action: 'SET_WIZARD_BARS', bars });
         });
       });
@@ -2347,6 +2354,7 @@
         btn.addEventListener('click', () => {
           const value = parseInt(btn.getAttribute('data-bgfill'), 10);
           document.querySelectorAll('#m-bgfill-grid .btn-pad[data-bgfill]').forEach((b) => b.classList.toggle('active', b === btn));
+          markTouched(document.getElementById('m-bgfill-grid'));
           sendCommand({ action: 'SET_BG_FILL', value: Number.isFinite(value) ? value : 0 });
         });
       });
@@ -2355,6 +2363,7 @@
         btn.addEventListener('click', () => {
           const pool = btn.getAttribute('data-pool') || 'FLT';
           document.querySelectorAll('#m-ap-pool-grid .btn-pad[data-pool]').forEach((b) => b.classList.toggle('active', b === btn));
+          markTouched(document.getElementById('m-ap-pool-grid'));
           if (SCENES_BY_BANK[pool]) {
             currentBank = pool;
             document.querySelectorAll('#m-bank-tabs .btn-pad').forEach((b) => b.classList.toggle('amber-active', b.getAttribute('data-bank') === pool));
@@ -2368,6 +2377,7 @@
         btn.addEventListener('click', () => {
           const mode = btn.getAttribute('data-apmode') || 'HYPNOTIC_SLOW';
           document.querySelectorAll('#m-ap-mode-grid .btn-pad[data-apmode]').forEach((b) => b.classList.toggle('active', b === btn));
+          markTouched(document.getElementById('m-ap-mode-grid'));
           sendCommand({ action: 'SET_AUTOPILOT_MODE', mode });
         });
       });
@@ -2377,6 +2387,8 @@
           const unit = btn.getAttribute('data-tunit') || 'BARS';
           const value = parseInt(btn.getAttribute('data-tval'), 10) || 32;
           document.querySelectorAll('#m-ap-trigger-grid .btn-pad[data-tunit]').forEach((b) => b.classList.toggle('active', b === btn));
+          markTouched(document.getElementById('m-ap-trigger-grid'));
+          markTouched(document.getElementById('m-wizard-bars-grid'));
           sendCommand({ action: 'SET_AUTOPILOT_TRIGGER', unit, value });
         });
       });
@@ -2643,6 +2655,7 @@
         btn.addEventListener('click', () => {
           const val = parseInt(btn.getAttribute('data-pal'), 10) || 0;
           document.querySelectorAll('#m-palette-grid .btn-pad').forEach((b) => b.classList.toggle('active', b === btn));
+          markTouched(document.getElementById('m-palette-grid'));
           sendCommand({ action: 'SET_PALETTE', value: val });
         });
       });
@@ -3360,7 +3373,7 @@
 
       // ==================== V2 HELPERS ====================
       const isHttpMode = window.location.protocol.startsWith('http');
-      const TOUCH_GUARD_MS = 900;
+      const TOUCH_GUARD_MS = 1800;
 
       // Leading + trailing throttle (the last value is always delivered)
       function throttle(fn, ms) {

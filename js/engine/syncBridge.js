@@ -393,9 +393,14 @@ export class SyncBridge {
       case 'SET_WIZARD_BARS':
         if (this.autopilot && cmd.bars !== undefined) this.autopilot.applyWizardBars(Number(cmd.bars));
         break;
-      case 'SET_BG_FILL':
+      case 'SET_BG_FILL': {
         st.bgFillMode = clampNum(cmd.value, 0, 5, 0) | 0;
+        const domGen = st.crossfade >= 0.5 ? st.deckB : st.deckA;
+        if (st.bgFillMode >= 1 && st.bgFillMode <= 4 && domGen >= 48 && this.autopilot) {
+          this.autopilot.triggerNextScene(16);
+        }
         break;
+      }
       case 'NEXT_SCENE':
         if (this.autopilot) this.autopilot.triggerNextScene(cmd.genId);
         break;
@@ -449,6 +454,7 @@ export class SyncBridge {
         st.paletteActive = st.paletteTarget;
         st.paletteTarget = Number(cmd.value) || 0;
         st.paletteMix = 0.0;
+        st.paletteFastFade = true;
         break;
       case 'SET_BPM':
         st.bpm.value = Math.max(60, Math.min(200, Number(cmd.value) || 126));
@@ -472,7 +478,6 @@ export class SyncBridge {
         if (typeof cmd.value === 'number' && Number.isFinite(cmd.value)) {
           if (st.autopilot.triggerUnit === 'BARS') {
             st.autopilot.triggerBars = Math.max(1, Math.min(256, Math.round(cmd.value)));
-            st.wizardSpeed = st.autopilot.triggerBars <= 8 ? 'fast' : (st.autopilot.triggerBars >= 32 ? 'slow' : 'normal');
           } else {
             st.autopilot.triggerSeconds = Math.max(4, Math.min(600, Math.round(cmd.value)));
           }

@@ -631,11 +631,12 @@ export class AutopilotBrain {
     const isProGen = nextGen >= 48;
     const is3dGen = isProGen || (nextGen >= 24 && nextGen <= 31);
     const look = CURATED_ART_LOOKS[nextGen];
+    const wizMult = st.wizardSpeed === 'slow' ? 0.55 : (st.wizardSpeed === 'fast' ? 1.45 : 1.0);
 
     if (look) {
       const randRange = (pair) => pair[0] + Math.random() * (pair[1] - pair[0]);
       const energyBoost = isCalm ? 1.0 : 1.25;
-      this.macroBaseTargets.speed = Math.min(0.65, randRange(look.speed) * energyBoost);
+      this.macroBaseTargets.speed = Math.min(0.82, randRange(look.speed) * energyBoost * wizMult);
       this.macroBaseTargets.scale = randRange(look.scale);
       this.macroBaseTargets.complexity = randRange(look.complexity);
       this.macroBaseTargets.thickness = randRange(look.thickness);
@@ -646,7 +647,7 @@ export class AutopilotBrain {
       if (isProGen) st.styleMode = 0;
       if (is3dGen && st.fx.effect3d) st.fx.effect3d.mode = 0;
     } else if (isCalm) {
-      this.macroBaseTargets.speed = 0.16 + Math.random() * 0.16;
+      this.macroBaseTargets.speed = Math.min(0.82, (0.16 + Math.random() * 0.16) * wizMult);
       this.macroBaseTargets.scale = 0.14 + Math.random() * 0.26;      // Pocas figuras grandes
       this.macroBaseTargets.complexity = 0.15 + Math.random() * 0.28; // Capas limpias
       this.macroBaseTargets.thickness = 0.30 + Math.random() * 0.36;
@@ -655,7 +656,7 @@ export class AutopilotBrain {
       this.macroBaseTargets.strobe = 0.00;                            // Cero parpadeo
       this.macroBaseTargets.colorShift = 0.06 + Math.random() * 0.12; // Deriva de color muy lenta
     } else {
-      this.macroBaseTargets.speed = 0.22 + Math.random() * 0.30;
+      this.macroBaseTargets.speed = Math.min(0.85, (0.22 + Math.random() * 0.30) * wizMult);
       this.macroBaseTargets.scale = 0.22 + Math.random() * 0.42;
       this.macroBaseTargets.complexity = 0.22 + Math.random() * 0.45;
       this.macroBaseTargets.thickness = 0.32 + Math.random() * 0.40;
@@ -854,6 +855,7 @@ export class AutopilotBrain {
       st.paletteActive = st.paletteTarget;
       st.paletteTarget = preset.palettes[0];
       st.paletteMix = 0.0;
+      st.paletteFastFade = true;
     }
 
     st.activeWizardPreset = preset.id;
@@ -867,27 +869,21 @@ export class AutopilotBrain {
   }
 
   /**
-   * Ajusta con 1 clic el ritmo general desde el Asistente Fácil ('slow' | 'normal' | 'fast').
+   * Ajusta con 1 clic el ritmo de movimiento desde el Asistente Fácil ('slow' | 'normal' | 'fast').
+   * Desacoplado de los compases para no pisar la selección de cada cuántos compases cambiar.
    */
   applyWizardSpeed(level) {
     const st = this.state;
     const cfgMap = {
-      slow:   { speed: 0.14, triggerBars: 32, mode: 'HYPNOTIC_SLOW' },
-      normal: { speed: 0.25, triggerBars: 16, mode: 'CLUB_DYNAMIC' },
-      fast:   { speed: 0.40, triggerBars: 8,  mode: 'FESTIVAL_PEAK' }
+      slow:   { speed: 0.14, mode: 'HYPNOTIC_SLOW' },
+      normal: { speed: 0.26, mode: 'CLUB_DYNAMIC' },
+      fast:   { speed: 0.44, mode: 'FESTIVAL_PEAK' }
     };
     const cfg = cfgMap[level];
     if (!cfg) return false;
 
     st.wizardSpeed = level;
-    st.autopilot.enabled = true;
-    st.autopilot.autoSceneEnabled = true;
     st.autopilot.mode = cfg.mode;
-    st.autopilot.triggerUnit = 'BARS';
-    st.autopilot.triggerBars = cfg.triggerBars;
-    st.autopilot.barsElapsedInScene = 0;
-    st.autopilot.secondsElapsedInScene = 0;
-    st.autopilot.sceneProgress = 0.0;
     if (st.macros && st.macros.speed) {
       st.macros.speed.barStepBars = 0;
       st.macros.speed.base = cfg.speed;
@@ -899,6 +895,7 @@ export class AutopilotBrain {
 
   /**
    * Cambia directamente cada cuántos compases cambia el visual desde el Asistente Fácil (4, 8, 16, 32, 64).
+   * Desacoplado de la velocidad para no pisar 'Más lento / Normal / Más rápido'.
    */
   applyWizardBars(bars) {
     const st = this.state;
@@ -910,7 +907,6 @@ export class AutopilotBrain {
     st.autopilot.barsElapsedInScene = 0;
     st.autopilot.secondsElapsedInScene = 0;
     st.autopilot.sceneProgress = 0.0;
-    st.wizardSpeed = target <= 8 ? 'fast' : (target >= 32 ? 'slow' : 'normal');
     return true;
   }
 
@@ -1045,16 +1041,19 @@ export class AutopilotBrain {
       }
     }
 
-    // 5.5 Color suave (anti-feria): la paleta funde como mínimo en 16 s y el tono deriva muy despacio
+    // 5.5 Color suave (anti-feria): automática en 16s; selección manual/Wizard en ~1s
     const calm = st.calmColor !== false;
     if (st.paletteActive !== st.paletteTarget) {
       const minPalSec = calm ? 16.0 : 1.5;
-      const palDur = Math.max(minPalSec, st.autoCrossfading ? st.crossfadeDuration : 2.0);
+      const palDur = st.paletteFastFade ? 1.0 : Math.max(minPalSec, st.autoCrossfading ? st.crossfadeDuration : 2.0);
       st.paletteMix = Math.min(1.0, st.paletteMix + dt / palDur);
       if (st.paletteMix >= 1.0) {
         st.paletteActive = st.paletteTarget;
         st.paletteMix = 0.0;
+        st.paletteFastFade = false;
       }
+    } else if (st.paletteFastFade) {
+      st.paletteFastFade = false;
     }
     const cs = st.macros.colorShift.modulated;
     // Vueltas de color por segundo: en modo suave, una vuelta completa tarda entre ~65 s (fader al 100%) y ~14 min (fader al 0%)
