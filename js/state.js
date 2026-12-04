@@ -678,6 +678,80 @@ export const GENERATORS = [
     shortName: 'CYBER CORRIDOR',
     category: 'PASILLO 3D / LÁSER',
     description: 'Pasillo brutalista 3D con relieves metálicos, haces láser y orbe luminoso al fondo.'
+  },
+
+  // ================= BANK H (56..63) [HOLO]: AFTERLIFE & ERIC PRYDZ 3D HOLOGRAMS =================
+  {
+    id: 56,
+    bank: 'HOLO',
+    code: 'HOLO-57',
+    name: 'PRYDZ HOLOGRAMA ADN 3D',
+    shortName: 'HOLO ADN 3D',
+    category: 'PRYDZ / PARTÍCULAS 3D',
+    description: 'Doble hélice y nube orbital de partículas holográficas 3D flotando en el espacio.'
+  },
+  {
+    id: 57,
+    bank: 'HOLO',
+    code: 'HOLO-58',
+    name: 'AFTERLIFE PORTAL & GOD RAYS',
+    shortName: 'AFTERLIFE PORTAL',
+    category: 'AFTERLIFE / MONOLITO',
+    description: 'Portal monolítico luminoso suspendido en el vacío con rayos volumétricos y reflejo en el suelo.'
+  },
+  {
+    id: 58,
+    bank: 'HOLO',
+    code: 'HOLO-59',
+    name: 'CATEDRAL DE COLUMNAS 3D',
+    shortName: 'COLUMNAS 3D',
+    category: 'ARQUITECTURA / CATEDRAL',
+    description: 'Columnas monumentales 3D infinitas con luces cenitales, tiras LED y suelo reflectante.'
+  },
+  {
+    id: 59,
+    bank: 'HOLO',
+    code: 'HOLO-60',
+    name: 'ANYMA CYBER BUSTO 3D',
+    shortName: 'CYBER BUSTO 3D',
+    category: 'ANYMA / ESCULTURA 3D',
+    description: 'Escultura gráfica 3D cromada estilo busto cibernético con visor neón y halo holográfico.'
+  },
+  {
+    id: 60,
+    bank: 'HOLO',
+    code: 'HOLO-61',
+    name: 'LÁSERES VOLUMÉTRICOS ESTADIO',
+    shortName: 'LÁSERES ESTADIO',
+    category: 'PRYDZ / LÁSER + HUMO',
+    description: 'Haces láser cruzados de estadio atravesando neblina 3D atmosférica sin parpadeos.'
+  },
+  {
+    id: 61,
+    bank: 'HOLO',
+    code: 'HOLO-62',
+    name: 'AGUJERO NEGRO / SINGULARIDAD',
+    shortName: 'AGUJERO NEGRO',
+    category: 'AFTERLIFE / CÓSMICO',
+    description: 'Singularidad 3D con disco de acreción curvo, anillo de fotones y polvo estelar.'
+  },
+  {
+    id: 62,
+    bank: 'HOLO',
+    code: 'HOLO-63',
+    name: 'CÚPULA SPHERE LAS VEGAS 3D',
+    shortName: 'SPHERE DOME 3D',
+    category: 'SPHERE / BÓVEDA 3D',
+    description: 'Cúpula arquitectónica 3D con costillas iluminadas, anillos ascendentes y núcleo cenital.'
+  },
+  {
+    id: 63,
+    bank: 'HOLO',
+    code: 'HOLO-64',
+    name: 'CIUDAD HOLOGRÁFICA PRYDZ 3D',
+    shortName: 'HOLO CITY 3D',
+    category: 'PRYDZ / HORIZONTE 3D',
+    description: 'Vuelo sobre rascacielos monolíticos 3D con rejilla láser y gran luna eclipsada.'
   }
 ];
 
@@ -754,7 +828,17 @@ export const CURATED_ART_LOOKS = {
   52: { palettes: [5, 13, 10, 4],   speed: [0.20, 0.40], scale: [0.28, 0.56], complexity: [0.40, 0.68], thickness: [0.38, 0.60], chaos: [0.10, 0.25] },
   53: { palettes: [7, 13, 12, 11],  speed: [0.22, 0.40], scale: [0.24, 0.50], complexity: [0.40, 0.72], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
   54: { palettes: [14, 11, 10, 3],  speed: [0.18, 0.34], scale: [0.25, 0.50], complexity: [0.32, 0.58], thickness: [0.32, 0.55], chaos: [0.08, 0.22] },
-  55: { palettes: [12, 13, 0, 9],   speed: [0.22, 0.42], scale: [0.28, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.58], chaos: [0.05, 0.18] }
+  55: { palettes: [12, 13, 0, 9],   speed: [0.22, 0.42], scale: [0.28, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
+
+  // BANK H (56..63) [HOLO]: AFTERLIFE & ERIC PRYDZ
+  56: { palettes: [17, 16, 13, 12], speed: [0.18, 0.36], scale: [0.26, 0.52], complexity: [0.36, 0.68], thickness: [0.34, 0.60], chaos: [0.06, 0.20] },
+  57: { palettes: [16, 17, 12, 6],  speed: [0.16, 0.32], scale: [0.24, 0.48], complexity: [0.32, 0.62], thickness: [0.36, 0.62], chaos: [0.04, 0.16] },
+  58: { palettes: [16, 12, 17, 13], speed: [0.20, 0.38], scale: [0.26, 0.52], complexity: [0.35, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] },
+  59: { palettes: [16, 17, 12, 15], speed: [0.16, 0.34], scale: [0.24, 0.48], complexity: [0.34, 0.64], thickness: [0.36, 0.62], chaos: [0.05, 0.18] },
+  60: { palettes: [17, 12, 16, 13], speed: [0.20, 0.40], scale: [0.28, 0.56], complexity: [0.38, 0.68], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
+  61: { palettes: [16, 6, 17, 15],  speed: [0.18, 0.34], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.36, 0.62], chaos: [0.06, 0.18] },
+  62: { palettes: [17, 16, 13, 15], speed: [0.18, 0.36], scale: [0.26, 0.52], complexity: [0.36, 0.66], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
+  63: { palettes: [17, 16, 12, 0],  speed: [0.20, 0.40], scale: [0.26, 0.52], complexity: [0.36, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] }
 };
 
 /**
@@ -764,9 +848,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (56 LOOPS PRO)',
+    title: 'TODO EN AUTO (64 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 56 loops mejorados sin repetir en casi 1 hora. Colores armónicos y cero parpadeos.',
+    desc: 'Recorre los 64 loops (incluidos Anyma/Prydz y Visual Lab) sin repetir en casi 1 hora.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -774,7 +858,22 @@ export const WIZARD_PRESETS = [
     speed: 0.24,
     styleMode: 0,
     startGen: 48,
-    palettes: [10, 11, 14, 15, 13, 12]
+    palettes: [10, 11, 14, 15, 16, 17]
+  },
+  {
+    id: 'AFTERLIFE_HOLO',
+    icon: '🌌',
+    title: 'AFTERLIFE / HOLO (ANYMA & PRYDZ)',
+    badge: '3D ESTADIO',
+    desc: 'Columnas 3D, busto cibernético, portales monolíticos, láseres con humo y holografía.',
+    pool: 'HOLO',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 124,
+    speed: 0.24,
+    styleMode: 0,
+    startGen: 57,
+    palettes: [16, 17, 12, 13, 15]
   },
   {
     id: 'TECHNO',
@@ -1312,8 +1411,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 56)
-      lapTotalLoops: 56,       // Total de loops en la vuelta actual (56 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 64)
+      lapTotalLoops: 64,       // Total de loops en la vuelta actual (64 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

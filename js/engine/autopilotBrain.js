@@ -273,18 +273,19 @@ export class AutopilotBrain {
   _getAllowedGenerators() {
     const bankPool = this.state.autopilotBankPool || 'ALL';
     const WIZ_POOLS = {
-      WIZ_TECHNO: [50, 55, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
+      WIZ_TECHNO: [50, 55, 57, 58, 60, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
       WIZ_COLOR:  [48, 49, 51, 54, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
-      WIZ_CHILL:  [48, 51, 52, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
-      WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 32, 33, 37, 0, 1, 18, 21, 24, 29]
+      WIZ_CHILL:  [48, 51, 52, 56, 61, 62, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
+      WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 57, 58, 32, 33, 37, 0, 1, 18, 21, 24, 29]
     };
     return GENERATORS.filter((g) => {
       if (WIZ_POOLS[bankPool]) return WIZ_POOLS[bankPool].includes(g.id);
       if (bankPool === 'PRO') return g.bank === 'PRO';
+      if (bankPool === 'HOLO') return g.bank === 'HOLO';
       if (bankPool === 'PRO_MIX') {
-        return g.bank === 'PRO' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
+        return g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
       }
-      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO'; // 40 Loops Planos, Minimal, Escenario, Formas y Barridos
+      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO';
       if (bankPool === 'FLT') return g.bank === 'FLT';
       if (bankPool === 'MIN') return g.bank === 'MIN';
       if (bankPool === 'MOT') return g.bank === 'MOT';

@@ -728,6 +728,8 @@ export class ConsoleController {
     if (titleEl) {
       if (activeBank === 'PRO') {
         titleEl.textContent = '★ FAMILIA PRO: VISUAL LAB — COLOR LLENO, 3D Y DISEÑO GRÁFICO';
+      } else if (activeBank === 'HOLO') {
+        titleEl.textContent = '🌌 FAMILIA HOLO: AFTERLIFE & ERIC PRYDZ — COLUMNAS, PORTALES Y HOLOGRAMAS 3D';
       } else if (activeBank === 'FLT') {
         titleEl.textContent = 'FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)';
       } else if (activeBank === 'MIN') {
@@ -1027,7 +1029,7 @@ export class ConsoleController {
     d.apPoolBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         st.autopilotBankPool = btn.getAttribute('data-pool');
-        if (['PRO', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
+        if (['PRO', 'HOLO', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
           st.activeBankTab = st.autopilotBankPool;
           this._buildGeneratorBanks();
         }

@@ -2627,6 +2627,562 @@ void main() {
 }
 `;
 
+// ============================================================================
+// BANK H (56..63) [HOLO]: AFTERLIFE & ERIC PRYDZ 3D HOLOGRAMS
+// ============================================================================
+
+/**
+ * 56. HOLO-57: PRYDZ HOLOGRAMA ADN & PARTÍCULAS 3D
+ * Doble hélice 3D + nube orbital de partículas holográficas con brillo láser en profundidad real.
+ */
+const SHADER_HOLO_PRYDZ_DNA = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.38 + uSpeed * 0.72) + uEntropy * 0.02;
+
+  vec3 cCyan = proPalette(0.15);
+  vec3 cWhite = mix(proPalette(0.55), vec3(0.92, 0.98, 1.0), 0.55);
+  vec3 cDeep = proPalette(0.82);
+
+  // Fondo abisal holográfico con luz cenital suave
+  float radial = exp(-length(p) * 1.45);
+  vec3 color = cDeep * (0.08 + 0.16 * radial);
+
+  // Tilt orbital suave de cámara
+  float tilt = 0.25 * sin(t * 0.35);
+  vec2 rp = p * rot2D(tilt);
+  float zoom = mix(0.82, 1.38, uScale);
+  rp *= zoom;
+
+  int steps = 22;
+  float strandW = mix(0.010, 0.032, uThickness);
+  float radius = 0.42 + 0.12 * uComplexity;
+
+  for (int i = 0; i < 22; i++) {
+    float fi = float(i) / float(steps);
+    float yPos = (fi - 0.5) * 2.15;
+    float angle = fi * 6.8 - t * 1.35 + uChaos * 2.0 * sin(fi * 3.1 + t * 0.4);
+
+    float xA = cos(angle) * radius;
+    float zA = sin(angle) * radius;
+    float xB = -xA;
+    float zB = -zA;
+
+    float perspA = 1.6 / (2.2 - zA * 0.65);
+    float perspB = 1.6 / (2.2 - zB * 0.65);
+
+    vec2 pA = vec2(xA * perspA, yPos * perspA * 0.85);
+    vec2 pB = vec2(xB * perspB, yPos * perspB * 0.85);
+
+    // Enlace horizontal entre las dos hebras
+    float dRung = sdSegment(rp, pA, pB);
+    float rungMask = exp(-dRung / (strandW * 0.8)) * 0.28;
+    color += mix(cDeep, cCyan, 0.6) * rungMask;
+
+    // Nodos brillantes 3D con efecto bokeh según Z
+    float dNodeA = length(rp - pA);
+    float dNodeB = length(rp - pB);
+    float blurA = strandW * (0.8 + 0.8 * (0.5 - zA * 0.5));
+    float blurB = strandW * (0.8 + 0.8 * (0.5 - zB * 0.5));
+    float depthGainA = clamp(0.45 + 0.75 * perspA, 0.3, 1.4);
+    float depthGainB = clamp(0.45 + 0.75 * perspB, 0.3, 1.4);
+
+    float glowA = (blurA * blurA) / (dNodeA * dNodeA + blurA * blurA * 0.35);
+    float glowB = (blurB * blurB) / (dNodeB * dNodeB + blurB * blurB * 0.35);
+
+    color += mix(cCyan, cWhite, clamp(zA * 0.5 + 0.5, 0.0, 1.0)) * glowA * depthGainA * 0.22;
+    color += mix(cDeep, cWhite, clamp(zB * 0.5 + 0.5, 0.0, 1.0)) * glowB * depthGainB * 0.20;
+  }
+
+  // Halo orbital de partículas holográficas alrededor
+  for (int j = 0; j < 14; j++) {
+    float fj = float(j);
+    float orbA = fj * 0.87 + t * (0.45 + mod(fj, 3.0) * 0.18);
+    float orbR = 0.55 + 0.45 * fract(fj * 0.318);
+    vec2 starPos = vec2(cos(orbA) * orbR, sin(orbA * 0.7) * 0.55);
+    float dS = length(rp - starPos);
+    float pGlow = exp(-dS * 28.0) * (0.55 + 0.45 * sin(t * 2.1 + fj));
+    color += cWhite * pGlow * 0.55;
+  }
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 57. HOLO-58: AFTERLIFE PORTAL & GOD RAYS
+ * Portal monolítico suspendido sobre abismo oscuro con rayos volumétricos y reflejo en el suelo.
+ */
+const SHADER_HOLO_AFTERLIFE_PORTAL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.35 + uSpeed * 0.65) + uEntropy * 0.015;
+
+  vec3 cVoid = proPalette(0.06);
+  vec3 cSilver = mix(proPalette(0.48), vec3(0.95, 0.96, 1.0), 0.50);
+  vec3 cAmber = proPalette(0.84);
+
+  // Niebla atmosférica profunda de estadio
+  float fog = proFbm(p * 1.4 + vec2(0.0, -t * 0.08));
+  vec3 color = cVoid * (0.08 + 0.14 * fog);
+
+  float floorY = -0.52;
+  float isFloor = step(p.y, floorY);
+  vec2 evalP = p;
+  float mirrorFade = 1.0;
+  if (isFloor > 0.5) {
+    float depthF = floorY - p.y;
+    evalP.y = floorY + depthF * 1.05;
+    evalP.x += sin(evalP.y * 18.0 + t * 1.6) * 0.012 * depthF;
+    mirrorFade = exp(-depthF * 2.6) * 0.55;
+  }
+
+  // Marco monolítico principal en perspectiva flotante
+  float portalW = 0.42 + uScale * 0.16;
+  float portalH = 0.68;
+  float breathe = 1.0 + 0.04 * sin(t * 1.1) + 0.03 * uBeatPulse;
+  vec2 portalCenter = vec2(sin(t * 0.25) * 0.05 * uChaos, 0.06);
+  vec2 q = evalP - portalCenter;
+
+  float dOuter = sdBox2D(q, vec2(portalW, portalH) * breathe);
+  float dInner = sdBox2D(q, vec2(portalW * 0.78, portalH * 0.84) * breathe);
+  float rimW = mix(0.010, 0.042, uThickness);
+  float portalRim = flatStroke(dOuter, rimW) + flatStroke(dInner, rimW * 0.65) * 0.75;
+
+  // Anillos de portales interiores alejándose en Z
+  float tunnelGlow = 0.0;
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float z = fract(fi / 6.0 - t * 0.18);
+    float s = mix(0.08, 0.78, z * z);
+    float dSub = sdBox2D(q, vec2(portalW, portalH) * s);
+    float subLine = exp(-abs(dSub) * 42.0) * smoothstep(0.0, 0.2, z) * smoothstep(1.0, 0.75, z);
+    tunnelGlow += subLine * 0.45;
+  }
+
+  // God rays volumétricos emanando del portal hacia afuera
+  float ang = atan(q.y, q.x);
+  float rays = 0.5 + 0.5 * sin(ang * (12.0 + floor(uComplexity * 10.0)) + t * 0.45);
+  rays *= 0.5 + 0.5 * cos(ang * 7.0 - t * 0.30);
+  float distPortal = max(dOuter, 0.0);
+  float godRayEnergy = exp(-distPortal * 3.8) * (0.28 + 0.72 * rays) * (0.45 + 0.25 * fog);
+  float insideGlow = flatFill(dOuter) * exp(-length(q) * 1.65) * 0.55;
+
+  // Figura abstracta monolito/silueta en el umbral
+  float figH = 0.26;
+  float figCore = exp(-sdBox2D(q - vec2(0.0, -0.32), vec2(0.045, figH)) * 28.0);
+  float figHead = exp(-length(q - vec2(0.0, -0.02)) * 24.0);
+  float silhouette = clamp(figCore + figHead, 0.0, 1.0);
+
+  vec3 portalCol = cSilver * (portalRim + tunnelGlow * 0.8) + cAmber * (godRayEnergy + insideGlow) * (0.75 + uBeatPulse * 0.35);
+  portalCol *= (1.0 - silhouette * 0.78);
+  portalCol += cAmber * exp(-abs(sdBox2D(q - vec2(0.0, -0.18), vec2(0.06, 0.30))) * 45.0) * 0.35;
+
+  color += portalCol * mirrorFade;
+
+  // Línea brillante de horizonte en el suelo reflectante
+  float horizonLine = exp(-abs(p.y - floorY) * 85.0);
+  color += cSilver * horizonLine * 0.50;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 58. HOLO-59: CATEDRAL DE COLUMNAS MONUMENTALES 3D
+ * Columnas infinitas en perspectiva con luz cenital, tiras LED verticales y reflejo en el suelo.
+ */
+const SHADER_HOLO_CATHEDRAL_COLUMNS = `${COMMON_GLSL_HEADER}
+float mapCathedral(vec3 pos, float colR, float cellZ) {
+  vec3 q = pos;
+  q.z = mod(pos.z, cellZ) - cellZ * 0.5;
+  q.x = abs(pos.x) - (1.05 + 0.25 * sin(floor(pos.z / cellZ) * 0.5));
+  float flutes = sin(atan(q.z, q.x) * 12.0) * 0.015 * uComplexity;
+  float dCol = length(q.xz) - (colR + flutes);
+  float dArch = max(abs(pos.x) - 1.65, abs(pos.y - 1.45) - 0.14);
+  return min(dCol, dArch);
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.45 + uSpeed * 0.85);
+
+  vec3 ro = vec3(sin(t * 0.28) * 0.14, 0.08 + 0.08 * sin(t * 0.4), t * 2.2);
+  vec3 rd = normalize(vec3(p.x, p.y - 0.05, 1.45 - uScale * 0.25));
+
+  float colR = mix(0.20, 0.38, uThickness);
+  float cellZ = 2.4;
+
+  float dist = 0.0;
+  float hitD = 100.0;
+  vec3 hitPos = vec3(0.0);
+  float shaftAccum = 0.0;
+
+  for (int i = 0; i < 40; i++) {
+    vec3 pos = ro + rd * dist;
+    float d = mapCathedral(pos, colR, cellZ);
+    // Haces de luz cenital pasando entre las columnas
+    float zGap = abs(fract(pos.z / cellZ) - 0.5);
+    float lightBeam = exp(-zGap * 14.0) * exp(-abs(pos.x) * 1.15) * smoothstep(-0.9, 1.2, pos.y);
+    shaftAccum += lightBeam * 0.032;
+
+    if (d < 0.004 || dist > 16.0) {
+      hitD = d;
+      hitPos = pos;
+      break;
+    }
+    dist += max(d * 0.78, 0.04);
+  }
+
+  vec3 cStone = proPalette(0.10);
+  vec3 cBeam = mix(proPalette(0.48), vec3(0.95, 0.97, 1.0), 0.45);
+  vec3 cLed = proPalette(0.84);
+
+  vec3 color = cBeam * shaftAccum * (0.75 + uBeatPulse * 0.30);
+
+  if (hitD < 0.02) {
+    float fog = exp(-dist * 0.14);
+    float strip = exp(-abs(mod(hitPos.z, cellZ) - cellZ * 0.5) * 18.0);
+    float shade = 0.35 + 0.65 * exp(-abs(hitPos.x) * 0.35);
+    float vertGrad = 0.45 + 0.55 * smoothstep(-1.0, 1.2, hitPos.y);
+    vec3 colSurf = cStone * shade * vertGrad + cLed * strip * (0.55 + 0.35 * sin(hitPos.y * 3.0 - t * 2.0));
+    color = mix(color, colSurf * fog + cBeam * shaftAccum * 0.35, fog);
+  }
+
+  // Suelo reflectante simétrico en la parte inferior
+  if (p.y < -0.22) {
+    float floorRefl = exp(-(-0.22 - p.y) * 4.5) * 0.42;
+    float centerGuide = exp(-abs(p.x) * 6.5) * floorRefl;
+    color += mix(cBeam, cLed, 0.4) * centerGuide;
+  }
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 59. HOLO-60: ANYMA CYBER BUSTO 3D (Escultura Gráfica Estilizada)
+ * Escultura 3D cromada (cabeza, visor luminoso, cuello, hombros y aureola) flotando en luz cenital.
+ */
+const SHADER_HOLO_ANYMA_CYBER_HEAD = `${COMMON_GLSL_HEADER}
+float sminH(float a, float b, float k) {
+  float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+  return mix(b, a, h) - k * h * (1.0 - h);
+}
+
+vec2 mapCyberBust(vec3 p, float t) {
+  float yaw = sin(t * 0.42) * 0.48 + uRotation * 0.4;
+  float pitch = 0.08 * cos(t * 0.35);
+  p.xz *= rot2D(yaw);
+  p.yz *= rot2D(pitch);
+
+  // Cráneo + mandíbula estilizada (geométrica cromada)
+  vec3 qHead = p - vec3(0.0, 0.24, 0.0);
+  float skull = length(qHead * vec3(1.12, 0.90, 1.0)) - 0.42;
+  float jaw = length((qHead - vec3(0.0, -0.20, -0.06)) * vec3(1.38, 1.10, 1.15)) - 0.30;
+  float head = sminH(skull, jaw, 0.14);
+
+  // Cuello y hombros arquitectónicos
+  float neck = max(length(p.xz - vec2(0.0, 0.04)) - 0.15, abs(p.y + 0.24) - 0.28);
+  vec3 qSh = (p - vec3(0.0, -0.56, 0.02)) * vec3(0.55, 1.45, 1.15);
+  float shoulders = length(qSh) - 0.42;
+  float bust = sminH(head, sminH(neck, shoulders, 0.08), 0.10);
+
+  // Visor cibernético neón incrustado
+  vec3 qVisor = qHead - vec3(0.0, -0.02, -0.34);
+  float visor = length(max(abs(qVisor) - vec3(0.24, 0.048, 0.10), 0.0)) - 0.02;
+
+  // Aureola holográfica giratoria detrás de la cabeza
+  vec3 qHalo = p - vec3(0.0, 0.34, 0.18);
+  qHalo.xy *= rot2D(t * 0.3);
+  float halo = length(vec2(length(qHalo.xy) - 0.64, qHalo.z)) - mix(0.014, 0.036, uThickness);
+
+  float d = min(bust, min(visor, halo));
+  float mat = (d == visor || d == halo) ? 1.0 : 0.0;
+  return vec2(d, mat);
+}
+
+vec3 calcBustNormal(vec3 p, float t) {
+  vec2 e = vec2(0.004, 0.0);
+  return normalize(vec3(
+    mapCyberBust(p + e.xyy, t).x - mapCyberBust(p - e.xyy, t).x,
+    mapCyberBust(p + e.yxy, t).x - mapCyberBust(p - e.yxy, t).x,
+    mapCyberBust(p + e.yyx, t).x - mapCyberBust(p - e.yyx, t).x
+  ));
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.40 + uSpeed * 0.70);
+
+  float camZ = -2.25 + uScale * 0.55;
+  vec3 ro = vec3(0.0, 0.0, camZ);
+  vec3 rd = normalize(vec3(p, 1.55));
+
+  vec3 cChrome = mix(proPalette(0.45), vec3(0.92, 0.95, 1.0), 0.45);
+  vec3 cNeon = proPalette(0.84);
+  vec3 cVoid = proPalette(0.08);
+
+  // Fondo monolito con haz de luz vertical tipo Afterlife
+  float shaft = exp(-abs(p.x) * 3.2) * (0.20 + 0.14 * uBeatPulse);
+  float gridLine = exp(-abs(fract(p.y * 8.0 + t * 0.25) - 0.5) * 28.0) * 0.08;
+  vec3 color = cVoid * 0.10 + cNeon * (shaft + gridLine * shaft * 2.5);
+
+  float dist = 0.0;
+  float minD = 100.0;
+  vec2 res = vec2(100.0);
+  for (int i = 0; i < 42; i++) {
+    vec3 pos = ro + rd * dist;
+    res = mapCyberBust(pos, t);
+    minD = min(minD, res.x);
+    if (res.x < 0.003 || dist > 5.0) break;
+    dist += max(res.x * 0.82, 0.015);
+  }
+
+  // Aura holográfica alrededor de la silueta
+  color += cNeon * exp(-minD * 18.0) * 0.35;
+
+  if (res.x < 0.015) {
+    vec3 hitP = ro + rd * dist;
+    vec3 n = calcBustNormal(hitP, t);
+    vec3 lightDir = normalize(vec3(0.55, 0.75, -0.65));
+    float diff = max(dot(n, lightDir), 0.0);
+    float fresnel = pow(max(1.0 - abs(dot(n, -rd)), 0.0001), 2.5);
+    float scanBands = 0.65 + 0.35 * sin(hitP.y * 36.0 - t * 3.0);
+
+    if (res.y > 0.5) {
+      color = mix(cNeon, vec3(1.0), 0.45) * (0.85 + uBeatPulse * 0.35);
+    } else {
+      vec3 surf = cChrome * (0.18 + 0.75 * diff) * mix(1.0, scanBands, 0.35 + 0.45 * uComplexity);
+      surf += cNeon * fresnel * (0.75 + uBeatPulse * 0.30);
+      color = surf;
+    }
+  }
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 60. HOLO-61: LÁSERES VOLUMÉTRICOS DE ESTADIO + NEBLINA 3D (Eric Prydz Style)
+ */
+const SHADER_HOLO_STADIUM_LASERS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.35 + uSpeed * 0.75);
+
+  vec3 cPrimary = proPalette(0.18);
+  vec3 cAccent = mix(proPalette(0.65), vec3(0.95, 0.98, 1.0), 0.45);
+  vec3 cDeep = proPalette(0.90);
+
+  // Niebla iluminada realista de recinto
+  float smoke = proFbm(vec2(p.x * 1.8 - t * 0.14, p.y * 2.2 + t * 0.10));
+  float haze = smoothstep(0.15, 0.90, smoke);
+  vec3 color = cDeep * 0.08 * (0.5 + haze);
+
+  int origins = 2 + int(uComplexity * 2.5);
+  float raysPerFan = floor(4.0 + uScale * 6.0);
+  float beamW = mix(0.004, 0.022, uThickness);
+
+  for (int i = 0; i < 4; i++) {
+    if (i >= origins) break;
+    float fi = float(i);
+    float xOrg = mix(-0.95, 0.95, (fi + 0.5) / float(origins));
+    vec2 org = vec2(xOrg, 0.92 + 0.05 * sin(t + fi));
+    vec2 rel = p - org;
+    float rDist = length(rel);
+    float ang = atan(rel.x, -rel.y) + sin(t * (0.55 + fi * 0.18) + fi * 1.4) * (0.42 + uChaos * 0.35);
+
+    float sector = ang * raysPerFan / PI;
+    float rayId = floor(sector + 0.5);
+    float rayDist = abs(fract(sector + 0.5) - 0.5) * rDist * (PI / raysPerFan);
+
+    float inFan = smoothstep(0.75, 0.45, abs(ang));
+    float core = exp(-rayDist / beamW);
+    float volHaze = exp(-rayDist / (beamW * 6.0)) * (0.28 + 0.72 * haze);
+
+    vec3 beamCol = mix(cPrimary, cAccent, fract(fi * 0.37 + rayId * 0.11));
+    color += beamCol * (core * 0.65 + volHaze * 0.48) * inFan * exp(-rDist * 0.35);
+    // Foco emisor superior
+    color += cAccent * exp(-rDist * 18.0) * 0.65;
+  }
+
+  // Horizonte inferior con reflejo láser
+  color += cPrimary * exp(-abs(p.y + 0.72) * 18.0) * (0.30 + 0.25 * haze + 0.15 * uBeatPulse);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 61. HOLO-62: AGUJERO NEGRO / SINGULARIDAD (Afterlife / Interstellar 3D)
+ */
+const SHADER_HOLO_BLACK_HOLE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.36 + uSpeed * 0.68);
+
+  vec2 center = vec2(sin(t * 0.22) * 0.06 * uChaos, cos(t * 0.18) * 0.04 * uChaos);
+  vec2 q = (p - center) * mix(0.85, 1.35, uScale);
+  float r = length(q);
+  float a = atan(q.y, q.x);
+
+  float horizonR = 0.28;
+  // Lente gravitacional que curva el disco alrededor del núcleo negro
+  float warpR = r + 0.06 / max(r, 0.08);
+  vec2 tiltDisk = vec2(q.x, q.y * 3.2 - 0.06 * q.x);
+  float diskR = length(tiltDisk);
+  float spiral = proFbm(vec2(diskR * 6.5 - t * 0.85, a * 2.0 + t * 0.65));
+
+  vec3 cHot = mix(proPalette(0.82), vec3(1.0, 0.94, 0.82), 0.45);
+  vec3 cOuter = proPalette(0.22);
+  vec3 cDeep = proPalette(0.05);
+
+  float diskBand = exp(-abs(diskR - 0.46) * (5.5 - uComplexity * 2.5)) * (0.45 + 0.85 * spiral);
+  float lensingArc = exp(-abs(r - (horizonR + 0.045)) * (14.0 - uThickness * 6.0)) * (0.65 + 0.35 * sin(a * 2.0 - t));
+  float photonRing = exp(-abs(r - horizonR) * 42.0) * (1.1 + uBeatPulse * 0.45);
+
+  vec3 color = cDeep * (0.06 + 0.12 * exp(-r * 1.4));
+  color += mix(cOuter, cHot, clamp(diskBand * 0.9, 0.0, 1.0)) * diskBand * 0.95;
+  color += mix(cOuter, cHot, 0.55) * lensingArc * 0.80;
+  color += cHot * photonRing;
+
+  // Polvo estelar girando en órbita
+  for (int i = 0; i < 12; i++) {
+    float fi = float(i);
+    float oa = fi * 1.05 + t * (0.35 + fract(fi * 0.37) * 0.35);
+    float orad = 0.36 + 0.52 * fract(fi * 0.618);
+    vec2 sp = vec2(cos(oa) * orad, sin(oa) * orad * 0.42);
+    color += cHot * exp(-length(q - sp) * 26.0) * 0.45;
+  }
+
+  // Horizonte de sucesos negro puro en el centro
+  float eventHorizon = smoothstep(horizonR + 0.012, horizonR - 0.015, r);
+  color *= (1.0 - eventHorizon * 0.96);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 62. HOLO-63: CÚPULA SPHERE LAS VEGAS 3D (Bóveda Envolvente)
+ */
+const SHADER_HOLO_SPHERE_DOME = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.40 + uSpeed * 0.72);
+
+  // Coordenadas polares de cúpula geodésica interior 3D
+  vec2 q = (p - vec2(0.0, -0.08 * uScale)) * rot2D(t * 0.08 * uRotation);
+  float r = length(q);
+  float a = atan(q.y, q.x);
+
+  float persp = 1.15 / max(r, 0.06);
+  float zFlow = persp - t * 0.85;
+
+  float ribs = floor(12.0 + uComplexity * 16.0);
+  float ribDist = abs(fract((a + 0.15 * sin(zFlow * 0.35)) * ribs / TAU) - 0.5) * r * (TAU / ribs);
+  float ringDist = abs(fract(zFlow * (0.45 + uScale * 0.45)) - 0.5);
+
+  float lineW = mix(0.006, 0.032, uThickness);
+  float ribGlow = exp(-ribDist / (lineW * 1.4));
+  float ringGlow = exp(-ringDist / (0.04 + lineW * 1.5)) * smoothstep(0.08, 0.35, r);
+
+  float pulseWave = 0.5 + 0.5 * sin(zFlow * 1.6 - t * 1.2);
+  vec3 cDome = proPalette(0.14 + pulseWave * 0.22);
+  vec3 cEnergy = mix(proPalette(0.62), vec3(0.95, 0.98, 1.0), 0.35);
+
+  vec3 color = cDome * (ribGlow * 0.55 + ringGlow * 0.75 * (0.45 + 0.55 * pulseWave));
+  color += cEnergy * ribGlow * ringGlow * (0.95 + uBeatPulse * 0.40);
+
+  // Ojo luminoso / cúpula cenital al centro
+  color += mix(cDome, vec3(1.0), 0.65) * exp(-r * 6.5) * (0.85 + uBeatPulse * 0.35);
+  color *= smoothstep(0.0, 0.18, r + 0.06);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 63. HOLO-64: CIUDAD HOLOGRÁFICA PRYDZ 3D & GRAN LUNA
+ * Vuelo cinematográfico sobre rascacielos monolíticos 3D y gran esfera luminosa en el horizonte.
+ */
+const SHADER_HOLO_CYBER_HORIZON = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.45 + uSpeed * 0.80);
+
+  vec3 cSky = proPalette(0.08);
+  vec3 cCyan = proPalette(0.45);
+  vec3 cNeon = mix(proPalette(0.82), vec3(1.0, 0.96, 0.92), 0.35);
+
+  float horizonY = -0.05;
+  vec3 color = cSky * (0.10 + 0.22 * exp(-abs(p.y - horizonY) * 2.8));
+
+  // Gran luna / sol holográfico segmentado detrás de la ciudad
+  vec2 sunPos = vec2(0.0, 0.26);
+  float dSun = length(p - sunPos) - (0.34 + 0.06 * uScale);
+  float sunFill = flatFill(dSun);
+  float sunBands = smoothstep(0.08, 0.18, fract(p.y * 16.0 - t * 0.25));
+  float sunRim = exp(-abs(dSun) * 26.0);
+  color += mix(cCyan, cNeon, clamp((p.y + 0.1) * 1.4, 0.0, 1.0)) * (sunFill * sunBands * 0.85 + sunRim * 0.90);
+
+  // Suelo cuadriculado en perspectiva 3D
+  if (p.y < horizonY) {
+    float dy = horizonY - p.y + 0.025;
+    float zG = 1.0 / dy;
+    vec2 gUv = vec2(p.x * zG * 0.85, zG + t * 1.8);
+    float gw = mix(0.025, 0.085, uThickness);
+    float gx = smoothstep(gw, gw * 0.15, abs(fract(gUv.x * 1.4) - 0.5));
+    float gz = smoothstep(gw, gw * 0.15, abs(fract(gUv.y * 0.8) - 0.5));
+    float fogG = exp(-dy * 1.6) * smoothstep(0.025, 0.09, dy);
+    color += cCyan * max(gx, gz) * fogG * 0.80;
+  }
+
+  // Skyline de torres monolíticas 3D emergiendo del horizonte
+  float cols = 9.0 + floor(uComplexity * 8.0);
+  float xId = floor(p.x * cols * 0.5);
+  float localX = abs(fract(p.x * cols * 0.5) - 0.5);
+  float hSeed = hash11(xId * 13.7);
+  // Dejar un corredor central despejado para ver la luna y el horizonte
+  float alleyMask = smoothstep(0.35, 1.25, abs(xId));
+  float bHeight = (0.14 + hSeed * 0.52) * alleyMask * (0.85 + 0.15 * sin(t * 0.8 + xId));
+  float inTower = step(horizonY - 0.06, p.y) * step(p.y, horizonY + bHeight) * step(localX, 0.36);
+
+  if (inTower > 0.5) {
+    float edgeGlow = smoothstep(0.28, 0.36, localX) + smoothstep(horizonY + bHeight - 0.02, horizonY + bHeight, p.y);
+    float winDot = step(0.65, fract(p.y * 22.0)) * step(0.35, sin(xId * 5.0 + floor(p.y * 22.0) * 3.1));
+    color = mix(cSky * 0.12, cNeon * 0.90, clamp(edgeGlow, 0.0, 1.0)) + cCyan * winDot * 0.38;
+  }
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
 export const GENERATOR_SHADERS = [
   // BANK A (0..7) [GEO]: Orthographic 2D Geometry, Squares, Triangles & Polygons
   SHADER_KINETIC_SQUARES,
@@ -2696,5 +3252,15 @@ export const GENERATOR_SHADERS = [
   SHADER_PRO_PARTICLE_VORTEX,
   SHADER_PRO_NEON_LED_MATRIX,
   SHADER_PRO_POP_SWIRL,
-  SHADER_PRO_CYBER_CORRIDOR
+  SHADER_PRO_CYBER_CORRIDOR,
+
+  // BANK H (56..63) [HOLO]: Afterlife & Eric Prydz 3D Holograms
+  SHADER_HOLO_PRYDZ_DNA,
+  SHADER_HOLO_AFTERLIFE_PORTAL,
+  SHADER_HOLO_CATHEDRAL_COLUMNS,
+  SHADER_HOLO_ANYMA_CYBER_HEAD,
+  SHADER_HOLO_STADIUM_LASERS,
+  SHADER_HOLO_BLACK_HOLE,
+  SHADER_HOLO_SPHERE_DOME,
+  SHADER_HOLO_CYBER_HORIZON
 ];

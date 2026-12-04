@@ -1305,12 +1305,13 @@
         Pulsa el estilo del evento y olvídate: deja los 56 loops mejorados en automático sin parpadeos raros.
       </div>
       <div class="grid-2" id="m-wizard-preset-grid" style="margin-bottom:8px">
-        <button type="button" class="btn-pad active" data-wiz-preset="AUTO_PRO_56">✨ AUTO 56 LOOPS</button>
+        <button type="button" class="btn-pad active" data-wiz-preset="AUTO_PRO_56">✨ AUTO 64 LOOPS</button>
+        <button type="button" class="btn-pad" data-wiz-preset="AFTERLIFE_HOLO" style="border-color: #c084fc; color: #e9d5ff;">🌌 AFTERLIFE / HOLO</button>
         <button type="button" class="btn-pad" data-wiz-preset="TECHNO">⚡ TECHNO CLUB</button>
         <button type="button" class="btn-pad" data-wiz-preset="FULL_COLOR">🌈 FULL COLOR</button>
         <button type="button" class="btn-pad" data-wiz-preset="ELEGANTE">🥂 ELEGANTE / LENTO</button>
         <button type="button" class="btn-pad" data-wiz-preset="FESTIVAL">🔥 HORA PUNTA DROP</button>
-        <button type="button" class="btn-pad" data-wiz-preset="DJ_LOGO">🎧 FONDO LOGO DJ</button>
+        <button type="button" class="btn-pad" data-wiz-preset="DJ_LOGO" style="grid-column: span 2">🎧 FONDO LIMPIO PARA LOGO DEL DJ</button>
       </div>
       <div class="grid-3" id="m-wizard-speed-grid" style="margin-bottom:8px">
         <button type="button" class="btn-pad" data-wiz-speed="slow">🐢 Lento</button>
@@ -1340,7 +1341,7 @@
     <div class="card" style="border-color: rgba(0, 240, 255, 0.45)">
       <div class="card-title">
         <span>🤖 PILOTO AUTO Y MUTACIÓN POR VUELTA</span>
-        <span id="m-lap-readout" style="color:var(--cyan);font-weight:900">VUELTA #1 · LOOP 1/56</span>
+        <span id="m-lap-readout" style="color:var(--cyan);font-weight:900">VUELTA #1 · LOOP 1/64</span>
       </div>
 
       <button type="button" id="btn-m-all-auto" class="btn-pad amber-active btn-big btn-full" style="margin-bottom:8px;font-size:12px">
@@ -1369,8 +1370,9 @@
         <span>📚 ¿QUÉ FAMILIAS MEZCLA EL PILOTO AUTO?</span>
       </div>
       <div class="grid-3" id="m-ap-pool-grid" style="margin-bottom:6px">
-        <button type="button" class="btn-pad" data-pool="PRO" style="grid-column: span 2; border-color: var(--amber); color: var(--amber);">★ PRO (Visual Lab)</button>
-        <button type="button" class="btn-pad" data-pool="PRO_MIX" style="border-color: var(--cyan); color: var(--cyan);">🎨 Mix Director</button>
+        <button type="button" class="btn-pad" data-pool="PRO" style="border-color: var(--amber); color: var(--amber);">★ PRO Lab</button>
+        <button type="button" class="btn-pad" data-pool="HOLO" style="border-color: #c084fc; color: #e9d5ff;">🌌 HOLO / Anyma</button>
+        <button type="button" class="btn-pad" data-pool="PRO_MIX" style="border-color: var(--cyan); color: var(--cyan);">🎨 Mix PRO+HOLO</button>
         <button type="button" class="btn-pad" data-pool="FLT">1. Planos (8)</button>
         <button type="button" class="btn-pad" data-pool="MIN">2. Arcos (8)</button>
         <button type="button" class="btn-pad" data-pool="MOT">3. Escena (8)</button>
@@ -1378,7 +1380,7 @@
         <button type="button" class="btn-pad" data-pool="KIN">5. Barrido (8)</button>
         <button type="button" class="btn-pad" data-pool="SPC">6. 🧊 3D (8)</button>
         <button type="button" class="btn-pad" data-pool="FLAT_GEO_KIN">40 Planos/2D</button>
-        <button type="button" class="btn-pad active" data-pool="ALL" style="grid-column: span 2">🌐 MEZCLAR TODOS LOS 56 LOOPS PRO</button>
+        <button type="button" class="btn-pad active" data-pool="ALL" style="grid-column: span 2">🌐 MEZCLAR TODOS LOS 64 LOOPS PRO</button>
       </div>
 
       <div class="card-title" style="margin-top:10px;margin-bottom:6px">
@@ -1400,13 +1402,14 @@
       </div>
     </div>
 
-    <!-- TARJETA 2: 56 LOOPS MANUALES POR FAMILIA -->
+    <!-- TARJETA 2: 64 LOOPS MANUALES POR FAMILIA -->
     <div class="card">
       <div class="card-title">
-        <span>🌀 ELEGIR LOOP MANUALMENTE (56 GENERADORES)</span>
+        <span>🌀 ELEGIR LOOP MANUALMENTE (64 GENERADORES)</span>
       </div>
       <div class="grid-6" id="m-bank-tabs" style="margin-bottom:10px">
-        <button type="button" class="btn-pad amber-active" data-bank="PRO" style="grid-column: span 3; border-color: var(--amber);">★ PRO VISUAL LAB (COLOR LLENO &amp; 3D)</button>
+        <button type="button" class="btn-pad amber-active" data-bank="PRO" style="grid-column: span 3; border-color: var(--amber);">★ PRO VISUAL LAB (8)</button>
+        <button type="button" class="btn-pad" data-bank="HOLO" style="grid-column: span 3; border-color: #c084fc; color: #e9d5ff;">🌌 HOLO / AFTERLIFE (8)</button>
         <button type="button" class="btn-pad" data-bank="FLT">1. PLANOS</button>
         <button type="button" class="btn-pad" data-bank="MIN">2. ARCOS</button>
         <button type="button" class="btn-pad" data-bank="MOT">3. ESCENA</button>
@@ -1560,7 +1563,7 @@
   <section id="tab-color" class="tab-pane admin-only">
     <div class="card">
       <div class="card-title">
-        <span>🎨 16 PALETAS DE COLOR</span>
+        <span>🎨 18 PALETAS DE COLOR</span>
         <button type="button" class="btn-auto-badge active" data-auto-mod="palette">🤖 AUTO: SÍ</button>
       </div>
       <div class="grid-2" id="m-palette-grid">
@@ -1580,6 +1583,8 @@
         <button type="button" class="btn-pad" data-pal="13">Electric Lagoon</button>
         <button type="button" class="btn-pad" data-pal="14">Acid Candy Pop</button>
         <button type="button" class="btn-pad" data-pal="15">Royal Amethyst</button>
+        <button type="button" class="btn-pad" data-pal="16">Afterlife Void</button>
+        <button type="button" class="btn-pad" data-pal="17">Prydz Holo Cyan</button>
       </div>
       <button type="button" id="btn-m-calm-color" class="btn-pad active" style="width:100%;margin-top:10px">
         🐢 COLOR SUAVE (ANTI-FERIA): ACTIVO
@@ -2002,6 +2007,16 @@
           { id: 53, code: 'PRO-54', name: 'NEON LED MATRIX' },
           { id: 54, code: 'PRO-55', name: 'POP SWIRL 100%' },
           { id: 55, code: 'PRO-56', name: 'CYBER CORRIDOR 3D' }
+        ],
+        HOLO: [
+          { id: 56, code: 'HOLO-57', name: 'HOLO ADN 3D' },
+          { id: 57, code: 'HOLO-58', name: 'AFTERLIFE PORTAL' },
+          { id: 58, code: 'HOLO-59', name: 'COLUMNAS 3D' },
+          { id: 59, code: 'HOLO-60', name: 'CYBER BUSTO 3D' },
+          { id: 60, code: 'HOLO-61', name: 'LÁSERES ESTADIO' },
+          { id: 61, code: 'HOLO-62', name: 'AGUJERO NEGRO' },
+          { id: 62, code: 'HOLO-63', name: 'SPHERE DOME 3D' },
+          { id: 63, code: 'HOLO-64', name: 'HOLO CITY 3D' }
         ]
       };
 
@@ -4972,7 +4987,8 @@
           const wizBadge = document.getElementById('m-wiz-active-badge');
           if (wizBadge) {
             const labels = {
-              AUTO_PRO_56: 'AUTO 56 LOOPS',
+              AUTO_PRO_56: 'AUTO 64 LOOPS',
+              AFTERLIFE_HOLO: 'AFTERLIFE / HOLO',
               TECHNO: 'TECHNO CLUB',
               FULL_COLOR: 'FULL COLOR',
               ELEGANTE: 'ELEGANTE / LENTO',
