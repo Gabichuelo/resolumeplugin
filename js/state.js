@@ -677,24 +677,172 @@ export const GENERATORS = [
  * and clean macro boundaries (no muddy feedback, no random RGB clash, no chaotic strobes).
  */
 export const CURATED_ART_LOOKS = {
-  48: { palettes: [10, 15, 3, 6], speed: [0.18, 0.34], scale: [0.22, 0.48], complexity: [0.35, 0.65], thickness: [0.40, 0.62], chaos: [0.10, 0.25] },
-  49: { palettes: [11, 14, 0, 15], speed: [0.18, 0.36], scale: [0.28, 0.55], complexity: [0.40, 0.70], thickness: [0.40, 0.60], chaos: [0.05, 0.18] },
-  50: { palettes: [12, 9, 13, 1], speed: [0.22, 0.42], scale: [0.25, 0.50], complexity: [0.35, 0.65], thickness: [0.35, 0.65], chaos: [0.05, 0.20] },
+  // BANK A (0..7) [GEO]: FORMAS GEOMÉTRICAS 2D
+  0:  { palettes: [12, 13, 6, 10], speed: [0.18, 0.34], scale: [0.22, 0.44], complexity: [0.25, 0.55], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  1:  { palettes: [13, 15, 3, 12], speed: [0.18, 0.34], scale: [0.20, 0.44], complexity: [0.25, 0.55], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  2:  { palettes: [12, 9, 13, 0],  speed: [0.18, 0.36], scale: [0.22, 0.46], complexity: [0.28, 0.55], thickness: [0.32, 0.58], chaos: [0.04, 0.14] },
+  3:  { palettes: [14, 11, 10, 15], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.30, 0.58], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
+  4:  { palettes: [14, 10, 6, 3],  speed: [0.16, 0.30], scale: [0.18, 0.36], complexity: [0.25, 0.50], thickness: [0.35, 0.58], chaos: [0.04, 0.14] },
+  5:  { palettes: [11, 13, 15, 0], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.30, 0.60], thickness: [0.36, 0.60], chaos: [0.04, 0.15] },
+  6:  { palettes: [12, 13, 7, 1],  speed: [0.18, 0.32], scale: [0.22, 0.45], complexity: [0.25, 0.52], thickness: [0.32, 0.56], chaos: [0.04, 0.14] },
+  7:  { palettes: [14, 11, 12, 3], speed: [0.20, 0.36], scale: [0.22, 0.46], complexity: [0.28, 0.56], thickness: [0.38, 0.62], chaos: [0.05, 0.16] },
+
+  // BANK B (8..15) [KIN]: GROSORES VARIABLES Y BARRIDOS
+  8:  { palettes: [13, 12, 10, 7], speed: [0.18, 0.35], scale: [0.22, 0.46], complexity: [0.28, 0.56], thickness: [0.35, 0.62], chaos: [0.04, 0.15] },
+  9:  { palettes: [12, 9, 13, 1],  speed: [0.20, 0.38], scale: [0.24, 0.46], complexity: [0.28, 0.55], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  10: { palettes: [10, 15, 13, 6], speed: [0.16, 0.32], scale: [0.22, 0.44], complexity: [0.28, 0.56], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  11: { palettes: [14, 11, 13, 0], speed: [0.18, 0.36], scale: [0.24, 0.46], complexity: [0.28, 0.56], thickness: [0.36, 0.60], chaos: [0.05, 0.15] },
+  12: { palettes: [12, 13, 9, 15], speed: [0.20, 0.38], scale: [0.22, 0.45], complexity: [0.30, 0.58], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  13: { palettes: [11, 14, 10, 3], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.30, 0.58], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
+  14: { palettes: [13, 15, 11, 7], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.28, 0.56], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  15: { palettes: [12, 10, 14, 8], speed: [0.20, 0.36], scale: [0.22, 0.44], complexity: [0.28, 0.56], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+
+  // BANK C (16..23) [FLT]: PLANOS GRÁFICOS DE ESTUDIO
+  16: { palettes: [10, 14, 13, 15], speed: [0.16, 0.32], scale: [0.20, 0.42], complexity: [0.25, 0.52], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  17: { palettes: [11, 14, 6, 10],  speed: [0.16, 0.28], scale: [0.20, 0.40], complexity: [0.25, 0.52], thickness: [0.35, 0.58], chaos: [0.04, 0.12] },
+  18: { palettes: [14, 11, 10, 15], speed: [0.16, 0.32], scale: [0.20, 0.42], complexity: [0.28, 0.55], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
+  19: { palettes: [13, 12, 10, 3],  speed: [0.16, 0.30], scale: [0.20, 0.42], complexity: [0.26, 0.52], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  20: { palettes: [15, 10, 11, 6],  speed: [0.16, 0.30], scale: [0.20, 0.40], complexity: [0.28, 0.55], thickness: [0.35, 0.58], chaos: [0.05, 0.16] },
+  21: { palettes: [10, 13, 14, 15], speed: [0.18, 0.34], scale: [0.22, 0.44], complexity: [0.26, 0.52], thickness: [0.36, 0.60], chaos: [0.05, 0.16] },
+  22: { palettes: [14, 11, 15, 0],  speed: [0.16, 0.32], scale: [0.20, 0.42], complexity: [0.26, 0.54], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  23: { palettes: [12, 13, 14, 7],  speed: [0.16, 0.32], scale: [0.22, 0.44], complexity: [0.28, 0.55], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+
+  // BANK D (24..31) [SPC]: OBJETOS VOLUMÉTRICOS 3D
+  24: { palettes: [12, 13, 6, 1],   speed: [0.18, 0.32], scale: [0.22, 0.45], complexity: [0.30, 0.60], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
+  25: { palettes: [13, 15, 4, 6],   speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  26: { palettes: [11, 13, 15, 10], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
+  27: { palettes: [12, 6, 13, 1],   speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.32, 0.60], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  28: { palettes: [12, 13, 10, 9],  speed: [0.20, 0.38], scale: [0.24, 0.48], complexity: [0.34, 0.64], thickness: [0.36, 0.62], chaos: [0.05, 0.18] },
+  29: { palettes: [12, 13, 15, 0],  speed: [0.20, 0.38], scale: [0.24, 0.48], complexity: [0.35, 0.62], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
+  30: { palettes: [10, 3, 13, 7],   speed: [0.18, 0.34], scale: [0.26, 0.50], complexity: [0.35, 0.62], thickness: [0.35, 0.58], chaos: [0.08, 0.22] },
+  31: { palettes: [11, 14, 15, 13], speed: [0.18, 0.36], scale: [0.26, 0.50], complexity: [0.35, 0.64], thickness: [0.38, 0.62], chaos: [0.05, 0.16] },
+
+  // BANK E (32..39) [MIN]: ARCOS, ECLIPSES Y MINIMALISMO CINEMÁTICO
+  32: { palettes: [13, 10, 15, 6],  speed: [0.16, 0.30], scale: [0.22, 0.44], complexity: [0.28, 0.56], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  33: { palettes: [10, 6, 5, 13],   speed: [0.16, 0.30], scale: [0.20, 0.40], complexity: [0.25, 0.50], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
+  34: { palettes: [12, 10, 15, 6],  speed: [0.16, 0.30], scale: [0.22, 0.44], complexity: [0.26, 0.52], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  35: { palettes: [14, 11, 10, 3],  speed: [0.16, 0.32], scale: [0.22, 0.44], complexity: [0.28, 0.55], thickness: [0.38, 0.62], chaos: [0.04, 0.14] },
+  36: { palettes: [11, 14, 13, 15], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.30, 0.58], thickness: [0.36, 0.60], chaos: [0.05, 0.15] },
+  37: { palettes: [12, 6, 13, 10],  speed: [0.16, 0.30], scale: [0.22, 0.42], complexity: [0.28, 0.54], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  38: { palettes: [13, 11, 14, 10], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.30, 0.58], thickness: [0.36, 0.60], chaos: [0.05, 0.16] },
+  39: { palettes: [15, 10, 12, 6],  speed: [0.16, 0.30], scale: [0.22, 0.44], complexity: [0.28, 0.56], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
+
+  // BANK F (40..47) [MOT]: COREOGRAFÍAS DE ESCENARIO Y TÓTEMS
+  40: { palettes: [14, 12, 10, 11], speed: [0.18, 0.34], scale: [0.22, 0.44], complexity: [0.28, 0.56], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  41: { palettes: [10, 12, 13, 15], speed: [0.16, 0.32], scale: [0.22, 0.42], complexity: [0.26, 0.52], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  42: { palettes: [11, 13, 15, 6],  speed: [0.16, 0.32], scale: [0.22, 0.46], complexity: [0.28, 0.55], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  43: { palettes: [12, 15, 13, 10], speed: [0.18, 0.34], scale: [0.22, 0.44], complexity: [0.28, 0.55], thickness: [0.38, 0.62], chaos: [0.04, 0.14] },
+  44: { palettes: [13, 14, 11, 12], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.30, 0.58], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
+  45: { palettes: [14, 10, 11, 15], speed: [0.18, 0.34], scale: [0.22, 0.44], complexity: [0.28, 0.55], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  46: { palettes: [12, 9, 13, 1],   speed: [0.20, 0.36], scale: [0.24, 0.48], complexity: [0.30, 0.60], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  47: { palettes: [12, 13, 10, 6],  speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.28, 0.56], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+
+  // BANK G (48..55) [PRO]: STUDIO MASTERPIECES (VISUAL LAB)
+  48: { palettes: [10, 15, 3, 6],   speed: [0.18, 0.34], scale: [0.22, 0.48], complexity: [0.35, 0.65], thickness: [0.40, 0.62], chaos: [0.10, 0.25] },
+  49: { palettes: [11, 14, 0, 15],  speed: [0.18, 0.36], scale: [0.28, 0.55], complexity: [0.40, 0.70], thickness: [0.40, 0.60], chaos: [0.05, 0.18] },
+  50: { palettes: [12, 9, 13, 1],   speed: [0.22, 0.42], scale: [0.25, 0.50], complexity: [0.35, 0.65], thickness: [0.35, 0.65], chaos: [0.05, 0.20] },
   51: { palettes: [15, 10, 11, 14], speed: [0.18, 0.35], scale: [0.26, 0.52], complexity: [0.38, 0.68], thickness: [0.38, 0.62], chaos: [0.08, 0.22] },
-  52: { palettes: [5, 13, 10, 4], speed: [0.20, 0.40], scale: [0.28, 0.56], complexity: [0.40, 0.68], thickness: [0.38, 0.60], chaos: [0.10, 0.25] },
-  53: { palettes: [7, 13, 12, 11], speed: [0.22, 0.40], scale: [0.24, 0.50], complexity: [0.40, 0.72], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
-  54: { palettes: [14, 11, 10, 3], speed: [0.18, 0.34], scale: [0.25, 0.50], complexity: [0.32, 0.58], thickness: [0.32, 0.55], chaos: [0.08, 0.22] },
-  55: { palettes: [12, 13, 0, 9], speed: [0.22, 0.42], scale: [0.28, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
-  4:  { palettes: [14, 10, 6, 3], speed: [0.16, 0.30], scale: [0.18, 0.36], complexity: [0.25, 0.50], thickness: [0.35, 0.58], chaos: [0.04, 0.14] },
-  17: { palettes: [11, 14, 6, 10], speed: [0.16, 0.28], scale: [0.20, 0.40], complexity: [0.25, 0.52], thickness: [0.35, 0.58], chaos: [0.04, 0.12] },
-  24: { palettes: [12, 13, 6, 1], speed: [0.18, 0.32], scale: [0.22, 0.45], complexity: [0.30, 0.60], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
-  25: { palettes: [13, 15, 4, 6], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
-  27: { palettes: [12, 6, 13, 1], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.32, 0.60], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
-  29: { palettes: [12, 13, 15, 0], speed: [0.20, 0.38], scale: [0.24, 0.48], complexity: [0.35, 0.62], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
-  30: { palettes: [10, 3, 13, 7], speed: [0.18, 0.34], scale: [0.26, 0.50], complexity: [0.35, 0.62], thickness: [0.35, 0.58], chaos: [0.08, 0.22] },
-  33: { palettes: [10, 6, 5, 13], speed: [0.16, 0.30], scale: [0.20, 0.40], complexity: [0.25, 0.50], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
-  37: { palettes: [12, 6, 13, 10], speed: [0.16, 0.30], scale: [0.22, 0.42], complexity: [0.28, 0.54], thickness: [0.36, 0.60], chaos: [0.04, 0.14] }
+  52: { palettes: [5, 13, 10, 4],   speed: [0.20, 0.40], scale: [0.28, 0.56], complexity: [0.40, 0.68], thickness: [0.38, 0.60], chaos: [0.10, 0.25] },
+  53: { palettes: [7, 13, 12, 11],  speed: [0.22, 0.40], scale: [0.24, 0.50], complexity: [0.40, 0.72], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  54: { palettes: [14, 11, 10, 3],  speed: [0.18, 0.34], scale: [0.25, 0.50], complexity: [0.32, 0.58], thickness: [0.32, 0.55], chaos: [0.08, 0.22] },
+  55: { palettes: [12, 13, 0, 9],   speed: [0.22, 0.42], scale: [0.28, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.58], chaos: [0.05, 0.18] }
 };
+
+/**
+ * Presets del Asistente Fácil (Wizard de 1 Clic para técnicos sin experiencia)
+ */
+export const WIZARD_PRESETS = [
+  {
+    id: 'AUTO_PRO_56',
+    icon: '✨',
+    title: 'TODO EN AUTO (56 LOOPS PRO)',
+    badge: 'RECOMENDADO',
+    desc: 'Recorre los 56 loops mejorados sin repetir en casi 1 hora. Colores armónicos y cero parpadeos.',
+    pool: 'ALL',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 124,
+    speed: 0.24,
+    styleMode: 0,
+    startGen: 48,
+    palettes: [10, 11, 14, 15, 13, 12]
+  },
+  {
+    id: 'TECHNO',
+    icon: '⚡',
+    title: 'TECHNO / UNDERGROUND',
+    badge: 'CLUB',
+    desc: 'Túneles cromados, pasillos 3D, láseres y geometría oscura de club nocturno.',
+    pool: 'WIZ_TECHNO',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 132,
+    speed: 0.30,
+    styleMode: 0,
+    startGen: 50,
+    palettes: [12, 9, 13, 8, 1]
+  },
+  {
+    id: 'FULL_COLOR',
+    icon: '🌈',
+    title: 'FIESTA / FULL COLOR',
+    badge: 'VISUAL LAB',
+    desc: 'Pantallas 100% llenas de color vivo, ciudades 3D, seda líquida y pop gráfico.',
+    pool: 'WIZ_COLOR',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 49,
+    palettes: [14, 11, 10, 0, 3, 15]
+  },
+  {
+    id: 'ELEGANTE',
+    icon: '🥂',
+    title: 'ELEGANTE / BODA / LENTO',
+    badge: 'SUAVE',
+    desc: 'Movimiento muy lento y elegante (seda, arcos, eclipses), cero agresividad.',
+    pool: 'WIZ_CHILL',
+    mode: 'HYPNOTIC_SLOW',
+    triggerBars: 32,
+    bpm: 108,
+    speed: 0.16,
+    styleMode: 0,
+    startGen: 48,
+    palettes: [10, 6, 3, 13, 15]
+  },
+  {
+    id: 'FESTIVAL',
+    icon: '🔥',
+    title: 'HORA PUNTA / DROP FESTIVAL',
+    badge: 'ENERGÍA',
+    desc: 'Cambios más rápidos y visuales de máximo impacto para el momento top.',
+    pool: 'PRO_MIX',
+    mode: 'FESTIVAL_PEAK',
+    triggerBars: 8,
+    bpm: 128,
+    speed: 0.38,
+    styleMode: 0,
+    startGen: 51,
+    palettes: [12, 14, 11, 13, 0]
+  },
+  {
+    id: 'DJ_LOGO',
+    icon: '🎧',
+    title: 'FONDO LIMPIO PARA LOGO DJ',
+    badge: 'CABINA',
+    desc: 'Marcos, arcos y fondos equilibrados para que el logo o texto del DJ destaque.',
+    pool: 'WIZ_LOGO',
+    mode: 'HYPNOTIC_SLOW',
+    triggerBars: 24,
+    bpm: 124,
+    speed: 0.20,
+    styleMode: 0,
+    startGen: 41,
+    palettes: [10, 12, 13, 6, 15]
+  }
+];
 
 export const MACRO_DEFS = [
   {
@@ -1002,7 +1150,9 @@ export function createInitialState() {
     weightMode: 1,            // 1: Respira suavemente entre línea fina y gruesa
     pureFlatBypassFx: true,   // Mantiene la imagen nítida sin borrosidades ni RGBs aleatorios
     activeBankTab: 'PRO',     // Arranca en el banco 'PRO' (Visual Lab) para máximo impacto gráfico
-    autopilotBankPool: 'PRO', // Rota por los 8 loops Studio Masterpiece PRO
+    autopilotBankPool: 'ALL', // Rota por los 56 loops mejorados a nivel PRO para sesiones largas sin repetición
+    activeWizardPreset: 'AUTO_PRO_56',
+    wizardSpeed: 'normal',
 
     // Dual-Deck A/B Generator & Crossfade State
     deckA: 48,                // Arranca en PRO-49: LIQUID SILK / MARBLE (color pleno con relieve)
@@ -1151,8 +1301,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 48)
-      lapTotalLoops: 8,        // Total de loops en la vuelta actual (8, 40 o 48)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 56)
+      lapTotalLoops: 56,       // Total de loops en la vuelta actual (56 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

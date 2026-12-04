@@ -41,8 +41,9 @@ void main() {
     color += frameCol * (frameLine * 0.72 + cornerDot * 0.65);
   }
 
-  color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.28);
+  color = proStageFinish(color, vUv);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -74,6 +75,7 @@ void main() {
     color += iqPalette(ratio * 0.6 + 0.15) * triStroke * 0.75;
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.30);
   color *= computeStrobeGain();
@@ -111,8 +113,9 @@ void main() {
     color += col2 * line2 * 0.55;
   }
 
-  color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.28);
+  color = proStageFinish(color, vUv);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -146,6 +149,7 @@ void main() {
   vec3 col2 = iqPalette(normWave * 0.35 + 0.45);
 
   vec3 color = col1 * strokeOuter * 0.80 + col2 * solidCore;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.25);
   color *= computeStrobeGain();
@@ -187,6 +191,7 @@ void main() {
              + colBeam * diagBeam * 0.65
              + vec3(0.95) * overlap * 0.55;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.25);
   color *= computeStrobeGain();
@@ -230,6 +235,7 @@ void main() {
   vec3 color = colFace * faceLuma * (0.18 + 0.32 * pulseWave) * smoothstep(0.2, 0.7, uThickness)
              + colEdge * mainStroke * 0.80;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.25);
   color *= computeStrobeGain();
@@ -269,6 +275,7 @@ void main() {
   vec3 color = colMain * (crossShape * 0.85 + brackets * 0.65)
              + colAccent * (targetStroke * 0.70);
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -296,6 +303,7 @@ void main() {
   vec3 blockCol = iqPalette(masterHash * 0.5);
   vec3 color = blockCol * geom * 0.85;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -337,6 +345,7 @@ void main() {
   vec3 colBar = iqPalette(colId * 0.12 + id.y * 0.25);
   vec3 color = colBar * solidBar * rowMargin;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -376,6 +385,7 @@ void main() {
   vec3 colTrail = iqPalette(trailDist * 0.45 + laneId * 0.18);
 
   color = (colHead * laserHead * 0.85 + colTrail * wakeGeom * 0.75) * laneBorder;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -403,6 +413,7 @@ void main() {
   vec3 col = iqPalette(compression * 0.45 + lineId * 0.08);
   vec3 color = col * bar * verticalMargin * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -435,6 +446,7 @@ void main() {
   vec3 col2 = iqPalette(rowId * 0.10 + 0.55);
 
   vec3 color = (col1 * glow1 * 0.88 + col2 * glow2 * 0.75) * rowMask;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -468,6 +480,7 @@ void main() {
   vec3 colSlit = iqPalette(0.60);
 
   vec3 color = colFrame * doorFrame * 0.88 + colSlit * innerSlit * 0.85;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -498,6 +511,7 @@ void main() {
   vec3 col = iqPalette(chevId * 0.14 + laneId * 0.25);
   vec3 color = col * chevron * laneMask * 0.88;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -536,6 +550,7 @@ void main() {
   color = colGrid * polyStroke * baseVis * 0.80
         + colLaser * (beamX1 + beamY1) * 0.70;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -569,6 +584,7 @@ void main() {
   vec3 colData = iqPalette(trackRand * 0.5 + step(0.85, dataHash) * 0.35);
 
   vec3 color = colData * bar * rowMask * 0.88;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -610,10 +626,14 @@ void main() {
     float halfWidth = mix(0.005, 0.065, clamp(uThickness * (0.35 + 0.95 * breathe) + uAudioFFT.x * 0.20, 0.02, 1.0));
     float frameMask = flatStroke(d, halfWidth);
 
-    vec3 ringCol = iqPalette(fi * 0.18);
+    vec3 ringCol = proPalette(fi * 0.22 + breathe * 0.12);
+    float innerWash = flatFill(d) * 0.14 * (1.0 - fi * 0.12);
+    float rimGlow = exp(-max(abs(d) - halfWidth, 0.0) * 32.0) * 0.35;
+    color = max(color, ringCol * (innerWash + rimGlow * 0.45));
     color = mix(color, ringCol, frameMask);
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -653,16 +673,17 @@ void main() {
   float lineW = computeDynamicWeight(p, cellSeed * 6.0, 0.006, 0.065);
   float isBorderLine = flatStroke(borderDist, lineW * 0.5);
 
-  // Solo 1 de cada 3 bloques tiene relleno suave; el resto es negro puro de escenario
+  // Paneles ricos con contraste dual-tone arquitectónico y destello satinado
   float subHash = hash21(macroId * 7.3 + subId * 19.1);
   float slowWave = 0.5 + 0.5 * sin(uTime * 0.4 + subHash * TAU);
-  float isFilled = step(0.62, subHash) * flatFill(borderDist - lineW * 1.6);
+  float isFilled = step(0.42, subHash) * flatFill(borderDist - lineW * 1.4);
 
-  vec3 blockColor = iqPalette(subHash * 0.8) * (0.35 + 0.55 * slowWave);
-  vec3 borderColor = iqPalette(0.5 + cellSeed * 0.25);
+  vec3 blockColor = mix(proPalette(subHash * 0.85), proPalette(subHash * 0.85 + 0.38), macroUv.y) * (0.45 + 0.55 * slowWave);
+  vec3 borderColor = proPalette(0.5 + cellSeed * 0.30);
 
   vec3 color = blockColor * isFilled + borderColor * isBorderLine;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -704,11 +725,13 @@ void main() {
   float dInner = sdShape(q, innerRadius * 0.7, cellShape);
   float innerMask = flatStroke(dInner, 0.006) * step(0.05, innerRadius);
 
-  vec3 colOuter = iqPalette(cellIndex * 0.18);
-  vec3 colInner = iqPalette(cellIndex * 0.18 + 0.45);
+  vec3 colOuter = proPalette(cellIndex * 0.22 + morphWave * 0.15);
+  vec3 colInner = proPalette(cellIndex * 0.22 + 0.50);
+  float interiorWash = flatFill(d) * 0.18 * (0.5 + 0.5 * morphWave);
 
-  vec3 color = colOuter * shapeMask + colInner * innerMask;
+  vec3 color = colOuter * (shapeMask + interiorWash) + colInner * innerMask;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -743,6 +766,7 @@ void main() {
   vec3 stripeCol = iqPalette(stripeId * 0.16 + zoneId * 0.35);
   vec3 color = stripeCol * barMask * verticalMargin;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -785,6 +809,7 @@ void main() {
     color = mix(color, layerCol, max(fillMask * fillOpacity, borderMask));
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -821,6 +846,7 @@ void main() {
   vec3 col = iqPalette(cellId.y * 0.18 + cellHash * 0.25);
   vec3 color = col * mask;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -859,14 +885,15 @@ void main() {
   vec3 colOverlap = iqPalette(0.82);
 
   float both = inA * inB;
-  float fillAlpha = smoothstep(0.15, 0.65, uThickness) * 0.65;
+  float fillAlpha = 0.35 + 0.50 * smoothstep(0.15, 0.65, uThickness);
 
   vec3 fillCol = (colA * (inA - both) + colB * (inB - both)) * fillAlpha
-               + colOverlap * both * 0.90;
+               + colOverlap * both * 0.96;
 
   vec3 strokeCol = colA * strokeA + colB * strokeB;
-  vec3 color = max(fillCol, strokeCol);
+  vec3 color = max(fillCol, strokeCol) + colOverlap * both * 0.18;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -914,6 +941,7 @@ void main() {
   vec3 symCol = iqPalette(cellHash * 0.45 + weightWave * 0.25);
 
   vec3 color = symCol * symMask;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1006,14 +1034,17 @@ void main() {
 
   vec3 color = colOuter * outerMask * 0.95 + colInner * innerMask * 0.85;
 
-  // Sombreado translúcido de las caras 3D cuando el grosor es alto
-  if (hitSolidT > 0.0 && uThickness > 0.45) {
+  // Sombreado metálico/translúcido de las caras 3D siempre visible + realce especular de estudio
+  if (hitSolidT > 0.0) {
     vec3 hitPos = rotate3D(ro + rd * hitSolidT, rx, ry, rz);
     vec3 absP = abs(hitPos);
-    float faceShade = (absP.x > absP.y && absP.x > absP.z) ? 0.85 : ((absP.y > absP.z) ? 0.55 : 0.30);
-    color = mix(color, colOuter * faceShade * 0.45, smoothstep(0.45, 0.95, uThickness) * (1.0 - outerMask));
+    float faceShade = (absP.x > absP.y && absP.x > absP.z) ? 0.92 : ((absP.y > absP.z) ? 0.62 : 0.34);
+    float faceAlpha = (0.24 + 0.56 * smoothstep(0.15, 0.92, uThickness)) * (1.0 - outerMask * 0.8);
+    vec3 faceCol = mix(colOuter * faceShade, colInner * 0.85, 0.25 * (1.0 - faceShade));
+    color = mix(color, faceCol, clamp(faceAlpha, 0.0, 0.92));
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1106,6 +1137,7 @@ void main() {
   color += iqPalette(0.55) * edgeStroke * 0.95;
   color += iqPalette(0.80) * ringStroke * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1175,6 +1207,7 @@ void main() {
     color += iqPalette(0.75) * fresnel * (0.25 + uThickness * 0.45);
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1237,6 +1270,7 @@ void main() {
     color = iqPalette(hitRingId * 0.18) * shade;
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1311,8 +1345,9 @@ void main() {
 
   float glowBoost = (0.35 + uThickness * 1.15);
   vec3 color = iqPalette(glowAccum * 0.1 + t * 0.04) * glowAccum * glowBoost * 0.20;
-  color = applyGlobalSweep(color);
   color = color / (1.0 + color * 0.35);
+  color = proStageFinish(color, vUv);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -1353,8 +1388,9 @@ void main() {
     color += col * portalLine * 0.78;
   }
 
-  color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.28);
+  color = proStageFinish(color, vUv);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -1393,6 +1429,7 @@ void main() {
   vec3 colHorizon = iqPalette(0.60);
 
   vec3 color = colGrid * gridEnergy * 0.75 + colHorizon * horizonLaser * 0.80;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1435,6 +1472,7 @@ void main() {
   vec3 color = baseCol * (topMask * 0.92 + sideMask * sideShade)
              + edgeCol * max(edgeTop, centerSplit) * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1475,11 +1513,14 @@ void main() {
 
     float w = computeDynamicWeight(p, fi, 0.005, 0.048);
     float ringStroke = renderStrokeOrStyle(r - ringR, w) * angularMask;
+    float haloArc = exp(-abs(r - ringR) * 18.0) * 0.24 * angularMask;
 
-    vec3 col = iqPalette(fi * 0.16);
-    color = max(color, col * ringStroke);
+    vec3 col = proPalette(fi * 0.18 + arcLen * 0.25);
+    color = max(color, col * (ringStroke + haloArc));
   }
+  color += proPalette(0.85) * exp(-r * 3.8) * (0.22 + 0.14 * uBeatPulse);
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1514,11 +1555,14 @@ void main() {
   float outerRing = renderStrokeOrStyle(dSun - 0.08, w * 0.7);
   float moonRim = flatStroke(dMoon, w * 0.45) * sunFill;
 
-  vec3 colCrescent = iqPalette(0.15);
-  vec3 colRim = iqPalette(0.55);
+  vec3 colCrescent = proPalette(0.15);
+  vec3 colRim = proPalette(0.55);
+  float corona = exp(-max(abs(dSun), 0.0) * 8.5) * (0.42 + 0.22 * uBeatPulse);
+  float moonGlow = exp(-max(abs(dMoon), 0.0) * 11.0) * 0.28 * sunFill;
 
-  vec3 color = colCrescent * crescentMask * 0.90 + colRim * (outerRing + moonRim) * 0.85;
+  vec3 color = colCrescent * crescentMask * 0.95 + colRim * (outerRing + moonRim + corona + moonGlow) * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1562,6 +1606,7 @@ void main() {
   vec3 colBob = iqPalette(0.55);
 
   color = colMain * (armStroke + arcTicks * 0.65) + colBob * bobMask;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1596,6 +1641,7 @@ void main() {
   vec3 col = iqPalette(bandId * 0.18 + stepX * 0.06);
   vec3 color = col * stairMask * riserMask * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1625,6 +1671,7 @@ void main() {
   vec3 col = iqPalette(wave * 0.45 + length(cellId) * 0.06);
   vec3 color = col * mask;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1662,11 +1709,13 @@ void main() {
 
     float strokeW = computeDynamicWeight(p, fi, 0.005, 0.042);
     float archLine = renderStrokeOrStyle(dArch, strokeW);
+    float portalGlow = flatFill(dArch) * 0.14 * (1.0 - fi * 0.12);
 
-    vec3 col = iqPalette(fi * 0.18);
-    color = max(color, col * archLine);
+    vec3 col = proPalette(fi * 0.20 + breathe * 0.10);
+    color = max(color, col * (archLine + portalGlow));
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1702,6 +1751,7 @@ void main() {
   vec3 colCap = iqPalette(barId * 0.06 + 0.45);
 
   vec3 color = colBar * mask * 0.90 + colCap * capMask;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1738,6 +1788,7 @@ void main() {
   vec3 col = iqPalette(ringId * 0.22);
   vec3 color = col * secMask * radialMask * inBounds * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1778,6 +1829,7 @@ void main() {
   vec3 colCenter = iqPalette(0.75);
 
   color = colCurtain * curtainBars * 0.75 + colEdge * edgeBorder * 0.90 + colCenter * centerStroke * 0.95;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1814,6 +1866,7 @@ void main() {
     color = max(color, col * bracket);
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1846,6 +1899,7 @@ void main() {
   vec3 col = iqPalette(rowId * 0.15 + colId * 0.25);
   vec3 color = col * slabY * slabX * 0.88;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1879,6 +1933,7 @@ void main() {
     color = max(color, col * ring);
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1912,6 +1967,7 @@ void main() {
   vec3 colCenter = iqPalette(0.55);
 
   vec3 color = colBar * fillMask * 0.85 + colCenter * centerLine * 0.90;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1944,6 +2000,7 @@ void main() {
   vec3 colInner = iqPalette(cardId * 0.18 + 0.45);
 
   vec3 color = colFrame * outerFrame * 0.85 + colInner * innerGeom * 0.85;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1985,6 +2042,7 @@ void main() {
     color += iqPalette(0.55) * botBeams * 0.70;
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2015,6 +2073,7 @@ void main() {
   vec3 col = iqPalette(segId * 0.14);
   vec3 color = col * mask * 0.92;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);

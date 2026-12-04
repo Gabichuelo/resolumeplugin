@@ -17,6 +17,37 @@
     <button type="button" id="btn-restore-ui" class="btn-pill-restore">MOSTRAR CONTROLES</button>
   </div>
 
+  <!-- Modal Asistente Fácil (1 Clic para técnicos sin experiencia) -->
+  <div id="wizard-modal-backdrop" class="help-modal-backdrop hidden">
+    <div class="help-modal-card" style="max-width:780px">
+      <div class="help-modal-header" style="border-bottom-color:rgba(0,240,255,0.28)">
+        <h2>🧙‍♂️ ASISTENTE FÁCIL — CONFIGURA TODA LA NOCHE EN 1 CLIC</h2>
+        <button type="button" id="btn-close-wizard" class="btn-close-help">✕ CERRAR</button>
+      </div>
+      <div class="help-modal-body">
+        <p style="font-size:12px;color:#cbd5e1;margin-bottom:10px;line-height:1.45">
+          Elige el estilo del evento y <strong>AETHER-VJ ajusta todo por ti</strong> (56 loops en nivel PRO, colores equilibrados, cero brillos molestos y piloto automático). No hace falta tocar ningún otro control.
+        </p>
+
+        <div id="wizard-preset-grid" class="wizard-grid"></div>
+
+        <div class="wizard-speed-section">
+          <div class="sub-label" style="margin-top:10px;margin-bottom:6px">⏱ RITMO GENERAL DE CAMBIOS Y MOVIMIENTO</div>
+          <div class="wizard-speed-row">
+            <button type="button" class="wizard-speed-btn" data-wiz-speed="slow">🐢 MÁS LENTO (32 comp.)</button>
+            <button type="button" class="wizard-speed-btn active" data-wiz-speed="normal">🎵 NORMAL (16 comp.)</button>
+            <button type="button" class="wizard-speed-btn" data-wiz-speed="fast">⚡ MÁS RÁPIDO (8 comp.)</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+          <button type="button" id="btn-wizard-toggle-ui" class="btn-console-action">🎛 VER / OCULTAR CONTROLES AVANZADOS</button>
+          <button type="button" id="btn-wizard-done" class="btn-console-action wizard-btn" style="padding:9px 18px;font-size:12px">✅ ¡LISTO! DEJAR FUNCIONANDO EN AUTO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal de Guía Rápida en 4 Pasos (Oculto por defecto) -->
   <div id="help-modal-backdrop" class="help-modal-backdrop hidden">
     <div class="help-modal-card">
@@ -391,6 +422,9 @@
       </div>
 
       <div class="output-actions-cluster">
+        <button type="button" id="btn-open-wizard" class="btn-console-action wizard-btn" title="Asistente 1 Clic para técnicos sin experiencia: elige el estilo del evento y olvídate de tocar controles">
+          🧙‍♂️ ASISTENTE FÁCIL
+        </button>
         <button type="button" id="btn-panic" class="btn-console-action panic-btn" title="Vuelve AL INSTANTE a un visual seguro y limpio: quita apagón, estrobo, invertido, efectos y 3D (Tecla ESC)">
           🆘 PÁNICO [ESC]
         </button>
@@ -517,7 +551,7 @@
 
           <div class="sub-label">¿QUÉ FAMILIAS MEZCLA EL PILOTO AUTOMÁTICO? (56 LOOPS)</div>
           <div class="ap-pool-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 4px;">
-            <button type="button" class="btn-ap-pool active" data-pool="PRO" style="border-color: var(--accent-amber); color: var(--accent-amber);" title="8 Loops Masterpiece Visual Lab: Color pleno, 3D volumétrico y diseño gráfico nítido">
+            <button type="button" class="btn-ap-pool" data-pool="PRO" style="border-color: var(--accent-amber); color: var(--accent-amber);" title="8 Loops Masterpiece Visual Lab: Color pleno, 3D volumétrico y diseño gráfico nítido">
               ★ PRO (VISUAL LAB)
             </button>
             <button type="button" class="btn-ap-pool" data-pool="PRO_MIX" style="border-color: var(--accent-cyan); color: var(--accent-cyan);" title="Auto Director de Arte: alterna los 8 PRO + mejores 3D + gráficos limpios con paletas curadas">
@@ -548,8 +582,8 @@
             <button type="button" class="btn-ap-pool" data-pool="FLAT_GEO_KIN" title="Mezcla los 40 Loops Planos, Minimal, Escenario, Formas y Barridos (Sin 3D)">
               40 PLANOS / 2D
             </button>
-            <button type="button" class="btn-ap-pool" data-pool="ALL" title="Mezcla absolutamente todos los 56 Loops">
-              🌐 TODOS (56)
+            <button type="button" class="btn-ap-pool active" data-pool="ALL" title="Mezcla absolutamente todos los 56 Loops en calidad PRO">
+              🌐 TODOS (56 PRO)
             </button>
           </div>
 

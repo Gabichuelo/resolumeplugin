@@ -328,6 +328,8 @@ export class SyncBridge {
       bpm: Math.round(st.bpm.value * 10) / 10,
       bgMode: st.bgMode,
       fps: Math.round(st.fps),
+      activeWizardPreset: st.activeWizardPreset || '',
+      wizardSpeed: st.wizardSpeed || 'normal',
       logo: {
         enabled: st.fx.logo.enabled,
         fxMode: st.fx.logo.fxMode,
@@ -377,6 +379,12 @@ export class SyncBridge {
     switch (cmd.action) {
       case 'CALM_PRESET':
         if (this.autopilot) this.autopilot.applyCalmStagePreset();
+        break;
+      case 'APPLY_WIZARD_PRESET':
+        if (this.autopilot && cmd.presetId) this.autopilot.applyWizardPreset(String(cmd.presetId));
+        break;
+      case 'SET_WIZARD_SPEED':
+        if (this.autopilot && cmd.speed) this.autopilot.applyWizardSpeed(String(cmd.speed));
         break;
       case 'NEXT_SCENE':
         if (this.autopilot) this.autopilot.triggerNextScene(cmd.genId);

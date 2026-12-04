@@ -2159,3 +2159,117 @@ body.simple-ui-mode .fader-sub {
 .corner-editor canvas.dragging {
   cursor: grabbing;
 }
+
+/* ==========================================================================
+   WIZARD MODAL ("ASISTENTE FÁCIL DE 1 CLIC")
+   ========================================================================== */
+.wizard-btn {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(255, 157, 0, 0.22));
+  border-color: var(--accent-cyan);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.24);
+}
+
+.wizard-btn:hover {
+  border-color: var(--accent-amber);
+  box-shadow: 0 0 18px rgba(255, 157, 0, 0.35);
+}
+
+.wizard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .wizard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wizard-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  background: #0e111a;
+  border: 1px solid var(--border-bright);
+  border-radius: 5px;
+  padding: 11px 12px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  transition: all 0.14s ease;
+}
+
+.wizard-card:hover {
+  border-color: var(--accent-cyan);
+  background: #141a28;
+  transform: translateY(-1px);
+}
+
+.wizard-card.active {
+  border-color: var(--accent-amber);
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(255, 157, 0, 0.14));
+  box-shadow: 0 0 16px rgba(255, 157, 0, 0.22);
+}
+
+.wizard-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wizard-card-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.wizard-card-badge {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(0, 240, 255, 0.16);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+}
+
+.wizard-card.active .wizard-card-badge {
+  background: rgba(255, 157, 0, 0.22);
+  color: var(--accent-amber);
+  border-color: var(--accent-amber);
+}
+
+.wizard-card-desc {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+.wizard-speed-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.wizard-speed-btn {
+  background: #0e111a;
+  border: 1px solid var(--border-bright);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 9px 8px;
+  cursor: pointer;
+}
+
+.wizard-speed-btn.active {
+  background: rgba(0, 240, 255, 0.16);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}

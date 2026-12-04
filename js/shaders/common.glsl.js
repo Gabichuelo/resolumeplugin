@@ -91,11 +91,12 @@ vec2 hash22(vec2 p) {
 }
 
 vec3 iqPalette(float t) {
-  // uCalmColor = 1 (anti-feria): acota la variación interna de la escena a un rango armónico (±16% de la paleta)
-  // y avanza muy despacio con uColorPhase, evitando arcos iris estridentes o saltos rápidos de color.
-  float localT = (uCalmColor == 1) ? (0.16 * sin(t * TAU)) : (t * 0.55);
-  float shifted = localT + uColorPhase;
-  return clamp(uPalA + uPalB * cos(TAU * (uPalC * shifted + uPalD)), 0.0, 1.0);
+  // Rango armónico rico con deriva ultra-lenta (uColorPhase), evitando tonos planos/monocromos o saltos de feria
+  float localT = (uCalmColor == 1) ? (0.42 * sin(t * PI) + 0.50) : (t * 0.65);
+  float shifted = fract(localT + uColorPhase * 0.65);
+  vec3 col = clamp(uPalA + uPalB * cos(TAU * (uPalC * shifted + uPalD)), 0.0, 1.0);
+  float luma = dot(col, vec3(0.299, 0.587, 0.114));
+  return clamp(mix(vec3(luma), col, 1.15), 0.0, 1.0);
 }
 
 /**
@@ -118,6 +119,36 @@ vec3 proGrade(vec3 col) {
   c = mix(vec3(luma), c, 1.18);
   c = (c / (c + vec3(0.22))) * 1.22;
   return clamp(c, 0.0, 1.0);
+}
+
+/**
+ * Studio Stage Finish for Classic Generators (0..47):
+ * Replaces dead pure-black voids with a deep luminous architectural studio backdrop
+ * tinted harmoniously by the active designer palette, boosts specular highlights,
+ * and applies filmic grading while preserving crisp foreground contrast.
+ */
+vec3 proStageFinish(vec3 fg, vec2 uv) {
+  vec2 p = uv - 0.5;
+  float radial = exp(-dot(p, p) * 2.1);
+  float flow = proFbm(uv * 2.1 + vec2(uTime * 0.045, -uTime * 0.035));
+  float sweep = 0.5 + 0.5 * sin(uv.x * 2.4 - uv.y * 1.7 + uTime * 0.20 + flow * 2.2);
+
+  vec3 bgA = proPalette(0.08 + flow * 0.24);
+  vec3 bgB = proPalette(0.56 + sweep * 0.28);
+  vec3 studioBg = mix(bgA, bgB, sweep) * (0.14 + 0.15 * radial + 0.04 * uBeatPulse);
+
+  // Preserve ultra-crisp dark backdrop in Wireframe mode
+  if (uStyleMode == 2) {
+    studioBg *= 0.28;
+  }
+
+  float fgLuma = clamp(max(fg.r, max(fg.g, fg.b)), 0.0, 1.0);
+  float fgMask = smoothstep(0.02, 0.22, fgLuma);
+  float specPop = pow(fgLuma, 2.2) * (0.28 + 0.16 * uBeatPulse);
+  vec3 fgBoost = fg * (1.12 + 0.10 * uBeatPulse) + vec3(specPop) * (0.45 + 0.55 * proPalette(0.75));
+
+  vec3 comp = mix(studioBg, fgBoost, fgMask) + fgBoost * 0.22;
+  return proGrade(comp);
 }
 
 float proNoise2D(vec2 p) {
@@ -177,8 +208,9 @@ float renderStrokeOrStyle(float signedDist, float width) {
   if (uStyleMode == 3) {
     return flatFill(signedDist);
   }
-  float d = abs(signedDist);
-  return smoothstep(width * 1.2, 0.0, d) + (width * 0.45) / (d + 0.006);
+  float core = flatStroke(signedDist, width * 0.85);
+  float rim = exp(-max(abs(signedDist) - width * 0.85, 0.0) * 26.0) * 0.45;
+  return clamp(core + rim, 0.0, 1.35);
 }
 
 // Exact 2D Signed Distance Fields (Inigo Quilez)

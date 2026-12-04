@@ -866,24 +866,172 @@ const GENERATORS = [
  * and clean macro boundaries (no muddy feedback, no random RGB clash, no chaotic strobes).
  */
 const CURATED_ART_LOOKS = {
-  48: { palettes: [10, 15, 3, 6], speed: [0.18, 0.34], scale: [0.22, 0.48], complexity: [0.35, 0.65], thickness: [0.40, 0.62], chaos: [0.10, 0.25] },
-  49: { palettes: [11, 14, 0, 15], speed: [0.18, 0.36], scale: [0.28, 0.55], complexity: [0.40, 0.70], thickness: [0.40, 0.60], chaos: [0.05, 0.18] },
-  50: { palettes: [12, 9, 13, 1], speed: [0.22, 0.42], scale: [0.25, 0.50], complexity: [0.35, 0.65], thickness: [0.35, 0.65], chaos: [0.05, 0.20] },
+  // BANK A (0..7) [GEO]: FORMAS GEOMÉTRICAS 2D
+  0:  { palettes: [12, 13, 6, 10], speed: [0.18, 0.34], scale: [0.22, 0.44], complexity: [0.25, 0.55], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  1:  { palettes: [13, 15, 3, 12], speed: [0.18, 0.34], scale: [0.20, 0.44], complexity: [0.25, 0.55], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  2:  { palettes: [12, 9, 13, 0],  speed: [0.18, 0.36], scale: [0.22, 0.46], complexity: [0.28, 0.55], thickness: [0.32, 0.58], chaos: [0.04, 0.14] },
+  3:  { palettes: [14, 11, 10, 15], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.30, 0.58], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
+  4:  { palettes: [14, 10, 6, 3],  speed: [0.16, 0.30], scale: [0.18, 0.36], complexity: [0.25, 0.50], thickness: [0.35, 0.58], chaos: [0.04, 0.14] },
+  5:  { palettes: [11, 13, 15, 0], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.30, 0.60], thickness: [0.36, 0.60], chaos: [0.04, 0.15] },
+  6:  { palettes: [12, 13, 7, 1],  speed: [0.18, 0.32], scale: [0.22, 0.45], complexity: [0.25, 0.52], thickness: [0.32, 0.56], chaos: [0.04, 0.14] },
+  7:  { palettes: [14, 11, 12, 3], speed: [0.20, 0.36], scale: [0.22, 0.46], complexity: [0.28, 0.56], thickness: [0.38, 0.62], chaos: [0.05, 0.16] },
+
+  // BANK B (8..15) [KIN]: GROSORES VARIABLES Y BARRIDOS
+  8:  { palettes: [13, 12, 10, 7], speed: [0.18, 0.35], scale: [0.22, 0.46], complexity: [0.28, 0.56], thickness: [0.35, 0.62], chaos: [0.04, 0.15] },
+  9:  { palettes: [12, 9, 13, 1],  speed: [0.20, 0.38], scale: [0.24, 0.46], complexity: [0.28, 0.55], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  10: { palettes: [10, 15, 13, 6], speed: [0.16, 0.32], scale: [0.22, 0.44], complexity: [0.28, 0.56], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  11: { palettes: [14, 11, 13, 0], speed: [0.18, 0.36], scale: [0.24, 0.46], complexity: [0.28, 0.56], thickness: [0.36, 0.60], chaos: [0.05, 0.15] },
+  12: { palettes: [12, 13, 9, 15], speed: [0.20, 0.38], scale: [0.22, 0.45], complexity: [0.30, 0.58], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  13: { palettes: [11, 14, 10, 3], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.30, 0.58], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
+  14: { palettes: [13, 15, 11, 7], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.28, 0.56], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  15: { palettes: [12, 10, 14, 8], speed: [0.20, 0.36], scale: [0.22, 0.44], complexity: [0.28, 0.56], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+
+  // BANK C (16..23) [FLT]: PLANOS GRÁFICOS DE ESTUDIO
+  16: { palettes: [10, 14, 13, 15], speed: [0.16, 0.32], scale: [0.20, 0.42], complexity: [0.25, 0.52], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  17: { palettes: [11, 14, 6, 10],  speed: [0.16, 0.28], scale: [0.20, 0.40], complexity: [0.25, 0.52], thickness: [0.35, 0.58], chaos: [0.04, 0.12] },
+  18: { palettes: [14, 11, 10, 15], speed: [0.16, 0.32], scale: [0.20, 0.42], complexity: [0.28, 0.55], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
+  19: { palettes: [13, 12, 10, 3],  speed: [0.16, 0.30], scale: [0.20, 0.42], complexity: [0.26, 0.52], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  20: { palettes: [15, 10, 11, 6],  speed: [0.16, 0.30], scale: [0.20, 0.40], complexity: [0.28, 0.55], thickness: [0.35, 0.58], chaos: [0.05, 0.16] },
+  21: { palettes: [10, 13, 14, 15], speed: [0.18, 0.34], scale: [0.22, 0.44], complexity: [0.26, 0.52], thickness: [0.36, 0.60], chaos: [0.05, 0.16] },
+  22: { palettes: [14, 11, 15, 0],  speed: [0.16, 0.32], scale: [0.20, 0.42], complexity: [0.26, 0.54], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  23: { palettes: [12, 13, 14, 7],  speed: [0.16, 0.32], scale: [0.22, 0.44], complexity: [0.28, 0.55], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+
+  // BANK D (24..31) [SPC]: OBJETOS VOLUMÉTRICOS 3D
+  24: { palettes: [12, 13, 6, 1],   speed: [0.18, 0.32], scale: [0.22, 0.45], complexity: [0.30, 0.60], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
+  25: { palettes: [13, 15, 4, 6],   speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  26: { palettes: [11, 13, 15, 10], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
+  27: { palettes: [12, 6, 13, 1],   speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.32, 0.60], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  28: { palettes: [12, 13, 10, 9],  speed: [0.20, 0.38], scale: [0.24, 0.48], complexity: [0.34, 0.64], thickness: [0.36, 0.62], chaos: [0.05, 0.18] },
+  29: { palettes: [12, 13, 15, 0],  speed: [0.20, 0.38], scale: [0.24, 0.48], complexity: [0.35, 0.62], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
+  30: { palettes: [10, 3, 13, 7],   speed: [0.18, 0.34], scale: [0.26, 0.50], complexity: [0.35, 0.62], thickness: [0.35, 0.58], chaos: [0.08, 0.22] },
+  31: { palettes: [11, 14, 15, 13], speed: [0.18, 0.36], scale: [0.26, 0.50], complexity: [0.35, 0.64], thickness: [0.38, 0.62], chaos: [0.05, 0.16] },
+
+  // BANK E (32..39) [MIN]: ARCOS, ECLIPSES Y MINIMALISMO CINEMÁTICO
+  32: { palettes: [13, 10, 15, 6],  speed: [0.16, 0.30], scale: [0.22, 0.44], complexity: [0.28, 0.56], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  33: { palettes: [10, 6, 5, 13],   speed: [0.16, 0.30], scale: [0.20, 0.40], complexity: [0.25, 0.50], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
+  34: { palettes: [12, 10, 15, 6],  speed: [0.16, 0.30], scale: [0.22, 0.44], complexity: [0.26, 0.52], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  35: { palettes: [14, 11, 10, 3],  speed: [0.16, 0.32], scale: [0.22, 0.44], complexity: [0.28, 0.55], thickness: [0.38, 0.62], chaos: [0.04, 0.14] },
+  36: { palettes: [11, 14, 13, 15], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.30, 0.58], thickness: [0.36, 0.60], chaos: [0.05, 0.15] },
+  37: { palettes: [12, 6, 13, 10],  speed: [0.16, 0.30], scale: [0.22, 0.42], complexity: [0.28, 0.54], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  38: { palettes: [13, 11, 14, 10], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.30, 0.58], thickness: [0.36, 0.60], chaos: [0.05, 0.16] },
+  39: { palettes: [15, 10, 12, 6],  speed: [0.16, 0.30], scale: [0.22, 0.44], complexity: [0.28, 0.56], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
+
+  // BANK F (40..47) [MOT]: COREOGRAFÍAS DE ESCENARIO Y TÓTEMS
+  40: { palettes: [14, 12, 10, 11], speed: [0.18, 0.34], scale: [0.22, 0.44], complexity: [0.28, 0.56], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  41: { palettes: [10, 12, 13, 15], speed: [0.16, 0.32], scale: [0.22, 0.42], complexity: [0.26, 0.52], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  42: { palettes: [11, 13, 15, 6],  speed: [0.16, 0.32], scale: [0.22, 0.46], complexity: [0.28, 0.55], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  43: { palettes: [12, 15, 13, 10], speed: [0.18, 0.34], scale: [0.22, 0.44], complexity: [0.28, 0.55], thickness: [0.38, 0.62], chaos: [0.04, 0.14] },
+  44: { palettes: [13, 14, 11, 12], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.30, 0.58], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
+  45: { palettes: [14, 10, 11, 15], speed: [0.18, 0.34], scale: [0.22, 0.44], complexity: [0.28, 0.55], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+  46: { palettes: [12, 9, 13, 1],   speed: [0.20, 0.36], scale: [0.24, 0.48], complexity: [0.30, 0.60], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  47: { palettes: [12, 13, 10, 6],  speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.28, 0.56], thickness: [0.36, 0.60], chaos: [0.04, 0.14] },
+
+  // BANK G (48..55) [PRO]: STUDIO MASTERPIECES (VISUAL LAB)
+  48: { palettes: [10, 15, 3, 6],   speed: [0.18, 0.34], scale: [0.22, 0.48], complexity: [0.35, 0.65], thickness: [0.40, 0.62], chaos: [0.10, 0.25] },
+  49: { palettes: [11, 14, 0, 15],  speed: [0.18, 0.36], scale: [0.28, 0.55], complexity: [0.40, 0.70], thickness: [0.40, 0.60], chaos: [0.05, 0.18] },
+  50: { palettes: [12, 9, 13, 1],   speed: [0.22, 0.42], scale: [0.25, 0.50], complexity: [0.35, 0.65], thickness: [0.35, 0.65], chaos: [0.05, 0.20] },
   51: { palettes: [15, 10, 11, 14], speed: [0.18, 0.35], scale: [0.26, 0.52], complexity: [0.38, 0.68], thickness: [0.38, 0.62], chaos: [0.08, 0.22] },
-  52: { palettes: [5, 13, 10, 4], speed: [0.20, 0.40], scale: [0.28, 0.56], complexity: [0.40, 0.68], thickness: [0.38, 0.60], chaos: [0.10, 0.25] },
-  53: { palettes: [7, 13, 12, 11], speed: [0.22, 0.40], scale: [0.24, 0.50], complexity: [0.40, 0.72], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
-  54: { palettes: [14, 11, 10, 3], speed: [0.18, 0.34], scale: [0.25, 0.50], complexity: [0.32, 0.58], thickness: [0.32, 0.55], chaos: [0.08, 0.22] },
-  55: { palettes: [12, 13, 0, 9], speed: [0.22, 0.42], scale: [0.28, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
-  4:  { palettes: [14, 10, 6, 3], speed: [0.16, 0.30], scale: [0.18, 0.36], complexity: [0.25, 0.50], thickness: [0.35, 0.58], chaos: [0.04, 0.14] },
-  17: { palettes: [11, 14, 6, 10], speed: [0.16, 0.28], scale: [0.20, 0.40], complexity: [0.25, 0.52], thickness: [0.35, 0.58], chaos: [0.04, 0.12] },
-  24: { palettes: [12, 13, 6, 1], speed: [0.18, 0.32], scale: [0.22, 0.45], complexity: [0.30, 0.60], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
-  25: { palettes: [13, 15, 4, 6], speed: [0.18, 0.34], scale: [0.24, 0.46], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
-  27: { palettes: [12, 6, 13, 1], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.32, 0.60], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
-  29: { palettes: [12, 13, 15, 0], speed: [0.20, 0.38], scale: [0.24, 0.48], complexity: [0.35, 0.62], thickness: [0.35, 0.58], chaos: [0.05, 0.18] },
-  30: { palettes: [10, 3, 13, 7], speed: [0.18, 0.34], scale: [0.26, 0.50], complexity: [0.35, 0.62], thickness: [0.35, 0.58], chaos: [0.08, 0.22] },
-  33: { palettes: [10, 6, 5, 13], speed: [0.16, 0.30], scale: [0.20, 0.40], complexity: [0.25, 0.50], thickness: [0.36, 0.62], chaos: [0.04, 0.14] },
-  37: { palettes: [12, 6, 13, 10], speed: [0.16, 0.30], scale: [0.22, 0.42], complexity: [0.28, 0.54], thickness: [0.36, 0.60], chaos: [0.04, 0.14] }
+  52: { palettes: [5, 13, 10, 4],   speed: [0.20, 0.40], scale: [0.28, 0.56], complexity: [0.40, 0.68], thickness: [0.38, 0.60], chaos: [0.10, 0.25] },
+  53: { palettes: [7, 13, 12, 11],  speed: [0.22, 0.40], scale: [0.24, 0.50], complexity: [0.40, 0.72], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  54: { palettes: [14, 11, 10, 3],  speed: [0.18, 0.34], scale: [0.25, 0.50], complexity: [0.32, 0.58], thickness: [0.32, 0.55], chaos: [0.08, 0.22] },
+  55: { palettes: [12, 13, 0, 9],   speed: [0.22, 0.42], scale: [0.28, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.58], chaos: [0.05, 0.18] }
 };
+
+/**
+ * Presets del Asistente Fácil (Wizard de 1 Clic para técnicos sin experiencia)
+ */
+const WIZARD_PRESETS = [
+  {
+    id: 'AUTO_PRO_56',
+    icon: '✨',
+    title: 'TODO EN AUTO (56 LOOPS PRO)',
+    badge: 'RECOMENDADO',
+    desc: 'Recorre los 56 loops mejorados sin repetir en casi 1 hora. Colores armónicos y cero parpadeos.',
+    pool: 'ALL',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 124,
+    speed: 0.24,
+    styleMode: 0,
+    startGen: 48,
+    palettes: [10, 11, 14, 15, 13, 12]
+  },
+  {
+    id: 'TECHNO',
+    icon: '⚡',
+    title: 'TECHNO / UNDERGROUND',
+    badge: 'CLUB',
+    desc: 'Túneles cromados, pasillos 3D, láseres y geometría oscura de club nocturno.',
+    pool: 'WIZ_TECHNO',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 132,
+    speed: 0.30,
+    styleMode: 0,
+    startGen: 50,
+    palettes: [12, 9, 13, 8, 1]
+  },
+  {
+    id: 'FULL_COLOR',
+    icon: '🌈',
+    title: 'FIESTA / FULL COLOR',
+    badge: 'VISUAL LAB',
+    desc: 'Pantallas 100% llenas de color vivo, ciudades 3D, seda líquida y pop gráfico.',
+    pool: 'WIZ_COLOR',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 49,
+    palettes: [14, 11, 10, 0, 3, 15]
+  },
+  {
+    id: 'ELEGANTE',
+    icon: '🥂',
+    title: 'ELEGANTE / BODA / LENTO',
+    badge: 'SUAVE',
+    desc: 'Movimiento muy lento y elegante (seda, arcos, eclipses), cero agresividad.',
+    pool: 'WIZ_CHILL',
+    mode: 'HYPNOTIC_SLOW',
+    triggerBars: 32,
+    bpm: 108,
+    speed: 0.16,
+    styleMode: 0,
+    startGen: 48,
+    palettes: [10, 6, 3, 13, 15]
+  },
+  {
+    id: 'FESTIVAL',
+    icon: '🔥',
+    title: 'HORA PUNTA / DROP FESTIVAL',
+    badge: 'ENERGÍA',
+    desc: 'Cambios más rápidos y visuales de máximo impacto para el momento top.',
+    pool: 'PRO_MIX',
+    mode: 'FESTIVAL_PEAK',
+    triggerBars: 8,
+    bpm: 128,
+    speed: 0.38,
+    styleMode: 0,
+    startGen: 51,
+    palettes: [12, 14, 11, 13, 0]
+  },
+  {
+    id: 'DJ_LOGO',
+    icon: '🎧',
+    title: 'FONDO LIMPIO PARA LOGO DJ',
+    badge: 'CABINA',
+    desc: 'Marcos, arcos y fondos equilibrados para que el logo o texto del DJ destaque.',
+    pool: 'WIZ_LOGO',
+    mode: 'HYPNOTIC_SLOW',
+    triggerBars: 24,
+    bpm: 124,
+    speed: 0.20,
+    styleMode: 0,
+    startGen: 41,
+    palettes: [10, 12, 13, 6, 15]
+  }
+];
 const MACRO_DEFS = [
   {
     key: 'speed',
@@ -1185,7 +1333,9 @@ function createInitialState() {
     weightMode: 1,            // 1: Respira suavemente entre línea fina y gruesa
     pureFlatBypassFx: true,   // Mantiene la imagen nítida sin borrosidades ni RGBs aleatorios
     activeBankTab: 'PRO',     // Arranca en el banco 'PRO' (Visual Lab) para máximo impacto gráfico
-    autopilotBankPool: 'PRO', // Rota por los 8 loops Studio Masterpiece PRO
+    autopilotBankPool: 'ALL', // Rota por los 56 loops mejorados a nivel PRO para sesiones largas sin repetición
+    activeWizardPreset: 'AUTO_PRO_56',
+    wizardSpeed: 'normal',
 
     // Dual-Deck A/B Generator & Crossfade State
     deckA: 48,                // Arranca en PRO-49: LIQUID SILK / MARBLE (color pleno con relieve)
@@ -1334,8 +1484,8 @@ function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 48)
-      lapTotalLoops: 8,        // Total de loops en la vuelta actual (8, 40 o 48)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 56)
+      lapTotalLoops: 56,       // Total de loops en la vuelta actual (56 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
@@ -1444,11 +1594,12 @@ vec2 hash22(vec2 p) {
 }
 
 vec3 iqPalette(float t) {
-  // uCalmColor = 1 (anti-feria): acota la variación interna de la escena a un rango armónico (±16% de la paleta)
-  // y avanza muy despacio con uColorPhase, evitando arcos iris estridentes o saltos rápidos de color.
-  float localT = (uCalmColor == 1) ? (0.16 * sin(t * TAU)) : (t * 0.55);
-  float shifted = localT + uColorPhase;
-  return clamp(uPalA + uPalB * cos(TAU * (uPalC * shifted + uPalD)), 0.0, 1.0);
+  // Rango armónico rico con deriva ultra-lenta (uColorPhase), evitando tonos planos/monocromos o saltos de feria
+  float localT = (uCalmColor == 1) ? (0.42 * sin(t * PI) + 0.50) : (t * 0.65);
+  float shifted = fract(localT + uColorPhase * 0.65);
+  vec3 col = clamp(uPalA + uPalB * cos(TAU * (uPalC * shifted + uPalD)), 0.0, 1.0);
+  float luma = dot(col, vec3(0.299, 0.587, 0.114));
+  return clamp(mix(vec3(luma), col, 1.15), 0.0, 1.0);
 }
 
 /**
@@ -1471,6 +1622,36 @@ vec3 proGrade(vec3 col) {
   c = mix(vec3(luma), c, 1.18);
   c = (c / (c + vec3(0.22))) * 1.22;
   return clamp(c, 0.0, 1.0);
+}
+
+/**
+ * Studio Stage Finish for Classic Generators (0..47):
+ * Replaces dead pure-black voids with a deep luminous architectural studio backdrop
+ * tinted harmoniously by the active designer palette, boosts specular highlights,
+ * and applies filmic grading while preserving crisp foreground contrast.
+ */
+vec3 proStageFinish(vec3 fg, vec2 uv) {
+  vec2 p = uv - 0.5;
+  float radial = exp(-dot(p, p) * 2.1);
+  float flow = proFbm(uv * 2.1 + vec2(uTime * 0.045, -uTime * 0.035));
+  float sweep = 0.5 + 0.5 * sin(uv.x * 2.4 - uv.y * 1.7 + uTime * 0.20 + flow * 2.2);
+
+  vec3 bgA = proPalette(0.08 + flow * 0.24);
+  vec3 bgB = proPalette(0.56 + sweep * 0.28);
+  vec3 studioBg = mix(bgA, bgB, sweep) * (0.14 + 0.15 * radial + 0.04 * uBeatPulse);
+
+  // Preserve ultra-crisp dark backdrop in Wireframe mode
+  if (uStyleMode == 2) {
+    studioBg *= 0.28;
+  }
+
+  float fgLuma = clamp(max(fg.r, max(fg.g, fg.b)), 0.0, 1.0);
+  float fgMask = smoothstep(0.02, 0.22, fgLuma);
+  float specPop = pow(fgLuma, 2.2) * (0.28 + 0.16 * uBeatPulse);
+  vec3 fgBoost = fg * (1.12 + 0.10 * uBeatPulse) + vec3(specPop) * (0.45 + 0.55 * proPalette(0.75));
+
+  vec3 comp = mix(studioBg, fgBoost, fgMask) + fgBoost * 0.22;
+  return proGrade(comp);
 }
 
 float proNoise2D(vec2 p) {
@@ -1530,8 +1711,9 @@ float renderStrokeOrStyle(float signedDist, float width) {
   if (uStyleMode == 3) {
     return flatFill(signedDist);
   }
-  float d = abs(signedDist);
-  return smoothstep(width * 1.2, 0.0, d) + (width * 0.45) / (d + 0.006);
+  float core = flatStroke(signedDist, width * 0.85);
+  float rim = exp(-max(abs(signedDist) - width * 0.85, 0.0) * 26.0) * 0.45;
+  return clamp(core + rim, 0.0, 1.35);
 }
 
 // Exact 2D Signed Distance Fields (Inigo Quilez)
@@ -1788,8 +1970,9 @@ void main() {
     color += frameCol * (frameLine * 0.72 + cornerDot * 0.65);
   }
 
-  color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.28);
+  color = proStageFinish(color, vUv);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -1821,6 +2004,7 @@ void main() {
     color += iqPalette(ratio * 0.6 + 0.15) * triStroke * 0.75;
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.30);
   color *= computeStrobeGain();
@@ -1858,8 +2042,9 @@ void main() {
     color += col2 * line2 * 0.55;
   }
 
-  color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.28);
+  color = proStageFinish(color, vUv);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -1893,6 +2078,7 @@ void main() {
   vec3 col2 = iqPalette(normWave * 0.35 + 0.45);
 
   vec3 color = col1 * strokeOuter * 0.80 + col2 * solidCore;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.25);
   color *= computeStrobeGain();
@@ -1934,6 +2120,7 @@ void main() {
              + colBeam * diagBeam * 0.65
              + vec3(0.95) * overlap * 0.55;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.25);
   color *= computeStrobeGain();
@@ -1977,6 +2164,7 @@ void main() {
   vec3 color = colFace * faceLuma * (0.18 + 0.32 * pulseWave) * smoothstep(0.2, 0.7, uThickness)
              + colEdge * mainStroke * 0.80;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.25);
   color *= computeStrobeGain();
@@ -2016,6 +2204,7 @@ void main() {
   vec3 color = colMain * (crossShape * 0.85 + brackets * 0.65)
              + colAccent * (targetStroke * 0.70);
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2043,6 +2232,7 @@ void main() {
   vec3 blockCol = iqPalette(masterHash * 0.5);
   vec3 color = blockCol * geom * 0.85;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2084,6 +2274,7 @@ void main() {
   vec3 colBar = iqPalette(colId * 0.12 + id.y * 0.25);
   vec3 color = colBar * solidBar * rowMargin;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2123,6 +2314,7 @@ void main() {
   vec3 colTrail = iqPalette(trailDist * 0.45 + laneId * 0.18);
 
   color = (colHead * laserHead * 0.85 + colTrail * wakeGeom * 0.75) * laneBorder;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2150,6 +2342,7 @@ void main() {
   vec3 col = iqPalette(compression * 0.45 + lineId * 0.08);
   vec3 color = col * bar * verticalMargin * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2182,6 +2375,7 @@ void main() {
   vec3 col2 = iqPalette(rowId * 0.10 + 0.55);
 
   vec3 color = (col1 * glow1 * 0.88 + col2 * glow2 * 0.75) * rowMask;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2215,6 +2409,7 @@ void main() {
   vec3 colSlit = iqPalette(0.60);
 
   vec3 color = colFrame * doorFrame * 0.88 + colSlit * innerSlit * 0.85;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2245,6 +2440,7 @@ void main() {
   vec3 col = iqPalette(chevId * 0.14 + laneId * 0.25);
   vec3 color = col * chevron * laneMask * 0.88;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2283,6 +2479,7 @@ void main() {
   color = colGrid * polyStroke * baseVis * 0.80
         + colLaser * (beamX1 + beamY1) * 0.70;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2316,6 +2513,7 @@ void main() {
   vec3 colData = iqPalette(trackRand * 0.5 + step(0.85, dataHash) * 0.35);
 
   vec3 color = colData * bar * rowMask * 0.88;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2357,10 +2555,14 @@ void main() {
     float halfWidth = mix(0.005, 0.065, clamp(uThickness * (0.35 + 0.95 * breathe) + uAudioFFT.x * 0.20, 0.02, 1.0));
     float frameMask = flatStroke(d, halfWidth);
 
-    vec3 ringCol = iqPalette(fi * 0.18);
+    vec3 ringCol = proPalette(fi * 0.22 + breathe * 0.12);
+    float innerWash = flatFill(d) * 0.14 * (1.0 - fi * 0.12);
+    float rimGlow = exp(-max(abs(d) - halfWidth, 0.0) * 32.0) * 0.35;
+    color = max(color, ringCol * (innerWash + rimGlow * 0.45));
     color = mix(color, ringCol, frameMask);
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2400,16 +2602,17 @@ void main() {
   float lineW = computeDynamicWeight(p, cellSeed * 6.0, 0.006, 0.065);
   float isBorderLine = flatStroke(borderDist, lineW * 0.5);
 
-  // Solo 1 de cada 3 bloques tiene relleno suave; el resto es negro puro de escenario
+  // Paneles ricos con contraste dual-tone arquitectónico y destello satinado
   float subHash = hash21(macroId * 7.3 + subId * 19.1);
   float slowWave = 0.5 + 0.5 * sin(uTime * 0.4 + subHash * TAU);
-  float isFilled = step(0.62, subHash) * flatFill(borderDist - lineW * 1.6);
+  float isFilled = step(0.42, subHash) * flatFill(borderDist - lineW * 1.4);
 
-  vec3 blockColor = iqPalette(subHash * 0.8) * (0.35 + 0.55 * slowWave);
-  vec3 borderColor = iqPalette(0.5 + cellSeed * 0.25);
+  vec3 blockColor = mix(proPalette(subHash * 0.85), proPalette(subHash * 0.85 + 0.38), macroUv.y) * (0.45 + 0.55 * slowWave);
+  vec3 borderColor = proPalette(0.5 + cellSeed * 0.30);
 
   vec3 color = blockColor * isFilled + borderColor * isBorderLine;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2451,11 +2654,13 @@ void main() {
   float dInner = sdShape(q, innerRadius * 0.7, cellShape);
   float innerMask = flatStroke(dInner, 0.006) * step(0.05, innerRadius);
 
-  vec3 colOuter = iqPalette(cellIndex * 0.18);
-  vec3 colInner = iqPalette(cellIndex * 0.18 + 0.45);
+  vec3 colOuter = proPalette(cellIndex * 0.22 + morphWave * 0.15);
+  vec3 colInner = proPalette(cellIndex * 0.22 + 0.50);
+  float interiorWash = flatFill(d) * 0.18 * (0.5 + 0.5 * morphWave);
 
-  vec3 color = colOuter * shapeMask + colInner * innerMask;
+  vec3 color = colOuter * (shapeMask + interiorWash) + colInner * innerMask;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2490,6 +2695,7 @@ void main() {
   vec3 stripeCol = iqPalette(stripeId * 0.16 + zoneId * 0.35);
   vec3 color = stripeCol * barMask * verticalMargin;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2532,6 +2738,7 @@ void main() {
     color = mix(color, layerCol, max(fillMask * fillOpacity, borderMask));
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2568,6 +2775,7 @@ void main() {
   vec3 col = iqPalette(cellId.y * 0.18 + cellHash * 0.25);
   vec3 color = col * mask;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2606,14 +2814,15 @@ void main() {
   vec3 colOverlap = iqPalette(0.82);
 
   float both = inA * inB;
-  float fillAlpha = smoothstep(0.15, 0.65, uThickness) * 0.65;
+  float fillAlpha = 0.35 + 0.50 * smoothstep(0.15, 0.65, uThickness);
 
   vec3 fillCol = (colA * (inA - both) + colB * (inB - both)) * fillAlpha
-               + colOverlap * both * 0.90;
+               + colOverlap * both * 0.96;
 
   vec3 strokeCol = colA * strokeA + colB * strokeB;
-  vec3 color = max(fillCol, strokeCol);
+  vec3 color = max(fillCol, strokeCol) + colOverlap * both * 0.18;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2661,6 +2870,7 @@ void main() {
   vec3 symCol = iqPalette(cellHash * 0.45 + weightWave * 0.25);
 
   vec3 color = symCol * symMask;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2753,14 +2963,17 @@ void main() {
 
   vec3 color = colOuter * outerMask * 0.95 + colInner * innerMask * 0.85;
 
-  // Sombreado translúcido de las caras 3D cuando el grosor es alto
-  if (hitSolidT > 0.0 && uThickness > 0.45) {
+  // Sombreado metálico/translúcido de las caras 3D siempre visible + realce especular de estudio
+  if (hitSolidT > 0.0) {
     vec3 hitPos = rotate3D(ro + rd * hitSolidT, rx, ry, rz);
     vec3 absP = abs(hitPos);
-    float faceShade = (absP.x > absP.y && absP.x > absP.z) ? 0.85 : ((absP.y > absP.z) ? 0.55 : 0.30);
-    color = mix(color, colOuter * faceShade * 0.45, smoothstep(0.45, 0.95, uThickness) * (1.0 - outerMask));
+    float faceShade = (absP.x > absP.y && absP.x > absP.z) ? 0.92 : ((absP.y > absP.z) ? 0.62 : 0.34);
+    float faceAlpha = (0.24 + 0.56 * smoothstep(0.15, 0.92, uThickness)) * (1.0 - outerMask * 0.8);
+    vec3 faceCol = mix(colOuter * faceShade, colInner * 0.85, 0.25 * (1.0 - faceShade));
+    color = mix(color, faceCol, clamp(faceAlpha, 0.0, 0.92));
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2853,6 +3066,7 @@ void main() {
   color += iqPalette(0.55) * edgeStroke * 0.95;
   color += iqPalette(0.80) * ringStroke * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2922,6 +3136,7 @@ void main() {
     color += iqPalette(0.75) * fresnel * (0.25 + uThickness * 0.45);
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -2984,6 +3199,7 @@ void main() {
     color = iqPalette(hitRingId * 0.18) * shade;
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3058,8 +3274,9 @@ void main() {
 
   float glowBoost = (0.35 + uThickness * 1.15);
   vec3 color = iqPalette(glowAccum * 0.1 + t * 0.04) * glowAccum * glowBoost * 0.20;
-  color = applyGlobalSweep(color);
   color = color / (1.0 + color * 0.35);
+  color = proStageFinish(color, vUv);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -3100,8 +3317,9 @@ void main() {
     color += col * portalLine * 0.78;
   }
 
-  color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.28);
+  color = proStageFinish(color, vUv);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -3140,6 +3358,7 @@ void main() {
   vec3 colHorizon = iqPalette(0.60);
 
   vec3 color = colGrid * gridEnergy * 0.75 + colHorizon * horizonLaser * 0.80;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3182,6 +3401,7 @@ void main() {
   vec3 color = baseCol * (topMask * 0.92 + sideMask * sideShade)
              + edgeCol * max(edgeTop, centerSplit) * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3222,11 +3442,14 @@ void main() {
 
     float w = computeDynamicWeight(p, fi, 0.005, 0.048);
     float ringStroke = renderStrokeOrStyle(r - ringR, w) * angularMask;
+    float haloArc = exp(-abs(r - ringR) * 18.0) * 0.24 * angularMask;
 
-    vec3 col = iqPalette(fi * 0.16);
-    color = max(color, col * ringStroke);
+    vec3 col = proPalette(fi * 0.18 + arcLen * 0.25);
+    color = max(color, col * (ringStroke + haloArc));
   }
+  color += proPalette(0.85) * exp(-r * 3.8) * (0.22 + 0.14 * uBeatPulse);
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3261,11 +3484,14 @@ void main() {
   float outerRing = renderStrokeOrStyle(dSun - 0.08, w * 0.7);
   float moonRim = flatStroke(dMoon, w * 0.45) * sunFill;
 
-  vec3 colCrescent = iqPalette(0.15);
-  vec3 colRim = iqPalette(0.55);
+  vec3 colCrescent = proPalette(0.15);
+  vec3 colRim = proPalette(0.55);
+  float corona = exp(-max(abs(dSun), 0.0) * 8.5) * (0.42 + 0.22 * uBeatPulse);
+  float moonGlow = exp(-max(abs(dMoon), 0.0) * 11.0) * 0.28 * sunFill;
 
-  vec3 color = colCrescent * crescentMask * 0.90 + colRim * (outerRing + moonRim) * 0.85;
+  vec3 color = colCrescent * crescentMask * 0.95 + colRim * (outerRing + moonRim + corona + moonGlow) * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3309,6 +3535,7 @@ void main() {
   vec3 colBob = iqPalette(0.55);
 
   color = colMain * (armStroke + arcTicks * 0.65) + colBob * bobMask;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3343,6 +3570,7 @@ void main() {
   vec3 col = iqPalette(bandId * 0.18 + stepX * 0.06);
   vec3 color = col * stairMask * riserMask * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3372,6 +3600,7 @@ void main() {
   vec3 col = iqPalette(wave * 0.45 + length(cellId) * 0.06);
   vec3 color = col * mask;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3409,11 +3638,13 @@ void main() {
 
     float strokeW = computeDynamicWeight(p, fi, 0.005, 0.042);
     float archLine = renderStrokeOrStyle(dArch, strokeW);
+    float portalGlow = flatFill(dArch) * 0.14 * (1.0 - fi * 0.12);
 
-    vec3 col = iqPalette(fi * 0.18);
-    color = max(color, col * archLine);
+    vec3 col = proPalette(fi * 0.20 + breathe * 0.10);
+    color = max(color, col * (archLine + portalGlow));
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3449,6 +3680,7 @@ void main() {
   vec3 colCap = iqPalette(barId * 0.06 + 0.45);
 
   vec3 color = colBar * mask * 0.90 + colCap * capMask;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3485,6 +3717,7 @@ void main() {
   vec3 col = iqPalette(ringId * 0.22);
   vec3 color = col * secMask * radialMask * inBounds * 0.90;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3525,6 +3758,7 @@ void main() {
   vec3 colCenter = iqPalette(0.75);
 
   color = colCurtain * curtainBars * 0.75 + colEdge * edgeBorder * 0.90 + colCenter * centerStroke * 0.95;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3561,6 +3795,7 @@ void main() {
     color = max(color, col * bracket);
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3593,6 +3828,7 @@ void main() {
   vec3 col = iqPalette(rowId * 0.15 + colId * 0.25);
   vec3 color = col * slabY * slabX * 0.88;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3626,6 +3862,7 @@ void main() {
     color = max(color, col * ring);
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3659,6 +3896,7 @@ void main() {
   vec3 colCenter = iqPalette(0.55);
 
   vec3 color = colBar * fillMask * 0.85 + colCenter * centerLine * 0.90;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3691,6 +3929,7 @@ void main() {
   vec3 colInner = iqPalette(cardId * 0.18 + 0.45);
 
   vec3 color = colFrame * outerFrame * 0.85 + colInner * innerGeom * 0.85;
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3732,6 +3971,7 @@ void main() {
     color += iqPalette(0.55) * botBeams * 0.70;
   }
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3762,6 +4002,7 @@ void main() {
   vec3 col = iqPalette(segId * 0.14);
   vec3 color = col * mask * 0.92;
 
+  color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -5001,23 +5242,26 @@ void main() {
   float amt3D = clamp(uEffect3DAmount, 0.0, 1.0);
 
   if (uEffect3DMode == 1 && amt3D > 0.01) {
-    // MODE 1: 3D FLOATING PERSPECTIVE PLANE + MULTI-LAYER Z-PARALLAX HOLOGRAM
+    // MODE 1: 3D HOLOGRAPHIC FLOATING PLANES (5 Z-parallax planes, soft feather, zero grey borders)
     vec2 pScreen = (uv - 0.5) * vec2(aspect, 1.0);
-    float tiltX = (0.36 * sin(uTime * 0.42) + 0.24) * amt3D;
-    float tiltY = (0.44 * cos(uTime * 0.34)) * amt3D;
+    float tiltX = (0.34 * sin(uTime * 0.42) + 0.20 + 0.06 * uBeatPulse) * amt3D;
+    float tiltY = (0.42 * cos(uTime * 0.34)) * amt3D;
     mat3 R = rotY3D(tiltY) * rotX3D(tiltX);
 
-    vec3 ro = vec3(0.0, 0.0, -2.15);
-    vec3 rd = normalize(vec3(pScreen, 1.55));
+    vec3 ro = vec3(0.0, 0.0, -2.18);
+    vec3 rd = normalize(vec3(pScreen, 1.58));
 
-    // Transform ray into the tilted 3D plane coordinate space
     vec3 roLocal = R * ro;
     vec3 rdLocal = R * rd;
 
-    // Sample 3 parallel 3D planes in Z depth (back echo, main stage plane, front ghost plane)
-    for (int layer = 2; layer >= 0; layer--) {
+    // Soft palette-tinted atmospheric depth aura behind the 3D planes (no flat grey edges)
+    float radialGlow = exp(-dot(pScreen, pScreen) * 1.45) * (0.20 + 0.14 * uBeatPulse) * amt3D;
+    color = uLogoAccentCol * radialGlow;
+
+    // 5 Z-parallax planes (back -> front)
+    for (int layer = 4; layer >= 0; layer--) {
       float fl = float(layer);
-      float planeZ = (fl - 1.0) * 0.34 * amt3D;
+      float planeZ = (fl - 2.0) * 0.24 * amt3D;
       if (abs(rdLocal.z) > 0.001) {
         float tHit = (planeZ - roLocal.z) / rdLocal.z;
         if (tHit > 0.1) {
@@ -5025,84 +5269,113 @@ void main() {
           vec2 planeUv = hitPos.xy / vec2(aspect * 0.88, 0.88) + 0.5;
           if (planeUv.x >= 0.0 && planeUv.x <= 1.0 && planeUv.y >= 0.0 && planeUv.y <= 1.0) {
             vec3 layerSample = sampleCompositeLayer(planeUv, totalChroma, glitchColorTear);
-            // Subtle 3D bounding frame around the main floating plane so the 3D tilt is unmistakable
-            vec2 borderDist = min(planeUv, 1.0 - planeUv);
-            float minBorder = min(borderDist.x * aspect, borderDist.y);
-            float frameEdge = smoothstep(0.008, 0.002, abs(minBorder - 0.006));
+            vec2 bd = min(planeUv, 1.0 - planeUv);
+            float edgeSoft = smoothstep(0.0, 0.045, bd.x) * smoothstep(0.0, 0.045, bd.y);
 
-            if (layer == 1) {
-              // Main 3D Plane
-              float depthShade = clamp(1.25 - tHit * 0.12, 0.55, 1.15);
-              color = max(color, layerSample * depthShade + vec3(0.22, 0.28, 0.35) * frameEdge * amt3D);
+            if (layer == 2) {
+              // Main focal 3D plane + directional depth shade + subtle Fresnel glass sheen
+              float depthShade = clamp(1.28 - tHit * 0.12, 0.62, 1.18);
+              float edgeRim = (1.0 - edgeSoft) * 0.25 * amt3D;
+              vec3 fresnelTint = uLogoAccentCol * (0.14 + 0.22 * (1.0 - bd.y)) * amt3D;
+              float specBand = exp(-abs(planeUv.x - 0.5 + 0.35 * sin(uTime * 0.55)) * 6.0) * 0.10 * amt3D;
+              vec3 mainCol = (layerSample * depthShade + fresnelTint * edgeRim + uLogoAccentCol * specBand) * edgeSoft;
+              color = max(color, mainCol);
             } else {
-              // Front & Back Z-Parallax Echo Planes
-              float echoWeight = (layer == 0) ? (0.42 * amt3D) : (0.32 * amt3D);
-              color = max(color, layerSample * echoWeight);
+              // Holographic back & front echo layers tinted harmoniously with active palette
+              float distFromCenter = abs(fl - 2.0);
+              float echoWeight = (layer < 2 ? 0.42 : 0.30) / (1.0 + distFromCenter * 0.55) * amt3D;
+              vec3 tintedEcho = mix(layerSample, layerSample * (uLogoAccentCol * 1.35 + vec3(0.25)), 0.45);
+              color = max(color, tintedEcho * echoWeight * edgeSoft);
             }
           }
         }
       }
     }
   } else if (uEffect3DMode == 2 && amt3D > 0.01) {
-    // MODE 2: 3D SOLID VOLUMETRIC EXTRUSION / RELIEF (Turns any 2D shape into a 3D extruded block)
+    // MODE 2: 3D SOLID VOLUMETRIC EXTRUSION (18 slices, clean interior mask, metallic palette bevel)
     vec2 centerVec = uv - 0.5;
-    // Dynamic 3D perspective camera tilt + radial extrusion vector
-    vec2 tiltDir = vec2(cos(uTime * 0.45), sin(uTime * 0.38)) * 0.055 * amt3D;
-    vec2 perspectiveUv = (uv - 0.5) * (1.0 + 0.18 * amt3D + dot(centerVec, tiltDir) * 2.2) + 0.5;
+    vec2 tiltDir = vec2(cos(uTime * 0.45), sin(uTime * 0.38)) * (0.055 + 0.015 * uBeatPulse) * amt3D;
+    vec2 perspectiveUv = (uv - 0.5) * (1.0 + 0.16 * amt3D + dot(centerVec, tiltDir) * 2.1) + 0.5;
     vec2 extrudeSpan = (centerVec * 0.14 + tiltDir * 1.35) * amt3D;
 
-    const int SLICES = 14;
-    vec3 accum3D = vec3(0.0);
-    // March from back slice (1.0) to front top face (0.0) for accurate 3D occlusion & shaded side walls
+    // Soft volumetric depth halo behind the extruded geometry
+    float auraDist = length((uv - 0.5) * vec2(aspect, 1.0));
+    vec3 accum3D = uLogoAccentCol * exp(-auraDist * auraDist * 2.2) * (0.16 + 0.10 * uBeatPulse) * amt3D;
+
+    const int SLICES = 18;
     for (int i = SLICES; i >= 0; i--) {
-      float s = float(i) / float(SLICES); // 1.0 = deepest back slice, 0.0 = front cap
+      float s = float(i) / float(SLICES);
       vec2 sliceUv = perspectiveUv - extrudeSpan * s;
+      float interiorMask = smoothstep(0.012, 0.045, sliceUv.x)
+                         * smoothstep(0.012, 0.045, 1.0 - sliceUv.x)
+                         * smoothstep(0.012, 0.045, sliceUv.y)
+                         * smoothstep(0.012, 0.045, 1.0 - sliceUv.y);
       vec3 sliceCol = sampleCompositeLayer(sliceUv, totalChroma, glitchColorTear);
-      float sliceMask = smoothstep(0.03, 0.18, max(sliceCol.r, max(sliceCol.g, sliceCol.b)));
+      float lumaMask = smoothstep(0.03, 0.18, max(sliceCol.r, max(sliceCol.g, sliceCol.b)));
+      float sliceMask = lumaMask * interiorMask;
 
       if (i == 0) {
-        // Front 3D Cap Face (full brightness + subtle 3D bevel highlight)
-        vec3 bevelSample = sampleCompositeLayer(sliceUv + extrudeSpan * 0.08, 0.0, 0.0);
-        float bevelEdge = clamp(sliceMask - smoothstep(0.03, 0.18, max(bevelSample.r, max(bevelSample.g, bevelSample.b))), 0.0, 1.0);
-        vec3 topColor = sliceCol * 1.08 + vec3(0.28) * bevelEdge * amt3D;
+        // Front 3D Cap Face + luminous metallic/palette bevel (zero flat grey edge)
+        vec2 bevelUv = sliceUv + extrudeSpan * 0.075;
+        float bevelInt = smoothstep(0.012, 0.045, bevelUv.x)
+                       * smoothstep(0.012, 0.045, 1.0 - bevelUv.x)
+                       * smoothstep(0.012, 0.045, bevelUv.y)
+                       * smoothstep(0.012, 0.045, 1.0 - bevelUv.y);
+        vec3 bevelSample = sampleCompositeLayer(bevelUv, 0.0, 0.0);
+        float bevelMask = smoothstep(0.03, 0.18, max(bevelSample.r, max(bevelSample.g, bevelSample.b))) * bevelInt;
+        float bevelEdge = clamp(sliceMask - bevelMask, 0.0, 1.0) * interiorMask;
+        vec3 bevelGlow = mix(sliceCol * 1.38, uLogoAccentCol * 1.25 + vec3(0.14), 0.38);
+        vec3 topColor = sliceCol * 1.12 + bevelGlow * bevelEdge * amt3D;
         accum3D = mix(accum3D, topColor, sliceMask);
       } else {
-        // 3D Extruded Side Walls (shaded darker toward the back for authentic 3D depth)
-        float sideShade = mix(0.72, 0.22, s);
-        vec3 sideWallCol = sliceCol * sideShade;
+        // 3D Extruded Side Walls with palette-tinted metallic depth shading
+        float sideShade = mix(0.76, 0.24, s);
+        vec3 sideTint = mix(vec3(1.0), uLogoAccentCol * 1.25 + vec3(0.28), s * 0.55);
+        vec3 sideWallCol = sliceCol * sideShade * sideTint;
         accum3D = mix(accum3D, sideWallCol, sliceMask);
       }
     }
     color = accum3D;
   } else if (uEffect3DMode == 3 && amt3D > 0.01) {
-    // MODE 3: 3D CURVED CYLINDER / STAGE DOME PROJECTION
+    // MODE 3: 3D CURVED ARENA DOME + SEAMLESS MIRROR WRAP + GLOSSY STAGE FLOOR REFLECTION
     vec2 p = (uv - 0.5) * 2.0; // -1.0 .. 1.0
-    float maxAngle = mix(0.15, 1.28, amt3D);
+    float maxAngle = mix(0.18, 1.32, amt3D);
     float theta = p.x * maxAngle;
 
-    // Cylindrical 3D surface normal & depth
     float cylZ = cos(theta);
-    float cylX = sin(theta) / sin(maxAngle);
     float perspectiveScale = 1.0 + (1.0 - cylZ) * 0.85 * amt3D;
     float curvedY = p.y * perspectiveScale + 0.12 * amt3D * sin(uTime * 0.4) * (1.0 - cylZ);
 
-    vec2 cylUv = vec2(
-      fract((theta / maxAngle) * 0.5 + 0.5 + 0.06 * amt3D * sin(uTime * 0.32)),
-      curvedY * 0.5 + 0.5
-    );
+    float rawX = (theta / maxAngle) * 0.5 + 0.5 + 0.06 * amt3D * sin(uTime * 0.32);
+    float wrappedX = abs(fract(rawX * 0.5) * 2.0 - 1.0); // Seamless mirror wrap (zero vertical seam)
+
+    vec2 cylUv = vec2(clamp(wrappedX, 0.002, 0.998), curvedY * 0.5 + 0.5);
+
+    // Subtle horizon glow in active palette accent
+    float horizonGlow = exp(-abs(p.y) * 2.6) * 0.16 * amt3D;
+    color = uLogoAccentCol * horizonGlow;
 
     if (cylUv.y >= 0.002 && cylUv.y <= 0.998) {
+      float vEdge = smoothstep(0.002, 0.055, cylUv.y) * smoothstep(0.998, 0.945, cylUv.y);
       vec3 frontWall = sampleCompositeLayer(cylUv, totalChroma, glitchColorTear);
-      // 3D cylindrical specular & edge shading
-      float normalLight = 0.55 + 0.55 * cylZ;
-      color = frontWall * normalLight;
+      float normalLight = 0.58 + 0.52 * cylZ;
+      vec3 specHighlight = uLogoAccentCol * pow(max(cylZ, 0.0), 4.0) * 0.18 * amt3D;
+      color = max(color, (frontWall * normalLight + specHighlight) * vEdge);
 
-      // Subtle back-wall inner cylinder transparency for 3D hollow tube feel
-      vec2 backUv = vec2(fract(cylUv.x + 0.5), (p.y * (0.78 / perspectiveScale)) * 0.5 + 0.5);
+      float backRawX = rawX + 0.5;
+      float backWrappedX = abs(fract(backRawX * 0.5) * 2.0 - 1.0);
+      vec2 backUv = vec2(clamp(backWrappedX, 0.002, 0.998), (p.y * (0.78 / perspectiveScale)) * 0.5 + 0.5);
       if (backUv.y >= 0.002 && backUv.y <= 0.998) {
+        float backVEdge = smoothstep(0.002, 0.06, backUv.y) * smoothstep(0.998, 0.94, backUv.y);
         vec3 backWall = sampleCompositeLayer(backUv, 0.0, 0.0);
-        color = max(color, backWall * 0.28 * amt3D * cylZ);
+        color = max(color, backWall * 0.30 * amt3D * cylZ * backVEdge);
       }
+    } else if (cylUv.y < 0.002) {
+      // Glossy arena stage floor reflection below the curved dome
+      float reflY = clamp(-cylUv.y * 0.85, 0.005, 0.65);
+      vec3 reflCol = sampleCompositeLayer(vec2(cylUv.x, reflY), totalChroma * 0.5, 0.0);
+      float floorFade = exp(cylUv.y * 3.8) * 0.48 * amt3D;
+      color = max(color, (reflCol * 0.85 + uLogoAccentCol * 0.08) * floorFade);
     }
   } else {
     // MODE 0: Standard 2D Planar Output
@@ -7091,8 +7364,15 @@ class AutopilotBrain {
    * Devuelve la lista de IDs de loops activos según la familia seleccionada en el Piloto Automático
    */
   _getAllowedGenerators() {
-    const bankPool = this.state.autopilotBankPool || 'PRO';
+    const bankPool = this.state.autopilotBankPool || 'ALL';
+    const WIZ_POOLS = {
+      WIZ_TECHNO: [50, 55, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
+      WIZ_COLOR:  [48, 49, 51, 54, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
+      WIZ_CHILL:  [48, 51, 52, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
+      WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 32, 33, 37, 0, 1, 18, 21, 24, 29]
+    };
     return GENERATORS.filter((g) => {
+      if (WIZ_POOLS[bankPool]) return WIZ_POOLS[bankPool].includes(g.id);
       if (bankPool === 'PRO') return g.bank === 'PRO';
       if (bankPool === 'PRO_MIX') {
         return g.bank === 'PRO' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
@@ -7157,9 +7437,8 @@ class AutopilotBrain {
         st.macros.strobe.lfoWave = 'OFF';
         this.macroBaseTargets.strobe = 0.0;
       }
-      if (st.autopilotBankPool === 'FLT') {
-        st.autopilotBankPool = 'PRO_MIX';
-        st.activeBankTab = 'PRO';
+      if (st.autopilotBankPool === 'FLT' || st.autopilotBankPool === 'PRO') {
+        st.autopilotBankPool = 'ALL';
       }
     }
     st.autoRotatePalette = on;
@@ -7559,6 +7838,117 @@ class AutopilotBrain {
         this.macroBaseTargets[def.key] = cfg.val;
       }
     }
+  }
+
+  /**
+   * Aplica con 1 clic un Preset del Asistente Fácil (Wizard) para técnicos sin experiencia.
+   * Configura banco de loops, velocidad, BPM, paletas seguras y limpia cualquier efecto destructivo.
+   */
+  applyWizardPreset(presetId) {
+    const preset = WIZARD_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return false;
+    const st = this.state;
+
+    this.morph = null;
+    this.pendingMorph = null;
+
+    if (st.fx) {
+      st.fx.blackout = false;
+      st.fx.flashMomentary = false;
+      st.fx.strobeBurst = false;
+      st.fx.invertKill = false;
+      st.fx.bwMonochrome = false;
+      st.fx.safeStrobe = true;
+      if (st.fx.effect3d) st.fx.effect3d.mode = 0;
+      if (st.fx.feedback) st.fx.feedback.enabled = false;
+      if (st.fx.rgbShift) st.fx.rgbShift.enabled = false;
+      if (st.fx.glitch) st.fx.glitch.enabled = false;
+      if (st.fx.pixelate) st.fx.pixelate.enabled = false;
+      if (st.fx.kaleidoscope) st.fx.kaleidoscope.enabled = false;
+      if (st.fx.mapping) st.fx.mapping.showTestGrid = false;
+    }
+
+    st.calmColor = true;
+    st.pureFlatBypassFx = true;
+    st.shapeMode = 0;
+    st.styleMode = preset.styleMode ?? 0;
+    st.weightMode = 1;
+    st.sweepMode = 0;
+
+    st.autopilotBankPool = preset.pool;
+    st.autopilot.enabled = true;
+    st.autopilot.autoSceneEnabled = true;
+    st.autopilot.lfoMasterEnabled = true;
+    st.autopilot.mode = preset.mode;
+    st.autopilot.triggerUnit = 'BARS';
+    st.autopilot.triggerBars = preset.triggerBars;
+    st.autoRotatePalette = true;
+
+    if (st.bpm) st.bpm.value = preset.bpm;
+
+    if (!st.autoMods) st.autoMods = {};
+    st.autoMods.shape = false;
+    st.autoMods.style = false;
+    st.autoMods.postFx = false;
+    st.autoMods.effect3d = false;
+    st.autoMods.visitedInLap = [];
+    st.autoMods.lapsCompleted = 0;
+
+    if (st.macros) {
+      if (st.macros.speed) {
+        st.macros.speed.base = preset.speed;
+        st.macros.speed.modulated = preset.speed;
+        this.macroBaseTargets.speed = preset.speed;
+      }
+      if (st.macros.strobe) {
+        st.macros.strobe.base = 0.0;
+        st.macros.strobe.modulated = 0.0;
+        st.macros.strobe.lfoWave = 'OFF';
+        this.macroBaseTargets.strobe = 0.0;
+      }
+      if (st.macros.rotation) {
+        st.macros.rotation.base = 0.0;
+        st.macros.rotation.modulated = 0.0;
+        this.macroBaseTargets.rotation = 0.0;
+      }
+    }
+
+    if (Array.isArray(preset.palettes) && preset.palettes.length > 0 && PALETTES[preset.palettes[0]]) {
+      st.paletteActive = st.paletteTarget;
+      st.paletteTarget = preset.palettes[0];
+      st.paletteMix = 0.0;
+    }
+
+    st.activeWizardPreset = preset.id;
+    st.wizardSpeed = preset.id === 'ELEGANTE' ? 'slow' : (preset.id === 'FESTIVAL' ? 'fast' : 'normal');
+
+    this.triggerNextScene(preset.startGen);
+    return true;
+  }
+
+  /**
+   * Ajusta con 1 clic el ritmo general desde el Asistente Fácil ('slow' | 'normal' | 'fast').
+   */
+  applyWizardSpeed(level) {
+    const st = this.state;
+    const cfgMap = {
+      slow:   { speed: 0.14, triggerBars: 32, mode: 'HYPNOTIC_SLOW' },
+      normal: { speed: 0.25, triggerBars: 16, mode: 'CLUB_DYNAMIC' },
+      fast:   { speed: 0.40, triggerBars: 8,  mode: 'FESTIVAL_PEAK' }
+    };
+    const cfg = cfgMap[level];
+    if (!cfg) return false;
+
+    st.wizardSpeed = level;
+    st.autopilot.mode = cfg.mode;
+    st.autopilot.triggerUnit = 'BARS';
+    st.autopilot.triggerBars = cfg.triggerBars;
+    if (st.macros && st.macros.speed) {
+      st.macros.speed.base = cfg.speed;
+      st.macros.speed.modulated = cfg.speed;
+      this.macroBaseTargets.speed = cfg.speed;
+    }
+    return true;
   }
 
   /**
@@ -9669,6 +10059,8 @@ class SyncBridge {
       bpm: Math.round(st.bpm.value * 10) / 10,
       bgMode: st.bgMode,
       fps: Math.round(st.fps),
+      activeWizardPreset: st.activeWizardPreset || '',
+      wizardSpeed: st.wizardSpeed || 'normal',
       logo: {
         enabled: st.fx.logo.enabled,
         fxMode: st.fx.logo.fxMode,
@@ -9718,6 +10110,12 @@ class SyncBridge {
     switch (cmd.action) {
       case 'CALM_PRESET':
         if (this.autopilot) this.autopilot.applyCalmStagePreset();
+        break;
+      case 'APPLY_WIZARD_PRESET':
+        if (this.autopilot && cmd.presetId) this.autopilot.applyWizardPreset(String(cmd.presetId));
+        break;
+      case 'SET_WIZARD_SPEED':
+        if (this.autopilot && cmd.speed) this.autopilot.applyWizardSpeed(String(cmd.speed));
         break;
       case 'NEXT_SCENE':
         if (this.autopilot) this.autopilot.triggerNextScene(cmd.genId);
@@ -10604,6 +11002,7 @@ class ConsoleController {
     this.genButtonsB = {};
     this.directSceneBtns = {};
     this.paletteButtons = [];
+    this.wizardCards = [];
 
     // v2: Texto, Vídeo/Cámara, Transiciones, Corner-pin, Máscaras y Edge Blending
     this.v2 = {
@@ -10636,6 +11035,7 @@ class ConsoleController {
     this._buildMacroStrips();
     this._buildGeneratorBanks();
     this._buildPaletteGrid();
+    this._buildWizardModal();
     this._buildV2Selectors();
     this._cacheStaticDom();
     this._cacheV2Dom();
@@ -11271,6 +11671,7 @@ class ConsoleController {
     if (!grid) return;
     grid.innerHTML = '';
     this.paletteButtons = [];
+    this.wizardCards = [];
 
     PALETTES.forEach((pal) => {
       const btn = document.createElement('button');
@@ -11288,6 +11689,38 @@ class ConsoleController {
       });
       grid.appendChild(btn);
       this.paletteButtons.push(btn);
+    });
+  }
+
+  _buildWizardModal() {
+    const grid = document.getElementById('wizard-preset-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    this.wizardCards = [];
+
+    WIZARD_PRESETS.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `wizard-card ${this.state.activeWizardPreset === p.id ? 'active' : ''}`;
+      btn.innerHTML = `
+        <div class="wizard-card-top">
+          <span class="wizard-card-title">${p.icon} ${p.title}</span>
+          <span class="wizard-card-badge">${this.state.activeWizardPreset === p.id ? 'ACTIVO' : p.badge}</span>
+        </div>
+        <div class="wizard-card-desc">${p.desc}</div>
+      `;
+      btn.addEventListener('click', () => {
+        this.autopilot.applyWizardPreset(p.id);
+        this._populateTriggerOptions();
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
+      grid.appendChild(btn);
+      this.wizardCards.push({
+        id: p.id,
+        el: btn,
+        defaultBadge: p.badge,
+        badgeEl: btn.querySelector('.wizard-card-badge')
+      });
     });
   }
 
@@ -11410,6 +11843,12 @@ class ConsoleController {
       btnOpenHelp: $('btn-open-help'),
       btnCloseHelp: $('btn-close-help'),
       helpModalBackdrop: $('help-modal-backdrop'),
+      btnOpenWizard: $('btn-open-wizard'),
+      btnCloseWizard: $('btn-close-wizard'),
+      btnWizardDone: $('btn-wizard-done'),
+      btnWizardToggleUi: $('btn-wizard-toggle-ui'),
+      wizardModalBackdrop: $('wizard-modal-backdrop'),
+      wizardSpeedBtns: Array.from(document.querySelectorAll('.wizard-speed-btn')),
       bgModeBtns: Array.from(document.querySelectorAll('.btn-bg-mode')),
       resScaleBtns: Array.from(document.querySelectorAll('.btn-res-scale'))
     };
@@ -11454,6 +11893,33 @@ class ConsoleController {
       if (e.target === d.helpModalBackdrop) {
         d.helpModalBackdrop.classList.add('hidden');
       }
+    });
+
+    // Modal Asistente Fácil (Wizard 1 Clic)
+    d.btnOpenWizard?.addEventListener('click', () => {
+      d.wizardModalBackdrop?.classList.remove('hidden');
+    });
+    d.btnCloseWizard?.addEventListener('click', () => {
+      d.wizardModalBackdrop?.classList.add('hidden');
+    });
+    d.btnWizardDone?.addEventListener('click', () => {
+      d.wizardModalBackdrop?.classList.add('hidden');
+    });
+    d.wizardModalBackdrop?.addEventListener('click', (e) => {
+      if (e.target === d.wizardModalBackdrop) {
+        d.wizardModalBackdrop.classList.add('hidden');
+      }
+    });
+    d.btnWizardToggleUi?.addEventListener('click', () => {
+      d.btnToggleSimpleUi?.click();
+    });
+    d.wizardSpeedBtns?.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lvl = btn.getAttribute('data-wiz-speed') || 'normal';
+        this.autopilot.applyWizardSpeed(lvl);
+        this._populateTriggerOptions();
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
     });
 
     d.bankTabBtns.forEach((btn) => {
@@ -14054,6 +14520,19 @@ class ConsoleController {
       const loopIdx = n(am.loopsInCurrentLap, 1);
       const totalLoops = n(am.lapTotalLoops, 8);
       this._setText(d.apLapReadout, `VUELTA #${lapNum} · LOOP ${loopIdx} / ${totalLoops}`);
+    }
+
+    const wizSig = `${st.activeWizardPreset || ''}|${st.wizardSpeed || 'normal'}`;
+    if (wizSig !== this._wizSig) {
+      this._wizSig = wizSig;
+      this.wizardCards?.forEach((c) => {
+        const isAct = c.id === st.activeWizardPreset;
+        c.el.classList.toggle('active', isAct);
+        if (c.badgeEl) c.badgeEl.textContent = isAct ? 'ACTIVO' : c.defaultBadge;
+      });
+      d.wizardSpeedBtns?.forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-wiz-speed') === (st.wizardSpeed || 'normal'));
+      });
     }
 
     // ---- Modal Kiosco de Publicidad ----

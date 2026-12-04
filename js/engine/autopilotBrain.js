@@ -16,7 +16,8 @@ import {
   TEXT_FX_MODES,
   MEDIA_FX_MODES,
   BAR_STEP_SEQUENCES,
-  CURATED_ART_LOOKS
+  CURATED_ART_LOOKS,
+  WIZARD_PRESETS
 } from '../state.js';
 import { PALETTES } from '../palettes.js';
 
@@ -270,8 +271,15 @@ export class AutopilotBrain {
    * Devuelve la lista de IDs de loops activos según la familia seleccionada en el Piloto Automático
    */
   _getAllowedGenerators() {
-    const bankPool = this.state.autopilotBankPool || 'PRO';
+    const bankPool = this.state.autopilotBankPool || 'ALL';
+    const WIZ_POOLS = {
+      WIZ_TECHNO: [50, 55, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
+      WIZ_COLOR:  [48, 49, 51, 54, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
+      WIZ_CHILL:  [48, 51, 52, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
+      WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 32, 33, 37, 0, 1, 18, 21, 24, 29]
+    };
     return GENERATORS.filter((g) => {
+      if (WIZ_POOLS[bankPool]) return WIZ_POOLS[bankPool].includes(g.id);
       if (bankPool === 'PRO') return g.bank === 'PRO';
       if (bankPool === 'PRO_MIX') {
         return g.bank === 'PRO' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
@@ -336,9 +344,8 @@ export class AutopilotBrain {
         st.macros.strobe.lfoWave = 'OFF';
         this.macroBaseTargets.strobe = 0.0;
       }
-      if (st.autopilotBankPool === 'FLT') {
-        st.autopilotBankPool = 'PRO_MIX';
-        st.activeBankTab = 'PRO';
+      if (st.autopilotBankPool === 'FLT' || st.autopilotBankPool === 'PRO') {
+        st.autopilotBankPool = 'ALL';
       }
     }
     st.autoRotatePalette = on;
@@ -738,6 +745,117 @@ export class AutopilotBrain {
         this.macroBaseTargets[def.key] = cfg.val;
       }
     }
+  }
+
+  /**
+   * Aplica con 1 clic un Preset del Asistente Fácil (Wizard) para técnicos sin experiencia.
+   * Configura banco de loops, velocidad, BPM, paletas seguras y limpia cualquier efecto destructivo.
+   */
+  applyWizardPreset(presetId) {
+    const preset = WIZARD_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return false;
+    const st = this.state;
+
+    this.morph = null;
+    this.pendingMorph = null;
+
+    if (st.fx) {
+      st.fx.blackout = false;
+      st.fx.flashMomentary = false;
+      st.fx.strobeBurst = false;
+      st.fx.invertKill = false;
+      st.fx.bwMonochrome = false;
+      st.fx.safeStrobe = true;
+      if (st.fx.effect3d) st.fx.effect3d.mode = 0;
+      if (st.fx.feedback) st.fx.feedback.enabled = false;
+      if (st.fx.rgbShift) st.fx.rgbShift.enabled = false;
+      if (st.fx.glitch) st.fx.glitch.enabled = false;
+      if (st.fx.pixelate) st.fx.pixelate.enabled = false;
+      if (st.fx.kaleidoscope) st.fx.kaleidoscope.enabled = false;
+      if (st.fx.mapping) st.fx.mapping.showTestGrid = false;
+    }
+
+    st.calmColor = true;
+    st.pureFlatBypassFx = true;
+    st.shapeMode = 0;
+    st.styleMode = preset.styleMode ?? 0;
+    st.weightMode = 1;
+    st.sweepMode = 0;
+
+    st.autopilotBankPool = preset.pool;
+    st.autopilot.enabled = true;
+    st.autopilot.autoSceneEnabled = true;
+    st.autopilot.lfoMasterEnabled = true;
+    st.autopilot.mode = preset.mode;
+    st.autopilot.triggerUnit = 'BARS';
+    st.autopilot.triggerBars = preset.triggerBars;
+    st.autoRotatePalette = true;
+
+    if (st.bpm) st.bpm.value = preset.bpm;
+
+    if (!st.autoMods) st.autoMods = {};
+    st.autoMods.shape = false;
+    st.autoMods.style = false;
+    st.autoMods.postFx = false;
+    st.autoMods.effect3d = false;
+    st.autoMods.visitedInLap = [];
+    st.autoMods.lapsCompleted = 0;
+
+    if (st.macros) {
+      if (st.macros.speed) {
+        st.macros.speed.base = preset.speed;
+        st.macros.speed.modulated = preset.speed;
+        this.macroBaseTargets.speed = preset.speed;
+      }
+      if (st.macros.strobe) {
+        st.macros.strobe.base = 0.0;
+        st.macros.strobe.modulated = 0.0;
+        st.macros.strobe.lfoWave = 'OFF';
+        this.macroBaseTargets.strobe = 0.0;
+      }
+      if (st.macros.rotation) {
+        st.macros.rotation.base = 0.0;
+        st.macros.rotation.modulated = 0.0;
+        this.macroBaseTargets.rotation = 0.0;
+      }
+    }
+
+    if (Array.isArray(preset.palettes) && preset.palettes.length > 0 && PALETTES[preset.palettes[0]]) {
+      st.paletteActive = st.paletteTarget;
+      st.paletteTarget = preset.palettes[0];
+      st.paletteMix = 0.0;
+    }
+
+    st.activeWizardPreset = preset.id;
+    st.wizardSpeed = preset.id === 'ELEGANTE' ? 'slow' : (preset.id === 'FESTIVAL' ? 'fast' : 'normal');
+
+    this.triggerNextScene(preset.startGen);
+    return true;
+  }
+
+  /**
+   * Ajusta con 1 clic el ritmo general desde el Asistente Fácil ('slow' | 'normal' | 'fast').
+   */
+  applyWizardSpeed(level) {
+    const st = this.state;
+    const cfgMap = {
+      slow:   { speed: 0.14, triggerBars: 32, mode: 'HYPNOTIC_SLOW' },
+      normal: { speed: 0.25, triggerBars: 16, mode: 'CLUB_DYNAMIC' },
+      fast:   { speed: 0.40, triggerBars: 8,  mode: 'FESTIVAL_PEAK' }
+    };
+    const cfg = cfgMap[level];
+    if (!cfg) return false;
+
+    st.wizardSpeed = level;
+    st.autopilot.mode = cfg.mode;
+    st.autopilot.triggerUnit = 'BARS';
+    st.autopilot.triggerBars = cfg.triggerBars;
+    if (st.macros && st.macros.speed) {
+      st.macros.speed.base = cfg.speed;
+      st.macros.speed.modulated = cfg.speed;
+      this.macroBaseTargets.speed = cfg.speed;
+    }
+    return true;
   }
 
   /**

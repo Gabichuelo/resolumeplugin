@@ -25,7 +25,8 @@ import {
   MEDIA_BLEND_MODES,
   MEDIA_FX_MODES,
   TRANSITION_BARS,
-  EDGE_BLEND_MODES
+  EDGE_BLEND_MODES,
+  WIZARD_PRESETS
 } from '../state.js';
 import { PALETTES } from '../palettes.js';
 import { capturePreset, applyPreset } from '../engine/presetManager.js';
@@ -55,6 +56,7 @@ export class ConsoleController {
     this.genButtonsB = {};
     this.directSceneBtns = {};
     this.paletteButtons = [];
+    this.wizardCards = [];
 
     // v2: Texto, Vídeo/Cámara, Transiciones, Corner-pin, Máscaras y Edge Blending
     this.v2 = {
@@ -87,6 +89,7 @@ export class ConsoleController {
     this._buildMacroStrips();
     this._buildGeneratorBanks();
     this._buildPaletteGrid();
+    this._buildWizardModal();
     this._buildV2Selectors();
     this._cacheStaticDom();
     this._cacheV2Dom();
@@ -722,6 +725,7 @@ export class ConsoleController {
     if (!grid) return;
     grid.innerHTML = '';
     this.paletteButtons = [];
+    this.wizardCards = [];
 
     PALETTES.forEach((pal) => {
       const btn = document.createElement('button');
@@ -739,6 +743,38 @@ export class ConsoleController {
       });
       grid.appendChild(btn);
       this.paletteButtons.push(btn);
+    });
+  }
+
+  _buildWizardModal() {
+    const grid = document.getElementById('wizard-preset-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    this.wizardCards = [];
+
+    WIZARD_PRESETS.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `wizard-card ${this.state.activeWizardPreset === p.id ? 'active' : ''}`;
+      btn.innerHTML = `
+        <div class="wizard-card-top">
+          <span class="wizard-card-title">${p.icon} ${p.title}</span>
+          <span class="wizard-card-badge">${this.state.activeWizardPreset === p.id ? 'ACTIVO' : p.badge}</span>
+        </div>
+        <div class="wizard-card-desc">${p.desc}</div>
+      `;
+      btn.addEventListener('click', () => {
+        this.autopilot.applyWizardPreset(p.id);
+        this._populateTriggerOptions();
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
+      grid.appendChild(btn);
+      this.wizardCards.push({
+        id: p.id,
+        el: btn,
+        defaultBadge: p.badge,
+        badgeEl: btn.querySelector('.wizard-card-badge')
+      });
     });
   }
 
@@ -861,6 +897,12 @@ export class ConsoleController {
       btnOpenHelp: $('btn-open-help'),
       btnCloseHelp: $('btn-close-help'),
       helpModalBackdrop: $('help-modal-backdrop'),
+      btnOpenWizard: $('btn-open-wizard'),
+      btnCloseWizard: $('btn-close-wizard'),
+      btnWizardDone: $('btn-wizard-done'),
+      btnWizardToggleUi: $('btn-wizard-toggle-ui'),
+      wizardModalBackdrop: $('wizard-modal-backdrop'),
+      wizardSpeedBtns: Array.from(document.querySelectorAll('.wizard-speed-btn')),
       bgModeBtns: Array.from(document.querySelectorAll('.btn-bg-mode')),
       resScaleBtns: Array.from(document.querySelectorAll('.btn-res-scale'))
     };
@@ -905,6 +947,33 @@ export class ConsoleController {
       if (e.target === d.helpModalBackdrop) {
         d.helpModalBackdrop.classList.add('hidden');
       }
+    });
+
+    // Modal Asistente Fácil (Wizard 1 Clic)
+    d.btnOpenWizard?.addEventListener('click', () => {
+      d.wizardModalBackdrop?.classList.remove('hidden');
+    });
+    d.btnCloseWizard?.addEventListener('click', () => {
+      d.wizardModalBackdrop?.classList.add('hidden');
+    });
+    d.btnWizardDone?.addEventListener('click', () => {
+      d.wizardModalBackdrop?.classList.add('hidden');
+    });
+    d.wizardModalBackdrop?.addEventListener('click', (e) => {
+      if (e.target === d.wizardModalBackdrop) {
+        d.wizardModalBackdrop.classList.add('hidden');
+      }
+    });
+    d.btnWizardToggleUi?.addEventListener('click', () => {
+      d.btnToggleSimpleUi?.click();
+    });
+    d.wizardSpeedBtns?.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lvl = btn.getAttribute('data-wiz-speed') || 'normal';
+        this.autopilot.applyWizardSpeed(lvl);
+        this._populateTriggerOptions();
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
     });
 
     d.bankTabBtns.forEach((btn) => {
@@ -3505,6 +3574,19 @@ export class ConsoleController {
       const loopIdx = n(am.loopsInCurrentLap, 1);
       const totalLoops = n(am.lapTotalLoops, 8);
       this._setText(d.apLapReadout, `VUELTA #${lapNum} · LOOP ${loopIdx} / ${totalLoops}`);
+    }
+
+    const wizSig = `${st.activeWizardPreset || ''}|${st.wizardSpeed || 'normal'}`;
+    if (wizSig !== this._wizSig) {
+      this._wizSig = wizSig;
+      this.wizardCards?.forEach((c) => {
+        const isAct = c.id === st.activeWizardPreset;
+        c.el.classList.toggle('active', isAct);
+        if (c.badgeEl) c.badgeEl.textContent = isAct ? 'ACTIVO' : c.defaultBadge;
+      });
+      d.wizardSpeedBtns?.forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-wiz-speed') === (st.wizardSpeed || 'normal'));
+      });
     }
 
     // ---- Modal Kiosco de Publicidad ----

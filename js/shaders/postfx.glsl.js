@@ -613,23 +613,26 @@ void main() {
   float amt3D = clamp(uEffect3DAmount, 0.0, 1.0);
 
   if (uEffect3DMode == 1 && amt3D > 0.01) {
-    // MODE 1: 3D FLOATING PERSPECTIVE PLANE + MULTI-LAYER Z-PARALLAX HOLOGRAM
+    // MODE 1: 3D HOLOGRAPHIC FLOATING PLANES (5 Z-parallax planes, soft feather, zero grey borders)
     vec2 pScreen = (uv - 0.5) * vec2(aspect, 1.0);
-    float tiltX = (0.36 * sin(uTime * 0.42) + 0.24) * amt3D;
-    float tiltY = (0.44 * cos(uTime * 0.34)) * amt3D;
+    float tiltX = (0.34 * sin(uTime * 0.42) + 0.20 + 0.06 * uBeatPulse) * amt3D;
+    float tiltY = (0.42 * cos(uTime * 0.34)) * amt3D;
     mat3 R = rotY3D(tiltY) * rotX3D(tiltX);
 
-    vec3 ro = vec3(0.0, 0.0, -2.15);
-    vec3 rd = normalize(vec3(pScreen, 1.55));
+    vec3 ro = vec3(0.0, 0.0, -2.18);
+    vec3 rd = normalize(vec3(pScreen, 1.58));
 
-    // Transform ray into the tilted 3D plane coordinate space
     vec3 roLocal = R * ro;
     vec3 rdLocal = R * rd;
 
-    // Sample 3 parallel 3D planes in Z depth (back echo, main stage plane, front ghost plane)
-    for (int layer = 2; layer >= 0; layer--) {
+    // Soft palette-tinted atmospheric depth aura behind the 3D planes (no flat grey edges)
+    float radialGlow = exp(-dot(pScreen, pScreen) * 1.45) * (0.20 + 0.14 * uBeatPulse) * amt3D;
+    color = uLogoAccentCol * radialGlow;
+
+    // 5 Z-parallax planes (back -> front)
+    for (int layer = 4; layer >= 0; layer--) {
       float fl = float(layer);
-      float planeZ = (fl - 1.0) * 0.34 * amt3D;
+      float planeZ = (fl - 2.0) * 0.24 * amt3D;
       if (abs(rdLocal.z) > 0.001) {
         float tHit = (planeZ - roLocal.z) / rdLocal.z;
         if (tHit > 0.1) {
@@ -637,84 +640,113 @@ void main() {
           vec2 planeUv = hitPos.xy / vec2(aspect * 0.88, 0.88) + 0.5;
           if (planeUv.x >= 0.0 && planeUv.x <= 1.0 && planeUv.y >= 0.0 && planeUv.y <= 1.0) {
             vec3 layerSample = sampleCompositeLayer(planeUv, totalChroma, glitchColorTear);
-            // Subtle 3D bounding frame around the main floating plane so the 3D tilt is unmistakable
-            vec2 borderDist = min(planeUv, 1.0 - planeUv);
-            float minBorder = min(borderDist.x * aspect, borderDist.y);
-            float frameEdge = smoothstep(0.008, 0.002, abs(minBorder - 0.006));
+            vec2 bd = min(planeUv, 1.0 - planeUv);
+            float edgeSoft = smoothstep(0.0, 0.045, bd.x) * smoothstep(0.0, 0.045, bd.y);
 
-            if (layer == 1) {
-              // Main 3D Plane
-              float depthShade = clamp(1.25 - tHit * 0.12, 0.55, 1.15);
-              color = max(color, layerSample * depthShade + vec3(0.22, 0.28, 0.35) * frameEdge * amt3D);
+            if (layer == 2) {
+              // Main focal 3D plane + directional depth shade + subtle Fresnel glass sheen
+              float depthShade = clamp(1.28 - tHit * 0.12, 0.62, 1.18);
+              float edgeRim = (1.0 - edgeSoft) * 0.25 * amt3D;
+              vec3 fresnelTint = uLogoAccentCol * (0.14 + 0.22 * (1.0 - bd.y)) * amt3D;
+              float specBand = exp(-abs(planeUv.x - 0.5 + 0.35 * sin(uTime * 0.55)) * 6.0) * 0.10 * amt3D;
+              vec3 mainCol = (layerSample * depthShade + fresnelTint * edgeRim + uLogoAccentCol * specBand) * edgeSoft;
+              color = max(color, mainCol);
             } else {
-              // Front & Back Z-Parallax Echo Planes
-              float echoWeight = (layer == 0) ? (0.42 * amt3D) : (0.32 * amt3D);
-              color = max(color, layerSample * echoWeight);
+              // Holographic back & front echo layers tinted harmoniously with active palette
+              float distFromCenter = abs(fl - 2.0);
+              float echoWeight = (layer < 2 ? 0.42 : 0.30) / (1.0 + distFromCenter * 0.55) * amt3D;
+              vec3 tintedEcho = mix(layerSample, layerSample * (uLogoAccentCol * 1.35 + vec3(0.25)), 0.45);
+              color = max(color, tintedEcho * echoWeight * edgeSoft);
             }
           }
         }
       }
     }
   } else if (uEffect3DMode == 2 && amt3D > 0.01) {
-    // MODE 2: 3D SOLID VOLUMETRIC EXTRUSION / RELIEF (Turns any 2D shape into a 3D extruded block)
+    // MODE 2: 3D SOLID VOLUMETRIC EXTRUSION (18 slices, clean interior mask, metallic palette bevel)
     vec2 centerVec = uv - 0.5;
-    // Dynamic 3D perspective camera tilt + radial extrusion vector
-    vec2 tiltDir = vec2(cos(uTime * 0.45), sin(uTime * 0.38)) * 0.055 * amt3D;
-    vec2 perspectiveUv = (uv - 0.5) * (1.0 + 0.18 * amt3D + dot(centerVec, tiltDir) * 2.2) + 0.5;
+    vec2 tiltDir = vec2(cos(uTime * 0.45), sin(uTime * 0.38)) * (0.055 + 0.015 * uBeatPulse) * amt3D;
+    vec2 perspectiveUv = (uv - 0.5) * (1.0 + 0.16 * amt3D + dot(centerVec, tiltDir) * 2.1) + 0.5;
     vec2 extrudeSpan = (centerVec * 0.14 + tiltDir * 1.35) * amt3D;
 
-    const int SLICES = 14;
-    vec3 accum3D = vec3(0.0);
-    // March from back slice (1.0) to front top face (0.0) for accurate 3D occlusion & shaded side walls
+    // Soft volumetric depth halo behind the extruded geometry
+    float auraDist = length((uv - 0.5) * vec2(aspect, 1.0));
+    vec3 accum3D = uLogoAccentCol * exp(-auraDist * auraDist * 2.2) * (0.16 + 0.10 * uBeatPulse) * amt3D;
+
+    const int SLICES = 18;
     for (int i = SLICES; i >= 0; i--) {
-      float s = float(i) / float(SLICES); // 1.0 = deepest back slice, 0.0 = front cap
+      float s = float(i) / float(SLICES);
       vec2 sliceUv = perspectiveUv - extrudeSpan * s;
+      float interiorMask = smoothstep(0.012, 0.045, sliceUv.x)
+                         * smoothstep(0.012, 0.045, 1.0 - sliceUv.x)
+                         * smoothstep(0.012, 0.045, sliceUv.y)
+                         * smoothstep(0.012, 0.045, 1.0 - sliceUv.y);
       vec3 sliceCol = sampleCompositeLayer(sliceUv, totalChroma, glitchColorTear);
-      float sliceMask = smoothstep(0.03, 0.18, max(sliceCol.r, max(sliceCol.g, sliceCol.b)));
+      float lumaMask = smoothstep(0.03, 0.18, max(sliceCol.r, max(sliceCol.g, sliceCol.b)));
+      float sliceMask = lumaMask * interiorMask;
 
       if (i == 0) {
-        // Front 3D Cap Face (full brightness + subtle 3D bevel highlight)
-        vec3 bevelSample = sampleCompositeLayer(sliceUv + extrudeSpan * 0.08, 0.0, 0.0);
-        float bevelEdge = clamp(sliceMask - smoothstep(0.03, 0.18, max(bevelSample.r, max(bevelSample.g, bevelSample.b))), 0.0, 1.0);
-        vec3 topColor = sliceCol * 1.08 + vec3(0.28) * bevelEdge * amt3D;
+        // Front 3D Cap Face + luminous metallic/palette bevel (zero flat grey edge)
+        vec2 bevelUv = sliceUv + extrudeSpan * 0.075;
+        float bevelInt = smoothstep(0.012, 0.045, bevelUv.x)
+                       * smoothstep(0.012, 0.045, 1.0 - bevelUv.x)
+                       * smoothstep(0.012, 0.045, bevelUv.y)
+                       * smoothstep(0.012, 0.045, 1.0 - bevelUv.y);
+        vec3 bevelSample = sampleCompositeLayer(bevelUv, 0.0, 0.0);
+        float bevelMask = smoothstep(0.03, 0.18, max(bevelSample.r, max(bevelSample.g, bevelSample.b))) * bevelInt;
+        float bevelEdge = clamp(sliceMask - bevelMask, 0.0, 1.0) * interiorMask;
+        vec3 bevelGlow = mix(sliceCol * 1.38, uLogoAccentCol * 1.25 + vec3(0.14), 0.38);
+        vec3 topColor = sliceCol * 1.12 + bevelGlow * bevelEdge * amt3D;
         accum3D = mix(accum3D, topColor, sliceMask);
       } else {
-        // 3D Extruded Side Walls (shaded darker toward the back for authentic 3D depth)
-        float sideShade = mix(0.72, 0.22, s);
-        vec3 sideWallCol = sliceCol * sideShade;
+        // 3D Extruded Side Walls with palette-tinted metallic depth shading
+        float sideShade = mix(0.76, 0.24, s);
+        vec3 sideTint = mix(vec3(1.0), uLogoAccentCol * 1.25 + vec3(0.28), s * 0.55);
+        vec3 sideWallCol = sliceCol * sideShade * sideTint;
         accum3D = mix(accum3D, sideWallCol, sliceMask);
       }
     }
     color = accum3D;
   } else if (uEffect3DMode == 3 && amt3D > 0.01) {
-    // MODE 3: 3D CURVED CYLINDER / STAGE DOME PROJECTION
+    // MODE 3: 3D CURVED ARENA DOME + SEAMLESS MIRROR WRAP + GLOSSY STAGE FLOOR REFLECTION
     vec2 p = (uv - 0.5) * 2.0; // -1.0 .. 1.0
-    float maxAngle = mix(0.15, 1.28, amt3D);
+    float maxAngle = mix(0.18, 1.32, amt3D);
     float theta = p.x * maxAngle;
 
-    // Cylindrical 3D surface normal & depth
     float cylZ = cos(theta);
-    float cylX = sin(theta) / sin(maxAngle);
     float perspectiveScale = 1.0 + (1.0 - cylZ) * 0.85 * amt3D;
     float curvedY = p.y * perspectiveScale + 0.12 * amt3D * sin(uTime * 0.4) * (1.0 - cylZ);
 
-    vec2 cylUv = vec2(
-      fract((theta / maxAngle) * 0.5 + 0.5 + 0.06 * amt3D * sin(uTime * 0.32)),
-      curvedY * 0.5 + 0.5
-    );
+    float rawX = (theta / maxAngle) * 0.5 + 0.5 + 0.06 * amt3D * sin(uTime * 0.32);
+    float wrappedX = abs(fract(rawX * 0.5) * 2.0 - 1.0); // Seamless mirror wrap (zero vertical seam)
+
+    vec2 cylUv = vec2(clamp(wrappedX, 0.002, 0.998), curvedY * 0.5 + 0.5);
+
+    // Subtle horizon glow in active palette accent
+    float horizonGlow = exp(-abs(p.y) * 2.6) * 0.16 * amt3D;
+    color = uLogoAccentCol * horizonGlow;
 
     if (cylUv.y >= 0.002 && cylUv.y <= 0.998) {
+      float vEdge = smoothstep(0.002, 0.055, cylUv.y) * smoothstep(0.998, 0.945, cylUv.y);
       vec3 frontWall = sampleCompositeLayer(cylUv, totalChroma, glitchColorTear);
-      // 3D cylindrical specular & edge shading
-      float normalLight = 0.55 + 0.55 * cylZ;
-      color = frontWall * normalLight;
+      float normalLight = 0.58 + 0.52 * cylZ;
+      vec3 specHighlight = uLogoAccentCol * pow(max(cylZ, 0.0), 4.0) * 0.18 * amt3D;
+      color = max(color, (frontWall * normalLight + specHighlight) * vEdge);
 
-      // Subtle back-wall inner cylinder transparency for 3D hollow tube feel
-      vec2 backUv = vec2(fract(cylUv.x + 0.5), (p.y * (0.78 / perspectiveScale)) * 0.5 + 0.5);
+      float backRawX = rawX + 0.5;
+      float backWrappedX = abs(fract(backRawX * 0.5) * 2.0 - 1.0);
+      vec2 backUv = vec2(clamp(backWrappedX, 0.002, 0.998), (p.y * (0.78 / perspectiveScale)) * 0.5 + 0.5);
       if (backUv.y >= 0.002 && backUv.y <= 0.998) {
+        float backVEdge = smoothstep(0.002, 0.06, backUv.y) * smoothstep(0.998, 0.94, backUv.y);
         vec3 backWall = sampleCompositeLayer(backUv, 0.0, 0.0);
-        color = max(color, backWall * 0.28 * amt3D * cylZ);
+        color = max(color, backWall * 0.30 * amt3D * cylZ * backVEdge);
       }
+    } else if (cylUv.y < 0.002) {
+      // Glossy arena stage floor reflection below the curved dome
+      float reflY = clamp(-cylUv.y * 0.85, 0.005, 0.65);
+      vec3 reflCol = sampleCompositeLayer(vec2(cylUv.x, reflY), totalChroma * 0.5, 0.0);
+      float floorFade = exp(cylUv.y * 3.8) * 0.48 * amt3D;
+      color = max(color, (reflCol * 0.85 + uLogoAccentCol * 0.08) * floorFade);
     }
   } else {
     // MODE 0: Standard 2D Planar Output
