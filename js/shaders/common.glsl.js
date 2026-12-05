@@ -244,12 +244,38 @@ float sdShape(vec2 p, float r, int defaultShape) {
   return sdSquare(p, r);
 }
 
+float bgMorphShapeSDF(vec2 p, vec2 aspectVec, float shapeIdx, float t) {
+  int idx = int(mod(floor(shapeIdx), 6.0));
+  float breath = 0.90 + 0.09 * sin(t * 0.42);
+  if (idx == 0) {
+    vec2 bp = p * rot2D(0.08 * sin(t * 0.40));
+    return sdBox2D(bp, vec2(0.74 * aspectVec.x, 0.68) * breath);
+  }
+  if (idx == 1) {
+    vec2 dp = p * rot2D(0.18 * sin(t * 0.35));
+    return sdDiamond(dp, 0.72 * breath);
+  }
+  if (idx == 2) {
+    vec2 hp = p * rot2D(t * 0.14);
+    return sdHexagon(hp, 0.74 * breath);
+  }
+  if (idx == 3) {
+    vec2 tp = p * rot2D(0.22 * sin(t * 0.32));
+    return sdEquilateralTriangle(tp, 0.78 * breath);
+  }
+  if (idx == 4) {
+    return sdCircle(p, 0.72 * breath);
+  }
+  vec2 sp = p * rot2D(0.35 * sin(t * 0.25));
+  return abs(dot(sp, vec2(0.70710678, 0.70710678)) - 0.15 * sin(t * 0.45)) - 0.48 * breath;
+}
+
 /**
  * Studio Stage Finish for Classic Generators (0..47):
  * Soporta 5 fondos de diseño gráfico reales seleccionables (y rotables en Auto):
- *   1 = Colores Reales Sólidos (un color fuera, otro color dentro del encuadre/panel)
+ *   1 = Colores Reales Sólidos (figura central que morphing automático: rectángulo, rombo, hexágono, triángulo, círculo y banda diagonal)
  *   2 = Líneas Paralelas + Degradado Virtual direccional desde cada línea
- *   3 = Cuadros y Bloques Sólidos en malla gráfica con degradado limpio
+ *   3 = Cuadros y Figuras Alternas en malla gráfica con degradado limpio
  *   4 = Acuarela / Seda fluida luminosa
  *   5 = Negro Puro LED con primer plano realzado
  */
@@ -261,18 +287,26 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
   vec3 studioBg = vec3(0.0);
 
   if (bgMode == 1) {
-    // 1. COLORES REALES (Dentro / Fuera sin niebla acuarela)
+    // 1. COLORES REALES (Figura dentro/fuera morfeando automáticamente cada ~10s)
     vec3 outerCol = proPalette(0.10) * (0.42 + 0.08 * sin(uTime * 0.22));
-    vec2 boxSize = vec2(0.76 * aspectVec.x, 0.72) * (0.94 + 0.05 * sin(uTime * 0.35));
-    float dInner = sdBox2D(pCentered, boxSize);
+    float morphClock = uTime * 0.10 + uEntropy * 0.19;
+    float idxA = floor(morphClock);
+    float blend = smoothstep(0.70, 0.98, fract(morphClock));
+    float dInner = mix(
+      bgMorphShapeSDF(pCentered, aspectVec, idxA, uTime),
+      bgMorphShapeSDF(pCentered, aspectVec, idxA + 1.0, uTime),
+      blend
+    );
     float insidePanel = flatFill(dInner);
-    float panelRim = flatStroke(dInner, 0.010);
+    float panelRim = flatStroke(dInner, 0.012);
+    float innerRing = flatStroke(dInner + 0.18, 0.007);
     vec3 innerCol = proPalette(0.52) * (0.56 + 0.10 * uBeatPulse);
-    vec3 rimCol = proPalette(0.84) * 0.85;
-    studioBg = mix(outerCol, innerCol, insidePanel) + rimCol * panelRim * 0.45;
+    vec3 rimCol = proPalette(0.84) * 0.92;
+    studioBg = mix(outerCol, innerCol, insidePanel)
+             + rimCol * (panelRim * 0.55 + innerRing * 0.35);
   } else if (bgMode == 2) {
     // 2. LÍNEAS ARQUITECTÓNICAS + DEGRADADO VIRTUAL DESDE LAS LÍNEAS
-    float tiltA = floor(mod(uEntropy * 0.37, 3.0)) * 0.52;
+    float tiltA = floor(mod(uEntropy * 0.37, 3.0)) * 0.52 + 0.22 * sin(uTime * 0.14);
     vec2 lp = pCentered * rot2D(tiltA);
     float freq = mix(2.5, 6.5, uScale);
     float coord = lp.x * freq - uTime * 0.18;
@@ -282,19 +316,27 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
     float lineCore = flatFill(distLine - 0.08);
     vec3 colLine = proPalette(0.16 + mod(abs(lineId), 3.0) * 0.24);
     vec3 colDeep = proPalette(0.62) * 0.22;
-    studioBg = mix(colDeep, colLine * 0.78, gradFromLine) + colLine * lineCore * 0.32;
+    float breathGain = 0.90 + 0.12 * uBeatPulse + 0.08 * sin(uTime * 0.45);
+    studioBg = (mix(colDeep, colLine * 0.78, gradFromLine) + colLine * lineCore * 0.32) * breathGain;
   } else if (bgMode == 3) {
-    // 3. CUADROS Y BLOQUES SÓLIDOS CON COLORES REALES ALTERNOS
+    // 3. CUADROS Y FIGURAS SÓLIDAS ALTERNAS CON COLORES REALES
     float gridN = floor(2.0 + uScale * 3.0);
     vec2 gUv = (uv - 0.5) * gridN;
     vec2 cid = floor(gUv + 0.5);
     vec2 f = fract(gUv + 0.5);
+    vec2 fc = f - 0.5;
     float ch = hash21(cid);
     float toneStep = floor(ch * 3.0) / 3.0;
     vec3 cellCol = proPalette(0.12 + toneStep * 0.78);
-    float cellGrad = mix(0.38, 0.72, f.y * 0.7 + f.x * 0.3);
-    float border = flatStroke(max(abs(f.x - 0.5), abs(f.y - 0.5)) - 0.46, 0.015);
-    studioBg = cellCol * cellGrad + proPalette(0.88) * border * 0.25;
+    float cellGrad = mix(0.38, 0.74, f.y * 0.7 + f.x * 0.3);
+    float tileType = mod(abs(cid.x + cid.y) + floor(uTime * 0.12), 3.0);
+    float dTile = (tileType < 0.5)
+      ? sdBox2D(fc, vec2(0.42))
+      : ((tileType < 1.5) ? sdDiamond(fc, 0.38) : sdCircle(fc, 0.39));
+    float tileFill = flatFill(dTile);
+    float border = flatStroke(dTile, 0.016);
+    vec3 tileBack = proPalette(0.08 + toneStep * 0.4) * 0.22;
+    studioBg = mix(tileBack, cellCol * cellGrad, tileFill) + proPalette(0.88) * border * 0.34;
   } else if (bgMode == 4) {
     // 4. ACUARELA / SEDA FLUIDA
     vec2 p = uv - 0.5;

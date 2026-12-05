@@ -2138,12 +2138,38 @@ float sdShape(vec2 p, float r, int defaultShape) {
   return sdSquare(p, r);
 }
 
+float bgMorphShapeSDF(vec2 p, vec2 aspectVec, float shapeIdx, float t) {
+  int idx = int(mod(floor(shapeIdx), 6.0));
+  float breath = 0.90 + 0.09 * sin(t * 0.42);
+  if (idx == 0) {
+    vec2 bp = p * rot2D(0.08 * sin(t * 0.40));
+    return sdBox2D(bp, vec2(0.74 * aspectVec.x, 0.68) * breath);
+  }
+  if (idx == 1) {
+    vec2 dp = p * rot2D(0.18 * sin(t * 0.35));
+    return sdDiamond(dp, 0.72 * breath);
+  }
+  if (idx == 2) {
+    vec2 hp = p * rot2D(t * 0.14);
+    return sdHexagon(hp, 0.74 * breath);
+  }
+  if (idx == 3) {
+    vec2 tp = p * rot2D(0.22 * sin(t * 0.32));
+    return sdEquilateralTriangle(tp, 0.78 * breath);
+  }
+  if (idx == 4) {
+    return sdCircle(p, 0.72 * breath);
+  }
+  vec2 sp = p * rot2D(0.35 * sin(t * 0.25));
+  return abs(dot(sp, vec2(0.70710678, 0.70710678)) - 0.15 * sin(t * 0.45)) - 0.48 * breath;
+}
+
 /**
  * Studio Stage Finish for Classic Generators (0..47):
  * Soporta 5 fondos de diseño gráfico reales seleccionables (y rotables en Auto):
- *   1 = Colores Reales Sólidos (un color fuera, otro color dentro del encuadre/panel)
+ *   1 = Colores Reales Sólidos (figura central que morphing automático: rectángulo, rombo, hexágono, triángulo, círculo y banda diagonal)
  *   2 = Líneas Paralelas + Degradado Virtual direccional desde cada línea
- *   3 = Cuadros y Bloques Sólidos en malla gráfica con degradado limpio
+ *   3 = Cuadros y Figuras Alternas en malla gráfica con degradado limpio
  *   4 = Acuarela / Seda fluida luminosa
  *   5 = Negro Puro LED con primer plano realzado
  */
@@ -2155,18 +2181,26 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
   vec3 studioBg = vec3(0.0);
 
   if (bgMode == 1) {
-    // 1. COLORES REALES (Dentro / Fuera sin niebla acuarela)
+    // 1. COLORES REALES (Figura dentro/fuera morfeando automáticamente cada ~10s)
     vec3 outerCol = proPalette(0.10) * (0.42 + 0.08 * sin(uTime * 0.22));
-    vec2 boxSize = vec2(0.76 * aspectVec.x, 0.72) * (0.94 + 0.05 * sin(uTime * 0.35));
-    float dInner = sdBox2D(pCentered, boxSize);
+    float morphClock = uTime * 0.10 + uEntropy * 0.19;
+    float idxA = floor(morphClock);
+    float blend = smoothstep(0.70, 0.98, fract(morphClock));
+    float dInner = mix(
+      bgMorphShapeSDF(pCentered, aspectVec, idxA, uTime),
+      bgMorphShapeSDF(pCentered, aspectVec, idxA + 1.0, uTime),
+      blend
+    );
     float insidePanel = flatFill(dInner);
-    float panelRim = flatStroke(dInner, 0.010);
+    float panelRim = flatStroke(dInner, 0.012);
+    float innerRing = flatStroke(dInner + 0.18, 0.007);
     vec3 innerCol = proPalette(0.52) * (0.56 + 0.10 * uBeatPulse);
-    vec3 rimCol = proPalette(0.84) * 0.85;
-    studioBg = mix(outerCol, innerCol, insidePanel) + rimCol * panelRim * 0.45;
+    vec3 rimCol = proPalette(0.84) * 0.92;
+    studioBg = mix(outerCol, innerCol, insidePanel)
+             + rimCol * (panelRim * 0.55 + innerRing * 0.35);
   } else if (bgMode == 2) {
     // 2. LÍNEAS ARQUITECTÓNICAS + DEGRADADO VIRTUAL DESDE LAS LÍNEAS
-    float tiltA = floor(mod(uEntropy * 0.37, 3.0)) * 0.52;
+    float tiltA = floor(mod(uEntropy * 0.37, 3.0)) * 0.52 + 0.22 * sin(uTime * 0.14);
     vec2 lp = pCentered * rot2D(tiltA);
     float freq = mix(2.5, 6.5, uScale);
     float coord = lp.x * freq - uTime * 0.18;
@@ -2176,19 +2210,27 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
     float lineCore = flatFill(distLine - 0.08);
     vec3 colLine = proPalette(0.16 + mod(abs(lineId), 3.0) * 0.24);
     vec3 colDeep = proPalette(0.62) * 0.22;
-    studioBg = mix(colDeep, colLine * 0.78, gradFromLine) + colLine * lineCore * 0.32;
+    float breathGain = 0.90 + 0.12 * uBeatPulse + 0.08 * sin(uTime * 0.45);
+    studioBg = (mix(colDeep, colLine * 0.78, gradFromLine) + colLine * lineCore * 0.32) * breathGain;
   } else if (bgMode == 3) {
-    // 3. CUADROS Y BLOQUES SÓLIDOS CON COLORES REALES ALTERNOS
+    // 3. CUADROS Y FIGURAS SÓLIDAS ALTERNAS CON COLORES REALES
     float gridN = floor(2.0 + uScale * 3.0);
     vec2 gUv = (uv - 0.5) * gridN;
     vec2 cid = floor(gUv + 0.5);
     vec2 f = fract(gUv + 0.5);
+    vec2 fc = f - 0.5;
     float ch = hash21(cid);
     float toneStep = floor(ch * 3.0) / 3.0;
     vec3 cellCol = proPalette(0.12 + toneStep * 0.78);
-    float cellGrad = mix(0.38, 0.72, f.y * 0.7 + f.x * 0.3);
-    float border = flatStroke(max(abs(f.x - 0.5), abs(f.y - 0.5)) - 0.46, 0.015);
-    studioBg = cellCol * cellGrad + proPalette(0.88) * border * 0.25;
+    float cellGrad = mix(0.38, 0.74, f.y * 0.7 + f.x * 0.3);
+    float tileType = mod(abs(cid.x + cid.y) + floor(uTime * 0.12), 3.0);
+    float dTile = (tileType < 0.5)
+      ? sdBox2D(fc, vec2(0.42))
+      : ((tileType < 1.5) ? sdDiamond(fc, 0.38) : sdCircle(fc, 0.39));
+    float tileFill = flatFill(dTile);
+    float border = flatStroke(dTile, 0.016);
+    vec3 tileBack = proPalette(0.08 + toneStep * 0.4) * 0.22;
+    studioBg = mix(tileBack, cellCol * cellGrad, tileFill) + proPalette(0.88) * border * 0.34;
   } else if (bgMode == 4) {
     // 4. ACUARELA / SEDA FLUIDA
     vec2 p = uv - 0.5;
@@ -2391,32 +2433,47 @@ float computeStrobeGain() {
 // ============================================================================
 
 const SHADER_KINETIC_SQUARES = `${COMMON_GLSL_HEADER}
+float geoFrameSdf0(vec2 qp, float radius, float shapeIdx) {
+  int k = int(mod(floor(shapeIdx), 4.0));
+  if (k == 0) return sdSquare(qp, radius);
+  if (k == 1) return sdDiamond(qp, radius);
+  if (k == 2) return sdHexagon(qp, radius * 0.96);
+  return sdCircle(qp, radius);
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   vec3 color = vec3(0.0);
 
-  // De 2 a 6 grandes marcos cuadrados concéntricos con movimiento sereno
+  // De 2 a 6 grandes marcos concéntricos que alternan e intercalan formas en movimiento sereno
   int numFrames = 2 + int(uComplexity * 4.0);
+  float morphT = uTime * 0.14 + uEntropy * 0.13;
+  float baseShape = floor(morphT);
+  float blend = smoothstep(0.70, 0.98, fract(morphT));
+
   for (int i = 0; i < 6; i++) {
     if (i >= numFrames) break;
     float fi = float(i);
     float normI = (fi + 1.0) / float(numFrames);
 
     float frameGlow = computeDynamicWeight(p, fi, 0.004, 0.038);
-    float rotStep = sin(uTime * 0.30 + fi * 0.5) * (uChaos * 0.45);
+    float dirSign = (mod(fi, 2.0) < 0.5) ? 1.0 : -1.0;
+    float rotStep = sin(uTime * 0.32 + fi * 0.55) * (0.14 + uChaos * 0.55) * dirSign;
     vec2 offset = vec2(cos(uTime * 0.35 + fi * 0.8), sin(uTime * 0.35 + fi * 0.8)) * (uChaos * 0.14);
 
     vec2 qp = (p - offset) * rot2D(rotStep);
     float radius = mix(0.18, 0.88, normI) * (0.85 + uScale * 0.35);
 
-    float dFrame = sdShape(qp, radius, 1);
+    float dFrame = (uShapeMode > 0)
+      ? sdShape(qp, radius, 1)
+      : mix(geoFrameSdf0(qp, radius, baseShape + fi), geoFrameSdf0(qp, radius, baseShape + fi + 1.0), blend);
     float frameLine = renderStrokeOrStyle(dFrame, frameGlow);
 
     vec2 cornerP = abs(qp) - vec2(radius);
     float cornerDot = flatFill(sdSquare(cornerP, 0.015 + frameGlow * 0.45));
 
-    vec3 frameCol = iqPalette(normI * 0.65);
-    color += frameCol * (frameLine * 0.72 + cornerDot * 0.65);
+    vec3 frameCol = proPalette(normI * 0.72 + fi * 0.12);
+    color += frameCol * (frameLine * 0.76 + cornerDot * 0.55);
   }
 
   if (uStyleMode == 0) color = color / (1.0 + color * 0.28);
@@ -2500,6 +2557,15 @@ void main() {
 `;
 
 const SHADER_POLYGON_MATRIX = `${COMMON_GLSL_HEADER}
+float polyMatSdf3(vec2 p, float r, float shapeIdx) {
+  int k = int(mod(floor(shapeIdx), 5.0));
+  if (k == 0) return sdSquare(p, r);
+  if (k == 1) return sdEquilateralTriangle(p, r * 1.12);
+  if (k == 2) return sdHexagon(p, r);
+  if (k == 3) return sdDiamond(p, r);
+  return sdCircle(p, r * 0.96);
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float cols = floor(1.0 + uScale * 3.0); // 1x1 a 4x4 polígonos grandes
@@ -2512,21 +2578,25 @@ void main() {
   float wave = sin(dot(cellId, vec2(0.55, 0.45)) - uTime * 0.65);
   float normWave = 0.5 + 0.5 * wave;
 
-  vec2 localP = cellUv * rot2D(uTime * 0.20 * uChaos);
+  vec2 localP = cellUv * rot2D(uTime * 0.22 * (0.25 + uChaos));
 
-  int autoShape = 1 + int(mod(abs(cellId.x + cellId.y * 2.0 + floor(uComplexity * 3.99)), 4.0));
   float polyRadius = 0.24 + 0.10 * normWave;
+  float morphWave = dot(cellId, vec2(0.35, 0.55)) + uTime * 0.20 + floor(uComplexity * 3.99);
+  float idxA = floor(morphWave);
+  float blend = smoothstep(0.68, 0.98, fract(morphWave));
 
-  float dPoly = sdShape(localP, polyRadius, autoShape);
+  float dPoly = (uShapeMode > 0)
+    ? sdShape(localP, polyRadius, 1)
+    : mix(polyMatSdf3(localP, polyRadius, idxA), polyMatSdf3(localP, polyRadius, idxA + 1.0), blend);
   float glow = computeDynamicWeight(p, cellId.x + cellId.y, 0.006, 0.085);
 
   float strokeOuter = renderStrokeOrStyle(dPoly, glow);
-  float solidCore = flatFill(dPoly + 0.12) * smoothstep(0.55, 0.85, normWave) * 0.45;
+  float solidCore = flatFill(dPoly + 0.12) * smoothstep(0.50, 0.88, normWave) * 0.48;
 
-  vec3 col1 = iqPalette(cellHash * 0.35 + normWave * 0.25);
-  vec3 col2 = iqPalette(normWave * 0.35 + 0.45);
+  vec3 col1 = proPalette(cellHash * 0.45 + normWave * 0.25);
+  vec3 col2 = proPalette(normWave * 0.35 + 0.48);
 
-  vec3 color = col1 * strokeOuter * 0.80 + col2 * solidCore;
+  vec3 color = col1 * strokeOuter * 0.85 + col2 * solidCore;
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   if (uStyleMode == 0) color = color / (1.0 + color * 0.25);
@@ -2981,26 +3051,40 @@ void main() {
  * suavemente en grosor y evolucionan de color sin marear.
  */
 const SHADER_FLAT_COLOR_BANDS = `${COMMON_GLSL_HEADER}
+float fltRingSdf16(vec2 p, float r, float shapeIdx) {
+  int k = int(mod(floor(shapeIdx), 4.0));
+  if (k == 0) return sdSquare(p, r);
+  if (k == 1) return sdDiamond(p, r);
+  if (k == 2) return sdHexagon(p, r);
+  return sdEquilateralTriangle(p, r * 1.12);
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   vec3 color = vec3(0.0);
 
   int numRings = 2 + int(uScale * 4.0); // 2 a 6 marcos grandes y espaciados
-  int defaultShape = 1 + int(mod(floor(uComplexity * 3.99), 4.0));
+  float morphT = uTime * 0.14 + floor(uComplexity * 3.99);
+  float idxBase = floor(morphT);
+  float blend = smoothstep(0.70, 0.98, fract(morphT));
 
   for (int i = 0; i < 6; i++) {
     if (i >= numRings) break;
     float fi = float(i);
     float ratio = (fi + 1.0) / float(numRings);
 
-    // Movimiento suave de respiración en escala y grosor
+    // Movimiento suave de respiración en escala, rotación alterna y grosor
     float breathe = 0.5 + 0.5 * sin(uTime * 0.55 - fi * 0.85);
     float radius = ratio * 0.82 * (0.92 + 0.12 * breathe);
 
     vec2 shift = vec2(sin(uTime * 0.35 + fi), cos(uTime * 0.28 + fi)) * (uChaos * 0.12);
-    float d = sdShape(p - shift, radius, defaultShape);
+    float rotA = 0.16 * sin(uTime * 0.30 + fi * 0.6) * ((mod(fi, 2.0) < 0.5) ? 1.0 : -1.0);
+    vec2 qp = (p - shift) * rot2D(rotA);
+    float d = (uShapeMode > 0)
+      ? sdShape(qp, radius, 1)
+      : mix(fltRingSdf16(qp, radius, idxBase + fi), fltRingSdf16(qp, radius, idxBase + fi + 1.0), blend);
 
-    // Grosor varía suavemente entre línea fina (0.006) y banda ancha (0.065), dejando siempre fondo negro limpio
+    // Grosor varía suavemente entre línea fina (0.006) y banda ancha (0.065)
     float halfWidth = mix(0.005, 0.065, clamp(uThickness * (0.35 + 0.95 * breathe) + uAudioFFT.x * 0.20, 0.02, 1.0));
     float frameMask = flatStroke(d, halfWidth);
 
@@ -3815,11 +3899,21 @@ void main() {
 `;
 
 /**
- * 32. SPC-32: CAMPO DE CUBOS / PISTONES 3D EN OLA (3D Extruded Piston Cube Matrix)
- * Matriz 3D de columnas prismáticas con caras Superior, Izquierda y Derecha iluminadas en 3D
- * que suben y bajan suavemente formando una ola tridimensional.
+/**
+ * 32. SPC-32: CAMPO DE PISTONES 3D MULTI-FIGURA (Rombos, Hexágonos, Cilindros, Triángulos y Cubos)
+ * Matriz 3D de columnas prismáticas con 5 formas intercaladas y morfeadas automáticamente sobre onda tridimensional.
  */
 const SHADER_VORTEX_SPIRAL = `${COMMON_GLSL_HEADER}
+float pistonCapSDF31(vec2 shifted, float shapeIdx, float r) {
+  vec2 iso = vec2(shifted.x * 0.85, shifted.y * 1.45);
+  int k = int(mod(floor(shapeIdx), 5.0));
+  if (k == 0) return abs(iso.x) + abs(iso.y) - r; // Rombo isométrico
+  if (k == 1) return sdHexagon(iso, r * 0.84);     // Hexágono isométrico
+  if (k == 2) return length(iso) - r * 0.88;       // Cilindro 3D circular
+  if (k == 3) return sdEquilateralTriangle(iso, r * 0.95); // Prisma triangular
+  return sdRoundedBox(iso, vec2(r * 0.72), 0.06);  // Cubo biselado
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float gridScale = mix(2.2, 5.5, uScale);
@@ -3829,26 +3923,45 @@ void main() {
   vec2 colId = floor(vec2(q.x, q.y * 0.85));
   vec2 local = fract(vec2(q.x, q.y * 0.85)) - 0.5;
 
-  float waveH = 0.22 * sin(length(colId) * (0.55 + uComplexity * 0.4) - uTime * 0.85);
+  float radialW = sin(length(colId) * (0.55 + uComplexity * 0.4) - uTime * 0.90);
+  float diagW = cos((colId.x - colId.y) * 0.55 + uTime * 0.72);
+  float waveMix = 0.5 + 0.5 * sin(uTime * 0.16);
+  float waveH = 0.24 * mix(radialW, diagW, waveMix) + uBeatPulse * 0.05;
   vec2 shifted = local - vec2(0.0, waveH);
 
-  // Tapa superior del prisma 3D (rombo isométrico) y paredes laterales extruidas hacia abajo
-  float dTop = abs(shifted.x) * 0.85 + abs(shifted.y) * 1.45 - 0.34;
+  // Intercala y morfea automáticamente entre rombo, hexágono, cilindro, triángulo y cubo biselado
+  float morphT = uTime * 0.14 + uEntropy * 0.11;
+  float colBase = mod(abs(colId.x + colId.y * 2.0) + floor(morphT), 5.0);
+  float morphBlend = smoothstep(0.72, 0.98, fract(morphT));
+  float radCap = 0.34;
+
+  float dTop = 0.0;
+  if (uShapeMode > 0) {
+    float forcedIdx = (uShapeMode == 1) ? 4.0 : ((uShapeMode == 2) ? 3.0 : ((uShapeMode == 3) ? 1.0 : ((uShapeMode == 4) ? 0.0 : 2.0)));
+    dTop = pistonCapSDF31(shifted, forcedIdx, radCap);
+  } else {
+    dTop = mix(
+      pistonCapSDF31(shifted, colBase, radCap),
+      pistonCapSDF31(shifted, colBase + 1.0, radCap),
+      morphBlend
+    );
+  }
+
   float dPillar = max(abs(local.x) * 0.85 - 0.34, max(shifted.y, -local.y - 0.42));
 
   float topMask = flatFill(dTop);
   float sideMask = flatFill(dPillar) * (1.0 - topMask) * step(local.y, shifted.y);
-  float sideShade = (local.x < 0.0) ? 0.62 : 0.32;
+  float sideShade = (local.x < 0.0) ? 0.64 : 0.30;
 
   float w = computeDynamicWeight(p, colId.x + colId.y, 0.008, 0.048);
   float edgeTop = flatStroke(dTop, w);
   float centerSplit = flatStroke(local.x, w * 0.7) * sideMask;
 
-  vec3 baseCol = iqPalette(length(colId) * 0.12 + waveH);
-  vec3 edgeCol = iqPalette(0.65);
+  vec3 baseCol = proPalette(length(colId) * 0.11 + colBase * 0.18 + waveH);
+  vec3 edgeCol = proPalette(0.65 + colBase * 0.10);
 
-  vec3 color = baseCol * (topMask * 0.92 + sideMask * sideShade)
-             + edgeCol * max(edgeTop, centerSplit) * 0.90;
+  vec3 color = baseCol * (topMask * 0.96 + sideMask * sideShade)
+             + edgeCol * max(edgeTop, centerSplit) * 0.92;
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -4366,18 +4479,27 @@ void main() {
   vec2 localP = vec2((fract(xScroll + 0.5) - 0.5) * spacing, p.y);
 
   float w = computeDynamicWeight(p, cardId, 0.005, 0.042);
-  float dOuter = sdBox2D(localP, vec2(spacing * 0.38, 0.62));
+  int outerType = int(mod(abs(cardId), 4.0));
+  float dOuter = (outerType == 0)
+    ? sdBox2D(localP, vec2(spacing * 0.38, 0.62))
+    : ((outerType == 1)
+      ? sdHexagon(localP, spacing * 0.40)
+      : ((outerType == 2)
+        ? sdDiamond(localP, spacing * 0.42)
+        : sdRoundedBox(localP, vec2(spacing * 0.38, 0.60), 0.12)));
   float outerFrame = renderStrokeOrStyle(dOuter, w);
 
-  int innerType = 1 + int(mod(abs(cardId), 4.0));
-  float innerSize = 0.22 * spacing * (0.85 + 0.15 * sin(uTime * 0.6 + cardId));
-  float dInner = sdShape(localP, innerSize, innerType);
+  int innerType = 1 + int(mod(abs(cardId + 2.0), 4.0));
+  float innerSize = 0.24 * spacing * (0.85 + 0.15 * sin(uTime * 0.6 + cardId));
+  float rotDir = (mod(abs(cardId), 2.0) < 0.5) ? 1.0 : -1.0;
+  vec2 innerP = localP * rot2D(uTime * 0.32 * rotDir);
+  float dInner = sdShape(innerP, innerSize, innerType);
   float innerGeom = (mod(abs(cardId), 2.0) < 0.5) ? flatFill(dInner) : renderStrokeOrStyle(dInner, w);
 
-  vec3 colFrame = iqPalette(cardId * 0.18);
-  vec3 colInner = iqPalette(cardId * 0.18 + 0.45);
+  vec3 colFrame = proPalette(cardId * 0.18);
+  vec3 colInner = proPalette(cardId * 0.18 + 0.45);
 
-  vec3 color = colFrame * outerFrame * 0.85 + colInner * innerGeom * 0.85;
+  vec3 color = colFrame * outerFrame * 0.88 + colInner * innerGeom * 0.88;
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -4535,18 +4657,22 @@ float cityHeight(vec2 cell, float t) {
   return clamp(baseH * (0.55 + 0.65 * dyn) + uBeatPulse * 0.16 * r, 0.15, 1.85);
 }
 
-bool insideCityColumn(vec3 pos, float t, out vec2 outCell, out float outH, out float outRnd, out bool outIsCyl) {
+float cityColSdf49(vec2 f, float rnd, int shapeType) {
+  if (shapeType == 1) return length(f) - 0.37; // Cilindro
+  if (shapeType == 2) return sdHexagon(f, 0.38); // Columna hexagonal
+  if (shapeType == 3) return sdDiamond(f, 0.36); // Prisma rombo / octaedro
+  float halfW = mix(0.32, 0.42, fract(rnd * 7.3));
+  return sdRoundedBox(f, vec2(halfW), 0.05); // Cubo biselado
+}
+
+bool insideCityColumn(vec3 pos, float t, out vec2 outCell, out float outH, out float outRnd, out int outShape) {
   outCell = floor(pos.xy);
   outH = cityHeight(outCell, t);
   outRnd = hash21(outCell + vec2(3.1, 7.7));
-  outIsCyl = outRnd > 0.70;
+  outShape = int(mod(floor(outRnd * 4.0) + floor(t * 0.06 + (outCell.x + outCell.y) * 0.5), 4.0));
   if (pos.z > outH) return false;
   vec2 f = fract(pos.xy) - 0.5;
-  if (outIsCyl) {
-    return length(f) <= 0.37;
-  }
-  float halfW = mix(0.32, 0.42, fract(outRnd * 7.3));
-  return max(abs(f.x), abs(f.y)) <= halfW;
+  return cityColSdf49(f, outRnd, outShape) <= 0.0;
 }
 
 void main() {
@@ -4566,7 +4692,7 @@ void main() {
   vec2 hitCell = vec2(0.0);
   float hitH = 0.0;
   float hitRnd = 0.0;
-  bool hitCyl = false;
+  int hitShape = 0;
 
   float prevT = 0.0;
   for (int i = 0; i < 34; i++) {
@@ -4577,14 +4703,14 @@ void main() {
     }
     vec2 c;
     float h, rnd;
-    bool cyl;
-    if (insideCityColumn(pos, t, c, h, rnd, cyl)) {
+    int shp;
+    if (insideCityColumn(pos, t, c, h, rnd, shp)) {
       hit = true;
       hitT = marchT;
       hitCell = c;
       hitH = h;
       hitRnd = rnd;
-      hitCyl = cyl;
+      hitShape = shp;
       break;
     }
     prevT = marchT;
@@ -4599,13 +4725,13 @@ void main() {
       float mid = 0.5 * (lo + hi);
       vec2 c;
       float h, rnd;
-      bool cyl;
-      if (insideCityColumn(ro + rd * mid, t, c, h, rnd, cyl)) {
+      int shp;
+      if (insideCityColumn(ro + rd * mid, t, c, h, rnd, shp)) {
         hi = mid;
         hitCell = c;
         hitH = h;
         hitRnd = rnd;
-        hitCyl = cyl;
+        hitShape = shp;
       } else {
         lo = mid;
       }
@@ -4614,24 +4740,29 @@ void main() {
     vec3 hp = ro + rd * hi;
     vec2 cf = fract(hp.xy) - 0.5;
     float topDist = abs(hp.z - hitH);
-    vec3 baseCol = proPalette(hitRnd * 1.15 + hitH * 0.22);
+    vec3 baseCol = proPalette(hitRnd * 1.15 + hitH * 0.22 + float(hitShape) * 0.14);
     float edgeHighlight = 0.0;
     float shade = 0.72;
 
     if (topDist < 0.055) {
       // Cara superior brillante + bisel luminoso
       shade = 1.15;
-      float edgeMetric = hitCyl ? (0.37 - length(cf)) : (mix(0.32, 0.42, fract(hitRnd * 7.3)) - max(abs(cf.x), abs(cf.y)));
+      float edgeMetric = abs(cityColSdf49(cf, hitRnd, hitShape));
       edgeHighlight = smoothstep(0.07, 0.0, edgeMetric) * 0.35;
-    } else if (hitCyl) {
-      vec2 radialN = normalize(cf + vec2(0.0001));
-      float sideLight = clamp(dot(radialN, normalize(vec2(-0.75, -0.35))), -1.0, 1.0);
-      shade = 0.62 + 0.42 * sideLight;
-    } else {
+    } else if (hitShape == 0) {
       // Caras laterales izquierda vs derecha del cubo isometrico
       bool xFace = abs(cf.x) > abs(cf.y);
       shade = xFace ? 0.84 : 0.48;
       edgeHighlight = smoothstep(0.08, 0.0, abs(abs(cf.x) - abs(cf.y))) * 0.16;
+    } else {
+      // Gradiente normal 2D analítico para cilindros, hexágonos y rombos
+      vec2 e = vec2(0.015, 0.0);
+      vec2 grad2D = normalize(vec2(
+        cityColSdf49(cf + e.xy, hitRnd, hitShape) - cityColSdf49(cf - e.xy, hitRnd, hitShape),
+        cityColSdf49(cf + e.yx, hitRnd, hitShape) - cityColSdf49(cf - e.yx, hitRnd, hitShape)
+      ) + vec2(0.0001));
+      float sideLight = clamp(dot(grad2D, normalize(vec2(-0.75, -0.35))), -1.0, 1.0);
+      shade = 0.62 + 0.42 * sideLight;
     }
 
     float heightAO = smoothstep(0.0, 0.6, hp.z) * 0.30 + 0.70;
