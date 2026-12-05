@@ -60,7 +60,23 @@ export const LOGO_FX_MODES = [
   { id: 1, code: 'PULSE', name: '💓 Latido BPM + Halo' },
   { id: 2, code: '3D', name: '🧊 Logo 3D con Relieve' },
   { id: 3, code: 'NEON_GLITCH', name: '⚡ Neón + Glitch RGB' },
-  { id: 4, code: 'STENCIL', name: '🎭 Silueta / Máscara' }
+  { id: 4, code: 'STENCIL', name: '🎭 Silueta / Máscara' },
+  { id: 5, code: 'CHROME_SWEEP', name: '✨ Cromo 3D + Destello' },
+  { id: 6, code: 'GOD_RAYS', name: '☀️ Rayos Volumétricos' },
+  { id: 7, code: 'FIRE_PLASMA', name: '🔥 Fuego / Plasma Neón' },
+  { id: 8, code: 'LASER_TRACE', name: '🖊️ Contorno Láser Vivo' },
+  { id: 9, code: 'GLASS_REFRACT', name: '💎 Cristal / Vidrio 3D' },
+  { id: 10, code: 'HOLO_3D', name: '🌌 Holograma 3D Escaneo' },
+  { id: 11, code: 'SPARK_BURST', name: '💥 Chispas / Energía' }
+];
+
+export const OVERLAY_REVEAL_MODES = [
+  { id: 0, code: 'OFF', name: '⏹ Siempre Fijo' },
+  { id: 1, code: 'SWEEP_LIGHT', name: '✨ Barrido Luz' },
+  { id: 2, code: 'ZOOM_3D', name: '🔍 Zoom 3D' },
+  { id: 3, code: 'LASER_IRIS', name: '⭕ Iris Láser' },
+  { id: 4, code: 'GLITCH_IN', name: '⚡ Glitch Entrada' },
+  { id: 5, code: 'SPARK_FADE', name: '💫 Polvo / Chispas' }
 ];
 
 export const LOGO_POS_MODES = [
@@ -84,7 +100,14 @@ export const TEXT_FX_MODES = [
   { id: 3, name: '📜 Ticker (desplazamiento)' },
   { id: 4, name: '🌊 Onda' },
   { id: 5, name: '🎭 Silueta (visual dentro)' },
-  { id: 6, name: '🧊 Relieve 3D' }
+  { id: 6, name: '🧊 Relieve 3D' },
+  { id: 7, name: '✨ Cromo 3D + Destello' },
+  { id: 8, name: '☀️ Rayos Volumétricos' },
+  { id: 9, name: '🔥 Fuego / Plasma' },
+  { id: 10, name: '🖊️ Neón Tubo / Contorno' },
+  { id: 11, name: '💎 Cristal / Vidrio' },
+  { id: 12, name: '🌌 Holograma 3D' },
+  { id: 13, name: '💥 Chispas / Energía' }
 ];
 
 export const TEXT_POS_MODES = [
@@ -1365,6 +1388,7 @@ export function createInitialState() {
       content: '',            // Texto (máx. 140 caracteres, '\n' = 2 líneas)
       font: 0,                // TEXT_FONTS
       fxMode: 1,              // TEXT_FX_MODES
+      reveal: 0,              // OVERLAY_REVEAL_MODES (0 = Siempre fijo, 1..5 = Auto-Reveal)
       pos: 0,                 // TEXT_POS_MODES
       scale: 0.5,             // Tamaño (0.15 .. 1.0)
       opacity: 1.0,           // Opacidad (0.1 .. 1.0)
@@ -1489,7 +1513,8 @@ export function createInitialState() {
       },
       logo: {
         enabled: false,         // Mostrar / Ocultar Logo PNG encima de los visuales
-        fxMode: 1,              // 0: Fijo Limpio, 1: Latido BPM + Halo, 2: Logo 3D con Relieve, 3: Neón + Glitch RGB, 4: Silueta / Máscara
+        fxMode: 1,              // 0..11 (LOGO_FX_MODES)
+        reveal: 0,              // 0..5 (OVERLAY_REVEAL_MODES)
         scale: 0.44,            // Tamaño del Logo (0.15 .. 1.0)
         opacity: 0.96,          // Opacidad del Logo (0.10 .. 1.0)
         backdrop: 0.65,         // Sombra oscura protectora detrás del logo para que se lea siempre perfecto (0.0 .. 1.0)

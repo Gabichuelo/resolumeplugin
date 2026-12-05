@@ -448,14 +448,14 @@ export class AutopilotBrain {
 
     // 7. Efecto Dinámico del Logo DJ (sin Neón+Glitch aleatorio si estamos en Director de Arte)
     if (am.logoFx && st.fx.logo) {
-      const safeLogoModes = [0, 1, 2, 4];
+      const safeLogoModes = [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11];
       const nextIdx = (safeLogoModes.indexOf(st.fx.logo.fxMode) + 1) % safeLogoModes.length;
       st.fx.logo.fxMode = safeLogoModes[nextIdx];
     }
 
     // 8. Efecto del Texto (evitar Glitch RGB en automático)
     if (am.textFx && st.text) {
-      const safeTextModes = [0, 1, 3, 4, 5, 6];
+      const safeTextModes = [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
       const nextIdx = (safeTextModes.indexOf(st.text.fxMode) + 1) % safeTextModes.length;
       st.text.fxMode = safeTextModes[nextIdx];
     }

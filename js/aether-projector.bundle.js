@@ -317,7 +317,22 @@ const LOGO_FX_MODES = [
   { id: 1, code: 'PULSE', name: '💓 Latido BPM + Halo' },
   { id: 2, code: '3D', name: '🧊 Logo 3D con Relieve' },
   { id: 3, code: 'NEON_GLITCH', name: '⚡ Neón + Glitch RGB' },
-  { id: 4, code: 'STENCIL', name: '🎭 Silueta / Máscara' }
+  { id: 4, code: 'STENCIL', name: '🎭 Silueta / Máscara' },
+  { id: 5, code: 'CHROME_SWEEP', name: '✨ Cromo 3D + Destello' },
+  { id: 6, code: 'GOD_RAYS', name: '☀️ Rayos Volumétricos' },
+  { id: 7, code: 'FIRE_PLASMA', name: '🔥 Fuego / Plasma Neón' },
+  { id: 8, code: 'LASER_TRACE', name: '🖊️ Contorno Láser Vivo' },
+  { id: 9, code: 'GLASS_REFRACT', name: '💎 Cristal / Vidrio 3D' },
+  { id: 10, code: 'HOLO_3D', name: '🌌 Holograma 3D Escaneo' },
+  { id: 11, code: 'SPARK_BURST', name: '💥 Chispas / Energía' }
+];
+const OVERLAY_REVEAL_MODES = [
+  { id: 0, code: 'OFF', name: '⏹ Siempre Fijo' },
+  { id: 1, code: 'SWEEP_LIGHT', name: '✨ Barrido Luz' },
+  { id: 2, code: 'ZOOM_3D', name: '🔍 Zoom 3D' },
+  { id: 3, code: 'LASER_IRIS', name: '⭕ Iris Láser' },
+  { id: 4, code: 'GLITCH_IN', name: '⚡ Glitch Entrada' },
+  { id: 5, code: 'SPARK_FADE', name: '💫 Polvo / Chispas' }
 ];
 const LOGO_POS_MODES = [
   { id: 0, code: 'CENTER', name: '🎯 Centro' },
@@ -339,7 +354,14 @@ const TEXT_FX_MODES = [
   { id: 3, name: '📜 Ticker (desplazamiento)' },
   { id: 4, name: '🌊 Onda' },
   { id: 5, name: '🎭 Silueta (visual dentro)' },
-  { id: 6, name: '🧊 Relieve 3D' }
+  { id: 6, name: '🧊 Relieve 3D' },
+  { id: 7, name: '✨ Cromo 3D + Destello' },
+  { id: 8, name: '☀️ Rayos Volumétricos' },
+  { id: 9, name: '🔥 Fuego / Plasma' },
+  { id: 10, name: '🖊️ Neón Tubo / Contorno' },
+  { id: 11, name: '💎 Cristal / Vidrio' },
+  { id: 12, name: '🌌 Holograma 3D' },
+  { id: 13, name: '💥 Chispas / Energía' }
 ];
 const TEXT_POS_MODES = [
   { id: 0, name: '🎯 Centro' },
@@ -1607,6 +1629,7 @@ function createInitialState() {
       content: '',            // Texto (máx. 140 caracteres, '\n' = 2 líneas)
       font: 0,                // TEXT_FONTS
       fxMode: 1,              // TEXT_FX_MODES
+      reveal: 0,              // OVERLAY_REVEAL_MODES (0 = Siempre fijo, 1..5 = Auto-Reveal)
       pos: 0,                 // TEXT_POS_MODES
       scale: 0.5,             // Tamaño (0.15 .. 1.0)
       opacity: 1.0,           // Opacidad (0.1 .. 1.0)
@@ -1731,7 +1754,8 @@ function createInitialState() {
       },
       logo: {
         enabled: false,         // Mostrar / Ocultar Logo PNG encima de los visuales
-        fxMode: 1,              // 0: Fijo Limpio, 1: Latido BPM + Halo, 2: Logo 3D con Relieve, 3: Neón + Glitch RGB, 4: Silueta / Máscara
+        fxMode: 1,              // 0..11 (LOGO_FX_MODES)
+        reveal: 0,              // 0..5 (OVERLAY_REVEAL_MODES)
         scale: 0.44,            // Tamaño del Logo (0.15 .. 1.0)
         opacity: 0.96,          // Opacidad del Logo (0.10 .. 1.0)
         backdrop: 0.65,         // Sombra oscura protectora detrás del logo para que se lea siempre perfecto (0.0 .. 1.0)
@@ -6746,7 +6770,8 @@ uniform float uEffect3DAmount;   // 0.0 -> 1.0 (3D tilt / depth / extrusion thic
 // Dynamic DJ / Brand PNG Logo Overlay Uniforms
 uniform sampler2D uTexLogo;
 uniform float uLogoEnabled;      // 0.0 -> 1.0 (Smooth fade in/out)
-uniform int uLogoFxMode;         // 0 = Clean, 1 = Beat Pulse + Halo, 2 = 3D Extruded Logo, 3 = Neon + RGB Glitch, 4 = Stencil Mask
+uniform int uLogoFxMode;         // 0..11 (Clean, Pulse, 3D, Glitch, Stencil, ChromeSweep, GodRays, Fire, Laser, Glass, Holo, Sparks)
+uniform int uLogoReveal;         // 0..5 (Always On, LightSweep, Zoom3D, Iris, GlitchIn, SparkFade)
 uniform float uLogoScale;        // 0.15 -> 1.0
 uniform float uLogoOpacity;      // 0.0 -> 1.0
 uniform float uLogoBackdrop;     // 0.0 -> 1.0 (Dark readability shadow behind logo)
@@ -6798,7 +6823,8 @@ uniform float uMaskFeather[4];
 // Texto en pantalla con efectos
 uniform sampler2D uTexText;
 uniform float uTextEnabled;      // 0..1 fundido
-uniform int uTextFx;             // 0 Limpio, 1 Latido+Halo, 2 Neón Glitch, 3 Ticker, 4 Onda, 5 Silueta, 6 Relieve 3D
+uniform int uTextFx;             // 0..13
+uniform int uTextReveal;         // 0..5 (Always On, LightSweep, Zoom3D, Iris, GlitchIn, SparkFade)
 uniform float uTextScale;
 uniform float uTextOpacity;
 uniform float uTextBackdrop;
@@ -6865,6 +6891,123 @@ vec4 sampleLogoRGBA(vec2 luv) {
 
 vec3 hueRainbow(float h) {
   return clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+}
+
+float pfxNoise2D(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+float pfxFbm(vec2 p) {
+  float val = 0.0;
+  float amp = 0.5;
+  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+  for (int i = 0; i < 3; i++) {
+    val += amp * pfxNoise2D(p);
+    p = rot * p * 2.03 + vec2(11.3, 19.7);
+    amp *= 0.5;
+  }
+  return val;
+}
+
+vec3 chromeRamp(float t, vec3 accent) {
+  float k = clamp(t, 0.0, 1.0);
+  vec3 dark = accent * 0.16 + vec3(0.04, 0.05, 0.08);
+  vec3 mid = mix(vec3(0.70, 0.76, 0.86), accent, 0.42);
+  vec3 hot = vec3(1.0, 0.99, 0.96);
+  vec3 c = mix(dark, mid, smoothstep(0.0, 0.52, k));
+  return mix(c, hot, smoothstep(0.50, 0.96, k));
+}
+
+vec3 fireRamp(float t, vec3 accent) {
+  float k = clamp(t, 0.0, 1.0);
+  vec3 c = mix(vec3(0.18, 0.02, 0.0), mix(vec3(0.95, 0.22, 0.03), accent, 0.28), smoothstep(0.0, 0.42, k));
+  c = mix(c, vec3(1.0, 0.68, 0.08), smoothstep(0.38, 0.78, k));
+  return mix(c, vec3(1.0, 0.97, 0.86), smoothstep(0.76, 1.0, k));
+}
+
+float sparkField(vec2 uv, float time, float aspectScale) {
+  float acc = 0.0;
+  for (int l = 0; l < 2; l++) {
+    float fl = float(l);
+    vec2 sc = vec2(9.0 * aspectScale, 7.0) * (1.0 + fl * 0.55);
+    vec2 g = uv * sc + vec2(sin(time * 0.6 + fl) * 0.5, -time * (1.4 + fl * 0.9));
+    vec2 cid = floor(g);
+    vec2 cf = fract(g) - 0.5;
+    float rSeed = hash21(cid + fl * 31.7);
+    vec2 jitter = (vec2(hash21(cid * 1.7 + 3.1), hash21(cid * 2.3 + 9.4)) - 0.5) * 0.62;
+    float d = length((cf - jitter) * vec2(aspectScale * 0.35 + 0.65, 1.0));
+    float twinkle = 0.45 + 0.55 * sin(time * 5.0 + rSeed * TAU);
+    acc += exp(-d * 13.0) * step(0.58, rSeed) * twinkle;
+  }
+  return clamp(acc, 0.0, 1.5);
+}
+
+void applyOverlayReveal(int revMode, float time, inout vec2 uv, out float mask, out float edgeFlash) {
+  mask = 1.0;
+  edgeFlash = 0.0;
+  if (revMode <= 0) return;
+
+  // Ciclo cinematográfico (~11s): entrada 0..0.18, pausa visible 0.18..0.82, salida 0.82..0.95
+  float cyc = fract(time * 0.09);
+  float prog = 1.0;
+  if (cyc < 0.18) {
+    prog = smoothstep(0.0, 0.18, cyc);
+  } else if (cyc > 0.82) {
+    prog = 1.0 - smoothstep(0.82, 0.95, cyc);
+  }
+
+  if (prog >= 0.998) {
+    mask = 1.0;
+    edgeFlash = 0.0;
+    return;
+  }
+  if (prog <= 0.002) {
+    mask = 0.0;
+    edgeFlash = 0.0;
+    return;
+  }
+
+  if (revMode == 1) {
+    // 1. BARRIDO LUZ DIAGONAL
+    float coord = (uv.x + uv.y * 0.22) / 1.22;
+    float thr = prog * 1.18 - 0.09;
+    mask = smoothstep(thr + 0.08, thr - 0.08, coord);
+    edgeFlash = exp(-abs(coord - thr) * 24.0) * sin(prog * PI);
+  } else if (revMode == 2) {
+    // 2. ZOOM 3D CINEMATOGRÁFICO
+    float sc = mix(0.32, 1.0, prog);
+    uv = (uv - 0.5) / max(sc, 0.15) + 0.5;
+    mask = smoothstep(0.05, 0.55, prog);
+    edgeFlash = (1.0 - prog) * 0.45;
+  } else if (revMode == 3) {
+    // 3. IRIS LÁSER CIRCULAR
+    float dC = length(uv - 0.5);
+    float rad = prog * 0.78;
+    mask = smoothstep(rad + 0.06, rad - 0.04, dC);
+    edgeFlash = exp(-abs(dC - rad) * 28.0) * sin(prog * PI);
+  } else if (revMode == 4) {
+    // 4. GLITCH ENTRADA DIGITAL
+    float slot = floor(time * 22.0);
+    float band = floor(uv.y * 14.0);
+    float rnd = hash21(vec2(band, slot)) - 0.5;
+    float glitchAmt = 1.0 - prog;
+    uv.x += rnd * 0.24 * glitchAmt;
+    mask = smoothstep(0.05, 0.85, prog + step(0.35, hash21(vec2(band * 1.7, slot))) * 0.25 * prog);
+    edgeFlash = glitchAmt * 0.65;
+  } else {
+    // 5. POLVO / CHISPAS DISOLUCIÓN
+    float n = pfxFbm(uv * 6.5 + vec2(0.0, -time * 0.35));
+    float thr = mix(-0.12, 1.12, prog);
+    mask = smoothstep(n - 0.08, n + 0.08, thr);
+    edgeFlash = exp(-abs(n - thr) * 18.0) * sin(prog * PI) * 1.2;
+  }
 }
 
 vec4 sampleTextRGBA(vec2 tuv) {
@@ -7279,9 +7422,14 @@ void main() {
     float backdropMask = smoothstep(1.25, 0.35, radialDist) * uLogoBackdrop * logoFade;
 
     vec2 logoUv = (rel / max(boxHalf * 2.0, vec2(0.001))) + 0.5;
+    float logoRevMask = 1.0;
+    float logoRevFlash = 0.0;
+    applyOverlayReveal(uLogoReveal, uTime, logoUv, logoRevMask, logoRevFlash);
+    logoFade *= logoRevMask;
+    backdropMask *= logoRevMask;
 
     if (uLogoFxMode == 2) {
-      // MODE 2: 3D FLOATING & EXTRUDED DJ LOGO
+      // MODE 2: 3D FLOATING & EXTRUDED DJ LOGO (12 slices + specular bevel glint)
       float tiltX = 0.28 * sin(uTime * 0.65);
       float tiltY = 0.36 * cos(uTime * 0.52);
       vec2 perspShift = vec2(tiltY, tiltX) * 0.12;
@@ -7290,22 +7438,24 @@ void main() {
 
       vec3 logo3DCol = vec3(0.0);
       float logo3DAlpha = 0.0;
-      const int L_SLICES = 9;
+      const int L_SLICES = 11;
       for (int i = L_SLICES; i >= 0; i--) {
         float s = float(i) / float(L_SLICES);
         vec2 sliceUv = baseUv3D - perspShift * s * 0.42;
         vec4 samp = sampleLogoRGBA(sliceUv);
         if (i == 0) {
-          logo3DCol = mix(logo3DCol, samp.rgb * 1.08 + uLogoAccentCol * 0.18, samp.a);
+          float glint = exp(-abs((sliceUv.x * 0.8 + sliceUv.y * 0.4) - fract(uTime * 0.22) * 1.8 + 0.3) * 12.0) * 0.28;
+          logo3DCol = mix(logo3DCol, samp.rgb * 1.08 + uLogoAccentCol * (0.18 + glint), samp.a);
           logo3DAlpha = max(logo3DAlpha, samp.a);
         } else {
-          float sideShade = mix(0.68, 0.20, s);
-          vec3 sideCol = mix(samp.rgb, uLogoAccentCol, 0.45) * sideShade;
+          float sideShade = mix(0.72, 0.20, s);
+          vec3 sideCol = mix(samp.rgb, uLogoAccentCol, 0.48) * sideShade;
           logo3DCol = mix(logo3DCol, sideCol, samp.a);
-          logo3DAlpha = max(logo3DAlpha, samp.a * 0.92);
+          logo3DAlpha = max(logo3DAlpha, samp.a * 0.94);
         }
       }
       color *= (1.0 - backdropMask * 0.82);
+      logo3DCol += uLogoAccentCol * logoRevFlash * logo3DAlpha;
       color = mix(color, logo3DCol, clamp(logo3DAlpha * logoFade, 0.0, 1.0));
     } else if (uLogoFxMode == 3) {
       // MODE 3: NEON HALO + RHYTHMIC RGB GLITCH ON LOGO
@@ -7319,8 +7469,7 @@ void main() {
       vec4 sampR = sampleLogoRGBA(gUv + rgbShift);
       vec4 sampB = sampleLogoRGBA(gUv - rgbShift);
 
-      // Multi-tap neon outline detection
-      vec2 texel = vec2(0.008, 0.008 * safeLogoAspect);
+      vec2 texel = vec2(0.009 / safeLogoAspect, 0.009);
       float neighborAlpha = 0.0;
       neighborAlpha = max(neighborAlpha, sampleLogoRGBA(gUv + vec2(texel.x, 0.0)).a);
       neighborAlpha = max(neighborAlpha, sampleLogoRGBA(gUv - vec2(texel.x, 0.0)).a);
@@ -7328,7 +7477,7 @@ void main() {
       neighborAlpha = max(neighborAlpha, sampleLogoRGBA(gUv - vec2(0.0, texel.y)).a);
       float neonOutline = clamp(neighborAlpha - sampC.a, 0.0, 1.0);
 
-      vec3 glitchLogoCol = vec3(sampR.r, sampC.g, sampB.b) + uLogoAccentCol * neonOutline * 1.5;
+      vec3 glitchLogoCol = vec3(sampR.r, sampC.g, sampB.b) + uLogoAccentCol * (neonOutline * 1.5 + logoRevFlash);
       float combinedAlpha = clamp(max(sampC.a, max(sampR.a, sampB.a) * 0.75) + neonOutline * 0.9, 0.0, 1.0);
 
       color *= (1.0 - backdropMask * 0.82);
@@ -7336,21 +7485,177 @@ void main() {
     } else if (uLogoFxMode == 4) {
       // MODE 4: STENCIL / SILHOUETTE WINDOW (Visuals shine inside the DJ logo + neon contour)
       vec4 samp = sampleLogoRGBA(logoUv);
-      vec2 texel = vec2(0.007, 0.007 * safeLogoAspect);
+      vec2 texel = vec2(0.008 / safeLogoAspect, 0.008);
       float dilateA = max(
         max(sampleLogoRGBA(logoUv + vec2(texel.x, 0.0)).a, sampleLogoRGBA(logoUv - vec2(texel.x, 0.0)).a),
         max(sampleLogoRGBA(logoUv + vec2(0.0, texel.y)).a, sampleLogoRGBA(logoUv - vec2(0.0, texel.y)).a)
       );
       float rim = clamp(dilateA - samp.a, 0.0, 1.0);
-      // Outside the logo silhouette is dimmed; inside the logo silhouette the visual shines + subtle logo overlay
       color = mix(color * (1.0 - 0.68 * logoFade * uLogoBackdrop), color * 1.35 + samp.rgb * 0.25, samp.a * logoFade);
-      color += uLogoAccentCol * rim * 1.25 * logoFade;
+      color += uLogoAccentCol * (rim * 1.25 + logoRevFlash * samp.a) * logoFade;
+    } else if (uLogoFxMode == 5) {
+      // MODE 5: CHROME 3D METALLIC + DIAGONAL LIGHT SWEEP (Envato / After Effects Signature)
+      float tiltX = 0.22 * sin(uTime * 0.55);
+      float tiltY = 0.30 * cos(uTime * 0.45);
+      vec2 perspShift = vec2(tiltY, tiltX) * 0.11;
+      vec2 baseUv3D = (logoUv - 0.5) * (1.0 + dot(logoUv - 0.5, perspShift) * 1.55) + 0.5;
+
+      vec3 chCol = vec3(0.0);
+      float chAlpha = 0.0;
+      const int CH_SLICES = 12;
+      float sweepPos = fract(uTime * 0.26) * 2.2 - 0.6;
+      for (int i = CH_SLICES; i >= 0; i--) {
+        float s = float(i) / float(CH_SLICES);
+        vec2 sUv = baseUv3D - perspShift * s * 0.45;
+        vec4 smp = sampleLogoRGBA(sUv);
+        if (i == 0) {
+          float diag = sUv.x * 0.85 + sUv.y * 0.55 - 0.2;
+          float sheen = exp(-abs(diag - sweepPos) * 11.0);
+          float fres = clamp(0.35 + 0.65 * (1.0 - abs(sUv.y - 0.5) * 1.8), 0.0, 1.0);
+          vec3 chromeFace = chromeRamp(fres * 0.72 + sheen * 0.65, uLogoAccentCol);
+          vec3 faceMix = mix(smp.rgb * chromeFace, chromeFace, 0.55) + vec3(1.0, 0.98, 0.94) * sheen * (0.95 + 0.3 * uBeatPulse);
+          chCol = mix(chCol, faceMix, smp.a);
+          chAlpha = max(chAlpha, smp.a);
+        } else {
+          float bevelTone = sin(s * PI * 1.5) * 0.5 + 0.5;
+          vec3 sideMetal = chromeRamp(0.20 + bevelTone * 0.55, uLogoAccentCol) * mix(0.82, 0.22, s);
+          chCol = mix(chCol, sideMetal, smp.a);
+          chAlpha = max(chAlpha, smp.a * 0.95);
+        }
+      }
+      color *= (1.0 - backdropMask * 0.82);
+      chCol += uLogoAccentCol * logoRevFlash * chAlpha;
+      color = mix(color, chCol, clamp(chAlpha * logoFade, 0.0, 1.0));
+    } else if (uLogoFxMode == 6) {
+      // MODE 6: GOD RAYS / RAYOS VOLUMÉTRICOS DE ESTADIO DETRÁS DEL LOGO
+      vec4 centerSmp = sampleLogoRGBA(logoUv);
+      vec2 rayOrigin = vec2(0.5 + 0.14 * sin(uTime * 0.5), 0.5 + 0.08 * cos(uTime * 0.4));
+      vec2 delta = (logoUv - rayOrigin) * 0.036;
+      vec2 rayUv = logoUv;
+      float rays = 0.0;
+      float weight = 0.24;
+      for (int i = 0; i < 12; i++) {
+        rayUv -= delta;
+        float sA = sampleLogoRGBA(rayUv).a;
+        rays += sA * weight;
+        weight *= 0.86;
+      }
+      vec3 rayCol = mix(uLogoAccentCol, vec3(1.0, 0.97, 0.90), clamp(rays * 0.55, 0.0, 0.75));
+      color *= (1.0 - backdropMask * 0.80);
+      color += rayCol * rays * (0.78 + 0.42 * uBeatPulse) * logoFade;
+      vec3 fgLogo = centerSmp.rgb * 1.10 + uLogoAccentCol * (0.18 * uBeatPulse + logoRevFlash);
+      color = mix(color, fgLogo, centerSmp.a * logoFade);
+    } else if (uLogoFxMode == 7) {
+      // MODE 7: FUEGO / PLASMA NEÓN VIVO ALREDEDOR DE LA SILUETA
+      float fNoise = pfxFbm(vec2(logoUv.x * 6.5, logoUv.y * 4.2 - uTime * 2.3));
+      float fNoise2 = pfxFbm(vec2(logoUv.x * 11.0 + 3.1, logoUv.y * 6.5 - uTime * 3.4));
+      float flameAccum = 0.0;
+      for (int i = 1; i <= 6; i++) {
+        float fi = float(i) / 6.0;
+        vec2 fUv = logoUv + vec2((fNoise - 0.5) * 0.065 * fi, -fi * (0.045 + 0.035 * fNoise2));
+        flameAccum += sampleLogoRGBA(fUv).a * (1.0 - fi * 0.72) * 0.34;
+      }
+      vec2 wUv = logoUv + vec2(fNoise - 0.5, fNoise2 - 0.5) * 0.014;
+      vec4 samp = sampleLogoRGBA(logoUv);
+      vec2 texel = vec2(0.011 / safeLogoAspect, 0.011);
+      float rimA = max(
+        max(sampleLogoRGBA(wUv + vec2(texel.x, 0.0)).a, sampleLogoRGBA(wUv - vec2(texel.x, 0.0)).a),
+        max(sampleLogoRGBA(wUv + vec2(0.0, texel.y)).a, sampleLogoRGBA(wUv - vec2(0.0, texel.y)).a)
+      );
+      float fireIntensity = clamp(flameAccum * (0.7 + 0.5 * fNoise) + max(rimA - samp.a, 0.0) * 1.1, 0.0, 1.3);
+      vec3 flameCol = fireRamp(fireIntensity * 0.85, uLogoAccentCol);
+      color *= (1.0 - backdropMask * 0.84);
+      color += flameCol * fireIntensity * (0.85 + 0.30 * uBeatPulse) * logoFade;
+      vec3 coreLogo = mix(samp.rgb, fireRamp(0.92, uLogoAccentCol), 0.25) + uLogoAccentCol * logoRevFlash;
+      color = mix(color, coreLogo, samp.a * logoFade);
+    } else if (uLogoFxMode == 8) {
+      // MODE 8: CONTORNO LÁSER VIVO / DRAW-ON ENERGY
+      vec4 samp = sampleLogoRGBA(logoUv);
+      vec2 texel1 = vec2(0.010 / safeLogoAspect, 0.010);
+      vec2 texel2 = texel1 * 2.2;
+      float d1 = max(
+        max(sampleLogoRGBA(logoUv + vec2(texel1.x, 0.0)).a, sampleLogoRGBA(logoUv - vec2(texel1.x, 0.0)).a),
+        max(sampleLogoRGBA(logoUv + vec2(0.0, texel1.y)).a, sampleLogoRGBA(logoUv - vec2(0.0, texel1.y)).a)
+      );
+      float d2 = max(
+        max(sampleLogoRGBA(logoUv + vec2(texel2.x, 0.0)).a, sampleLogoRGBA(logoUv - vec2(texel2.x, 0.0)).a),
+        max(sampleLogoRGBA(logoUv + vec2(0.0, texel2.y)).a, sampleLogoRGBA(logoUv - vec2(0.0, texel2.y)).a)
+      );
+      float rimTight = clamp(abs(d1 - samp.a), 0.0, 1.0);
+      float rimWide = clamp(abs(d2 - samp.a), 0.0, 1.0);
+      float ang = atan(logoUv.y - 0.5, (logoUv.x - 0.5) * safeLogoAspect);
+      float sparkPhase = fract(ang / TAU - uTime * 0.55);
+      float tracer = 0.42 + 0.95 * exp(-min(sparkPhase, 1.0 - sparkPhase) * 9.0);
+      vec3 laserCol = mix(uLogoAccentCol, vec3(1.0), 0.52) * (rimTight * 1.45 + rimWide * 0.55) * tracer;
+      float fillBreath = 0.22 + 0.22 * sin(uTime * 1.6) + 0.20 * uBeatPulse;
+      color *= (1.0 - backdropMask * 0.80);
+      color = mix(color, color * 0.45 + samp.rgb * fillBreath + uLogoAccentCol * 0.14, samp.a * logoFade);
+      color += (laserCol + uLogoAccentCol * logoRevFlash * samp.a) * (1.0 + 0.35 * uBeatPulse) * logoFade;
+    } else if (uLogoFxMode == 9) {
+      // MODE 9: CRISTAL / VIDRIO 3D REFRACTIVO
+      vec4 samp = sampleLogoRGBA(logoUv);
+      vec2 texel = vec2(0.012 / safeLogoAspect, 0.012);
+      float ax1 = sampleLogoRGBA(logoUv + vec2(texel.x, 0.0)).a;
+      float ax0 = sampleLogoRGBA(logoUv - vec2(texel.x, 0.0)).a;
+      float ay1 = sampleLogoRGBA(logoUv + vec2(0.0, texel.y)).a;
+      float ay0 = sampleLogoRGBA(logoUv - vec2(0.0, texel.y)).a;
+      vec2 grad = vec2(ax1 - ax0, ay1 - ay0);
+      float gx = grad.x * 0.065;
+      float gy = grad.y * 0.065;
+      vec2 refrUv = clamp(uv + vec2(gx, gy), 0.002, 0.998);
+      float rBg = texture(uTexComposite, clamp(refrUv + vec2(0.007, 0.0), 0.002, 0.998)).r;
+      float gBg = texture(uTexComposite, refrUv).g;
+      float bBg = texture(uTexComposite, clamp(refrUv - vec2(0.007, 0.0), 0.002, 0.998)).b;
+      vec3 refrBg = vec3(rBg, gBg, bBg);
+      vec3 nGlass = normalize(vec3(-grad * 4.5, 0.65));
+      float spec = pow(max(dot(nGlass, normalize(vec3(0.45, 0.65, 0.60))), 0.0001), 7.0);
+      float rimEdge = clamp(length(grad) * 1.35, 0.0, 1.0);
+      vec3 glassCol = mix(refrBg * 1.45, samp.rgb, 0.25) + uLogoAccentCol * (rimEdge * 0.85 + 0.18 + logoRevFlash) + vec3(1.0) * spec * 0.85;
+      color = mix(color, glassCol, samp.a * logoFade);
+    } else if (uLogoFxMode == 10) {
+      // MODE 10: HOLOGRAMA 3D + LÍNEAS DE ESCANEO + ECO DE PROFUNDIDAD
+      float tiltX = 0.26 * sin(uTime * 0.62);
+      float tiltY = 0.34 * cos(uTime * 0.48);
+      vec2 pShift = vec2(tiltY, tiltX) * 0.10;
+      vec2 hUv = (logoUv - 0.5) * (1.0 + dot(logoUv - 0.5, pShift) * 1.4) + 0.5;
+      vec3 holoCol = vec3(0.0);
+      float holoAlpha = 0.0;
+      vec3 cCyan = mix(uLogoAccentCol, vec3(0.15, 0.92, 1.0), 0.45);
+      for (int i = 0; i < 3; i++) {
+        float fi = float(i);
+        vec2 eUv = hUv + pShift * (fi - 1.0) * 0.34;
+        vec4 es = sampleLogoRGBA(eUv);
+        float w = (i == 1) ? 1.0 : 0.42;
+        vec3 layerTint = (i == 1) ? mix(es.rgb, cCyan, 0.38) : cCyan * 0.85;
+        holoCol = max(holoCol, layerTint * w * es.a);
+        holoAlpha = max(holoAlpha, es.a * w);
+      }
+      float scan = 0.68 + 0.32 * sin(hUv.y * 85.0 - uTime * 7.5);
+      float sweepBand = exp(-abs(fract(hUv.y - uTime * 0.32) - 0.5) * 16.0);
+      holoCol = holoCol * scan + cCyan * sweepBand * 0.42 * holoAlpha + uLogoAccentCol * logoRevFlash * holoAlpha;
+      color *= (1.0 - backdropMask * 0.78);
+      color = mix(color, color * 0.25 + holoCol * (1.05 + 0.25 * uBeatPulse), clamp(holoAlpha * logoFade, 0.0, 1.0));
+    } else if (uLogoFxMode == 11) {
+      // MODE 11: CHISPAS / ENERGÍA & ONDA EXPANSIVA BPM
+      vec4 samp = sampleLogoRGBA(logoUv);
+      vec2 texel = vec2(0.010 / safeLogoAspect, 0.010);
+      float nearA = max(
+        max(sampleLogoRGBA(logoUv + vec2(texel.x, 0.0)).a, sampleLogoRGBA(logoUv - vec2(texel.x, 0.0)).a),
+        max(sampleLogoRGBA(logoUv + vec2(0.0, texel.y)).a, sampleLogoRGBA(logoUv - vec2(0.0, texel.y)).a)
+      );
+      float haloZone = clamp(nearA - samp.a, 0.0, 1.0);
+      float sparks = sparkField(logoUv, uTime, safeLogoAspect) * smoothstep(1.30, 0.35, radialDist);
+      float shock = exp(-abs(radialDist - fract(uTime * 0.65) * 1.25) * 18.0) * smoothstep(1.25, 0.4, radialDist) * (0.45 + 0.55 * uBeatPulse);
+      vec3 energyCol = mix(uLogoAccentCol, vec3(1.0, 0.96, 0.82), 0.42);
+      color *= (1.0 - backdropMask * 0.84);
+      color += energyCol * (sparks * 0.75 + shock * 0.55 + haloZone * (0.7 + 0.5 * uBeatPulse)) * logoFade;
+      color = mix(color, samp.rgb * 1.08 + energyCol * (sparks * 0.25 + logoRevFlash), samp.a * logoFade);
     } else {
       // MODE 0 (CLEAN) & MODE 1 (BEAT PULSE + SUBTLE NEON HALO)
       vec4 samp = sampleLogoRGBA(logoUv);
       float halo = 0.0;
       if (uLogoFxMode == 1) {
-        vec2 texel = vec2(0.009, 0.009 * safeLogoAspect) * (1.0 + 0.5 * uBeatPulse);
+        vec2 texel = vec2(0.009 / safeLogoAspect, 0.009) * (1.0 + 0.5 * uBeatPulse);
         float dA = max(
           max(sampleLogoRGBA(logoUv + vec2(texel.x, 0.0)).a, sampleLogoRGBA(logoUv - vec2(texel.x, 0.0)).a),
           max(sampleLogoRGBA(logoUv + vec2(0.0, texel.y)).a, sampleLogoRGBA(logoUv - vec2(0.0, texel.y)).a)
@@ -7358,7 +7663,7 @@ void main() {
         halo = clamp(dA - samp.a, 0.0, 1.0) * (0.65 + 0.55 * uBeatPulse);
       }
       color *= (1.0 - backdropMask * 0.85);
-      vec3 finalLogoCol = samp.rgb + uLogoAccentCol * halo * 1.25;
+      vec3 finalLogoCol = samp.rgb + uLogoAccentCol * (halo * 1.25 + logoRevFlash * samp.a);
       float finalLogoAlpha = clamp(samp.a + halo * 0.85, 0.0, 1.0);
       color = mix(color, finalLogoCol, finalLogoAlpha * logoFade);
     }
@@ -7384,16 +7689,24 @@ void main() {
       tHalf *= maxHalfW / tHalf.x;
     }
     vec2 tuv = rel / max(tHalf * 2.0, vec2(0.0001)) + 0.5;
+    float textRevMask = 1.0;
+    float textRevFlash = 0.0;
+    if (uTextFx != 3) {
+      applyOverlayReveal(uTextReveal, uTime, tuv, textRevMask, textRevFlash);
+      textFade *= textRevMask;
+    }
 
     float tBack = smoothstep(1.3, 0.35, length(rel / max(tHalf * vec2(1.08, 1.5), vec2(0.0001))));
     vec4 ts = vec4(0.0);
+    vec3 tAura = vec3(0.0);
     vec3 accent = (uTextColorMode == 2) ? hueRainbow(uTime * 0.05) : uLogoAccentCol;
+    vec2 textStep = vec2(0.012 / max(tAspect * 0.45, 0.5), 0.014);
 
     if (uTextFx == 3) {
       // TICKER: banda a lo ancho con el texto desplazándose
       float bandMask = step(abs(tuv.y - 0.5), 0.5);
       tBack = bandMask * smoothstep(0.62, 0.45, abs(tuv.y - 0.5));
-      float tx = (rel.x / (tHalf.y * 2.0 * tAspect)) + uTextScroll;
+      float tx = (rel.x / max(tHalf.y * 2.0 * tAspect, 0.001)) + uTextScroll;
       ts = sampleTickerRGBA(vec2(tx, tuv.y));
     } else if (uTextFx == 4) {
       // ONDA: las letras ondulan como una bandera al ritmo
@@ -7410,34 +7723,153 @@ void main() {
       vec4 c0 = sampleTextRGBA(g);
       vec4 cr = sampleTextRGBA(g + sh);
       vec4 cb = sampleTextRGBA(g - sh);
-      vec2 tx2 = vec2(0.006, 0.006 * tAspect);
-      float nb = max(max(sampleTextRGBA(g + vec2(tx2.x, 0.0)).a, sampleTextRGBA(g - vec2(tx2.x, 0.0)).a),
-                     max(sampleTextRGBA(g + vec2(0.0, tx2.y)).a, sampleTextRGBA(g - vec2(0.0, tx2.y)).a));
+      float nb = max(max(sampleTextRGBA(g + vec2(textStep.x, 0.0)).a, sampleTextRGBA(g - vec2(textStep.x, 0.0)).a),
+                     max(sampleTextRGBA(g + vec2(0.0, textStep.y)).a, sampleTextRGBA(g - vec2(0.0, textStep.y)).a));
       float rim = clamp(nb - c0.a, 0.0, 1.0);
       vec3 rgb = vec3(cr.r, c0.g, cb.b) + accent * rim * 1.6;
       ts = vec4(rgb, clamp(max(c0.a, max(cr.a, cb.a) * 0.75) + rim * 0.9, 0.0, 1.0));
     } else if (uTextFx == 6) {
       // RELIEVE 3D con caras laterales sombreadas
-      vec2 dir = vec2(cos(uTime * 0.6), sin(uTime * 0.5)) * 0.035;
+      vec2 dir = vec2(cos(uTime * 0.6) / max(tAspect * 0.35, 1.0), sin(uTime * 0.5)) * 0.036;
       vec3 acc = vec3(0.0);
       float aAcc = 0.0;
-      for (int i = 8; i >= 0; i--) {
-        float s = float(i) / 8.0;
+      for (int i = 10; i >= 0; i--) {
+        float s = float(i) / 10.0;
         vec4 smp = sampleTextRGBA(tuv - dir * s);
         if (i == 0) {
-          acc = mix(acc, smp.rgb * 1.05, smp.a);
+          acc = mix(acc, smp.rgb * 1.08, smp.a);
         } else {
-          acc = mix(acc, mix(smp.rgb, accent, 0.55) * mix(0.7, 0.18, s), smp.a);
+          acc = mix(acc, mix(smp.rgb, accent, 0.55) * mix(0.75, 0.18, s), smp.a);
         }
         aAcc = max(aAcc, smp.a);
       }
       ts = vec4(acc, aAcc);
+    } else if (uTextFx == 7) {
+      // 7. CROMO 3D + DESTELLO DE LUZ (LIGHT SWEEP)
+      vec2 dir = vec2(cos(uTime * 0.55) / max(tAspect * 0.35, 1.0), sin(uTime * 0.45)) * 0.040;
+      vec3 acc = vec3(0.0);
+      float aAcc = 0.0;
+      float sweepPos = fract(uTime * 0.28) * 2.2 - 0.6;
+      for (int i = 10; i >= 0; i--) {
+        float s = float(i) / 10.0;
+        vec2 sUv = tuv - dir * s;
+        vec4 smp = sampleTextRGBA(sUv);
+        if (i == 0) {
+          float diag = sUv.x * 0.9 + sUv.y * 0.4 - 0.2;
+          float sheen = exp(-abs(diag - sweepPos) * 10.0);
+          float fres = clamp(0.35 + 0.65 * (1.0 - abs(sUv.y - 0.5) * 1.7), 0.0, 1.0);
+          vec3 ch = chromeRamp(fres * 0.72 + sheen * 0.65, accent);
+          vec3 fg = mix(smp.rgb * ch, ch, 0.55) + vec3(1.0, 0.98, 0.95) * sheen * (0.95 + 0.3 * uBeatPulse);
+          acc = mix(acc, fg, smp.a);
+        } else {
+          float bTone = sin(s * PI * 1.5) * 0.5 + 0.5;
+          vec3 metalSide = chromeRamp(0.22 + bTone * 0.52, accent) * mix(0.80, 0.22, s);
+          acc = mix(acc, metalSide, smp.a);
+        }
+        aAcc = max(aAcc, smp.a);
+      }
+      ts = vec4(acc, aAcc);
+    } else if (uTextFx == 8) {
+      // 8. RAYOS VOLUMÉTRICOS DETRÁS DEL TEXTO
+      ts = sampleTextRGBA(tuv);
+      vec2 rayOrg = vec2(0.5 + 0.16 * sin(uTime * 0.5), 0.5 + 0.08 * cos(uTime * 0.4));
+      vec2 delta = (tuv - rayOrg) * 0.036;
+      vec2 rUv = tuv;
+      float rays = 0.0;
+      float w = 0.25;
+      for (int i = 0; i < 12; i++) {
+        rUv -= delta;
+        rays += sampleTextRGBA(rUv).a * w;
+        w *= 0.86;
+      }
+      tAura = mix(accent, vec3(1.0, 0.97, 0.90), clamp(rays * 0.55, 0.0, 0.75)) * rays * (0.82 + 0.42 * uBeatPulse);
+    } else if (uTextFx == 9) {
+      // 9. FUEGO / PLASMA ARDIENDO EN LAS LETRAS
+      float f1 = pfxFbm(vec2(tuv.x * max(tAspect * 1.5, 4.0), tuv.y * 4.5 - uTime * 2.4));
+      float f2 = pfxFbm(vec2(tuv.x * max(tAspect * 2.8, 7.0) + 4.1, tuv.y * 7.0 - uTime * 3.5));
+      float fAccum = 0.0;
+      for (int i = 1; i <= 5; i++) {
+        float fi = float(i) / 5.0;
+        vec2 fUv = tuv + vec2((f1 - 0.5) * (0.08 / max(tAspect * 0.35, 1.0)) * fi, -fi * (0.055 + 0.04 * f2));
+        fAccum += sampleTextRGBA(fUv).a * (1.0 - fi * 0.68) * 0.38;
+      }
+      ts = sampleTextRGBA(tuv);
+      float intensity = clamp(fAccum * (0.72 + 0.5 * f1), 0.0, 1.3);
+      tAura = fireRamp(intensity * 0.88, accent) * intensity * (0.85 + 0.35 * uBeatPulse);
+      ts.rgb = mix(ts.rgb, fireRamp(0.95, accent), 0.28 * ts.a);
+    } else if (uTextFx == 10) {
+      // 10. NEÓN TUBO / CONTORNO HUECO BRILLANTE
+      vec4 base = sampleTextRGBA(tuv);
+      vec2 txIn = textStep * 0.85;
+      vec2 txOut = textStep * 1.65;
+      float dil = max(
+        max(sampleTextRGBA(tuv + vec2(txIn.x, 0.0)).a, sampleTextRGBA(tuv - vec2(txIn.x, 0.0)).a),
+        max(sampleTextRGBA(tuv + vec2(0.0, txIn.y)).a, sampleTextRGBA(tuv - vec2(0.0, txIn.y)).a)
+      );
+      float erd = min(
+        min(sampleTextRGBA(tuv + vec2(txIn.x, 0.0)).a, sampleTextRGBA(tuv - vec2(txIn.x, 0.0)).a),
+        min(sampleTextRGBA(tuv + vec2(0.0, txIn.y)).a, sampleTextRGBA(tuv - vec2(0.0, txIn.y)).a)
+      );
+      float haloWide = max(
+        max(sampleTextRGBA(tuv + vec2(txOut.x, 0.0)).a, sampleTextRGBA(tuv - vec2(txOut.x, 0.0)).a),
+        max(sampleTextRGBA(tuv + vec2(0.0, txOut.y)).a, sampleTextRGBA(tuv - vec2(0.0, txOut.y)).a)
+      );
+      float tubeEdge = clamp(dil - erd, 0.0, 1.0);
+      float pulseTravel = 0.65 + 0.35 * sin(tuv.x * 14.0 - uTime * 4.5);
+      vec3 tubeCol = mix(accent, vec3(1.0), 0.52) * tubeEdge * (1.25 + 0.4 * uBeatPulse) * pulseTravel;
+      tAura = accent * clamp(haloWide - base.a, 0.0, 1.0) * 0.85;
+      ts = vec4(tubeCol + base.rgb * 0.22, clamp(tubeEdge + base.a * 0.32, 0.0, 1.0));
+    } else if (uTextFx == 11) {
+      // 11. CRISTAL / VIDRIO REFRACTIVO EN LETRAS
+      vec4 base = sampleTextRGBA(tuv);
+      float ax1 = sampleTextRGBA(tuv + vec2(textStep.x, 0.0)).a;
+      float ax0 = sampleTextRGBA(tuv - vec2(textStep.x, 0.0)).a;
+      float ay1 = sampleTextRGBA(tuv + vec2(0.0, textStep.y)).a;
+      float ay0 = sampleTextRGBA(tuv - vec2(0.0, textStep.y)).a;
+      vec2 grad = vec2(ax1 - ax0, ay1 - ay0);
+      vec2 refrUv = clamp(uv + grad * 0.055, 0.002, 0.998);
+      vec3 bgR = vec3(
+        texture(uTexComposite, clamp(refrUv + vec2(0.006, 0.0), 0.002, 0.998)).r,
+        texture(uTexComposite, refrUv).g,
+        texture(uTexComposite, clamp(refrUv - vec2(0.006, 0.0), 0.002, 0.998)).b
+      );
+      vec3 nG = normalize(vec3(-grad * 4.0, 0.68));
+      float spec = pow(max(dot(nG, normalize(vec3(0.45, 0.65, 0.60))), 0.0001), 7.0);
+      float edgeG = clamp(length(grad) * 1.4, 0.0, 1.0);
+      vec3 crystal = mix(bgR * 1.45, base.rgb, 0.28) + accent * (edgeG * 0.90 + 0.16) + vec3(1.0) * spec * 0.85;
+      ts = vec4(crystal * base.a, base.a);
+    } else if (uTextFx == 12) {
+      // 12. HOLOGRAMA 3D + LÍNEAS DE ESCANEO
+      vec2 pSh = vec2(0.04 * cos(uTime * 0.5) / max(tAspect * 0.35, 1.0), 0.04 * sin(uTime * 0.6));
+      vec3 cCyan = mix(accent, vec3(0.15, 0.92, 1.0), 0.48);
+      vec3 hCol = vec3(0.0);
+      float hA = 0.0;
+      for (int i = 0; i < 3; i++) {
+        float fi = float(i);
+        vec4 es = sampleTextRGBA(tuv + pSh * (fi - 1.0));
+        float w = (i == 1) ? 1.0 : 0.45;
+        vec3 lt = (i == 1) ? mix(es.rgb, cCyan, 0.36) : cCyan * 0.85;
+        hCol = max(hCol, lt * w * es.a);
+        hA = max(hA, es.a * w);
+      }
+      float scan = 0.68 + 0.32 * sin(tuv.y * 65.0 - uTime * 7.5);
+      hCol = hCol * scan * (1.05 + 0.25 * uBeatPulse);
+      ts = vec4(hCol, hA);
+    } else if (uTextFx == 13) {
+      // 13. CHISPAS / ENERGÍA ELÉCTRICA
+      ts = sampleTextRGBA(tuv);
+      float nb = max(max(sampleTextRGBA(tuv + vec2(textStep.x, 0.0)).a, sampleTextRGBA(tuv - vec2(textStep.x, 0.0)).a),
+                     max(sampleTextRGBA(tuv + vec2(0.0, textStep.y)).a, sampleTextRGBA(tuv - vec2(0.0, textStep.y)).a));
+      float rim = clamp(nb - ts.a, 0.0, 1.0);
+      float sp = sparkField(tuv, uTime, max(tAspect * 0.45, 1.0)) * smoothstep(1.3, 0.2, length((tuv - 0.5) * vec2(1.0, 1.3)));
+      vec3 enCol = mix(accent, vec3(1.0, 0.96, 0.82), 0.42);
+      tAura = enCol * (sp * 0.78 + rim * (0.8 + 0.5 * uBeatPulse));
+      ts.rgb += enCol * sp * 0.25 * ts.a;
     } else {
       ts = sampleTextRGBA(tuv);
       if (uTextFx == 1) {
-        vec2 tx2 = vec2(0.008, 0.008 * tAspect) * (1.0 + 0.6 * uBeatPulse);
-        float nb = max(max(sampleTextRGBA(tuv + vec2(tx2.x, 0.0)).a, sampleTextRGBA(tuv - vec2(tx2.x, 0.0)).a),
-                       max(sampleTextRGBA(tuv + vec2(0.0, tx2.y)).a, sampleTextRGBA(tuv - vec2(0.0, tx2.y)).a));
+        float nb = max(max(sampleTextRGBA(tuv + vec2(textStep.x, 0.0)).a, sampleTextRGBA(tuv - vec2(textStep.x, 0.0)).a),
+                       max(sampleTextRGBA(tuv + vec2(0.0, textStep.y)).a, sampleTextRGBA(tuv - vec2(0.0, textStep.y)).a));
         float halo = clamp(nb - ts.a, 0.0, 1.0) * (0.6 + 0.6 * uBeatPulse);
         ts = vec4(ts.rgb + accent * halo * 1.3, clamp(ts.a + halo * 0.85, 0.0, 1.0));
       }
@@ -7446,10 +7878,12 @@ void main() {
     if (uTextFx == 5) {
       // SILUETA: los visuales brillan dentro de las letras y se oscurece el resto
       color = mix(color * (1.0 - 0.7 * textFade * max(uTextBackdrop, 0.35)), color * 1.45 + accent * 0.12, ts.a * textFade);
+      color += accent * textRevFlash * ts.a * textFade;
     } else {
       color *= (1.0 - tBack * uTextBackdrop * textFade * 0.85);
+      color += tAura * textFade;
       // ts.rgb ya viene multiplicado por alfa
-      color = color * (1.0 - ts.a * textFade) + ts.rgb * textFade;
+      color = color * (1.0 - ts.a * textFade) + (ts.rgb + accent * textRevFlash * ts.a) * textFade;
     }
   }
 
@@ -7987,7 +8421,7 @@ class WebGLRenderer {
       'uTexComposite', 'uResolution', 'uTime', 'uBeatPhase', 'uBeatPulse', 'uAudioFFT',
       'uKaleidoWet', 'uKaleidoAxes', 'uRgbShiftWet', 'uGlitchWet', 'uPixelateWet',
       'uEffect3DMode', 'uEffect3DAmount',
-      'uTexLogo', 'uLogoEnabled', 'uLogoFxMode', 'uLogoScale', 'uLogoOpacity',
+      'uTexLogo', 'uLogoEnabled', 'uLogoFxMode', 'uLogoReveal', 'uLogoScale', 'uLogoOpacity',
       'uLogoBackdrop', 'uLogoAspect', 'uLogoPos', 'uLogoTint', 'uLogoAccentCol',
       'uMapOffset', 'uMapScale', 'uMapKeystone', 'uSliceMode', 'uSliceCount',
       'uSliceGap', 'uSliceClone', 'uMapTestGrid',
@@ -7996,7 +8430,7 @@ class WebGLRenderer {
       'uCornerOn', 'uCornerH0', 'uCornerH1',
       'uEdgeMode', 'uEdgeOverlap', 'uEdgeGamma', 'uEdgeCurve',
       'uMaskRect', 'uMaskFeather',
-      'uTexText', 'uTextEnabled', 'uTextFx', 'uTextScale', 'uTextOpacity', 'uTextBackdrop',
+      'uTexText', 'uTextEnabled', 'uTextFx', 'uTextReveal', 'uTextScale', 'uTextOpacity', 'uTextBackdrop',
       'uTextAspect', 'uTextPos', 'uTextColorMode', 'uTextScroll'
     ];
     const postProg = this._createProgram(VERTEX_SHADER_SRC, POSTFX_RACK_SHADER_SRC, 'PostFxRack');
@@ -8633,6 +9067,7 @@ class WebGLRenderer {
     // Dynamic DJ Logo Uniforms (oculto en modo Publicidad para no tapar los anuncios)
     gl.uniform1f(postU.uLogoEnabled, isSignage ? 0.0 : this._logoFadeVal);
     gl.uniform1i(postU.uLogoFxMode, logo.fxMode || 0);
+    gl.uniform1i(postU.uLogoReveal, logo.reveal || 0);
     gl.uniform1f(postU.uLogoScale, logo.scale ?? 0.44);
     gl.uniform1f(postU.uLogoOpacity, logo.opacity ?? 0.96);
     gl.uniform1f(postU.uLogoBackdrop, logo.backdrop ?? 0.65);
@@ -8723,6 +9158,7 @@ class WebGLRenderer {
       const screensPerSec = 0.04 + Math.max(0.05, Math.min(1, Number(txt.scrollSpeed) || 0.5)) * 0.36;
       this._textScroll = (this._textScroll + dtRender * screensPerSec * viewW / textWidthUnits) % 1000.0;
       gl.uniform1i(postU.uTextFx, txt.fxMode || 0);
+      gl.uniform1i(postU.uTextReveal, txt.reveal || 0);
       gl.uniform1f(postU.uTextScale, tScale);
       gl.uniform1f(postU.uTextOpacity, txt.opacity ?? 1.0);
       gl.uniform1f(postU.uTextBackdrop, txt.backdrop ?? 0.4);
@@ -9409,14 +9845,14 @@ class AutopilotBrain {
 
     // 7. Efecto Dinámico del Logo DJ (sin Neón+Glitch aleatorio si estamos en Director de Arte)
     if (am.logoFx && st.fx.logo) {
-      const safeLogoModes = [0, 1, 2, 4];
+      const safeLogoModes = [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11];
       const nextIdx = (safeLogoModes.indexOf(st.fx.logo.fxMode) + 1) % safeLogoModes.length;
       st.fx.logo.fxMode = safeLogoModes[nextIdx];
     }
 
     // 8. Efecto del Texto (evitar Glitch RGB en automático)
     if (am.textFx && st.text) {
-      const safeTextModes = [0, 1, 3, 4, 5, 6];
+      const safeTextModes = [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
       const nextIdx = (safeTextModes.indexOf(st.text.fxMode) + 1) % safeTextModes.length;
       st.text.fxMode = safeTextModes[nextIdx];
     }
@@ -10260,6 +10696,7 @@ class Persistence {
       logoSettings: {
         enabled: logo.enabled,
         fxMode: logo.fxMode,
+        reveal: logo.reveal || 0,
         pos: logo.pos,
         scale: logo.scale,
         opacity: logo.opacity,
@@ -10275,6 +10712,7 @@ class Persistence {
         content: st.text.content,
         font: st.text.font,
         fxMode: st.text.fxMode,
+        reveal: st.text.reveal || 0,
         pos: st.text.pos,
         scale: st.text.scale,
         opacity: st.text.opacity,
@@ -10466,7 +10904,7 @@ class Persistence {
     const ls = cfg.logoSettings;
     if (ls && typeof ls === 'object') {
       const logo = st.fx.logo;
-      for (const k of ['fxMode', 'pos', 'scale', 'opacity', 'backdrop', 'activeSlot', 'aspect']) {
+      for (const k of ['fxMode', 'reveal', 'pos', 'scale', 'opacity', 'backdrop', 'activeSlot', 'aspect']) {
         if (typeof ls[k] === 'number') logo[k] = ls[k];
       }
       if (typeof ls.tint === 'boolean') logo.tint = ls.tint;
@@ -11670,7 +12108,7 @@ async function processLogoDataUrl(dataUrl, mode = 'auto') {
 
 
 
-const TEXT_PROPS = new Set(['enabled', 'content', 'font', 'fxMode', 'pos', 'scale', 'opacity', 'colorMode', 'backdrop', 'scrollSpeed']);
+const TEXT_PROPS = new Set(['enabled', 'content', 'font', 'fxMode', 'reveal', 'pos', 'scale', 'opacity', 'colorMode', 'backdrop', 'scrollSpeed']);
 const MEDIA_PROPS = new Set(['enabled', 'opacity', 'blend', 'fx', 'fit', 'mirror', 'beatZoom', 'speed']);
 const MASK_PROPS = new Set(['enabled', 'x', 'y', 'w', 'h', 'feather']);
 const EDGE_PROPS = new Set(['mode', 'overlap', 'gamma', 'curve']);
@@ -11743,6 +12181,7 @@ class SyncBridge {
         effect3dAmount: 0.55,
         logoEnabled: false,
         logoFxMode: 1,
+        logoReveal: 0,
         logoScale: 0.44,
         logoOpacity: 0.96,
         logoBackdrop: 0.65,
@@ -11997,6 +12436,7 @@ class SyncBridge {
       logo: {
         enabled: st.fx.logo.enabled,
         fxMode: st.fx.logo.fxMode,
+        reveal: st.fx.logo.reveal || 0,
         scale: st.fx.logo.scale,
         opacity: st.fx.logo.opacity,
         backdrop: st.fx.logo.backdrop,
@@ -12326,7 +12766,10 @@ class SyncBridge {
               t.version = (t.version || 0) + 1;
               break;
             case 'fxMode':
-              t.fxMode = clampNum(cmd.value, 0, 6, 1) | 0;
+              t.fxMode = clampNum(cmd.value, 0, 13, 1) | 0;
+              break;
+            case 'reveal':
+              t.reveal = clampNum(cmd.value, 0, 5, 0) | 0;
               break;
             case 'pos':
               t.pos = clampNum(cmd.value, 0, 2, 0) | 0;
@@ -12464,7 +12907,9 @@ class SyncBridge {
       }
       case 'SET_LOGO_PROP':
         if (cmd.prop && cmd.prop in st.fx.logo) {
-          st.fx.logo[cmd.prop] = cmd.value;
+          if (cmd.prop === 'fxMode') st.fx.logo.fxMode = clampNum(cmd.value, 0, 11, 1) | 0;
+          else if (cmd.prop === 'reveal') st.fx.logo.reveal = clampNum(cmd.value, 0, 5, 0) | 0;
+          else st.fx.logo[cmd.prop] = cmd.value;
         }
         break;
       case 'SET_MAP_PROP':
@@ -12742,6 +13187,7 @@ class SyncBridge {
     p.fx.effect3dAmount = st.fx.effect3d ? st.fx.effect3d.amount : 0.55;
     p.fx.logoEnabled = st.fx.logo.enabled;
     p.fx.logoFxMode = st.fx.logo.fxMode;
+    p.fx.logoReveal = st.fx.logo.reveal || 0;
     p.fx.logoScale = st.fx.logo.scale;
     p.fx.logoOpacity = st.fx.logo.opacity;
     p.fx.logoBackdrop = st.fx.logo.backdrop;
@@ -12854,6 +13300,7 @@ class SyncBridge {
     if (!st.fx.logo) st.fx.logo = {};
     st.fx.logo.enabled = Boolean(p.fx.logoEnabled);
     st.fx.logo.fxMode = p.fx.logoFxMode || 0;
+    st.fx.logo.reveal = p.fx.logoReveal || 0;
     st.fx.logo.scale = p.fx.logoScale !== undefined ? p.fx.logoScale : 0.44;
     st.fx.logo.opacity = p.fx.logoOpacity !== undefined ? p.fx.logoOpacity : 0.96;
     st.fx.logo.backdrop = p.fx.logoBackdrop !== undefined ? p.fx.logoBackdrop : 0.65;
@@ -12945,6 +13392,7 @@ class ConsoleController {
     this.sweepButtons = [];
     this.effect3dButtons = [];
     this.logoFxButtons = [];
+    this.logoRevealButtons = [];
     this.logoPosButtons = [];
     this.sliceModeButtons = [];
     this.presetButtons = [];
@@ -12959,7 +13407,7 @@ class ConsoleController {
 
     // v2: Texto, Vídeo/Cámara, Transiciones, Corner-pin, Máscaras y Edge Blending
     this.v2 = {
-      textFontBtns: [], textFxBtns: [], textPosBtns: [], textColorBtns: [],
+      textFontBtns: [], textFxBtns: [], textRevealBtns: [], textPosBtns: [], textColorBtns: [],
       mediaBlendBtns: [], mediaFxBtns: [], transitionBtns: [], edgeModeBtns: []
     };
     this._uiCache = Object.create(null);
@@ -13175,6 +13623,24 @@ class ConsoleController {
         });
         posGrid.appendChild(btn);
         this.logoPosButtons.push({ id: mode.id, el: btn });
+      });
+    }
+
+    const revGrid = document.getElementById('logo-reveal-grid');
+    if (revGrid) {
+      revGrid.innerHTML = '';
+      this.logoRevealButtons = [];
+      OVERLAY_REVEAL_MODES.forEach((mode) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-sweep-mode ${(this.state.fx.logo.reveal || 0) === mode.id ? 'active' : ''}`;
+        btn.textContent = mode.name;
+        btn.addEventListener('click', () => {
+          this.state.fx.logo.reveal = mode.id;
+          this.syncBridge?._pushStatusToRemoteServer?.();
+        });
+        revGrid.appendChild(btn);
+        this.logoRevealButtons.push({ id: mode.id, el: btn });
       });
     }
   }
@@ -14532,6 +14998,10 @@ class ConsoleController {
       const lfb = this.logoFxButtons[i];
       lfb.el.classList.toggle('active', logo.fxMode === lfb.id);
     }
+    for (let i = 0; i < this.logoRevealButtons.length; i++) {
+      const lrb = this.logoRevealButtons[i];
+      lrb.el.classList.toggle('active', (logo.reveal || 0) === lrb.id);
+    }
     for (let i = 0; i < this.logoPosButtons.length; i++) {
       const lpb = this.logoPosButtons[i];
       lpb.el.classList.toggle('active', logo.pos === lpb.id);
@@ -14846,7 +15316,8 @@ class ConsoleController {
     ));
     return {
       fonts: norm(pick(() => TEXT_FONTS, ['Impacto', 'Mono Tech', 'Elegante', 'Redonda'])),
-      textFx: norm(pick(() => TEXT_FX_MODES, ['⏹ Limpio', '💓 Latido + Halo', '⚡ Neón Glitch RGB', '📜 Ticker (desplazamiento)', '🌊 Onda', '🎭 Silueta (visual dentro)', '🧊 Relieve 3D'])),
+      textFx: norm(pick(() => TEXT_FX_MODES, ['⏹ Limpio', '💓 Latido + Halo', '⚡ Neón Glitch RGB', '📜 Ticker (desplazamiento)', '🌊 Onda', '🎭 Silueta (visual dentro)', '🧊 Relieve 3D', '✨ Cromo 3D + Destello', '☀️ Rayos Volumétricos', '🔥 Fuego / Plasma', '🖊️ Neón Tubo / Contorno', '💎 Cristal / Vidrio', '🌌 Holograma 3D', '💥 Chispas / Energía'])),
+      overlayReveal: norm(pick(() => OVERLAY_REVEAL_MODES, ['⏹ Siempre Fijo', '✨ Barrido Luz', '🔍 Zoom 3D', '⭕ Iris Láser', '⚡ Glitch Entrada', '💫 Polvo / Chispas'])),
       textPos: norm(pick(() => TEXT_POS_MODES, ['🎯 Centro', '⬆️ Arriba', '⬇️ Abajo'])),
       textColor: norm(pick(() => TEXT_COLOR_MODES, ['⚪ Blanco', '🎨 Color de la paleta', '🌈 Arcoíris animado'])),
       mediaBlend: norm(pick(() => MEDIA_BLEND_MODES, ['⬛ Encima (tapa)', '✨ Pantalla (suma luz)', '🎭 Máscara (visual dentro del vídeo)', '🔀 Diferencia', '🌗 Mitad y mitad'])),
@@ -14976,6 +15447,8 @@ class ConsoleController {
     });
     v.textFxBtns = mk('text-fx-grid', L.textFx, 'btn-weight-mode',
       (id) => this._cmd({ action: 'SET_TEXT_PROP', prop: 'fxMode', value: id }));
+    v.textRevealBtns = mk('text-reveal-grid', L.overlayReveal, 'btn-sweep-mode',
+      (id) => this._cmd({ action: 'SET_TEXT_PROP', prop: 'reveal', value: id }));
     v.textPosBtns = mk('text-pos-grid', L.textPos, 'btn-sweep-mode',
       (id) => this._cmd({ action: 'SET_TEXT_PROP', prop: 'pos', value: id }));
     v.textColorBtns = mk('text-color-grid', L.textColor, 'btn-sweep-mode',
@@ -16325,6 +16798,7 @@ class ConsoleController {
     this._syncToggle(d.btnTextToggle, 'textEnabled', Boolean(t.enabled), '🟢 EN PANTALLA', '👁 MOSTRAR');
     this._syncGroup('textFont', v.textFontBtns, n(t.font, 0));
     this._syncGroup('textFx', v.textFxBtns, n(t.fxMode, 1));
+    this._syncGroup('textReveal', v.textRevealBtns, n(t.reveal, 0));
     this._syncGroup('textPos', v.textPosBtns, n(t.pos, 0));
     this._syncGroup('textColor', v.textColorBtns, n(t.colorMode, 0));
     const tScale = n(t.scale, 0.5), tOpacity = n(t.opacity, 1.0), tBackdrop = n(t.backdrop, 0.4), tScroll = n(t.scrollSpeed, 0.5);

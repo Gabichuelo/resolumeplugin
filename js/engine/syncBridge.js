@@ -9,7 +9,7 @@ import { capturePreset, applyPreset } from './presetManager.js';
 import { processLogoDataUrl } from './logoProcessor.js';
 import { detectMediaKind } from './mediaLayer.js';
 
-const TEXT_PROPS = new Set(['enabled', 'content', 'font', 'fxMode', 'pos', 'scale', 'opacity', 'colorMode', 'backdrop', 'scrollSpeed']);
+const TEXT_PROPS = new Set(['enabled', 'content', 'font', 'fxMode', 'reveal', 'pos', 'scale', 'opacity', 'colorMode', 'backdrop', 'scrollSpeed']);
 const MEDIA_PROPS = new Set(['enabled', 'opacity', 'blend', 'fx', 'fit', 'mirror', 'beatZoom', 'speed']);
 const MASK_PROPS = new Set(['enabled', 'x', 'y', 'w', 'h', 'feather']);
 const EDGE_PROPS = new Set(['mode', 'overlap', 'gamma', 'curve']);
@@ -83,6 +83,7 @@ export class SyncBridge {
         effect3dAmount: 0.55,
         logoEnabled: false,
         logoFxMode: 1,
+        logoReveal: 0,
         logoScale: 0.44,
         logoOpacity: 0.96,
         logoBackdrop: 0.65,
@@ -337,6 +338,7 @@ export class SyncBridge {
       logo: {
         enabled: st.fx.logo.enabled,
         fxMode: st.fx.logo.fxMode,
+        reveal: st.fx.logo.reveal || 0,
         scale: st.fx.logo.scale,
         opacity: st.fx.logo.opacity,
         backdrop: st.fx.logo.backdrop,
@@ -666,7 +668,10 @@ export class SyncBridge {
               t.version = (t.version || 0) + 1;
               break;
             case 'fxMode':
-              t.fxMode = clampNum(cmd.value, 0, 6, 1) | 0;
+              t.fxMode = clampNum(cmd.value, 0, 13, 1) | 0;
+              break;
+            case 'reveal':
+              t.reveal = clampNum(cmd.value, 0, 5, 0) | 0;
               break;
             case 'pos':
               t.pos = clampNum(cmd.value, 0, 2, 0) | 0;
@@ -804,7 +809,9 @@ export class SyncBridge {
       }
       case 'SET_LOGO_PROP':
         if (cmd.prop && cmd.prop in st.fx.logo) {
-          st.fx.logo[cmd.prop] = cmd.value;
+          if (cmd.prop === 'fxMode') st.fx.logo.fxMode = clampNum(cmd.value, 0, 11, 1) | 0;
+          else if (cmd.prop === 'reveal') st.fx.logo.reveal = clampNum(cmd.value, 0, 5, 0) | 0;
+          else st.fx.logo[cmd.prop] = cmd.value;
         }
         break;
       case 'SET_MAP_PROP':
@@ -1082,6 +1089,7 @@ export class SyncBridge {
     p.fx.effect3dAmount = st.fx.effect3d ? st.fx.effect3d.amount : 0.55;
     p.fx.logoEnabled = st.fx.logo.enabled;
     p.fx.logoFxMode = st.fx.logo.fxMode;
+    p.fx.logoReveal = st.fx.logo.reveal || 0;
     p.fx.logoScale = st.fx.logo.scale;
     p.fx.logoOpacity = st.fx.logo.opacity;
     p.fx.logoBackdrop = st.fx.logo.backdrop;
@@ -1194,6 +1202,7 @@ export class SyncBridge {
     if (!st.fx.logo) st.fx.logo = {};
     st.fx.logo.enabled = Boolean(p.fx.logoEnabled);
     st.fx.logo.fxMode = p.fx.logoFxMode || 0;
+    st.fx.logo.reveal = p.fx.logoReveal || 0;
     st.fx.logo.scale = p.fx.logoScale !== undefined ? p.fx.logoScale : 0.44;
     st.fx.logo.opacity = p.fx.logoOpacity !== undefined ? p.fx.logoOpacity : 0.96;
     st.fx.logo.backdrop = p.fx.logoBackdrop !== undefined ? p.fx.logoBackdrop : 0.65;

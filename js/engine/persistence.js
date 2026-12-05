@@ -63,6 +63,7 @@ export class Persistence {
       logoSettings: {
         enabled: logo.enabled,
         fxMode: logo.fxMode,
+        reveal: logo.reveal || 0,
         pos: logo.pos,
         scale: logo.scale,
         opacity: logo.opacity,
@@ -78,6 +79,7 @@ export class Persistence {
         content: st.text.content,
         font: st.text.font,
         fxMode: st.text.fxMode,
+        reveal: st.text.reveal || 0,
         pos: st.text.pos,
         scale: st.text.scale,
         opacity: st.text.opacity,
@@ -269,7 +271,7 @@ export class Persistence {
     const ls = cfg.logoSettings;
     if (ls && typeof ls === 'object') {
       const logo = st.fx.logo;
-      for (const k of ['fxMode', 'pos', 'scale', 'opacity', 'backdrop', 'activeSlot', 'aspect']) {
+      for (const k of ['fxMode', 'reveal', 'pos', 'scale', 'opacity', 'backdrop', 'activeSlot', 'aspect']) {
         if (typeof ls[k] === 'number') logo[k] = ls[k];
       }
       if (typeof ls.tint === 'boolean') logo.tint = ls.tint;

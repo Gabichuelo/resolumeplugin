@@ -14,6 +14,7 @@ import {
   EFFECT_3D_MODES,
   LOGO_FX_MODES,
   LOGO_POS_MODES,
+  OVERLAY_REVEAL_MODES,
   SLICE_MODES,
   MACRO_DEFS,
   LFO_WAVES,
@@ -48,6 +49,7 @@ export class ConsoleController {
     this.sweepButtons = [];
     this.effect3dButtons = [];
     this.logoFxButtons = [];
+    this.logoRevealButtons = [];
     this.logoPosButtons = [];
     this.sliceModeButtons = [];
     this.presetButtons = [];
@@ -62,7 +64,7 @@ export class ConsoleController {
 
     // v2: Texto, Vídeo/Cámara, Transiciones, Corner-pin, Máscaras y Edge Blending
     this.v2 = {
-      textFontBtns: [], textFxBtns: [], textPosBtns: [], textColorBtns: [],
+      textFontBtns: [], textFxBtns: [], textRevealBtns: [], textPosBtns: [], textColorBtns: [],
       mediaBlendBtns: [], mediaFxBtns: [], transitionBtns: [], edgeModeBtns: []
     };
     this._uiCache = Object.create(null);
@@ -278,6 +280,24 @@ export class ConsoleController {
         });
         posGrid.appendChild(btn);
         this.logoPosButtons.push({ id: mode.id, el: btn });
+      });
+    }
+
+    const revGrid = document.getElementById('logo-reveal-grid');
+    if (revGrid) {
+      revGrid.innerHTML = '';
+      this.logoRevealButtons = [];
+      OVERLAY_REVEAL_MODES.forEach((mode) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-sweep-mode ${(this.state.fx.logo.reveal || 0) === mode.id ? 'active' : ''}`;
+        btn.textContent = mode.name;
+        btn.addEventListener('click', () => {
+          this.state.fx.logo.reveal = mode.id;
+          this.syncBridge?._pushStatusToRemoteServer?.();
+        });
+        revGrid.appendChild(btn);
+        this.logoRevealButtons.push({ id: mode.id, el: btn });
       });
     }
   }
@@ -1635,6 +1655,10 @@ export class ConsoleController {
       const lfb = this.logoFxButtons[i];
       lfb.el.classList.toggle('active', logo.fxMode === lfb.id);
     }
+    for (let i = 0; i < this.logoRevealButtons.length; i++) {
+      const lrb = this.logoRevealButtons[i];
+      lrb.el.classList.toggle('active', (logo.reveal || 0) === lrb.id);
+    }
     for (let i = 0; i < this.logoPosButtons.length; i++) {
       const lpb = this.logoPosButtons[i];
       lpb.el.classList.toggle('active', logo.pos === lpb.id);
@@ -1949,7 +1973,8 @@ export class ConsoleController {
     ));
     return {
       fonts: norm(pick(() => TEXT_FONTS, ['Impacto', 'Mono Tech', 'Elegante', 'Redonda'])),
-      textFx: norm(pick(() => TEXT_FX_MODES, ['⏹ Limpio', '💓 Latido + Halo', '⚡ Neón Glitch RGB', '📜 Ticker (desplazamiento)', '🌊 Onda', '🎭 Silueta (visual dentro)', '🧊 Relieve 3D'])),
+      textFx: norm(pick(() => TEXT_FX_MODES, ['⏹ Limpio', '💓 Latido + Halo', '⚡ Neón Glitch RGB', '📜 Ticker (desplazamiento)', '🌊 Onda', '🎭 Silueta (visual dentro)', '🧊 Relieve 3D', '✨ Cromo 3D + Destello', '☀️ Rayos Volumétricos', '🔥 Fuego / Plasma', '🖊️ Neón Tubo / Contorno', '💎 Cristal / Vidrio', '🌌 Holograma 3D', '💥 Chispas / Energía'])),
+      overlayReveal: norm(pick(() => OVERLAY_REVEAL_MODES, ['⏹ Siempre Fijo', '✨ Barrido Luz', '🔍 Zoom 3D', '⭕ Iris Láser', '⚡ Glitch Entrada', '💫 Polvo / Chispas'])),
       textPos: norm(pick(() => TEXT_POS_MODES, ['🎯 Centro', '⬆️ Arriba', '⬇️ Abajo'])),
       textColor: norm(pick(() => TEXT_COLOR_MODES, ['⚪ Blanco', '🎨 Color de la paleta', '🌈 Arcoíris animado'])),
       mediaBlend: norm(pick(() => MEDIA_BLEND_MODES, ['⬛ Encima (tapa)', '✨ Pantalla (suma luz)', '🎭 Máscara (visual dentro del vídeo)', '🔀 Diferencia', '🌗 Mitad y mitad'])),
@@ -2079,6 +2104,8 @@ export class ConsoleController {
     });
     v.textFxBtns = mk('text-fx-grid', L.textFx, 'btn-weight-mode',
       (id) => this._cmd({ action: 'SET_TEXT_PROP', prop: 'fxMode', value: id }));
+    v.textRevealBtns = mk('text-reveal-grid', L.overlayReveal, 'btn-sweep-mode',
+      (id) => this._cmd({ action: 'SET_TEXT_PROP', prop: 'reveal', value: id }));
     v.textPosBtns = mk('text-pos-grid', L.textPos, 'btn-sweep-mode',
       (id) => this._cmd({ action: 'SET_TEXT_PROP', prop: 'pos', value: id }));
     v.textColorBtns = mk('text-color-grid', L.textColor, 'btn-sweep-mode',
@@ -3428,6 +3455,7 @@ export class ConsoleController {
     this._syncToggle(d.btnTextToggle, 'textEnabled', Boolean(t.enabled), '🟢 EN PANTALLA', '👁 MOSTRAR');
     this._syncGroup('textFont', v.textFontBtns, n(t.font, 0));
     this._syncGroup('textFx', v.textFxBtns, n(t.fxMode, 1));
+    this._syncGroup('textReveal', v.textRevealBtns, n(t.reveal, 0));
     this._syncGroup('textPos', v.textPosBtns, n(t.pos, 0));
     this._syncGroup('textColor', v.textColorBtns, n(t.colorMode, 0));
     const tScale = n(t.scale, 0.5), tOpacity = n(t.opacity, 1.0), tBackdrop = n(t.backdrop, 0.4), tScroll = n(t.scrollSpeed, 0.5);

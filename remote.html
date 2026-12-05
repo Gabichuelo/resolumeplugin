@@ -849,7 +849,26 @@
         <button type="button" class="btn-pad active" data-fx="1">💓 Latido BPM + Halo</button>
         <button type="button" class="btn-pad" data-fx="2">🧊 Logo 3D Relieve</button>
         <button type="button" class="btn-pad" data-fx="3">⚡ Neón + Glitch RGB</button>
-        <button type="button" class="btn-pad" data-fx="4" style="grid-column: span 2">🎭 Silueta / Máscara (Visuales por dentro)</button>
+        <button type="button" class="btn-pad" data-fx="4">🎭 Silueta / Máscara</button>
+        <button type="button" class="btn-pad" data-fx="5">✨ Cromo 3D + Luz</button>
+        <button type="button" class="btn-pad" data-fx="6">☀️ Rayos Volumétricos</button>
+        <button type="button" class="btn-pad" data-fx="7">🔥 Fuego / Plasma</button>
+        <button type="button" class="btn-pad" data-fx="8">🖊️ Contorno Láser</button>
+        <button type="button" class="btn-pad" data-fx="9">💎 Cristal / Vidrio</button>
+        <button type="button" class="btn-pad" data-fx="10">🌌 Holograma 3D</button>
+        <button type="button" class="btn-pad" data-fx="11">💥 Chispas / Energía</button>
+      </div>
+
+      <div class="card-title" style="margin-top:12px">
+        <span>🎬 ENTRADA / REVEAL AUTOMÁTICO</span>
+      </div>
+      <div class="grid-3" id="m-logo-reveal-grid">
+        <button type="button" class="btn-pad active" data-lrev="0">⏹ Fijo</button>
+        <button type="button" class="btn-pad" data-lrev="1">✨ Barrido Luz</button>
+        <button type="button" class="btn-pad" data-lrev="2">🔍 Zoom 3D</button>
+        <button type="button" class="btn-pad" data-lrev="3">⭕ Iris Láser</button>
+        <button type="button" class="btn-pad" data-lrev="4">⚡ Glitch</button>
+        <button type="button" class="btn-pad" data-lrev="5">💫 Polvo</button>
       </div>
 
       <div class="card-title" style="margin-top:12px">
@@ -920,7 +939,26 @@
         <button type="button" class="btn-pad" data-tfx="3">📜 Ticker (desplazamiento)</button>
         <button type="button" class="btn-pad" data-tfx="4">🌊 Onda</button>
         <button type="button" class="btn-pad" data-tfx="5">🎭 Silueta (visual dentro)</button>
-        <button type="button" class="btn-pad" data-tfx="6" style="grid-column: span 2">🧊 Relieve 3D</button>
+        <button type="button" class="btn-pad" data-tfx="6">🧊 Relieve 3D</button>
+        <button type="button" class="btn-pad" data-tfx="7">✨ Cromo 3D + Luz</button>
+        <button type="button" class="btn-pad" data-tfx="8">☀️ Rayos Volumétricos</button>
+        <button type="button" class="btn-pad" data-tfx="9">🔥 Fuego / Plasma</button>
+        <button type="button" class="btn-pad" data-tfx="10">🖊️ Neón Tubo</button>
+        <button type="button" class="btn-pad" data-tfx="11">💎 Cristal / Vidrio</button>
+        <button type="button" class="btn-pad" data-tfx="12">🌌 Holograma 3D</button>
+        <button type="button" class="btn-pad" data-tfx="13">💥 Chispas / Energía</button>
+      </div>
+
+      <div class="card-title" style="margin-top:12px">
+        <span>🎬 ENTRADA / REVEAL AUTOMÁTICO</span>
+      </div>
+      <div class="grid-3" id="m-text-reveal-grid">
+        <button type="button" class="btn-pad active" data-trev="0">⏹ Fijo</button>
+        <button type="button" class="btn-pad" data-trev="1">✨ Barrido Luz</button>
+        <button type="button" class="btn-pad" data-trev="2">🔍 Zoom 3D</button>
+        <button type="button" class="btn-pad" data-trev="3">⭕ Iris Láser</button>
+        <button type="button" class="btn-pad" data-trev="4">⚡ Glitch</button>
+        <button type="button" class="btn-pad" data-trev="5">💫 Polvo</button>
       </div>
     </div>
 
@@ -1569,7 +1607,7 @@
   <section id="tab-color" class="tab-pane admin-only">
     <div class="card">
       <div class="card-title">
-        <span>🎨 20 PALETAS DE COLOR</span>
+        <span>🎨 22 PALETAS DE COLOR</span>
         <button type="button" class="btn-auto-badge active" data-auto-mod="palette">🤖 AUTO: SÍ</button>
       </div>
       <div class="grid-2" id="m-palette-grid">
@@ -2602,9 +2640,11 @@
       });
 
       // Logo FX Mode
+      const mLogoFxGrid = document.getElementById('m-logo-fx-grid');
       document.querySelectorAll('#m-logo-fx-grid .btn-pad').forEach((btn) => {
         btn.addEventListener('click', () => {
           const fx = parseInt(btn.getAttribute('data-fx'), 10) || 0;
+          markTouched(mLogoFxGrid);
           document.querySelectorAll('#m-logo-fx-grid .btn-pad').forEach((b) => b.classList.toggle('active', b === btn));
           logoEnabled = true;
           updateLogoToggleUI();
@@ -2612,6 +2652,8 @@
           sendCommand({ action: 'SET_LOGO_PROP', prop: 'enabled', value: true });
         });
       });
+
+      bindChoiceGrid('m-logo-reveal-grid', 'data-lrev', (v) => sendCommand({ action: 'SET_LOGO_PROP', prop: 'reveal', value: parseInt(v, 10) || 0 }));
 
       // Logo Position
       document.querySelectorAll('#m-logo-pos-grid .btn-pad[data-pos]').forEach((btn) => {
@@ -3540,6 +3582,7 @@
       });
       bindChoiceGrid('m-text-font-grid', 'data-font', (v) => sendCommand({ action: 'SET_TEXT_PROP', prop: 'font', value: parseInt(v, 10) || 0 }));
       bindChoiceGrid('m-text-fx-grid', 'data-tfx', (v) => sendCommand({ action: 'SET_TEXT_PROP', prop: 'fxMode', value: parseInt(v, 10) || 0 }));
+      bindChoiceGrid('m-text-reveal-grid', 'data-trev', (v) => sendCommand({ action: 'SET_TEXT_PROP', prop: 'reveal', value: parseInt(v, 10) || 0 }));
       bindChoiceGrid('m-text-pos-grid', 'data-tpos', (v) => sendCommand({ action: 'SET_TEXT_PROP', prop: 'pos', value: parseInt(v, 10) || 0 }));
       bindChoiceGrid('m-text-color-grid', 'data-tcolor', (v) => sendCommand({ action: 'SET_TEXT_PROP', prop: 'colorMode', value: parseInt(v, 10) || 0 }));
       bindThrottledRange('m-text-scale', (v) => sendCommand({ action: 'SET_TEXT_PROP', prop: 'scale', value: v }));
@@ -3562,6 +3605,7 @@
         }
         reflectChoiceGrid('m-text-font-grid', 'data-font', t.font);
         reflectChoiceGrid('m-text-fx-grid', 'data-tfx', t.fxMode);
+        reflectChoiceGrid('m-text-reveal-grid', 'data-trev', t.reveal || 0);
         reflectChoiceGrid('m-text-pos-grid', 'data-tpos', t.pos);
         reflectChoiceGrid('m-text-color-grid', 'data-tcolor', t.colorMode);
         setRangeIfIdle('m-text-scale', t.scale);
@@ -5078,6 +5122,9 @@
 
         if (st.logo && typeof st.logo.fxMode === 'number') {
           reflectChoiceGrid('m-logo-fx-grid', 'data-fx', st.logo.fxMode);
+        }
+        if (st.logo && typeof st.logo.reveal === 'number') {
+          reflectChoiceGrid('m-logo-reveal-grid', 'data-lrev', st.logo.reveal);
         }
 
         if (st.macros && typeof st.macros === 'object') {

@@ -215,7 +215,7 @@ export class WebGLRenderer {
       'uTexComposite', 'uResolution', 'uTime', 'uBeatPhase', 'uBeatPulse', 'uAudioFFT',
       'uKaleidoWet', 'uKaleidoAxes', 'uRgbShiftWet', 'uGlitchWet', 'uPixelateWet',
       'uEffect3DMode', 'uEffect3DAmount',
-      'uTexLogo', 'uLogoEnabled', 'uLogoFxMode', 'uLogoScale', 'uLogoOpacity',
+      'uTexLogo', 'uLogoEnabled', 'uLogoFxMode', 'uLogoReveal', 'uLogoScale', 'uLogoOpacity',
       'uLogoBackdrop', 'uLogoAspect', 'uLogoPos', 'uLogoTint', 'uLogoAccentCol',
       'uMapOffset', 'uMapScale', 'uMapKeystone', 'uSliceMode', 'uSliceCount',
       'uSliceGap', 'uSliceClone', 'uMapTestGrid',
@@ -224,7 +224,7 @@ export class WebGLRenderer {
       'uCornerOn', 'uCornerH0', 'uCornerH1',
       'uEdgeMode', 'uEdgeOverlap', 'uEdgeGamma', 'uEdgeCurve',
       'uMaskRect', 'uMaskFeather',
-      'uTexText', 'uTextEnabled', 'uTextFx', 'uTextScale', 'uTextOpacity', 'uTextBackdrop',
+      'uTexText', 'uTextEnabled', 'uTextFx', 'uTextReveal', 'uTextScale', 'uTextOpacity', 'uTextBackdrop',
       'uTextAspect', 'uTextPos', 'uTextColorMode', 'uTextScroll'
     ];
     const postProg = this._createProgram(VERTEX_SHADER_SRC, POSTFX_RACK_SHADER_SRC, 'PostFxRack');
@@ -861,6 +861,7 @@ export class WebGLRenderer {
     // Dynamic DJ Logo Uniforms (oculto en modo Publicidad para no tapar los anuncios)
     gl.uniform1f(postU.uLogoEnabled, isSignage ? 0.0 : this._logoFadeVal);
     gl.uniform1i(postU.uLogoFxMode, logo.fxMode || 0);
+    gl.uniform1i(postU.uLogoReveal, logo.reveal || 0);
     gl.uniform1f(postU.uLogoScale, logo.scale ?? 0.44);
     gl.uniform1f(postU.uLogoOpacity, logo.opacity ?? 0.96);
     gl.uniform1f(postU.uLogoBackdrop, logo.backdrop ?? 0.65);
@@ -951,6 +952,7 @@ export class WebGLRenderer {
       const screensPerSec = 0.04 + Math.max(0.05, Math.min(1, Number(txt.scrollSpeed) || 0.5)) * 0.36;
       this._textScroll = (this._textScroll + dtRender * screensPerSec * viewW / textWidthUnits) % 1000.0;
       gl.uniform1i(postU.uTextFx, txt.fxMode || 0);
+      gl.uniform1i(postU.uTextReveal, txt.reveal || 0);
       gl.uniform1f(postU.uTextScale, tScale);
       gl.uniform1f(postU.uTextOpacity, txt.opacity ?? 1.0);
       gl.uniform1f(postU.uTextBackdrop, txt.backdrop ?? 0.4);
