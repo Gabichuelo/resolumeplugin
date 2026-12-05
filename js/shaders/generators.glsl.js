@@ -5027,7 +5027,7 @@ void main() {
   col += mix(vec3(1.0, 0.75, 0.45), palSun, 0.45) * horLine * (0.65 + 0.3 * bass);
 
   vec3 color = proGrade(col);
-  color = applyGlobalSweep(color, p, uTime);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -5121,7 +5121,7 @@ void main() {
   }
 
   vec3 color = proGrade(col);
-  color = applyGlobalSweep(color, p, uTime);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -5197,7 +5197,7 @@ void main() {
   col += mix(neonBlue, neonAmber, step(0.5, sin(ang * 3.0 + t))) * fgBar * (0.45 + 0.25 * bass);
 
   vec3 color = proGrade(col);
-  color = applyGlobalSweep(color, p, uTime);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -5312,7 +5312,7 @@ void main() {
   }
 
   vec3 color = proGrade(col);
-  color = applyGlobalSweep(color, p, uTime);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -5420,7 +5420,7 @@ void main() {
   }
 
   vec3 color = proGrade(col);
-  color = applyGlobalSweep(color, p, uTime);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -5490,7 +5490,7 @@ void main() {
 
   col += particleAccum * 0.62;
   vec3 color = proGrade(col);
-  color = applyGlobalSweep(color, p, uTime);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -5552,7 +5552,7 @@ void main() {
   col += crystalBlue * exp(-abs(kp.y) * 18.0) * 0.32;
 
   vec3 color = proGrade(col);
-  color = applyGlobalSweep(color, p, uTime);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -5623,7 +5623,7 @@ void main() {
   }
 
   vec3 color = proGrade(col);
-  color = applyGlobalSweep(color, p, uTime);
+  color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
