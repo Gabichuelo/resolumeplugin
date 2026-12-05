@@ -8057,15 +8057,15 @@ void main() {
     float trap = 0.0;
     bool hit = false;
 
-    for (int i = 0; i < 26; i++) {
+    for (int i = 0; i < 34; i++) {
       vec3 pos = ro + rd * tRay;
       vec2 res = mandelCrestDE99(pos, morph, comp);
       trap = res.y;
-      if (res.x < 0.0032) {
+      if (res.x < 0.0022) {
         hit = true;
         break;
       }
-      tRay += res.x * 0.92;
+      tRay += res.x * 0.62;
       if (tRay > tMax) break;
     }
 
@@ -8076,15 +8076,15 @@ void main() {
       vec3 lDir2 = normalize(vec3(-0.75, -0.45, 0.55));
       float diff1 = max(dot(n, lDir1), 0.0);
       float diff2 = max(dot(n, lDir2), 0.0);
-      float fresnel = pow(max(1.0 - max(dot(n, -rd), 0.0), 0.0001), 3.0);
-      float spec = pow(max(dot(reflect(-lDir1, n), -rd), 0.0001), 22.0);
-      float ao = smoothstep(0.08, 0.88, trap);
+      float fresnel = pow(max(1.0 - max(dot(n, -rd), 0.0), 0.0001), 3.2);
+      float spec = pow(max(dot(reflect(-lDir1, n), -rd), 0.0001), 24.0);
+      float ao = smoothstep(0.06, 0.82, trap);
 
-      vec3 silverIvory = mix(vec3(0.84, 0.86, 0.90), palBase, 0.34);
-      vec3 creviceCol = mix(vec3(0.05, 0.06, 0.09), palRim * 0.25, 0.35);
+      vec3 silverIvory = mix(vec3(0.78, 0.82, 0.88), palBase, 0.36);
+      vec3 creviceCol = mix(vec3(0.02, 0.03, 0.05), palRim * 0.16, 0.35);
 
-      col = mix(creviceCol, silverIvory * (0.28 + 0.78 * diff1 + 0.28 * diff2), ao);
-      col += mix(vec3(1.0), palRim, 0.45) * (spec * 0.45 + fresnel * (0.35 + 0.25 * bass));
+      col = mix(creviceCol, silverIvory * (0.22 + 0.68 * diff1 + 0.22 * diff2), ao);
+      col += mix(vec3(1.0), palRim, 0.48) * (spec * 0.36 + fresnel * (0.28 + 0.22 * bass));
     }
   }
 
@@ -8111,7 +8111,7 @@ float torusKnotDE100(vec3 p, float thick, float twistShift) {
   // Secondary twist along knot spine
   cp = rot2D(a * 2.0) * cp;
   float lobe = length(cp) - thick;
-  return lobe * 0.72;
+  return lobe * 0.56;
 }
 
 vec3 calcNormal100(vec3 p, float thick, float twistShift) {
@@ -8156,10 +8156,10 @@ void main() {
     float tMax = -b + sqrt(max(h, 0.0001));
     bool hit = false;
 
-    for (int i = 0; i < 28; i++) {
+    for (int i = 0; i < 34; i++) {
       vec3 pos = ro + rd * tRay;
       float d = torusKnotDE100(pos, thick, twistShift);
-      if (d < 0.003) {
+      if (d < 0.002) {
         hit = true;
         break;
       }
@@ -8301,8 +8301,8 @@ void main() {
   a = abs(a - sec * 0.5);
   vec2 kp = vec2(cos(a), sin(a)) * r * (0.88 + uScale * 0.45);
 
-  vec3 col = vec3(0.02, 0.005, 0.05);
-  float lineW = 0.012 + uThickness * 0.022;
+  vec3 col = vec3(0.015, 0.004, 0.04);
+  float lineW = 0.009 + uThickness * 0.014;
 
   // Iterative crystal prism folding (4 layers of cathedral diamond arches)
   vec2 z = kp;
@@ -8314,19 +8314,20 @@ void main() {
     float dDiamond = (abs(z.x) + abs(z.y) - 0.28) * 0.70710678;
     float dChevron = abs(abs(z.x * 1.4 - z.y) - 0.14);
 
-    float wire = 1.0 - smoothstep(lineW, lineW + 0.015, min(abs(dDiamond), dChevron));
-    float bloom = exp(-min(abs(dDiamond), dChevron) * 14.0);
-    float facet = smoothstep(0.08, -0.06, dDiamond);
+    float minE = min(abs(dDiamond), dChevron);
+    float wire = 1.0 - smoothstep(lineW, lineW + 0.012, minE);
+    float bloom = exp(-minE * 22.0);
+    float facet = smoothstep(0.06, -0.05, dDiamond);
 
     vec3 layerCol = mix(crystalMag, crystalBlue, fract(fi * 0.37 + 0.25 * sin(t * 0.4)));
-    col += layerCol * (facet * 0.14 + bloom * 0.48);
-    col += mix(layerCol, vec3(1.0), 0.55) * wire * (0.82 + 0.28 * bass);
+    col += layerCol * (facet * 0.055 + bloom * 0.16);
+    col += mix(layerCol, vec3(1.0), 0.40) * wire * (0.36 + 0.14 * bass);
   }
 
   // Focal white-hot diamond core & radial cathedral beams
   float coreDiamond = (abs(kp.x) + abs(kp.y)) * 0.7071;
-  col += mix(crystalMag, vec3(1.0), 0.75) * exp(-coreDiamond * 7.5) * (0.85 + 0.4 * bass);
-  col += crystalBlue * exp(-abs(kp.y) * 18.0) * 0.32;
+  col += mix(crystalMag, vec3(1.0), 0.65) * exp(-coreDiamond * 10.5) * (0.42 + 0.22 * bass);
+  col += crystalBlue * exp(-abs(kp.y) * 24.0) * 0.16;
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
