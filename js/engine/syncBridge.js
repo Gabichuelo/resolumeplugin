@@ -415,7 +415,7 @@ export class SyncBridge {
       case 'SELECT_POOL':
         if (cmd.pool) {
           st.autopilotBankPool = cmd.pool;
-          if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'PIX', 'FLT', 'MIN', 'MOT', 'GEO', 'KIN', 'SPC'].includes(cmd.pool)) {
+          if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'PIX', 'RIG', 'FLT', 'MIN', 'MOT', 'GEO', 'KIN', 'SPC'].includes(cmd.pool)) {
             st.activeBankTab = cmd.pool;
             if (this.onBankChanged) this.onBankChanged();
           }

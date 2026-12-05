@@ -5652,6 +5652,455 @@ void main() {
 }
 `;
 
+// ============================================================================
+// BANK N (104..111) [RIG]: STAGE ARCHITECTURAL LED RIG PACK (MOTION ARRAY 281180)
+// ============================================================================
+
+/**
+ * Helper-pattern DNA for RIG bank:
+ * Brushed dark gunmetal louvers/ribs + razor-sharp linear white LED bars (~75% white + ~25% proPalette).
+ */
+
+/**
+ * 104. RIG-105: BÓVEDA CHEVRON A-FRAME (Motion Array 281180 Scene 1)
+ * Symmetrical stacked inverted-V dark architectural trusses filled with scrolling diagonal white LED battens.
+ */
+const SHADER_RIG_CHEVRON_VAULT = `${COMMON_GLSL_HEADER}
+
+float ledTube104(float dist, float coreW) {
+  float core = 1.0 - smoothstep(coreW, coreW + 0.015, dist);
+  float bloom = exp(-dist * 18.0) * 0.42;
+  return core + bloom;
+}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.25);
+
+  float t = uTime * (0.36 + uSpeed * 1.10) + uEntropy * 0.21;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+
+  vec3 tint = mix(vec3(0.95, 0.97, 1.0), proPalette(0.22 + uColorShift), 0.24);
+  vec3 tintWarm = mix(vec3(1.0), proPalette(0.72 + uColorShift), 0.26);
+
+  float ax = abs(p.x);
+  // Inverted-V architectural bays scrolling down smoothly
+  float slope = 1.15;
+  float vaultCoord = (p.y + ax * slope) * (1.35 + uScale * 0.65) + t * 0.45;
+  float bayId = floor(vaultCoord);
+  float bayF = fract(vaultCoord);
+  float trussDist = min(bayF, 1.0 - bayF);
+
+  // Diagonal parallel LED battens inside each A-frame bay
+  float ribFreq = 14.0 + uComplexity * 10.0;
+  float ribCoord = (ax - p.y * 0.65) * ribFreq * 0.5 - t * 1.6;
+  float ribId = floor(ribCoord);
+  float ribF = abs(fract(ribCoord) - 0.5);
+
+  float tubeW = 0.055 + uThickness * 0.075;
+  float slatSheen = 0.08 + 0.10 * sin(ribF * PI * 2.0);
+  float ribLED = ledTube104(ribF, tubeW);
+
+  // Traveling chase wave up/down along bay sequence
+  float chase = 0.55 + 0.45 * sin(ribId * 0.45 - t * 2.4 + bayId * 0.9);
+  float trussW = 0.055 + uThickness * 0.030;
+  float onTruss = 1.0 - smoothstep(trussW, trussW + 0.015, trussDist);
+  float trussRim = ledTube104(abs(trussDist - trussW), 0.012);
+
+  vec3 gunmetal = vec3(0.05, 0.055, 0.065) * (0.7 + 0.5 * slatSheen);
+  vec3 bayCol = gunmetal + tint * ribLED * (0.42 + 0.48 * chase + 0.22 * bass);
+  // Darken inside truss structural beams with bright metallic rim LEDs on both edges
+  vec3 col = mix(bayCol, vec3(0.03, 0.032, 0.04), onTruss * 0.85);
+  col += tintWarm * trussRim * (0.58 + 0.28 * bass);
+
+  // Subtle central vertical architectural spine shadow
+  col *= smoothstep(0.0, 0.035, ax) * 0.35 + 0.65;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 105. RIG-106: ROMBO 4-EJES & TUBOS LED (Motion Array 281180 Scene 2)
+ * 4-way mirrored central diamond frame enclosing nested chevron bars, surrounded by dense diagonal LED light tubes.
+ */
+const SHADER_RIG_DIAMOND_FANS = `${COMMON_GLSL_HEADER}
+
+float tubeBar105(float d, float w) {
+  float core = 1.0 - smoothstep(w, w + 0.016, d);
+  float spill = exp(-d * 16.0) * 0.38;
+  return core + spill;
+}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.35);
+
+  float t = uTime * (0.38 + uSpeed * 1.15) + uEntropy * 0.17;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+  vec2 q = abs(p);
+
+  vec3 tint = mix(vec3(0.95, 0.97, 1.0), proPalette(0.26 + uColorShift), 0.25);
+
+  float diaSize = 0.68 + uScale * 0.18 + 0.025 * sin(t * 0.8);
+  float diaDist = (q.x + q.y) - diaSize;
+  float frameW = 0.028 + uThickness * 0.022;
+  float onFrame = 1.0 - smoothstep(frameW, frameW + 0.014, abs(diaDist));
+  float frameRim = tubeBar105(abs(abs(diaDist) - frameW * 0.8), 0.010);
+
+  // Outer 4-quadrant dense parallel diagonal LED bars
+  float outerFreq = 12.0 + uComplexity * 10.0;
+  float outerCoord = (q.x + q.y) * outerFreq * 0.5 - t * 1.4;
+  float outerF = abs(fract(outerCoord) - 0.5);
+  float barW = 0.05 + uThickness * 0.07;
+  float outerChase = 0.48 + 0.52 * sin(floor(outerCoord) * 0.45 - t * 2.2);
+  float outerLED = tubeBar105(outerF, barW) * outerChase;
+
+  // Inner diamond nested inward chevron bars
+  float innerCoord = (q.x - q.y * 0.85) * (outerFreq * 0.58) + t * 1.2;
+  float innerF = abs(fract(innerCoord) - 0.5);
+  float innerChase = 0.55 + 0.45 * cos(floor(innerCoord) * 0.55 - t * 2.6);
+  float innerLED = tubeBar105(innerF, barW * 0.95) * innerChase;
+
+  vec3 metalBase = vec3(0.055, 0.06, 0.07);
+  vec3 outerCol = metalBase * (0.7 + 0.4 * outerF) + tint * outerLED * (0.72 + 0.25 * bass);
+  vec3 innerCol = vec3(0.035, 0.038, 0.045) + tint * innerLED * (0.80 + 0.28 * bass);
+
+  float inDia = 1.0 - smoothstep(-0.01, 0.01, diaDist);
+  vec3 col = mix(outerCol, innerCol, inDia);
+  // Quadrant dark structural seam grooves
+  float seam = smoothstep(0.0, 0.025, min(q.x, q.y));
+  col *= (0.45 + 0.55 * seam);
+  // Crisp beveled diamond perimeter truss + white rim LED
+  col = mix(col, vec3(0.04, 0.042, 0.05), onFrame * 0.80);
+  col += tint * frameRim * (0.78 + 0.30 * bass);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 106. RIG-107: BANDA CORREDOR & PERSIANAS (Motion Array 281180 Scene 3)
+ * Horizontal rectangular light corridor framed above & below by vertical brushed-metal louvers.
+ */
+const SHADER_RIG_SHUTTER_CORRIDOR = `${COMMON_GLSL_HEADER}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.20);
+
+  float t = uTime * (0.40 + uSpeed * 1.25) + uEntropy * 0.29;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+
+  vec3 tint = mix(vec3(0.94, 0.96, 1.0), proPalette(0.32 + uColorShift), 0.25);
+
+  float bandH = 0.42 + uScale * 0.16;
+  float ay = abs(p.y);
+  float ax = abs(p.x);
+  float inBand = 1.0 - smoothstep(bandH - 0.01, bandH + 0.01, ay);
+
+  // Outer top/bottom brushed vertical silver/gunmetal louvers
+  float louverFreq = 18.0 + uComplexity * 14.0;
+  float louverF = abs(fract(p.x * louverFreq * 0.5) - 0.5);
+  float louverHighlight = smoothstep(0.32, 0.02, louverF) * exp(-abs(ay - bandH) * 1.4);
+  vec3 shutterCol = vec3(0.04, 0.044, 0.052) + tint * louverHighlight * (0.28 + 0.12 * bass);
+
+  // Inner horizontal perspective corridor with converging V-chevrons
+  float chevFreq = 7.0 + uComplexity * 5.0;
+  float chevCoord = (ax * 0.95 + ay * 0.65) * chevFreq - t * 1.8;
+  float chevId = floor(chevCoord);
+  float chevF = abs(fract(chevCoord) - 0.5);
+
+  float barW = 0.055 + uThickness * 0.075;
+  float chase = exp(-abs(fract(chevId * 0.12 - t * 0.55) - 0.5) * 4.5);
+  float ribCore = 1.0 - smoothstep(barW, barW + 0.018, chevF);
+  float ribBloom = exp(-chevF * 15.0) * 0.42;
+
+  vec3 corridorCol = vec3(0.025, 0.028, 0.036) + tint * (ribCore + ribBloom) * (0.35 + 0.85 * chase + 0.22 * bass);
+  // Central glowing horizontal bridge spine inside corridor
+  float centerSpine = exp(-ay * 28.0) * (0.45 + 0.25 * bass);
+  corridorCol += tint * centerSpine * 0.42;
+
+  vec3 col = mix(shutterCol, corridorCol, inBand);
+  // Crisp bright horizontal frame rails separating corridor & louvers
+  float rail = exp(-abs(ay - bandH) * 52.0);
+  col += tint * rail * (0.92 + 0.28 * bass);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 107. RIG-108: ALAS ANGULARES & PUENTE LED (Motion Array 281180 Scene 4)
+ * 3-zone vertical shaft framed by angled LED wing walls, outer horizontal shutters, and a bright center flare bridge.
+ */
+const SHADER_RIG_WING_BRIDGE = `${COMMON_GLSL_HEADER}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.20);
+
+  float t = uTime * (0.38 + uSpeed * 1.15) + uEntropy * 0.23;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+
+  vec3 tint = mix(vec3(0.95, 0.97, 1.0), proPalette(0.42 + uColorShift), 0.24);
+  float ax = abs(p.x);
+  float ay = abs(p.y);
+
+  float shaftW = 0.26 + uScale * 0.12;
+  float wingW = 0.68 + uScale * 0.18;
+
+  // Zone 1 (outer): horizontal metallic shutters
+  float shutF = abs(fract(p.y * (10.0 + uComplexity * 6.0)) - 0.5);
+  vec3 outerCol = vec3(0.05, 0.055, 0.065) + tint * smoothstep(0.28, 0.02, shutF) * 0.24;
+
+  // Zone 2 (angled wing panels): diagonal parallel LED slats chasing inward
+  float wingCoord = (p.y * 1.15 + ax * 0.85) * (8.0 + uComplexity * 5.0) - t * 1.5;
+  float wingF = abs(fract(wingCoord) - 0.5);
+  float wingWBar = 0.055 + uThickness * 0.075;
+  float wingChase = 0.50 + 0.50 * sin(floor(wingCoord) * 0.5 - t * 2.4);
+  float wingLED = (1.0 - smoothstep(wingWBar, wingWBar + 0.018, wingF)) + exp(-wingF * 15.0) * 0.36;
+  vec3 wingCol = vec3(0.035, 0.04, 0.05) + tint * wingLED * (0.45 + 0.55 * wingChase + 0.20 * bass);
+
+  // Zone 3 (deep pitch-black central vertical shaft): receding nested octagon wireframe + bridge bar
+  vec3 shaftCol = vec3(0.008, 0.01, 0.015);
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float z = fract(fi / 6.0 + t * 0.25);
+    float rGate = mix(0.04, 0.36, z * z);
+    float dOct = max(ax, ay * 0.55) - rGate;
+    float gateLine = exp(-abs(dOct) * 48.0) * smoothstep(0.04, 0.25, z) * smoothstep(1.0, 0.72, z);
+    shaftCol += tint * gateLine * 0.68;
+  }
+
+  // Combine 3 zones cleanly
+  vec3 col = mix(wingCol, outerCol, smoothstep(wingW - 0.015, wingW + 0.015, ax));
+  col = mix(shaftCol, col, smoothstep(shaftW - 0.015, shaftW + 0.015, ax));
+
+  // Tall vertical chrome truss rails between zones
+  float railInner = exp(-abs(ax - shaftW) * 52.0);
+  float railOuter = exp(-abs(ax - wingW) * 48.0);
+  col += tint * (railInner * 0.92 + railOuter * 0.68);
+
+  // Iconic horizontal center LED bridge + anamorphic flare streaks spanning the shaft
+  float bridgeMask = 1.0 - smoothstep(wingW - 0.02, wingW + 0.05, ax);
+  float bridgePulse = 0.65 + 0.35 * sin(t * 1.8) + 0.45 * bass;
+  float bridgeCore = exp(-ay * 58.0);
+  float bridgeHalo = exp(-ay * 10.0) * 0.35;
+  col += tint * bridgeMask * (bridgeCore * 1.15 + bridgeHalo) * bridgePulse;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 108. RIG-109: CELOSÍA MULTI-ROMBO LED (Motion Array 281180 Scene 5)
+ * Complex 4-way mirrored diamond mandala housing twin flanking diamonds, twin inner eyes & 4 diagonal LED fan grids.
+ */
+const SHADER_RIG_MULTI_DIAMOND = `${COMMON_GLSL_HEADER}
+
+float diaGlow108(vec2 q, float r, float w) {
+  float d = abs((q.x + q.y) - r);
+  return (1.0 - smoothstep(w, w + 0.014, d)) + exp(-d * 24.0) * 0.38;
+}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.35);
+
+  float t = uTime * (0.35 + uSpeed * 1.05) + uEntropy * 0.31;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+  vec2 q = abs(p);
+
+  vec3 tint = mix(vec3(0.95, 0.97, 1.0), proPalette(0.54 + uColorShift), 0.25);
+
+  // Outer diagonal LED fan matrix
+  float outerScale = 12.0 + uComplexity * 10.0;
+  float fanCoord = (q.x + q.y) * outerScale * 0.5 - t * 1.25;
+  float fanF = abs(fract(fanCoord) - 0.5);
+  float wTube = 0.045 + uThickness * 0.065;
+  float fanGlow = (1.0 - smoothstep(wTube, wTube + 0.016, fanF)) + exp(-fanF * 16.0) * 0.32;
+
+  float mainR = 0.88 + uScale * 0.16;
+  float insideMain = 1.0 - smoothstep(mainR - 0.01, mainR + 0.01, q.x + q.y);
+
+  vec3 col = vec3(0.035, 0.04, 0.048) + tint * fanGlow * (0.68 - 0.36 * insideMain) * (0.75 + 0.25 * bass);
+
+  // Nested diamond architecture: large outer diamond, twin flanking diamonds, twin inner eyes
+  float lineW = 0.010 + uThickness * 0.016;
+  float dMain = diaGlow108(q, mainR, lineW * 1.3);
+  float dSub = diaGlow108(abs(q - vec2(mainR * 0.52, 0.0)), mainR * 0.36, lineW);
+  float dEye = diaGlow108(abs(q - vec2(mainR * 0.16, 0.0)), mainR * 0.14 + 0.02 * sin(t * 2.0), lineW * 0.85);
+  float dTopPocket = diaGlow108(abs(q - vec2(0.0, mainR * 0.52)), mainR * 0.28, lineW * 0.9);
+
+  float pulse = 0.82 + 0.28 * bass;
+  col += tint * clamp(dMain + dSub * 0.9 + dEye * 0.95 + dTopPocket * 0.80, 0.0, 1.45) * pulse;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 109. RIG-110: PARRILLA TECHO & LOUVERS 3D (Companion Architectural Ceiling LED Array)
+ * 3D perspective stage ceiling & reflective floor louvers crossed by traveling white LED batten chases.
+ */
+const SHADER_RIG_CEILING_TRUSS = `${COMMON_GLSL_HEADER}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.25);
+
+  float t = uTime * (0.45 + uSpeed * 1.35) + uEntropy * 0.19;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+
+  vec3 tint = mix(vec3(0.94, 0.97, 1.0), proPalette(0.64 + uColorShift), 0.26);
+
+  float ay = max(abs(p.y), 0.015);
+  float z = (0.72 + uScale * 0.35) / ay;
+  float xPlane = p.x * z;
+  float fog = exp(-z * 0.12) * smoothstep(0.015, 0.12, abs(p.y));
+
+  // Transverse white LED batten rows rushing toward camera
+  float zScroll = z * 0.85 + t * 2.6;
+  float rowId = floor(zScroll);
+  float rowF = abs(fract(zScroll) - 0.5);
+  float barW = 0.06 + uThickness * 0.08;
+  float chase = exp(-abs(fract(rowId * 0.14 - t * 0.6) - 0.5) * 4.0);
+  float batten = (1.0 - smoothstep(barW, barW + 0.02, rowF)) + exp(-rowF * 16.0) * 0.38;
+
+  // Longitudinal brushed steel ceiling truss beams
+  float trussCoord = xPlane * (1.2 + uComplexity * 1.4);
+  float trussF = abs(fract(trussCoord) - 0.5);
+  float beam = 1.0 - smoothstep(0.08, 0.12, trussF);
+
+  vec3 steel = vec3(0.04, 0.044, 0.052) + tint * batten * (0.40 + 0.80 * chase + 0.22 * bass);
+  steel = mix(steel, vec3(0.02, 0.022, 0.028) + tint * 0.18, beam * 0.65);
+
+  vec3 col = steel * fog + tint * exp(-abs(p.y) * 14.0) * (0.28 + 0.20 * bass);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 110. RIG-111: MURO HEXAGONAL & TUBOS LED (Companion Hexagonal Architectural LED Wall)
+ * Beveled dark gunmetal hexagonal frames filled with alternating angled parallel white LED battens & wave chases.
+ */
+const SHADER_RIG_HEX_SHUTTER_WALL = `${COMMON_GLSL_HEADER}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.35);
+
+  float t = uTime * (0.36 + uSpeed * 1.15) + uEntropy * 0.27;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+
+  vec3 tint = mix(vec3(0.95, 0.97, 1.0), proPalette(0.76 + uColorShift), 0.25);
+
+  vec3 col = vec3(0.03, 0.034, 0.042);
+  float wTube = 0.055 + uThickness * 0.075;
+  float freq = 10.0 + uComplexity * 8.0;
+
+  // 4 nested beveled architectural hexagon bays with alternating LED slat directions
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    float rOuter = (1.15 - fi * 0.25) * (0.85 + uScale * 0.30);
+    float rInner = rOuter - 0.22;
+    float dOut = sdHexagon(p, rOuter);
+    float dIn = sdHexagon(p, rInner);
+    float bayMask = smoothstep(0.015, -0.01, dOut) * smoothstep(-0.01, 0.015, dIn);
+
+    float angle = (mod(fi, 2.0) < 0.5) ? 0.5236 : -0.5236;
+    vec2 rp = p * rot2D(angle);
+    float ribF = abs(fract(rp.x * freq * 0.5 - t * 0.9 * (1.0 - 2.0 * mod(fi, 2.0))) - 0.5);
+    float chase = 0.55 + 0.45 * sin(t * 2.2 - fi * 1.1 + floor(rp.x * freq * 0.5) * 0.4);
+    float ribLED = (1.0 - smoothstep(wTube, wTube + 0.018, ribF)) + exp(-ribF * 15.0) * 0.35;
+
+    float rim = exp(-abs(dOut) * 42.0) * 0.85;
+    col = mix(col, vec3(0.038, 0.042, 0.052) + tint * ribLED * chase * (0.82 + 0.25 * bass), bayMask);
+    col += tint * rim;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 111. RIG-112: CRUZ MONOLITO & BASTIDOR LED (Companion Monumental X-Cross Architectural LED Truss)
+ * 4-way symmetrical monumental X-cross steel truss filled with converging V-cascade white LED bars.
+ */
+const SHADER_RIG_CROSS_MONOLITH = `${COMMON_GLSL_HEADER}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.35);
+
+  float t = uTime * (0.38 + uSpeed * 1.20) + uEntropy * 0.13;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+
+  vec3 tint = mix(vec3(0.96, 0.98, 1.0), proPalette(0.86 + uColorShift), 0.24);
+  vec2 q = abs(p);
+
+  // Monumental diagonal X-beam + axial + cross steel truss frame
+  float diagDist = abs(q.x - q.y) * 0.70710678;
+  float axisDist = min(q.x, q.y);
+  float beamW = 0.055 + uScale * 0.035;
+
+  // Converging V-cascade linear LED bars filling the 4 quadrants
+  float ribFreq = 11.0 + uComplexity * 9.0;
+  float chevCoord = max(q.x, q.y) * ribFreq * 0.5 - t * 1.5;
+  float chevF = abs(fract(chevCoord) - 0.5);
+  float barW = 0.05 + uThickness * 0.07;
+  float wave = 0.50 + 0.50 * sin(floor(chevCoord) * 0.55 - t * 2.6);
+  float ribLED = (1.0 - smoothstep(barW, barW + 0.018, chevF)) + exp(-chevF * 15.0) * 0.36;
+
+  vec3 col = vec3(0.032, 0.036, 0.044) + tint * ribLED * (0.45 + 0.55 * wave + 0.22 * bass);
+
+  // Dark steel X-truss + white glowing edge rails
+  float onX = 1.0 - smoothstep(beamW, beamW + 0.015, diagDist);
+  float xEdge = exp(-abs(diagDist - beamW) * 48.0);
+  float axisEdge = exp(-abs(axisDist - beamW * 0.55) * 44.0) * 0.65;
+
+  col = mix(col, vec3(0.025, 0.028, 0.035), onX * 0.82);
+  col += tint * (xEdge + axisEdge) * (0.85 + 0.30 * bass);
+  col += tint * exp(-length(p) * 5.0) * (0.35 + 0.30 * bass);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
 export const GENERATOR_SHADERS = [
   // BANK A (0..7) [GEO]: Orthographic 2D Geometry, Squares, Triangles & Polygons
   SHADER_KINETIC_SQUARES,
@@ -5781,5 +6230,15 @@ export const GENERATOR_SHADERS = [
   SHADER_PIX_MARBLED_TORUS_KNOT,
   SHADER_PIX_GOLD_SPIRAL_GALAXY,
   SHADER_PIX_CRYSTAL_KALEIDO,
-  SHADER_PIX_PENTAGON_LASER_TUNNEL
+  SHADER_PIX_PENTAGON_LASER_TUNNEL,
+
+  // BANK N (104..111) [RIG]: Stage Architectural LED Rig Pack (Motion Array 281180)
+  SHADER_RIG_CHEVRON_VAULT,
+  SHADER_RIG_DIAMOND_FANS,
+  SHADER_RIG_SHUTTER_CORRIDOR,
+  SHADER_RIG_WING_BRIDGE,
+  SHADER_RIG_MULTI_DIAMOND,
+  SHADER_RIG_CEILING_TRUSS,
+  SHADER_RIG_HEX_SHUTTER_WALL,
+  SHADER_RIG_CROSS_MONOLITH
 ];

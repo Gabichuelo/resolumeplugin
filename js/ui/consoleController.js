@@ -766,6 +766,8 @@ export class ConsoleController {
         titleEl.textContent = '🪩 FAMILIA FLX: REFLEJOS 4K, BOKEH, CUBO LIMINAL Y CORREDORES INDUSTRIALES';
       } else if (activeBank === 'PIX') {
         titleEl.textContent = '🎬 FAMILIA PIX: TOP PIXABAY — SYNTHWAVE, VORONOI BIO-CROMO, MANDELBULB 3D Y CRISTAL';
+      } else if (activeBank === 'RIG') {
+        titleEl.textContent = '💡 FAMILIA RIG: STAGE LED RIG — TUBOS LED, PERSIANAS METÁLICAS Y ARQUITECTURA 4K';
       } else if (activeBank === 'FLT') {
         titleEl.textContent = 'FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)';
       } else if (activeBank === 'MIN') {
@@ -1076,7 +1078,7 @@ export class ConsoleController {
     d.apPoolBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         st.autopilotBankPool = btn.getAttribute('data-pool');
-        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'PIX', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
+        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'PIX', 'RIG', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
           st.activeBankTab = st.autopilotBankPool;
           this._buildGeneratorBanks();
         }

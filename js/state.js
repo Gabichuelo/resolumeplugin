@@ -1145,6 +1145,80 @@ export const GENERATORS = [
     shortName: 'PENTÁGONO LÁSER',
     category: 'TÚNEL LÁSER 3D',
     description: 'Túnel sin fin de pórticos pentagonales neón rodeado de haces láser radiales a alta velocidad.'
+  },
+
+  // ================= BANK N (104..111) [RIG]: STAGE ARCHITECTURAL LED RIG PACK =================
+  {
+    id: 104,
+    bank: 'RIG',
+    code: 'RIG-105',
+    name: 'BÓVEDA CHEVRON A-FRAME',
+    shortName: 'BÓVEDA CHEVRON',
+    category: 'STAGE RIG / LED',
+    description: 'Bóveda arquitectónica en V invertida con vigas oscuras y barras LED blancas paralelas en perspectiva.'
+  },
+  {
+    id: 105,
+    bank: 'RIG',
+    code: 'RIG-106',
+    name: 'ROMBO 4-EJES & TUBOS LED',
+    shortName: 'ROMBO TUBOS LED',
+    category: 'STAGE RIG / LED',
+    description: 'Simetría cuádruple con gran rombo central biselado, chevrones internos y abanicos de tubos LED.'
+  },
+  {
+    id: 106,
+    bank: 'RIG',
+    code: 'RIG-107',
+    name: 'BANDA CORREDOR & PERSIANAS',
+    shortName: 'CORREDOR PERSIANA',
+    category: 'STAGE RIG / LED',
+    description: 'Franja panorámica con pasillo iluminado entre persianas metálicas verticales cepilladas.'
+  },
+  {
+    id: 107,
+    bank: 'RIG',
+    code: 'RIG-108',
+    name: 'ALAS ANGULARES & PUENTE LED',
+    shortName: 'ALAS & PUENTE LED',
+    category: 'STAGE RIG / LED',
+    description: 'Eje vertical profundo flanqueado por alas con barras LED diagonales y puente horizontal de luz.'
+  },
+  {
+    id: 108,
+    bank: 'RIG',
+    code: 'RIG-109',
+    name: 'CELOSÍA MULTI-ROMBO LED',
+    shortName: 'MULTI-ROMBO LED',
+    category: 'STAGE RIG / LED',
+    description: 'Mandala arquitectónico simétrico de múltiples rombos anidados sobre rejilla de tubos LED.'
+  },
+  {
+    id: 109,
+    bank: 'RIG',
+    code: 'RIG-110',
+    name: 'PARRILLA TECHO & LOUVERS 3D',
+    shortName: 'PARRILLA TECHO 3D',
+    category: 'STAGE RIG / 3D',
+    description: 'Techo y suelo arquitectónicos en perspectiva 3D con listones metálicos y persecuciones LED.'
+  },
+  {
+    id: 110,
+    bank: 'RIG',
+    code: 'RIG-111',
+    name: 'MURO HEXAGONAL & TUBOS LED',
+    shortName: 'MURO HEX LED',
+    category: 'STAGE RIG / LED',
+    description: 'Muro de marcos hexagonales biselados rellenos de tubos LED blancos en direcciones alternas.'
+  },
+  {
+    id: 111,
+    bank: 'RIG',
+    code: 'RIG-112',
+    name: 'CRUZ MONOLITO & BASTIDOR LED',
+    shortName: 'CRUZ MONOLITO LED',
+    category: 'STAGE RIG / LED',
+    description: 'Bastidor arquitectónico en X monumental sobre cascadas convergentes de barras LED de escenario.'
   }
 ];
 
@@ -1281,7 +1355,17 @@ export const CURATED_ART_LOOKS = {
   100: { palettes: [27, 26, 13, 14], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
   101: { palettes: [6, 27, 19, 24],  speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
   102: { palettes: [20, 23, 21, 26], speed: [0.20, 0.38], scale: [0.24, 0.52], complexity: [0.34, 0.66], thickness: [0.34, 0.58], chaos: [0.05, 0.16] },
-  103: { palettes: [20, 26, 18, 21], speed: [0.22, 0.38], scale: [0.24, 0.52], complexity: [0.32, 0.66], thickness: [0.34, 0.60], chaos: [0.05, 0.16] }
+  103: { palettes: [20, 26, 18, 21], speed: [0.22, 0.38], scale: [0.24, 0.52], complexity: [0.32, 0.66], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
+
+  // BANK N (104..111) [RIG]: STAGE ARCHITECTURAL LED RIG PACK
+  104: { palettes: [28, 1, 29, 16], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  105: { palettes: [28, 1, 29, 22], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  106: { palettes: [28, 1, 29, 16], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  107: { palettes: [28, 1, 29, 16], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  108: { palettes: [28, 1, 29, 22], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  109: { palettes: [28, 1, 29, 16], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  110: { palettes: [28, 1, 29, 22], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  111: { palettes: [28, 1, 29, 16], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] }
 };
 
 /**
@@ -1291,9 +1375,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (104 LOOPS PRO)',
+    title: 'TODO EN AUTO (112 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 104 loops (Top Pixabay, Reflejos/Bokeh, Óptico Hipno, Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) casi 2 horas sin repetir.',
+    desc: 'Recorre los 112 loops (Stage LED Rig, Top Pixabay, Reflejos/Bokeh, Óptico Hipno, Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) casi 2 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1301,7 +1385,22 @@ export const WIZARD_PRESETS = [
     speed: 0.24,
     styleMode: 0,
     startGen: 48,
-    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  },
+  {
+    id: 'STAGE_RIG_LED',
+    icon: '💡',
+    title: 'STAGE LED RIG (TECHNO / ARQUITECTURA)',
+    badge: 'NUEVO 112',
+    desc: '8 escenarios arquitectónicos con tubos LED blancos, persianas metálicas, rombos simétricos y puente central de luz.',
+    pool: 'RIG',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 128,
+    speed: 0.28,
+    styleMode: 0,
+    startGen: 104,
+    palettes: [28, 1, 29, 16, 22]
   },
   {
     id: 'PIXABAY_BEST',
@@ -1931,8 +2030,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 104)
-      lapTotalLoops: 104,      // Total de loops en la vuelta actual (104 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 112)
+      lapTotalLoops: 112,      // Total de loops en la vuelta actual (112 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
