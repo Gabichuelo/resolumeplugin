@@ -752,6 +752,80 @@ export const GENERATORS = [
     shortName: 'HOLO CITY 3D',
     category: 'PRYDZ / HORIZONTE 3D',
     description: 'Vuelo sobre rascacielos monolíticos 3D con rejilla láser y gran luna eclipsada.'
+  },
+
+  // ================= BANK I (64..71) [ART]: PEXELS VJ LOOPS (ORGÁNICO, ÓPTICO, NEBULOSAS Y HIGH-KEY) =================
+  {
+    id: 64,
+    bank: 'ART',
+    code: 'ART-65',
+    name: 'FILAMENTOS CÁUSTICOS / SEDA NEURAL',
+    shortName: 'FILAMENTOS SEDA',
+    category: 'CÁUSTICAS / ORGÁNICO',
+    description: 'Hilos bioluminiscentes finos con simetría orgánica y ondas líquidas de seda.'
+  },
+  {
+    id: 65,
+    bank: 'ART',
+    code: 'ART-66',
+    name: 'NEBULOSA CÓSMICA & ESTRELLAS',
+    shortName: 'NEBULOSA CÓSMICA',
+    category: 'ESPACIO / VOLUMÉTRICO',
+    description: 'Nubes espaciales multicolores con núcleo dorado brillante y campo de estrellas.'
+  },
+  {
+    id: 66,
+    bank: 'ART',
+    code: 'ART-67',
+    name: 'BURBUJAS IRIDISCENTES / JABÓN',
+    shortName: 'BURBUJAS CRISTAL',
+    category: 'ÓPTICO / BOKEH 3D',
+    description: 'Esferas translúcidas con brillos iridiscentes tipo película de jabón y bokeh.'
+  },
+  {
+    id: 67,
+    bank: 'ART',
+    code: 'ART-68',
+    name: 'MANDALA VIDRIERA CALEIDOSCOPIO',
+    shortName: 'MANDALA VIDRIERA',
+    category: 'CALEIDOSCOPIO / ARTE',
+    description: 'Rueda caleidoscópica tipo vidriera en colores joya con facetas luminosas.'
+  },
+  {
+    id: 68,
+    bank: 'ART',
+    code: 'ART-69',
+    name: 'REACTOR TRI-HAZ / PLASMA',
+    shortName: 'REACTOR TRI-HAZ',
+    category: 'ENERGÍA / LENS FLARE',
+    description: 'Núcleo energético rotatorio con tres haces volumétricos y destellos ópticos.'
+  },
+  {
+    id: 69,
+    bank: 'ART',
+    code: 'ART-70',
+    name: 'CORREDOR BLANCO BRUTALISTA',
+    shortName: 'BRUTALISMO BLANCO',
+    category: 'HIGH-KEY / 3D ARQ.',
+    description: 'Pasillo 3D en blanco luminoso puro con vigas oscuras de altísimo contraste.'
+  },
+  {
+    id: 70,
+    bank: 'ART',
+    code: 'ART-71',
+    name: 'REJILLA CRISTAL & LÁSER RUBÍ',
+    shortName: 'CRISTAL & LÁSER',
+    category: 'REFRACCIÓN / DIAGONAL',
+    description: 'Malla diagonal de prismas translúcidos cruzados por haces láser y nodos.'
+  },
+  {
+    id: 71,
+    bank: 'ART',
+    code: 'ART-72',
+    name: 'OP-ART ESTRELLA & IRIS RETRO',
+    shortName: 'OP-ART ESTRELLA',
+    category: 'ILUSIÓN ÓPTICA / ZOOM',
+    description: 'Estrellas op-art concéntricas e iris mecánico haciendo zoom infinito.'
   }
 ];
 
@@ -838,7 +912,17 @@ export const CURATED_ART_LOOKS = {
   60: { palettes: [17, 12, 16, 13], speed: [0.20, 0.40], scale: [0.28, 0.56], complexity: [0.38, 0.68], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
   61: { palettes: [16, 6, 17, 15],  speed: [0.18, 0.34], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.36, 0.62], chaos: [0.06, 0.18] },
   62: { palettes: [17, 16, 13, 15], speed: [0.18, 0.36], scale: [0.26, 0.52], complexity: [0.36, 0.66], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
-  63: { palettes: [17, 16, 12, 0],  speed: [0.20, 0.40], scale: [0.26, 0.52], complexity: [0.36, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] }
+  63: { palettes: [17, 16, 12, 0],  speed: [0.20, 0.40], scale: [0.26, 0.52], complexity: [0.36, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] },
+
+  // BANK I (64..71) [ART]: PEXELS VJ LOOPS
+  64: { palettes: [18, 13, 19, 17], speed: [0.18, 0.36], scale: [0.26, 0.52], complexity: [0.35, 0.68], thickness: [0.34, 0.60], chaos: [0.06, 0.20] },
+  65: { palettes: [18, 15, 19, 17], speed: [0.16, 0.32], scale: [0.24, 0.50], complexity: [0.36, 0.68], thickness: [0.35, 0.60], chaos: [0.06, 0.20] },
+  66: { palettes: [18, 13, 14, 10], speed: [0.16, 0.34], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.06, 0.20] },
+  67: { palettes: [19, 15, 14, 18], speed: [0.18, 0.36], scale: [0.26, 0.52], complexity: [0.36, 0.68], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  68: { palettes: [18, 17, 14, 12], speed: [0.20, 0.40], scale: [0.26, 0.52], complexity: [0.36, 0.68], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
+  69: { palettes: [1, 16, 17, 12],  speed: [0.20, 0.40], scale: [0.25, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.60], chaos: [0.04, 0.16] },
+  70: { palettes: [19, 12, 18, 15], speed: [0.18, 0.38], scale: [0.26, 0.52], complexity: [0.35, 0.66], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
+  71: { palettes: [13, 17, 14, 19], speed: [0.20, 0.38], scale: [0.26, 0.54], complexity: [0.35, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] }
 };
 
 /**
@@ -848,9 +932,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (64 LOOPS PRO)',
+    title: 'TODO EN AUTO (72 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 64 loops (incluidos Anyma/Prydz y Visual Lab) sin repetir en casi 1 hora.',
+    desc: 'Recorre los 72 loops (Pexels Art, Anyma/Prydz, Visual Lab y clásicos) más de 1 hora sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -858,7 +942,22 @@ export const WIZARD_PRESETS = [
     speed: 0.24,
     styleMode: 0,
     startGen: 48,
-    palettes: [10, 11, 14, 15, 16, 17]
+    palettes: [10, 11, 14, 15, 16, 17, 18, 19]
+  },
+  {
+    id: 'ORGANIC_ART',
+    icon: '🧬',
+    title: 'ORGÁNICO & ÓPTICO (PEXELS ART)',
+    badge: 'VARIEDAD PEXELS',
+    desc: 'Cáusticas de seda, nebulosas, burbujas, mandalas vidriera, op-art y pasillo blanco.',
+    pool: 'ART',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 124,
+    speed: 0.24,
+    styleMode: 0,
+    startGen: 64,
+    palettes: [18, 19, 15, 14, 17]
   },
   {
     id: 'AFTERLIFE_HOLO',
@@ -1411,8 +1510,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 64)
-      lapTotalLoops: 64,       // Total de loops en la vuelta actual (64 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 72)
+      lapTotalLoops: 72,       // Total de loops en la vuelta actual (72 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

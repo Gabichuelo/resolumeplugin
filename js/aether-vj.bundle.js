@@ -191,6 +191,26 @@ const PALETTES = [
     c: [0.95, 0.95, 0.90],
     d: [0.55, 0.42, 0.28],
     preview: ['#041438', '#00e5ff', '#b388ff']
+  },
+  {
+    id: 18,
+    name: 'NEBULA EMERALD',
+    code: 'NEB-19',
+    a: [0.22, 0.52, 0.48],
+    b: [0.42, 0.44, 0.42],
+    c: [0.95, 0.90, 0.95],
+    d: [0.48, 0.14, 0.62],
+    preview: ['#071a18', '#00e6a8', '#c77dff']
+  },
+  {
+    id: 19,
+    name: 'SOLAR STAINED GLASS',
+    code: 'STG-20',
+    a: [0.62, 0.34, 0.18],
+    b: [0.38, 0.38, 0.28],
+    c: [0.92, 0.88, 0.85],
+    d: [0.02, 0.12, 0.36],
+    preview: ['#2b0804', '#ff6b1a', '#ffd166']
   }
 ];
 
@@ -960,6 +980,80 @@ const GENERATORS = [
     shortName: 'HOLO CITY 3D',
     category: 'PRYDZ / HORIZONTE 3D',
     description: 'Vuelo sobre rascacielos monolíticos 3D con rejilla láser y gran luna eclipsada.'
+  },
+
+  // ================= BANK I (64..71) [ART]: PEXELS VJ LOOPS (ORGÁNICO, ÓPTICO, NEBULOSAS Y HIGH-KEY) =================
+  {
+    id: 64,
+    bank: 'ART',
+    code: 'ART-65',
+    name: 'FILAMENTOS CÁUSTICOS / SEDA NEURAL',
+    shortName: 'FILAMENTOS SEDA',
+    category: 'CÁUSTICAS / ORGÁNICO',
+    description: 'Hilos bioluminiscentes finos con simetría orgánica y ondas líquidas de seda.'
+  },
+  {
+    id: 65,
+    bank: 'ART',
+    code: 'ART-66',
+    name: 'NEBULOSA CÓSMICA & ESTRELLAS',
+    shortName: 'NEBULOSA CÓSMICA',
+    category: 'ESPACIO / VOLUMÉTRICO',
+    description: 'Nubes espaciales multicolores con núcleo dorado brillante y campo de estrellas.'
+  },
+  {
+    id: 66,
+    bank: 'ART',
+    code: 'ART-67',
+    name: 'BURBUJAS IRIDISCENTES / JABÓN',
+    shortName: 'BURBUJAS CRISTAL',
+    category: 'ÓPTICO / BOKEH 3D',
+    description: 'Esferas translúcidas con brillos iridiscentes tipo película de jabón y bokeh.'
+  },
+  {
+    id: 67,
+    bank: 'ART',
+    code: 'ART-68',
+    name: 'MANDALA VIDRIERA CALEIDOSCOPIO',
+    shortName: 'MANDALA VIDRIERA',
+    category: 'CALEIDOSCOPIO / ARTE',
+    description: 'Rueda caleidoscópica tipo vidriera en colores joya con facetas luminosas.'
+  },
+  {
+    id: 68,
+    bank: 'ART',
+    code: 'ART-69',
+    name: 'REACTOR TRI-HAZ / PLASMA',
+    shortName: 'REACTOR TRI-HAZ',
+    category: 'ENERGÍA / LENS FLARE',
+    description: 'Núcleo energético rotatorio con tres haces volumétricos y destellos ópticos.'
+  },
+  {
+    id: 69,
+    bank: 'ART',
+    code: 'ART-70',
+    name: 'CORREDOR BLANCO BRUTALISTA',
+    shortName: 'BRUTALISMO BLANCO',
+    category: 'HIGH-KEY / 3D ARQ.',
+    description: 'Pasillo 3D en blanco luminoso puro con vigas oscuras de altísimo contraste.'
+  },
+  {
+    id: 70,
+    bank: 'ART',
+    code: 'ART-71',
+    name: 'REJILLA CRISTAL & LÁSER RUBÍ',
+    shortName: 'CRISTAL & LÁSER',
+    category: 'REFRACCIÓN / DIAGONAL',
+    description: 'Malla diagonal de prismas translúcidos cruzados por haces láser y nodos.'
+  },
+  {
+    id: 71,
+    bank: 'ART',
+    code: 'ART-72',
+    name: 'OP-ART ESTRELLA & IRIS RETRO',
+    shortName: 'OP-ART ESTRELLA',
+    category: 'ILUSIÓN ÓPTICA / ZOOM',
+    description: 'Estrellas op-art concéntricas e iris mecánico haciendo zoom infinito.'
   }
 ];
 
@@ -1046,7 +1140,17 @@ const CURATED_ART_LOOKS = {
   60: { palettes: [17, 12, 16, 13], speed: [0.20, 0.40], scale: [0.28, 0.56], complexity: [0.38, 0.68], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
   61: { palettes: [16, 6, 17, 15],  speed: [0.18, 0.34], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.36, 0.62], chaos: [0.06, 0.18] },
   62: { palettes: [17, 16, 13, 15], speed: [0.18, 0.36], scale: [0.26, 0.52], complexity: [0.36, 0.66], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
-  63: { palettes: [17, 16, 12, 0],  speed: [0.20, 0.40], scale: [0.26, 0.52], complexity: [0.36, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] }
+  63: { palettes: [17, 16, 12, 0],  speed: [0.20, 0.40], scale: [0.26, 0.52], complexity: [0.36, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] },
+
+  // BANK I (64..71) [ART]: PEXELS VJ LOOPS
+  64: { palettes: [18, 13, 19, 17], speed: [0.18, 0.36], scale: [0.26, 0.52], complexity: [0.35, 0.68], thickness: [0.34, 0.60], chaos: [0.06, 0.20] },
+  65: { palettes: [18, 15, 19, 17], speed: [0.16, 0.32], scale: [0.24, 0.50], complexity: [0.36, 0.68], thickness: [0.35, 0.60], chaos: [0.06, 0.20] },
+  66: { palettes: [18, 13, 14, 10], speed: [0.16, 0.34], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.06, 0.20] },
+  67: { palettes: [19, 15, 14, 18], speed: [0.18, 0.36], scale: [0.26, 0.52], complexity: [0.36, 0.68], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  68: { palettes: [18, 17, 14, 12], speed: [0.20, 0.40], scale: [0.26, 0.52], complexity: [0.36, 0.68], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
+  69: { palettes: [1, 16, 17, 12],  speed: [0.20, 0.40], scale: [0.25, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.60], chaos: [0.04, 0.16] },
+  70: { palettes: [19, 12, 18, 15], speed: [0.18, 0.38], scale: [0.26, 0.52], complexity: [0.35, 0.66], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
+  71: { palettes: [13, 17, 14, 19], speed: [0.20, 0.38], scale: [0.26, 0.54], complexity: [0.35, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] }
 };
 
 /**
@@ -1056,9 +1160,9 @@ const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (64 LOOPS PRO)',
+    title: 'TODO EN AUTO (72 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 64 loops (incluidos Anyma/Prydz y Visual Lab) sin repetir en casi 1 hora.',
+    desc: 'Recorre los 72 loops (Pexels Art, Anyma/Prydz, Visual Lab y clásicos) más de 1 hora sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1066,7 +1170,22 @@ const WIZARD_PRESETS = [
     speed: 0.24,
     styleMode: 0,
     startGen: 48,
-    palettes: [10, 11, 14, 15, 16, 17]
+    palettes: [10, 11, 14, 15, 16, 17, 18, 19]
+  },
+  {
+    id: 'ORGANIC_ART',
+    icon: '🧬',
+    title: 'ORGÁNICO & ÓPTICO (PEXELS ART)',
+    badge: 'VARIEDAD PEXELS',
+    desc: 'Cáusticas de seda, nebulosas, burbujas, mandalas vidriera, op-art y pasillo blanco.',
+    pool: 'ART',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 124,
+    speed: 0.24,
+    styleMode: 0,
+    startGen: 64,
+    palettes: [18, 19, 15, 14, 17]
   },
   {
     id: 'AFTERLIFE_HOLO',
@@ -1613,8 +1732,8 @@ function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 64)
-      lapTotalLoops: 64,       // Total de loops en la vuelta actual (64 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 72)
+      lapTotalLoops: 72,       // Total de loops en la vuelta actual (72 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
@@ -5298,6 +5417,387 @@ void main() {
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
 `;
+
+// ============================================================================
+// BANK I (64..71) [ART]: PEXELS VJ LOOPS (ORGÁNICO, ÓPTICO, NEBULOSAS Y HIGH-KEY)
+// ============================================================================
+
+/**
+ * 64. ART-65: FILAMENTOS CÁUSTICOS / SEDA NEURAL (Pexels Bioluminescent Web)
+ * Hilos luminosos finos tipo tela de seda orgánica y cáusticas con simetría bilateral suave.
+ */
+const SHADER_ART_CAUSTIC_FILAMENTS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.32 + uSpeed * 0.62) + uEntropy * 0.02;
+
+  // Simetría orgánica bilateral Rorschach suave
+  vec2 q = vec2(abs(p.x), p.y) * mix(1.05, 1.85, uScale);
+  q += vec2(sin(p.y * 1.4 + t * 0.4), cos(p.x * 1.2 - t * 0.35)) * (0.14 + uChaos * 0.25);
+
+  float n1 = proFbm(q * 1.6 + vec2(t * 0.16, -t * 0.12));
+  float n2 = proFbm(q * 2.4 + vec2(n1 * 1.9 - t * 0.10, n1 * 1.3 + t * 0.14));
+  float ridgeA = abs(sin((n1 * 3.2 + q.x * 0.8 + t * 0.18) * PI * (1.4 + uComplexity)));
+  float ridgeB = abs(sin((n2 * 3.6 - q.y * 0.9 - t * 0.14) * PI * (1.2 + uComplexity)));
+
+  float sharpW = mix(0.025, 0.095, uThickness);
+  float filA = exp(-ridgeA / sharpW);
+  float filB = exp(-ridgeB / (sharpW * 1.15));
+  float crossGlow = pow(max(1.0 - min(ridgeA, ridgeB), 0.0001), 5.0);
+
+  vec3 cBg = proPalette(0.06);
+  vec3 cThreadA = proPalette(0.24 + n1 * 0.25);
+  vec3 cThreadB = mix(proPalette(0.68 + n2 * 0.25), vec3(0.95, 0.99, 1.0), 0.30);
+
+  vec3 color = cBg * (0.06 + 0.10 * n1);
+  color += cThreadA * filA * (0.85 + 0.25 * uBeatPulse);
+  color += cThreadB * filB * 0.82;
+  color += mix(cThreadA, vec3(1.0), 0.55) * crossGlow * 0.45;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 65. ART-66: NEBULOSA CÓSMICA & ESTRELLAS (Pexels Nebula Plasma)
+ * Nubes interestelares profundas en capas multicolores con núcleo luminoso y polvo estelar.
+ */
+const SHADER_ART_COSMIC_NEBULA = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.28 + uSpeed * 0.55) + uEntropy * 0.015;
+  vec2 q = p * mix(0.95, 1.75, uScale);
+
+  // Flujo orbital suave del gas nebular
+  float r = length(q);
+  float swirlA = atan(q.y, q.x) + exp(-r * 1.4) * (0.85 + uChaos * 0.8);
+  vec2 wq = vec2(cos(swirlA), sin(swirlA)) * r;
+
+  float f1 = proFbm(wq * 1.5 + vec2(t * 0.10, -t * 0.08));
+  float f2 = proFbm(wq * 2.6 + vec2(f1 * 1.8 - t * 0.12, f1 * 1.4 + t * 0.09));
+  float cloud = smoothstep(0.22, 0.86, f1 * 0.55 + f2 * 0.60);
+  float wisp = exp(-abs(f2 - 0.52) * (12.0 - uThickness * 5.0));
+
+  vec3 cDeep = proPalette(0.05);
+  vec3 cGas1 = proPalette(0.28 + f1 * 0.30);
+  vec3 cGas2 = proPalette(0.70 + f2 * 0.28);
+  vec3 cCore = mix(proPalette(0.88), vec3(1.0, 0.94, 0.82), 0.55);
+
+  vec3 color = cDeep * 0.06 + mix(cGas1, cGas2, f2) * cloud * (0.78 + 0.30 * uComplexity);
+  color += cCore * (wisp * 0.48 + exp(-r * 3.4) * (0.85 + uBeatPulse * 0.35));
+
+  // Campo de 16 estrellas y cúmulos en profundidad
+  for (int i = 0; i < 16; i++) {
+    float fi = float(i);
+    vec2 sp = vec2(
+      sin(fi * 2.31 + t * (0.12 + mod(fi, 3.0) * 0.05)),
+      cos(fi * 1.73 - t * (0.10 + mod(fi, 4.0) * 0.04))
+    ) * (0.28 + 0.82 * fract(fi * 0.417));
+    float dS = length(q - sp);
+    float twinkle = 0.55 + 0.45 * sin(t * 2.4 + fi * 1.9);
+    color += cCore * exp(-dS * (24.0 + 18.0 * fract(fi * 0.31))) * twinkle * 0.65;
+  }
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 66. ART-67: BURBUJAS IRIDISCENTES / PELÍCULA DE JABÓN (Pexels Glass & Soap Bubbles)
+ * Esferas translúcidas con brillos iridiscentes Fresnel y luces bokeh suaves de fondo.
+ */
+const SHADER_ART_IRIDESCENT_BUBBLES = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.34 + uSpeed * 0.62) + uEntropy * 0.02;
+
+  vec3 cBack = proPalette(0.08);
+  vec3 cBokeh = proPalette(0.38);
+  vec3 color = cBack * 0.08;
+
+  // Fondo bokeh difuminado suave en profundidad
+  for (int b = 0; b < 6; b++) {
+    float fb = float(b);
+    vec2 bp = vec2(sin(fb * 1.9 + t * 0.22) * 1.05, cos(fb * 2.4 - t * 0.18) * 0.62);
+    float br = 0.24 + 0.12 * fract(fb * 0.37);
+    float dB = length(p - bp);
+    color += mix(cBokeh, proPalette(0.72), fract(fb * 0.43)) * smoothstep(br + 0.14, br - 0.10, dB) * 0.14;
+  }
+
+  // 9 burbujas 3D translúcidas flotantes
+  float scaleZoom = mix(0.85, 1.30, uScale);
+  vec2 qp = p * scaleZoom;
+  for (int i = 0; i < 9; i++) {
+    float fi = float(i);
+    float phaseX = fi * 2.13 + t * (0.26 + fract(fi * 0.19) * 0.22);
+    float phaseY = fi * 1.47 + t * (0.32 + fract(fi * 0.29) * 0.20);
+    vec2 center = vec2(sin(phaseX) * 0.95, cos(phaseY) * 0.56);
+    float rad = (0.16 + 0.18 * fract(fi * 0.382)) * (0.85 + 0.20 * uThickness) + 0.02 * uBeatPulse;
+
+    vec2 rel = qp - center;
+    float d = length(rel);
+    if (d < rad * 1.25) {
+      float normR = clamp(d / max(rad, 0.001), 0.0, 1.0);
+      float inside = smoothstep(rad + 0.008, rad - 0.008, d);
+      float fresnel = pow(max(normR, 0.0001), 2.8);
+      float filmShift = sin(dot(rel, vec2(4.2, -3.6)) + t * 1.3 + fi) * 0.5 + 0.5;
+      vec3 irid = proPalette(0.15 + filmShift * 0.72 + normR * 0.25);
+
+      // Reflejo especular curvado en cuadrante superior izquierdo
+      float spec = exp(-length(rel - vec2(-rad * 0.36, rad * 0.36)) * (14.0 / max(rad, 0.05)));
+      float rimHalo = exp(-abs(d - rad) * 28.0) * 0.45;
+
+      vec3 bubbleCol = irid * (0.14 + 0.86 * fresnel) * inside + vec3(1.0) * spec * inside * 0.85 + irid * rimHalo;
+      color = mix(color, max(color, bubbleCol), 0.82);
+    }
+  }
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 67. ART-68: MANDALA VIDRIERA CALEIDOSCOPIO (Pexels Stained Glass Mandala)
+ * Rueda simétrica estilo vidriera con facetas color joya y filigranas oscuras nítidas.
+ */
+const SHADER_ART_STAINED_MANDALA = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.28 + uSpeed * 0.55);
+
+  float r = length(p);
+  float a = atan(p.y, p.x) + t * 0.14;
+
+  // Plegado polar caleidoscópico limpio (10 a 16 ejes)
+  float folds = floor(5.0 + uComplexity * 4.0) * 2.0;
+  float sec = TAU / max(folds, 1.0);
+  float ma = mod(a, sec);
+  ma = abs(ma - sec * 0.5);
+  vec2 qp = vec2(cos(ma), sin(ma)) * r * mix(0.95, 1.85, uScale);
+
+  // Facetas tipo vidriera desplazándose hacia afuera
+  float zShift = t * 0.45;
+  float cellA = sin(qp.x * 5.2 - zShift) * cos(qp.y * 5.2 + zShift * 0.8);
+  float cellB = cos((qp.x + qp.y) * 4.0 - zShift * 1.2);
+  float pattern = cellA * 0.6 + cellB * 0.4;
+
+  float tile = abs(fract(r * 3.2 - zShift * 0.5) - 0.5);
+  float leadDist = min(abs(pattern), tile);
+  float leadW = mix(0.025, 0.095, 1.0 - uThickness * 0.7);
+  float leadMask = smoothstep(leadW, leadW * 0.35, leadDist);
+
+  float jewelId = floor((pattern + 1.0) * 3.5) / 7.0 + floor(r * 3.0) * 0.14;
+  vec3 glassCol = proPalette(jewelId) * (0.70 + 0.45 * exp(-r * 0.8) + 0.18 * uBeatPulse);
+  vec3 leadRim = mix(proPalette(0.85), vec3(1.0, 0.92, 0.75), 0.55);
+
+  vec3 color = mix(glassCol, leadRim * 0.28, leadMask);
+  color += leadRim * exp(-abs(r - (0.35 + 0.06 * sin(t))) * 26.0) * 0.45;
+  color += leadRim * exp(-r * 5.5) * 0.65;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 68. ART-69: REACTOR TRI-HAZ / PLASMA (Pexels Energy Core)
+ * Anillos concéntricos con 3 haces de energía simétricos rotando y destello central.
+ */
+const SHADER_ART_REACTOR_CORE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.42 + uSpeed * 0.78);
+  vec2 q = p * mix(0.90, 1.45, uScale);
+
+  float r = length(q);
+  float a = atan(q.y, q.x) - t * 0.75;
+
+  vec3 cCore = proPalette(0.22);
+  vec3 cBeam = mix(proPalette(0.70), vec3(0.96, 1.0, 0.92), 0.40);
+  vec3 cBg = proPalette(0.05);
+
+  // Simetría de 3 palas de energía
+  float triSector = mod(a, TAU / 3.0) - (TAU / 6.0);
+  float beamAng = abs(triSector) * max(r, 0.05);
+  float beamW = mix(0.020, 0.075, uThickness);
+  float beamGlow = exp(-beamAng / beamW) * smoothstep(0.12, 0.35, r);
+  float beamCore = exp(-beamAng / (beamW * 0.32)) * smoothstep(0.12, 0.30, r);
+
+  // Anillos reactores pulsando desde el núcleo
+  float rings = 0.0;
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    float ringR = 0.24 + fi * 0.16 + 0.025 * sin(t * 1.4 - fi);
+    float rw = mix(0.008, 0.032, uThickness);
+    rings += exp(-abs(r - ringR) / rw) * (0.55 + 0.45 * sin(t * 1.8 + fi * 1.3));
+  }
+
+  float vortexNoise = proFbm(vec2(r * 3.5 - t * 0.7, a * 2.0));
+  vec3 color = cBg * (0.06 + 0.10 * vortexNoise);
+  color += cCore * rings * (0.75 + 0.25 * vortexNoise);
+  color += cBeam * (beamGlow * 0.72 + beamCore * 0.85) * (0.85 + 0.25 * uBeatPulse);
+  color += mix(cCore, vec3(1.0), 0.6) * exp(-abs(r - 0.16) * 26.0);
+
+  // Centro oscuro en contraste dentro del primer anillo
+  color *= smoothstep(0.04, 0.15, r);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 69. ART-70: CORREDOR BLANCO BRUTALISTA (Pexels High-Key White Architecture)
+ * Pasillo arquitectónico 3D en blanco luminoso puro con vigas estructurales oscuras.
+ */
+const SHADER_ART_WHITE_BRUTALIST = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.42 + uSpeed * 0.82);
+
+  // Coordenadas de corredor 3D ortogonal-perspectivo
+  vec2 sway = vec2(sin(t * 0.35) * 0.06 * uChaos, cos(t * 0.28) * 0.04 * uChaos);
+  vec2 q = p - sway;
+  float maxAxis = max(abs(q.x), abs(q.y) * 1.25);
+  float depth = 1.15 / max(maxAxis, 0.06);
+  float zMove = depth - t * 1.35;
+
+  // Base High-Key blanca/platino luminosa con leve degradado de profundidad
+  float depthShade = exp(-maxAxis * 0.55);
+  vec3 tintHint = proPalette(0.45);
+  vec3 cWhite = mix(vec3(0.95, 0.97, 0.99), tintHint, 0.12);
+  vec3 cShadow = mix(vec3(0.68, 0.72, 0.78), tintHint * 0.7, 0.20);
+  vec3 cBeam = mix(vec3(0.05, 0.06, 0.09), proPalette(0.08) * 0.25, 0.35);
+
+  vec3 color = mix(cWhite, cShadow, 1.0 - depthShade);
+
+  // Marcos / vigas arquitectónicas avanzando en el eje Z
+  float ribFreq = mix(0.65, 1.35, uScale);
+  float zCell = abs(fract(zMove * ribFreq) - 0.5);
+  float beamW = mix(0.04, 0.12, uThickness);
+  float isRib = smoothstep(beamW + 0.015, beamW - 0.015, zCell);
+
+  // Cerchas y cables diagonales de estructura industrial
+  float diag = min(abs(abs(q.x) - abs(q.y) * 1.25), abs(q.x));
+  float cable = smoothstep(0.012 + beamW * 0.12, 0.004, diag) * smoothstep(0.10, 0.30, maxAxis);
+
+  // Reflejo luminoso en el suelo y apertura oscura abisal al fondo del túnel
+  color = mix(color, cBeam, clamp(max(isRib * 0.88, cable * 0.72), 0.0, 1.0));
+  float centerVoid = smoothstep(0.14, 0.05, maxAxis);
+  color = mix(color, cBeam * 0.65, centerVoid);
+
+  // Borde sutil brillante de la paleta activa
+  color += tintHint * exp(-abs(maxAxis - 0.14) * 32.0) * (0.28 + 0.18 * uBeatPulse);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 70. ART-71: REJILLA CRISTAL & LÁSER RUBÍ (Pexels Crisscross Crystal Lattice)
+ * Cintas prismáticas diagonales cruzándose con nodos brillantes incandescentes.
+ */
+const SHADER_ART_REFRACTIVE_LATTICE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.36 + uSpeed * 0.72);
+
+  vec2 rp = p * rot2D(0.785398 + uRotation * 0.8) * mix(1.4, 3.2, uScale);
+  vec2 uvA = vec2(rp.x - t * 0.35, rp.y + t * 0.25);
+
+  float fX = abs(fract(uvA.x) - 0.5);
+  float fY = abs(fract(uvA.y) - 0.5);
+  float wBand = mix(0.03, 0.12, uThickness);
+
+  float ribbonX = exp(-fX / wBand);
+  float ribbonY = exp(-fY / wBand);
+  float coreX = smoothstep(wBand * 0.45, wBand * 0.10, fX);
+  float coreY = smoothstep(wBand * 0.45, wBand * 0.10, fY);
+
+  // Nodos romboidales en cada intersección
+  float nodeDist = max(fX, fY);
+  float nodeGlow = exp(-nodeDist / (wBand * 1.4));
+  float pulseIdx = sin((floor(uvA.x) + floor(uvA.y)) * 1.7 - t * 1.6) * 0.5 + 0.5;
+
+  vec3 cBg = proPalette(0.05);
+  vec3 cBeamA = proPalette(0.22);
+  vec3 cBeamB = proPalette(0.68);
+  vec3 cNode = mix(proPalette(0.88), vec3(1.0, 0.94, 0.85), 0.55);
+
+  vec3 color = cBg * 0.07;
+  color += cBeamA * (ribbonX * 0.65 + coreX * 0.45);
+  color += cBeamB * (ribbonY * 0.65 + coreY * 0.45);
+  color += cNode * (ribbonX * ribbonY * 0.95 + nodeGlow * (0.35 + 0.45 * pulseIdx + 0.20 * uBeatPulse));
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 71. ART-72: OP-ART ESTRELLA & IRIS RETRO (Pexels Op-Art Star & Mechanical Iris)
+ * Ilusión óptica de estrellas de 5 puntas en zoom infinito combinada con anillos de contraste.
+ */
+const SHADER_ART_OPART_STAR_ZOOM = `${COMMON_GLSL_HEADER}
+float sdStar5(vec2 p, float r, float rf) {
+  const vec2 k1 = vec2(0.809016994375, -0.587785252292);
+  const vec2 k2 = vec2(-k1.x, k1.y);
+  p.x = abs(p.x);
+  p -= 2.0 * max(dot(k1, p), 0.0) * k1;
+  p -= 2.0 * max(dot(k2, p), 0.0) * k2;
+  p.x = abs(p.x);
+  p.y -= r;
+  vec2 ba = rf * vec2(-k1.y, k1.x) - vec2(0.0, 1.0);
+  float h = clamp(dot(p, ba) / max(dot(ba, ba), 0.0001), 0.0, r);
+  return length(p - ba * h) * sign(p.y * ba.x - p.x * ba.y);
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.38 + uSpeed * 0.72);
+
+  float starD = sdStar5(p * rot2D(t * 0.14 * uChaos), 0.55, 0.44);
+  float rings = fract(starD * mix(4.5, 9.5, uScale) - t * 1.15);
+  float bandW = clamp(0.32 + uThickness * 0.36, 0.22, 0.72);
+  float starStripes = smoothstep(bandW - 0.03, bandW + 0.03, rings) * smoothstep(0.0, 0.04, rings);
+
+  // Aros de iris retro-modernista superpuestos sutilmente en el borde exterior
+  float r = length(p);
+  float irisWave = abs(fract(r * 3.0 + t * 0.30) - 0.5);
+  float irisRim = smoothstep(0.04, 0.01, irisWave) * smoothstep(0.45, 0.75, r);
+
+  vec3 cDark = proPalette(0.08) * 0.14;
+  vec3 cBright = mix(proPalette(0.48), vec3(0.95, 0.98, 1.0), 0.30);
+  vec3 cAccent = proPalette(0.82);
+
+  vec3 color = mix(cDark, cBright, starStripes);
+  color = mix(color, cAccent, irisRim * (0.55 + 0.30 * uComplexity));
+  color += cAccent * exp(-abs(starD) * 28.0) * (0.35 + 0.20 * uBeatPulse);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
 const GENERATOR_SHADERS = [
   // BANK A (0..7) [GEO]: Orthographic 2D Geometry, Squares, Triangles & Polygons
   SHADER_KINETIC_SQUARES,
@@ -5377,7 +5877,17 @@ const GENERATOR_SHADERS = [
   SHADER_HOLO_STADIUM_LASERS,
   SHADER_HOLO_BLACK_HOLE,
   SHADER_HOLO_SPHERE_DOME,
-  SHADER_HOLO_CYBER_HORIZON
+  SHADER_HOLO_CYBER_HORIZON,
+
+  // BANK I (64..71) [ART]: Pexels VJ Loops (Orgánico, Óptico, Nebulosas y High-Key)
+  SHADER_ART_CAUSTIC_FILAMENTS,
+  SHADER_ART_COSMIC_NEBULA,
+  SHADER_ART_IRIDESCENT_BUBBLES,
+  SHADER_ART_STAINED_MANDALA,
+  SHADER_ART_REACTOR_CORE,
+  SHADER_ART_WHITE_BRUTALIST,
+  SHADER_ART_REFRACTIVE_LATTICE,
+  SHADER_ART_OPART_STAR_ZOOM
 ];
 
 
@@ -8121,19 +8631,20 @@ class AutopilotBrain {
   _getAllowedGenerators() {
     const bankPool = this.state.autopilotBankPool || 'ALL';
     const WIZ_POOLS = {
-      WIZ_TECHNO: [50, 55, 57, 58, 60, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
-      WIZ_COLOR:  [48, 49, 51, 54, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
-      WIZ_CHILL:  [48, 51, 52, 56, 61, 62, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
+      WIZ_TECHNO: [50, 55, 57, 58, 60, 68, 69, 70, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
+      WIZ_COLOR:  [48, 49, 51, 54, 64, 65, 66, 67, 70, 71, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
+      WIZ_CHILL:  [48, 51, 52, 56, 61, 62, 64, 65, 66, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
       WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 57, 58, 32, 33, 37, 0, 1, 18, 21, 24, 29]
     };
     return GENERATORS.filter((g) => {
       if (WIZ_POOLS[bankPool]) return WIZ_POOLS[bankPool].includes(g.id);
       if (bankPool === 'PRO') return g.bank === 'PRO';
       if (bankPool === 'HOLO') return g.bank === 'HOLO';
+      if (bankPool === 'ART') return g.bank === 'ART';
       if (bankPool === 'PRO_MIX') {
-        return g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
+        return g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'ART' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
       }
-      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO';
+      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO' && g.bank !== 'ART';
       if (bankPool === 'FLT') return g.bank === 'FLT';
       if (bankPool === 'MIN') return g.bank === 'MIN';
       if (bankPool === 'MOT') return g.bank === 'MOT';
@@ -10958,7 +11469,7 @@ class SyncBridge {
       case 'SELECT_POOL':
         if (cmd.pool) {
           st.autopilotBankPool = cmd.pool;
-          if (['PRO', 'HOLO', 'FLT', 'MIN', 'MOT', 'GEO', 'KIN', 'SPC'].includes(cmd.pool)) {
+          if (['PRO', 'HOLO', 'ART', 'FLT', 'MIN', 'MOT', 'GEO', 'KIN', 'SPC'].includes(cmd.pool)) {
             st.activeBankTab = cmd.pool;
             if (this.onBankChanged) this.onBankChanged();
           }
@@ -12518,6 +13029,8 @@ class ConsoleController {
         titleEl.textContent = '★ FAMILIA PRO: VISUAL LAB — COLOR LLENO, 3D Y DISEÑO GRÁFICO';
       } else if (activeBank === 'HOLO') {
         titleEl.textContent = '🌌 FAMILIA HOLO: AFTERLIFE & ERIC PRYDZ — COLUMNAS, PORTALES Y HOLOGRAMAS 3D';
+      } else if (activeBank === 'ART') {
+        titleEl.textContent = '🧬 FAMILIA ART: PEXELS — CÁUSTICAS, NEBULOSAS, MANDALAS, ÓPTICO Y HIGH-KEY';
       } else if (activeBank === 'FLT') {
         titleEl.textContent = 'FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)';
       } else if (activeBank === 'MIN') {
@@ -12828,7 +13341,7 @@ class ConsoleController {
     d.apPoolBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         st.autopilotBankPool = btn.getAttribute('data-pool');
-        if (['PRO', 'HOLO', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
+        if (['PRO', 'HOLO', 'ART', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
           st.activeBankTab = st.autopilotBankPool;
           this._buildGeneratorBanks();
         }

@@ -1646,7 +1646,7 @@ body.clean-output-active:hover .minimal-restore-pill {
 }
 
 .bank-switch-row.seven-cols {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .ap-pool-row.six-cols {
