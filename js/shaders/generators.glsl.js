@@ -4897,6 +4897,738 @@ void main() {
 }
 `;
 
+// ============================================================================
+// BANK M (96..103) [PIX]: TOP PIXABAY VJ LOOPS
+// ============================================================================
+
+/**
+ * 96. PIX-97: CAÑÓN SYNTHWAVE & SOL RETRO (Pixabay 21368 Style)
+ * Low-poly wireframe mountain canyon flanking a fast-scrolling cyan horizon grid toward a striped sunset solar disc.
+ */
+const SHADER_PIX_SYNTHWAVE_CANYON = `${COMMON_GLSL_HEADER}
+
+float mtnHeight96(vec2 gz, float valleyW, float comp) {
+  float ridgeDist = max(abs(gz.x) - valleyW, 0.0);
+  float mask = smoothstep(0.0, 0.9, ridgeDist);
+  float base = proNoise2D(gz * (0.55 + comp * 0.45) + vec2(3.1, 0.0));
+  float jagged = abs(proNoise2D(gz * 1.45 + vec2(11.3, 5.7)) - 0.5) * 1.35;
+  return mask * (0.14 + 0.52 * base + 0.36 * jagged) * (0.55 + 0.45 * min(ridgeDist, 2.2));
+}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.25);
+
+  float t = uTime * (0.45 + uSpeed * 1.45) + uEntropy * 0.31;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+  float horizonY = -0.05 + 0.06 * sin(t * 0.22);
+  float fovScale = 0.72 + uScale * 0.45;
+  float wireThick = 0.025 + uThickness * 0.045;
+
+  vec3 palSky = proPalette(0.12 + uColorShift);
+  vec3 palGrid = proPalette(0.58 + uColorShift);
+  vec3 palSun = proPalette(0.84 + uColorShift);
+
+  vec3 skyTop = mix(vec3(0.04, 0.02, 0.14), palSky * 0.28, 0.48);
+  vec3 skyHor = mix(vec3(0.28, 0.08, 0.38), palSun * 0.55, 0.48);
+  float skyT = smoothstep(horizonY, 1.05, p.y);
+  vec3 col = mix(skyHor, skyTop, pow(max(skyT, 0.0001), 0.75));
+
+  // Twinkling twilight stars
+  vec2 starUv = p * 22.0;
+  vec2 sId = floor(starUv);
+  vec2 sF = fract(starUv) - 0.5;
+  float sr = hash21(sId);
+  if (sr > 0.90 && p.y > horizonY + 0.06) {
+    float tw = 0.5 + 0.5 * sin(t * 2.4 + sr * 40.0);
+    float sd = length(sF - (hash22(sId) - 0.5) * 0.5);
+    col += smoothstep(0.08, 0.01, sd) * tw * 0.75 * smoothstep(horizonY + 0.06, 0.55, p.y);
+  }
+
+  // Retro Horizon Solar Disc with horizontal scan slits
+  vec2 sunPos = vec2(0.0, horizonY + 0.28);
+  float sunRad = 0.34 + 0.025 * bass;
+  float dSun = length(p - sunPos);
+  float sunDisc = smoothstep(sunRad + 0.008, sunRad - 0.008, dSun);
+  float sunT = clamp((p.y - (sunPos.y - sunRad)) / max(2.0 * sunRad, 0.001), 0.0, 1.0);
+  vec3 sunGrad = mix(
+    mix(vec3(1.0, 0.22, 0.48), palSun, 0.42),
+    mix(vec3(1.0, 0.86, 0.36), palSun * 1.25, 0.38),
+    sunT
+  );
+  float scanSlit = 1.0;
+  if (p.y < sunPos.y + 0.04) {
+    float slitY = fract((p.y - horizonY) * (15.0 + 4.0 * uComplexity));
+    float slitWidth = mix(0.48, 0.08, smoothstep(horizonY, sunPos.y + 0.04, p.y));
+    scanSlit = smoothstep(slitWidth - 0.05, slitWidth + 0.05, slitY);
+  }
+  float sunHalo = exp(-dSun * 3.8) * (0.45 + 0.20 * bass);
+  col += mix(vec3(1.0, 0.45, 0.25), palSun, 0.45) * sunHalo;
+  if (p.y >= horizonY) {
+    col = mix(col, sunGrad * (1.05 + 0.15 * bass), sunDisc * scanSlit);
+  }
+
+  // Ground Plane Grid + Low-Poly Flanking Mountain Canyon
+  if (p.y < horizonY) {
+    float dy = max(horizonY - p.y, 0.008);
+    float z = (0.58 * fovScale) / dy;
+    float x = p.x * z * 1.05;
+    float fog = exp(-z * 0.068);
+    float scrollZ = z + t * 2.8;
+
+    // Flat perspective cyan neon grid + sun path reflection
+    vec2 gUv = vec2(x * 1.15, scrollZ * 0.85);
+    vec2 gF = abs(fract(gUv - 0.5) - 0.5);
+    float fw = max(fwidth(gUv.x), 0.015);
+    float gridLine = 1.0 - smoothstep(wireThick, wireThick + fw * 1.2, min(gF.x, gF.y));
+    float valleyClear = 1.0 - smoothstep(1.15, 1.85, abs(x));
+    vec3 wireCol = mix(vec3(0.02, 0.88, 1.0), palGrid, 0.48);
+    vec3 groundCol = mix(vec3(0.03, 0.02, 0.10), palSky * 0.22, 0.5);
+    float sunSpec = exp(-abs(p.x) * 4.5) * exp(-dy * 4.5) * 0.45;
+    groundCol += mix(vec3(1.0, 0.42, 0.30), palSun, 0.45) * sunSpec;
+    groundCol += wireCol * gridLine * valleyClear * (0.85 + 0.35 * bass) * fog;
+
+    // Low-poly triangulated canyon ridges on left & right flanks
+    float valleyW = 0.85;
+    if (abs(x) > valleyW * 0.85 && z < 28.0) {
+      vec2 triScale = vec2(1.05, 0.88);
+      vec2 mp = vec2(x, scrollZ) * triScale;
+      vec2 ci = floor(mp);
+      vec2 cf = fract(mp);
+      // Diagonal split per quad into 2 crisp triangles
+      bool upperTri = (cf.x + cf.y) > 1.0;
+      float diagDist = abs(cf.x + cf.y - 1.0) * 0.7071;
+      float edgeDist = min(min(cf.x, 1.0 - cf.x), min(cf.y, 1.0 - cf.y));
+      float triWire = 1.0 - smoothstep(wireThick * 1.15, wireThick * 1.15 + 0.035, min(edgeDist, diagDist));
+
+      float h00 = mtnHeight96(ci, valleyW, uComplexity);
+      float h10 = mtnHeight96(ci + vec2(1.0, 0.0), valleyW, uComplexity);
+      float h01 = mtnHeight96(ci + vec2(0.0, 1.0), valleyW, uComplexity);
+      float h11 = mtnHeight96(ci + vec2(1.0, 1.0), valleyW, uComplexity);
+      float h = upperTri
+        ? mix(h10, h11, cf.y) * 0.5 + mix(h01, h11, cf.x) * 0.5
+        : mix(h00, h10, cf.x) * 0.5 + mix(h00, h01, cf.y) * 0.5;
+
+      float mountainVis = smoothstep(0.02, 0.14, h);
+      float facetShade = 0.25 + 0.75 * hash21(ci + (upperTri ? vec2(7.0, 3.0) : vec2(1.0, 5.0)));
+      vec3 mtnFill = mix(vec3(0.04, 0.03, 0.16), palSky * 0.35, 0.45) * (0.45 + 0.55 * facetShade);
+      vec3 ridgeCol = mix(wireCol, palSun, clamp(h * 0.85, 0.0, 0.65));
+      mtnFill += ridgeCol * triWire * (0.95 + 0.35 * bass);
+      groundCol = mix(groundCol, mtnFill, mountainVis * fog);
+    }
+
+    float horizonBlend = smoothstep(0.0, 0.04, dy);
+    col = mix(col, groundCol, horizonBlend);
+  }
+
+  // Horizon bright seam
+  float horLine = exp(-abs(p.y - horizonY) * 55.0);
+  col += mix(vec3(1.0, 0.75, 0.45), palSun, 0.45) * horLine * (0.65 + 0.3 * bass);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color, p, uTime);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 97. PIX-98: TÚNEL VORONOI BIO-CROMO (Pixabay 149175 Style)
+ * Multi-layered organic Voronoi lattice tunnel: glossy dark bio-chrome struts backlit by warm golden core & cyan rim light.
+ */
+const SHADER_PIX_BIO_VORONOI_TUNNEL = `${COMMON_GLSL_HEADER}
+
+vec2 voronoiBio97(vec2 x, float phase) {
+  vec2 n = floor(x);
+  vec2 f = fract(x);
+  float d1 = 8.0;
+  float d2 = 8.0;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec2 g = vec2(float(i), float(j));
+      vec2 o = hash22(n + g);
+      o = 0.5 + 0.38 * sin(phase + TAU * o);
+      vec2 r = g + o - f;
+      float d = dot(r, r);
+      if (d < d1) {
+        d2 = d1;
+        d1 = d;
+      } else if (d < d2) {
+        d2 = d;
+      }
+    }
+  }
+  return vec2(sqrt(max(d1, 0.0001)), sqrt(max(d2, 0.0001)));
+}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.4);
+
+  float t = uTime * (0.42 + uSpeed * 1.25) + uEntropy * 0.27;
+  float bass = clamp(uAudioFFT.x * 0.5 + uBeatPulse * 0.5, 0.0, 1.0);
+
+  vec3 palWarm = proPalette(0.14 + uColorShift);
+  vec3 palCool = proPalette(0.62 + uColorShift);
+  vec3 coreGold = mix(vec3(1.0, 0.68, 0.14), palWarm, 0.45);
+  vec3 rimCyan = mix(vec3(0.06, 0.72, 1.0), palCool, 0.48);
+
+  // Winding organic camera drift
+  vec2 centerShift = 0.12 * vec2(sin(t * 0.55), cos(t * 0.41));
+  vec2 q = p + centerShift;
+  float r = max(length(q), 0.035);
+  float ang = atan(q.y, q.x);
+
+  // Deep molten golden core glow
+  float coreGlow = exp(-r * (2.6 - 0.5 * bass));
+  vec3 col = coreGold * coreGlow * (0.95 + 0.35 * bass);
+  col += rimCyan * exp(-abs(r - 0.85) * 2.2) * 0.18;
+
+  // 14 curved Voronoi lattice rings approaching camera seamlessly
+  const int LAYERS = 14;
+  float strutW = 0.075 + uThickness * 0.075;
+  float cellFreq = 2.4 + uComplexity * 2.2;
+  float radialScale = 1.0 + uScale * 0.45;
+
+  for (int i = 0; i < LAYERS; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(LAYERS) - t * 0.16);
+    float scaleZ = mix(3.4, 0.42, z) * radialScale;
+    float tubeR = r * scaleZ;
+
+    // Cylindrical tunnel coordinates wrapped seamlessly around 2*PI
+    vec2 vorUv = vec2(ang / TAU * 6.0 + sin(fi * 0.7 + t * 0.25) * 0.25, tubeR * 1.35 + z * 3.0);
+    vorUv *= cellFreq * 0.42;
+
+    vec2 vd = voronoiBio97(vorUv, t * 0.4 + fi * 0.55);
+    float edgeGap = vd.y - vd.x;
+    float webMask = 1.0 - smoothstep(strutW, strutW + 0.045, edgeGap);
+
+    // Beveled bio-chrome specular ridge along strut center
+    float bevel = smoothstep(strutW + 0.015, 0.0, edgeGap);
+    float rimHighlight = pow(max(bevel, 0.0001), 2.4);
+    float fadeDepth = smoothstep(0.02, 0.22, z) * smoothstep(1.0, 0.55, z);
+
+    vec3 darkStrut = vec3(0.03, 0.04, 0.06);
+    vec3 rimCol = mix(coreGold, rimCyan, smoothstep(0.18, 0.82, r + z * 0.35));
+    vec3 layerCol = darkStrut + rimCol * rimHighlight * (1.15 + 0.35 * bass);
+    // Warm core light spilling onto deep strata
+    layerCol += coreGold * exp(-z * 3.0) * 0.38 * webMask;
+
+    col = mix(col, layerCol, webMask * fadeDepth * 0.88);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color, p, uTime);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 98. PIX-99: CÁMARA DE TRIÁNGULOS NEÓN 3D (Pixabay 137406 Style)
+ * Interlocking tilted dark mirror triangular plates framed by fiery amber & electric cobalt neon tubes in a 3D chamber.
+ */
+const SHADER_PIX_NEON_TRI_CHAMBER = `${COMMON_GLSL_HEADER}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.5);
+
+  float t = uTime * (0.45 + uSpeed * 1.3) + uEntropy * 0.19;
+  float bass = clamp(uAudioFFT.x * 0.5 + uBeatPulse * 0.5, 0.0, 1.0);
+
+  vec3 palCold = proPalette(0.16 + uColorShift);
+  vec3 palWarm = proPalette(0.72 + uColorShift);
+  vec3 neonBlue = mix(vec3(0.06, 0.42, 1.0), palCold, 0.48);
+  vec3 neonAmber = mix(vec3(1.0, 0.34, 0.04), palWarm, 0.48);
+
+  float r = max(length(p), 0.04);
+  float ang = atan(p.y, p.x);
+
+  // Deep dark obsidian-mirror void + radial light falloff
+  vec3 col = vec3(0.015, 0.02, 0.035);
+  col += mix(neonBlue, neonAmber, 0.5 + 0.5 * sin(t * 0.5)) * exp(-r * 3.4) * (0.28 + 0.18 * bass);
+
+  // Cylindrical chamber walls mapped to tilted isometric triangle lattice
+  float depthZ = (1.35 + uScale * 0.55) / (r + 0.08) - t * 2.4;
+  float tileScale = 2.6 + uComplexity * 2.2;
+  vec2 uvT = vec2(ang / TAU * 8.0, depthZ * 0.55) * tileScale;
+
+  // Isometric equilateral triangle grid transform
+  vec2 iso = vec2(uvT.x - uvT.y * 0.57735027, uvT.y * 1.15470054);
+  vec2 cell = floor(iso);
+  vec2 f = fract(iso);
+  bool upper = (f.x + f.y) > 1.0;
+
+  // Distance to the 3 edges of the triangle cell
+  float d0 = upper ? (1.0 - f.x) : f.x;
+  float d1 = upper ? (1.0 - f.y) : f.y;
+  float d2 = abs(f.x + f.y - 1.0) * 0.70710678;
+  float edgeDist = min(min(d0, d1), d2);
+
+  float idHash = hash21(cell + (upper ? vec2(13.0, 5.0) : vec2(2.0, 19.0)));
+  float tiltPhase = sin(t * 1.1 + idHash * TAU) * 0.5 + 0.5;
+  bool isWarm = fract(idHash * 7.13 + floor(t * 0.25) * 0.17) > 0.5;
+  vec3 edgeColor = isWarm ? neonAmber : neonBlue;
+  vec3 bounceColor = isWarm ? neonBlue : neonAmber;
+
+  // Dark obsidian mirror facet specular highlight modulated by tile tilt
+  float spec = pow(max(tiltPhase, 0.0001), 4.0) * smoothstep(0.06, 0.35, edgeDist);
+  vec3 panelFill = vec3(0.02, 0.024, 0.04) + bounceColor * spec * 0.32;
+
+  // Crisp cylindrical neon tube outline + additive bloom along triangle struts
+  float tubeW = 0.026 + uThickness * 0.036;
+  float tubeCore = 1.0 - smoothstep(tubeW, tubeW + 0.022, edgeDist);
+  float tubeGlow = exp(-edgeDist * (11.0 - uThickness * 3.0)) * (0.75 + 0.45 * bass);
+
+  float vignette = smoothstep(0.04, 0.28, r);
+  float fogDepth = exp(-max(0.25 / (r + 0.05) - 0.4, 0.0) * 0.22);
+
+  vec3 surface = panelFill + edgeColor * (tubeGlow * 0.85) + mix(edgeColor, vec3(1.0), 0.55) * tubeCore * (1.2 + 0.3 * bass);
+  col = mix(col, surface, vignette * fogDepth);
+
+  // Subtle geometric second pass of broken large strut chevrons in foreground
+  float fgEdge = abs(fract(depthZ * 0.42) - 0.5);
+  float fgBar = exp(-fgEdge * 22.0) * smoothstep(0.35, 1.1, r);
+  col += mix(neonBlue, neonAmber, step(0.5, sin(ang * 3.0 + t))) * fgBar * (0.45 + 0.25 * bass);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color, p, uTime);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 99. PIX-100: MANDALA FRACTAL 3D (MANDELBULB) (Pixabay 161561 Style)
+ * Raymarched 4-fold symmetrical 3D Mandelbulb/KIFS fractal sculpture floating on pure obsidian black.
+ */
+const SHADER_PIX_MANDELBULB_CREST = `${COMMON_GLSL_HEADER}
+
+vec2 mandelCrestDE99(vec3 p, float morph, float comp) {
+  vec4 z = vec4(p, 1.0);
+  float kFold = 1.82 + 0.14 * sin(morph) + comp * 0.12;
+  float minOrbit = 10.0;
+  for (int i = 0; i < 5; i++) {
+    // 4-fold octahedral kaleidoscope + spherical inversion (KIFS fractal crest)
+    z.xyz = abs(z.xyz);
+    if (z.x < z.y) z.xy = z.yx;
+    if (z.x < z.z) z.xz = z.zx;
+    if (z.y < z.z) z.yz = z.zy;
+    z.xy = rot2D(0.26 * sin(morph * 0.65) + 0.18) * z.xy;
+    float r2 = max(dot(z.xyz, z.xyz), 0.14);
+    if (r2 < 0.72) {
+      float temp = 0.72 / r2;
+      z *= temp;
+    }
+    z = z * kFold - vec4(1.05, 0.62 + 0.08 * cos(morph), 0.48, 0.0);
+    minOrbit = min(minOrbit, length(z.xyz));
+  }
+  float d = (length(z.xyz) - 0.42) / max(z.w, 0.0001);
+  // Crisp outer diamond-rounded frame cut for symmetrical emblem silhouette
+  float bound = length(max(abs(p) - vec3(1.18), 0.0)) - 0.12;
+  return vec2(max(d, bound), clamp(minOrbit, 0.0, 2.0));
+}
+
+vec3 calcNormal99(vec3 p, float morph, float comp) {
+  vec2 e = vec2(0.0035, -0.0035);
+  return normalize(
+    e.xyy * mandelCrestDE99(p + e.xyy, morph, comp).x +
+    e.yyx * mandelCrestDE99(p + e.yyx, morph, comp).x +
+    e.yxy * mandelCrestDE99(p + e.yxy, morph, comp).x +
+    e.xxx * mandelCrestDE99(p + e.xxx, morph, comp).x
+  );
+}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.75);
+
+  float t = uTime * (0.28 + uSpeed * 0.85) + uEntropy * 0.23;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+  float morph = t * 0.55;
+  float comp = uComplexity;
+
+  vec3 palBase = proPalette(0.24 + uColorShift);
+  vec3 palRim = proPalette(0.76 + uColorShift);
+
+  vec3 ro = vec3(0.0, 0.0, 3.05 - uScale * 0.65);
+  vec3 rd = normalize(vec3(p, -1.45));
+
+  // Slow studio orbit
+  float yaw = 0.22 * sin(t * 0.31);
+  float pitch = 0.18 * cos(t * 0.27);
+  ro.xz *= rot2D(yaw);
+  rd.xz *= rot2D(yaw);
+  ro.yz *= rot2D(pitch);
+  rd.yz *= rot2D(pitch);
+
+  // Bounding sphere early-out so pure black areas stay fast
+  float b = dot(ro, rd);
+  float c = dot(ro, ro) - 2.95;
+  float h = b * b - c;
+
+  vec3 col = vec3(0.0);
+  if (h >= 0.0) {
+    float tRay = max(0.0, -b - sqrt(max(h, 0.0001)));
+    float tMax = -b + sqrt(max(h, 0.0001));
+    float trap = 0.0;
+    bool hit = false;
+
+    for (int i = 0; i < 26; i++) {
+      vec3 pos = ro + rd * tRay;
+      vec2 res = mandelCrestDE99(pos, morph, comp);
+      trap = res.y;
+      if (res.x < 0.0032) {
+        hit = true;
+        break;
+      }
+      tRay += res.x * 0.92;
+      if (tRay > tMax) break;
+    }
+
+    if (hit) {
+      vec3 pos = ro + rd * tRay;
+      vec3 n = calcNormal99(pos, morph, comp);
+      vec3 lDir1 = normalize(vec3(0.65, 0.82, 0.72));
+      vec3 lDir2 = normalize(vec3(-0.75, -0.45, 0.55));
+      float diff1 = max(dot(n, lDir1), 0.0);
+      float diff2 = max(dot(n, lDir2), 0.0);
+      float fresnel = pow(max(1.0 - max(dot(n, -rd), 0.0), 0.0001), 3.0);
+      float spec = pow(max(dot(reflect(-lDir1, n), -rd), 0.0001), 22.0);
+      float ao = smoothstep(0.08, 0.88, trap);
+
+      vec3 silverIvory = mix(vec3(0.84, 0.86, 0.90), palBase, 0.34);
+      vec3 creviceCol = mix(vec3(0.05, 0.06, 0.09), palRim * 0.25, 0.35);
+
+      col = mix(creviceCol, silverIvory * (0.28 + 0.78 * diff1 + 0.28 * diff2), ao);
+      col += mix(vec3(1.0), palRim, 0.45) * (spec * 0.45 + fresnel * (0.35 + 0.25 * bass));
+    }
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color, p, uTime);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 100. PIX-101: NUDO TOROIDE LÍQUIDO MARMOLADO (Pixabay 137408 + 133974 Style)
+ * Thick glossy trefoil (2,3) torus knot floating centered on pitch black with swirled molten-enamel marbling & Fresnel rim.
+ */
+const SHADER_PIX_MARBLED_TORUS_KNOT = `${COMMON_GLSL_HEADER}
+
+float torusKnotDE100(vec3 p, float thick, float twistShift) {
+  float r = length(p.xy);
+  float a = atan(p.y, p.x);
+  // Fold polar coordinates to create clean (2,3) trefoil tube SDF
+  vec2 cp = vec2(r - 0.86, p.z);
+  cp = rot2D(a * 1.5 + twistShift) * cp;
+  cp.x = abs(cp.x) - 0.28;
+  // Secondary twist along knot spine
+  cp = rot2D(a * 2.0) * cp;
+  float lobe = length(cp) - thick;
+  return lobe * 0.72;
+}
+
+vec3 calcNormal100(vec3 p, float thick, float twistShift) {
+  vec2 e = vec2(0.004, -0.004);
+  return normalize(
+    e.xyy * torusKnotDE100(p + e.xyy, thick, twistShift) +
+    e.yyx * torusKnotDE100(p + e.yyx, thick, twistShift) +
+    e.yxy * torusKnotDE100(p + e.yxy, thick, twistShift) +
+    e.xxx * torusKnotDE100(p + e.xxx, thick, twistShift)
+  );
+}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.8);
+
+  float t = uTime * (0.35 + uSpeed * 1.05) + uEntropy * 0.37;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+  float thick = 0.19 + uThickness * 0.08 + 0.018 * bass;
+  float twistShift = t * 0.85;
+
+  vec3 ro = vec3(0.0, 0.0, 2.75 - uScale * 0.65);
+  vec3 rd = normalize(vec3(p, -1.45));
+
+  // Tumbling studio rotation
+  float ry = t * 0.48;
+  float rx = 0.55 * sin(t * 0.33) + 0.32;
+  ro.xz *= rot2D(ry);
+  rd.xz *= rot2D(ry);
+  ro.yz *= rot2D(rx);
+  rd.yz *= rot2D(rx);
+
+  // Bounding sphere skip
+  float b = dot(ro, rd);
+  float c = dot(ro, ro) - 2.35;
+  float h = b * b - c;
+
+  vec3 col = vec3(0.0);
+  if (h >= 0.0) {
+    float tRay = max(0.0, -b - sqrt(max(h, 0.0001)));
+    float tMax = -b + sqrt(max(h, 0.0001));
+    bool hit = false;
+
+    for (int i = 0; i < 28; i++) {
+      vec3 pos = ro + rd * tRay;
+      float d = torusKnotDE100(pos, thick, twistShift);
+      if (d < 0.003) {
+        hit = true;
+        break;
+      }
+      tRay += d;
+      if (tRay > tMax) break;
+    }
+
+    if (hit) {
+      vec3 pos = ro + rd * tRay;
+      vec3 n = calcNormal100(pos, thick, twistShift);
+
+      // Liquid-enamel marbled oil-slick pattern wrapped onto surface coordinates
+      vec2 mUv = pos.xy * (1.8 + uComplexity * 1.6) + vec2(pos.z * 1.4, -t * 0.45);
+      float warp = proFbm(mUv + vec2(proFbm(mUv + 1.7), proFbm(mUv - 2.3)));
+      float bands = sin(warp * (10.0 + uComplexity * 6.0) + atan(pos.y, pos.x) * 3.0) * 0.5 + 0.5;
+
+      vec3 swirlCyan = mix(vec3(0.04, 0.82, 0.92), proPalette(0.15 + uColorShift), 0.48);
+      vec3 swirlGold = mix(vec3(1.0, 0.68, 0.08), proPalette(0.55 + uColorShift), 0.48);
+      vec3 swirlDeep = mix(vec3(0.05, 0.14, 0.42), proPalette(0.88 + uColorShift) * 0.45, 0.45);
+      vec3 creamStripe = vec3(0.96, 0.98, 1.0);
+
+      vec3 enamel = mix(swirlDeep, swirlCyan, smoothstep(0.15, 0.52, bands));
+      enamel = mix(enamel, swirlGold, smoothstep(0.48, 0.80, bands));
+      enamel = mix(enamel, creamStripe, smoothstep(0.84, 0.96, bands));
+
+      // Lacquered studio lighting + high-gloss specular
+      vec3 lKey = normalize(vec3(0.65, 0.85, 0.72));
+      vec3 lFill = normalize(vec3(-0.75, -0.50, 0.45));
+      float diff = 0.30 + 0.70 * max(dot(n, lKey), 0.0) + 0.22 * max(dot(n, lFill), 0.0);
+      float spec = pow(max(dot(reflect(-lKey, n), -rd), 0.0001), 42.0);
+      float fresnel = pow(max(1.0 - max(dot(n, -rd), 0.0), 0.0001), 3.0);
+
+      col = enamel * diff + vec3(1.0) * spec * 0.88 + mix(swirlCyan, vec3(1.0), 0.5) * fresnel * (0.45 + 0.25 * bass);
+    }
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color, p, uTime);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 101. PIX-102: GALAXIA ESPIRAL DE PARTÍCULAS ORO (Pixabay Golden Spiral + 189639 Ribbons)
+ * Multi-depth sparkling bokeh embers & flowing particle ribbons spiraling toward a radiant golden-amber core.
+ */
+const SHADER_PIX_GOLD_SPIRAL_GALAXY = `${COMMON_GLSL_HEADER}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.65);
+
+  float t = uTime * (0.35 + uSpeed * 1.15) + uEntropy * 0.29;
+  float bass = clamp(uAudioFFT.x * 0.5 + uBeatPulse * 0.5, 0.0, 1.0);
+
+  vec3 palGold = proPalette(0.14 + uColorShift);
+  vec3 palAccent = proPalette(0.66 + uColorShift);
+  vec3 goldWarm = mix(vec3(1.0, 0.76, 0.16), palGold, 0.46);
+  vec3 amberEmber = mix(vec3(1.0, 0.36, 0.08), palAccent, 0.46);
+
+  float r = max(length(p), 0.008);
+  float a = atan(p.y, p.x);
+
+  // Flowing spiral particle ribbon background glow
+  float arms = 3.0 + floor(uComplexity * 2.5);
+  float spiralPhase = a * arms - log(r + 0.04) * (4.2 + uComplexity * 2.0) - t * 2.1;
+  float ribbon = pow(max(0.5 + 0.5 * cos(spiralPhase), 0.0001), 3.0);
+  float ribbonNoise = proFbm(vec2(cos(spiralPhase), sin(spiralPhase)) * 1.5 + vec2(r * 3.0 - t * 0.8, t * 0.3));
+
+  vec3 col = vec3(0.02, 0.012, 0.006);
+  col += goldWarm * exp(-r * 3.4) * (0.85 + 0.40 * bass);
+  col += mix(amberEmber, goldWarm, ribbonNoise) * ribbon * smoothstep(1.6, 0.06, r) * 0.42;
+
+  // 10 depth planes of discrete golden bokeh sparks flowing along spiral curves
+  float starGlow = 0.0;
+  vec3 particleAccum = vec3(0.0);
+  float density = 7.0 + uScale * 5.0;
+  float sparkSize = 0.06 + uThickness * 0.08;
+
+  for (int l = 0; l < 8; l++) {
+    float fl = float(l);
+    float z = fract(fl / 8.0 - t * 0.14);
+    float sc = mix(4.2, 0.45, z);
+    float twist = (1.0 - z) * 2.6 + t * 0.45;
+    vec2 sp = p * rot2D(twist) * sc * density;
+    vec2 id = floor(sp);
+    vec2 gv = fract(sp) - 0.5;
+
+    float rnd = hash21(id + fl * 37.0);
+    if (rnd > 0.52) {
+      vec2 jit = (hash22(id + fl * 19.0) - 0.5) * 0.65;
+      float d = length(gv - jit);
+      float bokehR = sparkSize * (0.55 + fract(rnd * 13.7) * 1.35) * (1.0 + 0.35 * z);
+      // Soft bokeh disc with crisp hot center
+      float disc = smoothstep(bokehR * 1.4, bokehR * 0.35, d) * 0.65 + exp(-d / max(bokehR * 0.35, 0.01)) * 0.55;
+      float fadeZ = smoothstep(0.04, 0.25, z) * smoothstep(1.0, 0.55, z);
+      vec3 pCol = mix(goldWarm, amberEmber, fract(rnd * 5.3));
+      pCol = mix(pCol, vec3(1.0, 0.97, 0.85), smoothstep(0.86, 0.99, rnd));
+      particleAccum += pCol * disc * fadeZ * (0.85 + 0.35 * bass);
+      starGlow += disc * fadeZ;
+    }
+  }
+
+  col += particleAccum * 0.62;
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color, p, uTime);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 102. PIX-103: CALEIDOSCOPIO CRISTAL CATEDRAL (Pixabay 186371 Style)
+ * Full-frame 8-way mirrored stained-glass diamond & cathedral crystal prism lattice with additive magenta/cobalt bloom.
+ */
+const SHADER_PIX_CRYSTAL_KALEIDO = `${COMMON_GLSL_HEADER}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.8);
+
+  float t = uTime * (0.35 + uSpeed * 1.15) + uEntropy * 0.33;
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+
+  vec3 palMag = proPalette(0.18 + uColorShift);
+  vec3 palCob = proPalette(0.68 + uColorShift);
+  vec3 crystalMag = mix(vec3(1.0, 0.08, 0.72), palMag, 0.45);
+  vec3 crystalBlue = mix(vec3(0.08, 0.32, 1.0), palCob, 0.48);
+
+  // Polar 8-way kaleidoscopic angular fold
+  float r = length(p);
+  float a = atan(p.y, p.x) + sin(t * 0.25) * 0.18;
+  float segs = 8.0 + floor(uComplexity * 4.0) * 2.0;
+  float sec = TAU / segs;
+  a = mod(a, sec);
+  a = abs(a - sec * 0.5);
+  vec2 kp = vec2(cos(a), sin(a)) * r * (0.88 + uScale * 0.45);
+
+  vec3 col = vec3(0.02, 0.005, 0.05);
+  float lineW = 0.012 + uThickness * 0.022;
+
+  // Iterative crystal prism folding (4 layers of cathedral diamond arches)
+  vec2 z = kp;
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    z = abs(z) - vec2(0.32 + 0.06 * sin(t * 0.6 + fi), 0.24 + 0.05 * cos(t * 0.5 - fi));
+    z *= rot2D(0.45 + 0.18 * sin(t * 0.35 + fi * 0.7));
+
+    float dDiamond = (abs(z.x) + abs(z.y) - 0.28) * 0.70710678;
+    float dChevron = abs(abs(z.x * 1.4 - z.y) - 0.14);
+
+    float wire = 1.0 - smoothstep(lineW, lineW + 0.015, min(abs(dDiamond), dChevron));
+    float bloom = exp(-min(abs(dDiamond), dChevron) * 14.0);
+    float facet = smoothstep(0.08, -0.06, dDiamond);
+
+    vec3 layerCol = mix(crystalMag, crystalBlue, fract(fi * 0.37 + 0.25 * sin(t * 0.4)));
+    col += layerCol * (facet * 0.14 + bloom * 0.48);
+    col += mix(layerCol, vec3(1.0), 0.55) * wire * (0.82 + 0.28 * bass);
+  }
+
+  // Focal white-hot diamond core & radial cathedral beams
+  float coreDiamond = (abs(kp.x) + abs(kp.y)) * 0.7071;
+  col += mix(crystalMag, vec3(1.0), 0.75) * exp(-coreDiamond * 7.5) * (0.85 + 0.4 * bass);
+  col += crystalBlue * exp(-abs(kp.y) * 18.0) * 0.32;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color, p, uTime);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 103. PIX-104: TÚNEL PENTÁGONO & RAYOS LÁSER (Pixabay Neon Pentagon Corridor)
+ * Endless 3D tunnel of glowing pentagon/triangle wireframe gates flanked by high-speed radial neon light-dash rays.
+ */
+const SHADER_PIX_PENTAGON_LASER_TUNNEL = `${COMMON_GLSL_HEADER}
+
+float sdNgon103(vec2 p, float r, float n) {
+  float a = atan(p.y, p.x) + PI / max(n, 3.0);
+  float seg = TAU / max(n, 3.0);
+  return cos(floor(0.5 + a / seg) * seg - a) * length(p) - r;
+}
+
+void main() {
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (vUv - 0.5) * 2.0 * vec2(aspect, 1.0);
+  p *= rot2D((uRotation - 0.5) * 0.5);
+
+  float t = uTime * (0.48 + uSpeed * 1.45) + uEntropy * 0.21;
+  float bass = clamp(uAudioFFT.x * 0.5 + uBeatPulse * 0.5, 0.0, 1.0);
+
+  vec3 palGate = proPalette(0.22 + uColorShift);
+  vec3 palRay = proPalette(0.74 + uColorShift);
+  vec3 gateNeon = mix(vec3(0.10, 1.0, 0.35), palGate, 0.45);
+  vec3 rayMag = mix(vec3(1.0, 0.12, 0.85), palRay, 0.48);
+
+  float r = max(length(p), 0.03);
+  float a = atan(p.y, p.x);
+
+  vec3 col = vec3(0.01, 0.008, 0.025);
+  col += mix(gateNeon, rayMag, 0.5) * exp(-r * 4.5) * (0.55 + 0.35 * bass);
+
+  // High-speed radial neon light-dash rays flanking the wireframe tunnel
+  float radialBins = 18.0 + floor(uComplexity * 10.0);
+  float rayId = floor(a / TAU * radialBins + radialBins);
+  float rayCenterDist = abs(fract(a / TAU * radialBins) - 0.5);
+  float raySpeed = 1.8 + hash11(rayId) * 1.6;
+  float zFlow = 1.6 / (r + 0.04) - t * raySpeed - hash11(rayId * 3.7) * 8.0;
+  float dash = smoothstep(0.18, 0.24, fract(zFlow * 0.45)) * (1.0 - smoothstep(0.62, 0.72, fract(zFlow * 0.45)));
+  float rayMask = (1.0 - smoothstep(0.12, 0.28, rayCenterDist)) * smoothstep(0.14, 0.52, r);
+  vec3 dashCol = (hash11(rayId * 11.3) > 0.38) ? rayMag : gateNeon;
+  col += dashCol * dash * rayMask * (0.75 + 0.45 * bass);
+
+  // 16 rotating 3D Pentagon (or Triangle on macro complexity) neon wireframe gates
+  const int GATES = 16;
+  float sides = mix(5.0, 3.0, step(0.72, uComplexity));
+  float lineW = 0.012 + uThickness * 0.020;
+  float scaleF = 0.88 + uScale * 0.42;
+
+  for (int i = 0; i < GATES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(GATES) - t * 0.24);
+    float gateR = (0.045 + z * z * 1.55) * scaleF;
+    vec2 gp = p * rot2D(z * 0.75 * sin(t * 0.35) + t * 0.25);
+
+    float d = abs(sdNgon103(gp, gateR, sides));
+    float fade = smoothstep(0.03, 0.18, z) * smoothstep(1.0, 0.75, z);
+    float wire = 1.0 - smoothstep(lineW * (0.4 + 0.6 * z), lineW * (0.4 + 0.6 * z) + 0.012, d);
+    float halo = exp(-d * (28.0 - z * 12.0)) * 0.45;
+
+    vec3 gCol = mix(gateNeon, rayMag, 0.18 * sin(fi * 0.6 + t));
+    col += gCol * halo * fade;
+    col += mix(gCol, vec3(1.0), 0.45) * wire * fade * (0.95 + 0.35 * bass);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color, p, uTime);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
 export const GENERATOR_SHADERS = [
   // BANK A (0..7) [GEO]: Orthographic 2D Geometry, Squares, Triangles & Polygons
   SHADER_KINETIC_SQUARES,
@@ -5016,5 +5748,15 @@ export const GENERATOR_SHADERS = [
   SHADER_FLX_BOKEH_CLOUD_VOID,
   SHADER_FLX_SILK_DIAMOND_CAUSTIC,
   SHADER_FLX_LIMINAL_CUBE_TORUS,
-  SHADER_FLX_MIRROR_PRISM_MATRIX
+  SHADER_FLX_MIRROR_PRISM_MATRIX,
+
+  // BANK M (96..103) [PIX]: Top Pixabay VJ Loops
+  SHADER_PIX_SYNTHWAVE_CANYON,
+  SHADER_PIX_BIO_VORONOI_TUNNEL,
+  SHADER_PIX_NEON_TRI_CHAMBER,
+  SHADER_PIX_MANDELBULB_CREST,
+  SHADER_PIX_MARBLED_TORUS_KNOT,
+  SHADER_PIX_GOLD_SPIRAL_GALAXY,
+  SHADER_PIX_CRYSTAL_KALEIDO,
+  SHADER_PIX_PENTAGON_LASER_TUNNEL
 ];

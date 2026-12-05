@@ -1071,6 +1071,80 @@ export const GENERATORS = [
     shortName: 'SALA ESPEJO 4K',
     category: 'REFLEJOS / ESTADIO',
     description: 'Sala espejada infinita combinando portales geométricos, anillos luminosos y reflejos en suelo y techo.'
+  },
+
+  // ================= BANK M (96..103) [PIX]: TOP PIXABAY VJ LOOPS =================
+  {
+    id: 96,
+    bank: 'PIX',
+    code: 'PIX-97',
+    name: 'CAÑÓN SYNTHWAVE & SOL RETRO',
+    shortName: 'SYNTHWAVE CAÑÓN',
+    category: 'SYNTHWAVE / 3D',
+    description: 'Vuelo por cañón wireframe low-poly con rejilla neón cian hacia un sol retro dorado en el horizonte.'
+  },
+  {
+    id: 97,
+    bank: 'PIX',
+    code: 'PIX-98',
+    name: 'TÚNEL VORONOI BIO-CROMO',
+    shortName: 'VORONOI BIO-CROMO',
+    category: 'BIO-ORGÁNICO 3D',
+    description: 'Túnel orgánico celular Voronoi en obsidiana cromada con núcleo dorado luminoso y reflejos cian.'
+  },
+  {
+    id: 98,
+    bank: 'PIX',
+    code: 'PIX-99',
+    name: 'CÁMARA DE TRIÁNGULOS NEÓN 3D',
+    shortName: 'TRIÁNGULOS NEÓN',
+    category: 'ARQUITECTURA 3D',
+    description: 'Corredor de placas triangulares espejo inclinadas rodeadas de tubos neón cobalto y ámbar.'
+  },
+  {
+    id: 99,
+    bank: 'PIX',
+    code: 'PIX-100',
+    name: 'MANDALA FRACTAL 3D (MANDELBULB)',
+    shortName: 'MANDELBULB 3D',
+    category: 'FRACTAL 3D',
+    description: 'Escultura matemática Mandelbulb 3D simétrica de pliegues infinitos flotando sobre negro puro.'
+  },
+  {
+    id: 100,
+    bank: 'PIX',
+    code: 'PIX-101',
+    name: 'NUDO TOROIDE LÍQUIDO MARMOLADO',
+    shortName: 'NUDO MARMOLADO',
+    category: 'ESCULTURA 3D',
+    description: 'Nudo tridimensional de esmalte líquido marmolado en turquesa, oro y cobalto con brillo estudio.'
+  },
+  {
+    id: 101,
+    bank: 'PIX',
+    code: 'PIX-102',
+    name: 'GALAXIA ESPIRAL DE PARTÍCULAS ORO',
+    shortName: 'GALAXIA ORO 3D',
+    category: 'PARTÍCULAS / ORO',
+    description: 'Miles de destellos y cintas de partículas doradas girando en espiral hacia un núcleo cálido.'
+  },
+  {
+    id: 102,
+    bank: 'PIX',
+    code: 'PIX-103',
+    name: 'CALEIDOSCOPIO CRISTAL CATEDRAL',
+    shortName: 'CRISTAL CATEDRAL',
+    category: 'CALEIDOSCOPIO',
+    description: 'Prisma caleidoscópico simétrico de vitrales láser en magenta eléctrico, ultravioleta y cobalto.'
+  },
+  {
+    id: 103,
+    bank: 'PIX',
+    code: 'PIX-104',
+    name: 'TÚNEL PENTÁGONO & RAYOS LÁSER',
+    shortName: 'PENTÁGONO LÁSER',
+    category: 'TÚNEL LÁSER 3D',
+    description: 'Túnel sin fin de pórticos pentagonales neón rodeado de haces láser radiales a alta velocidad.'
   }
 ];
 
@@ -1197,7 +1271,17 @@ export const CURATED_ART_LOOKS = {
   92: { palettes: [25, 13, 18, 22], speed: [0.16, 0.32], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.04, 0.14] },
   93: { palettes: [23, 19, 10, 24], speed: [0.18, 0.34], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
   94: { palettes: [25, 1, 16, 22],  speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
-  95: { palettes: [24, 25, 21, 20], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.16] }
+  95: { palettes: [24, 25, 21, 20], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.16] },
+
+  // BANK M (96..103) [PIX]: TOP PIXABAY VJ LOOPS
+  96:  { palettes: [26, 21, 24, 0],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.32, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  97:  { palettes: [27, 24, 22, 16], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  98:  { palettes: [24, 27, 21, 22], speed: [0.22, 0.38], scale: [0.24, 0.52], complexity: [0.34, 0.66], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
+  99:  { palettes: [1, 16, 22, 27],  speed: [0.16, 0.32], scale: [0.24, 0.48], complexity: [0.30, 0.60], thickness: [0.32, 0.56], chaos: [0.04, 0.14] },
+  100: { palettes: [27, 26, 13, 14], speed: [0.18, 0.34], scale: [0.24, 0.48], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  101: { palettes: [6, 27, 19, 24],  speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  102: { palettes: [20, 23, 21, 26], speed: [0.20, 0.38], scale: [0.24, 0.52], complexity: [0.34, 0.66], thickness: [0.34, 0.58], chaos: [0.05, 0.16] },
+  103: { palettes: [20, 26, 18, 21], speed: [0.22, 0.38], scale: [0.24, 0.52], complexity: [0.32, 0.66], thickness: [0.34, 0.60], chaos: [0.05, 0.16] }
 };
 
 /**
@@ -1207,9 +1291,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (96 LOOPS PRO)',
+    title: 'TODO EN AUTO (104 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 96 loops (Reflejos/Bokeh, Óptico Hipno, Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) casi 2 horas sin repetir.',
+    desc: 'Recorre los 104 loops (Top Pixabay, Reflejos/Bokeh, Óptico Hipno, Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) casi 2 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1217,7 +1301,22 @@ export const WIZARD_PRESETS = [
     speed: 0.24,
     styleMode: 0,
     startGen: 48,
-    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+  },
+  {
+    id: 'PIXABAY_BEST',
+    icon: '🎬',
+    title: 'TOP PIXABAY (SYNTHWAVE, 3D & FRACTAL)',
+    badge: 'NUEVO 104',
+    desc: 'Cañón Synthwave, túnel Voronoi bio-cromo, triángulos neón, Mandelbulb 3D, nudo marmolado, galaxia oro, cristal catedral y pentágono láser.',
+    pool: 'PIX',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 96,
+    palettes: [26, 27, 24, 20, 21]
   },
   {
     id: 'FESTIVAL_CINEMA',
@@ -1832,8 +1931,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 96)
-      lapTotalLoops: 96,       // Total de loops en la vuelta actual (96 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 104)
+      lapTotalLoops: 104,      // Total de loops en la vuelta actual (104 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
