@@ -826,6 +826,80 @@ export const GENERATORS = [
     shortName: 'OP-ART ESTRELLA',
     category: 'ILUSIÓN ÓPTICA / ZOOM',
     description: 'Estrellas op-art concéntricas e iris mecánico haciendo zoom infinito.'
+  },
+
+  // ================= BANK J (72..79) [TUN]: TÚNELES 3D INFINITOS & PORTALES NEÓN =================
+  {
+    id: 72,
+    bank: 'TUN',
+    code: 'TUN-73',
+    name: 'TÚNEL PSICODÉLICO NEÓN 3D',
+    shortName: 'TÚNEL PSICODÉLICO',
+    category: 'TÚNEL 3D / NEÓN',
+    description: 'Túnel orgánico curvado en 3D con espirales psicodélicas vibrantes y reflejo neón.'
+  },
+  {
+    id: 73,
+    bank: 'TUN',
+    code: 'TUN-74',
+    name: 'PORTAL INFINITO FUTURISTA 3D',
+    shortName: 'PORTAL INFINITO',
+    category: 'TÚNEL 3D / SCI-FI',
+    description: 'Corredor futurista con marcos luminosos en perspectiva infinita y guías láser.'
+  },
+  {
+    id: 74,
+    bank: 'TUN',
+    code: 'TUN-75',
+    name: 'TÚNEL HEXAGONAL CYBER 3D',
+    shortName: 'TÚNEL HEXAGONAL',
+    category: 'TÚNEL 3D / HONEYCOMB',
+    description: 'Conducto 3D en panal hexagonal metálico con pulsos luminosos viajando hacia cámara.'
+  },
+  {
+    id: 75,
+    bank: 'TUN',
+    code: 'TUN-76',
+    name: 'AGUJERO GUSANO CROMO LÍQUIDO',
+    shortName: 'WORMHOLE LÍQUIDO',
+    category: 'TÚNEL 3D / CROMO',
+    description: 'Túnel fluido iridiscente con ondas de cromo líquido y reflejos especulares.'
+  },
+  {
+    id: 76,
+    bank: 'TUN',
+    code: 'TUN-77',
+    name: 'TÚNEL PRISMA TRIANGULAR LÁSER',
+    shortName: 'TÚNEL PRISMA △',
+    category: 'TÚNEL 3D / LÁSER',
+    description: 'Sucesión de portales triangulares 3D en rotación progresiva y haz de neón.'
+  },
+  {
+    id: 77,
+    bank: 'TUN',
+    code: 'TUN-78',
+    name: 'TÚNEL HIPERESPACIO & ANILLOS',
+    shortName: 'TÚNEL HIPERWARP',
+    category: 'TÚNEL 3D / WARP',
+    description: 'Estelas de luz hiperespacial y ondas circulares a gran velocidad en 3D.'
+  },
+  {
+    id: 78,
+    bank: 'TUN',
+    code: 'TUN-79',
+    name: 'TÚNEL OP-ART ESPIRAL 3D',
+    shortName: 'TÚNEL OP-ART',
+    category: 'TÚNEL 3D / ÓPTICO',
+    description: 'Vórtice óptico curvo en espiral de alto contraste con sombreado cilíndrico.'
+  },
+  {
+    id: 79,
+    bank: 'TUN',
+    code: 'TUN-80',
+    name: 'VÓRTICE DE ANILLOS NEÓN 3D',
+    shortName: 'ANILLOS NEÓN 3D',
+    category: 'TÚNEL 3D / ESTADIO',
+    description: 'Anillos luminosos 3D flotando en curva infinita sincronizados con la música.'
   }
 ];
 
@@ -922,7 +996,17 @@ export const CURATED_ART_LOOKS = {
   68: { palettes: [18, 17, 14, 12], speed: [0.20, 0.40], scale: [0.26, 0.52], complexity: [0.36, 0.68], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
   69: { palettes: [1, 16, 17, 12],  speed: [0.20, 0.40], scale: [0.25, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.60], chaos: [0.04, 0.16] },
   70: { palettes: [19, 12, 18, 15], speed: [0.18, 0.38], scale: [0.26, 0.52], complexity: [0.35, 0.66], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
-  71: { palettes: [13, 17, 14, 19], speed: [0.20, 0.38], scale: [0.26, 0.54], complexity: [0.35, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] }
+  71: { palettes: [13, 17, 14, 19], speed: [0.20, 0.38], scale: [0.26, 0.54], complexity: [0.35, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] },
+
+  // BANK J (72..79) [TUN]: 3D TUNNELS & INFINITY PORTALS
+  72: { palettes: [20, 14, 0, 21],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.35, 0.66], thickness: [0.34, 0.60], chaos: [0.06, 0.18] },
+  73: { palettes: [21, 17, 12, 20], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
+  74: { palettes: [21, 13, 18, 12], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
+  75: { palettes: [20, 18, 14, 21], speed: [0.18, 0.36], scale: [0.25, 0.52], complexity: [0.35, 0.65], thickness: [0.34, 0.58], chaos: [0.06, 0.18] },
+  76: { palettes: [21, 20, 0, 13],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
+  77: { palettes: [17, 21, 20, 12], speed: [0.22, 0.38], scale: [0.26, 0.52], complexity: [0.36, 0.68], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  78: { palettes: [20, 12, 14, 21], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  79: { palettes: [21, 20, 13, 17], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.18] }
 };
 
 /**
@@ -932,9 +1016,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (72 LOOPS PRO)',
+    title: 'TODO EN AUTO (80 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 72 loops (Pexels Art, Anyma/Prydz, Visual Lab y clásicos) más de 1 hora sin repetir.',
+    desc: 'Recorre los 80 loops (Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) más de 1 hora sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -942,7 +1026,22 @@ export const WIZARD_PRESETS = [
     speed: 0.24,
     styleMode: 0,
     startGen: 48,
-    palettes: [10, 11, 14, 15, 16, 17, 18, 19]
+    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21]
+  },
+  {
+    id: 'TUNNELS_3D',
+    icon: '🌀',
+    title: 'TÚNELES 3D INFINITOS (NEÓN)',
+    badge: 'NUEVO 3D',
+    desc: '8 túneles 3D psicodélicos, portales infinitos futuristas, panal hexagonal, prisma láser e hiperespacio.',
+    pool: 'TUN',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 72,
+    palettes: [20, 21, 0, 14, 17]
   },
   {
     id: 'ORGANIC_ART',
@@ -1510,8 +1609,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 72)
-      lapTotalLoops: 72,       // Total de loops en la vuelta actual (72 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 80)
+      lapTotalLoops: 80,       // Total de loops en la vuelta actual (80 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

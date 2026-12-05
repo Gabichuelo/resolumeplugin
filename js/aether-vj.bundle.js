@@ -211,6 +211,26 @@ const PALETTES = [
     c: [0.92, 0.88, 0.85],
     d: [0.02, 0.12, 0.36],
     preview: ['#2b0804', '#ff6b1a', '#ffd166']
+  },
+  {
+    id: 20,
+    name: 'PSYCHEDELIC NEON',
+    code: 'PSY-21',
+    a: [0.55, 0.42, 0.58],
+    b: [0.46, 0.46, 0.42],
+    c: [1.00, 1.00, 1.00],
+    d: [0.00, 0.33, 0.67],
+    preview: ['#ff00cc', '#00f5ff', '#ffe600']
+  },
+  {
+    id: 21,
+    name: 'HYPER INFINITY',
+    code: 'INF-22',
+    a: [0.28, 0.48, 0.68],
+    b: [0.44, 0.44, 0.36],
+    c: [0.95, 0.95, 0.90],
+    d: [0.62, 0.25, 0.08],
+    preview: ['#070b2e', '#00e5ff', '#ff2e93']
   }
 ];
 
@@ -1054,6 +1074,80 @@ const GENERATORS = [
     shortName: 'OP-ART ESTRELLA',
     category: 'ILUSIÓN ÓPTICA / ZOOM',
     description: 'Estrellas op-art concéntricas e iris mecánico haciendo zoom infinito.'
+  },
+
+  // ================= BANK J (72..79) [TUN]: TÚNELES 3D INFINITOS & PORTALES NEÓN =================
+  {
+    id: 72,
+    bank: 'TUN',
+    code: 'TUN-73',
+    name: 'TÚNEL PSICODÉLICO NEÓN 3D',
+    shortName: 'TÚNEL PSICODÉLICO',
+    category: 'TÚNEL 3D / NEÓN',
+    description: 'Túnel orgánico curvado en 3D con espirales psicodélicas vibrantes y reflejo neón.'
+  },
+  {
+    id: 73,
+    bank: 'TUN',
+    code: 'TUN-74',
+    name: 'PORTAL INFINITO FUTURISTA 3D',
+    shortName: 'PORTAL INFINITO',
+    category: 'TÚNEL 3D / SCI-FI',
+    description: 'Corredor futurista con marcos luminosos en perspectiva infinita y guías láser.'
+  },
+  {
+    id: 74,
+    bank: 'TUN',
+    code: 'TUN-75',
+    name: 'TÚNEL HEXAGONAL CYBER 3D',
+    shortName: 'TÚNEL HEXAGONAL',
+    category: 'TÚNEL 3D / HONEYCOMB',
+    description: 'Conducto 3D en panal hexagonal metálico con pulsos luminosos viajando hacia cámara.'
+  },
+  {
+    id: 75,
+    bank: 'TUN',
+    code: 'TUN-76',
+    name: 'AGUJERO GUSANO CROMO LÍQUIDO',
+    shortName: 'WORMHOLE LÍQUIDO',
+    category: 'TÚNEL 3D / CROMO',
+    description: 'Túnel fluido iridiscente con ondas de cromo líquido y reflejos especulares.'
+  },
+  {
+    id: 76,
+    bank: 'TUN',
+    code: 'TUN-77',
+    name: 'TÚNEL PRISMA TRIANGULAR LÁSER',
+    shortName: 'TÚNEL PRISMA △',
+    category: 'TÚNEL 3D / LÁSER',
+    description: 'Sucesión de portales triangulares 3D en rotación progresiva y haz de neón.'
+  },
+  {
+    id: 77,
+    bank: 'TUN',
+    code: 'TUN-78',
+    name: 'TÚNEL HIPERESPACIO & ANILLOS',
+    shortName: 'TÚNEL HIPERWARP',
+    category: 'TÚNEL 3D / WARP',
+    description: 'Estelas de luz hiperespacial y ondas circulares a gran velocidad en 3D.'
+  },
+  {
+    id: 78,
+    bank: 'TUN',
+    code: 'TUN-79',
+    name: 'TÚNEL OP-ART ESPIRAL 3D',
+    shortName: 'TÚNEL OP-ART',
+    category: 'TÚNEL 3D / ÓPTICO',
+    description: 'Vórtice óptico curvo en espiral de alto contraste con sombreado cilíndrico.'
+  },
+  {
+    id: 79,
+    bank: 'TUN',
+    code: 'TUN-80',
+    name: 'VÓRTICE DE ANILLOS NEÓN 3D',
+    shortName: 'ANILLOS NEÓN 3D',
+    category: 'TÚNEL 3D / ESTADIO',
+    description: 'Anillos luminosos 3D flotando en curva infinita sincronizados con la música.'
   }
 ];
 
@@ -1150,7 +1244,17 @@ const CURATED_ART_LOOKS = {
   68: { palettes: [18, 17, 14, 12], speed: [0.20, 0.40], scale: [0.26, 0.52], complexity: [0.36, 0.68], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
   69: { palettes: [1, 16, 17, 12],  speed: [0.20, 0.40], scale: [0.25, 0.52], complexity: [0.35, 0.65], thickness: [0.35, 0.60], chaos: [0.04, 0.16] },
   70: { palettes: [19, 12, 18, 15], speed: [0.18, 0.38], scale: [0.26, 0.52], complexity: [0.35, 0.66], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
-  71: { palettes: [13, 17, 14, 19], speed: [0.20, 0.38], scale: [0.26, 0.54], complexity: [0.35, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] }
+  71: { palettes: [13, 17, 14, 19], speed: [0.20, 0.38], scale: [0.26, 0.54], complexity: [0.35, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.16] },
+
+  // BANK J (72..79) [TUN]: 3D TUNNELS & INFINITY PORTALS
+  72: { palettes: [20, 14, 0, 21],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.35, 0.66], thickness: [0.34, 0.60], chaos: [0.06, 0.18] },
+  73: { palettes: [21, 17, 12, 20], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
+  74: { palettes: [21, 13, 18, 12], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
+  75: { palettes: [20, 18, 14, 21], speed: [0.18, 0.36], scale: [0.25, 0.52], complexity: [0.35, 0.65], thickness: [0.34, 0.58], chaos: [0.06, 0.18] },
+  76: { palettes: [21, 20, 0, 13],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
+  77: { palettes: [17, 21, 20, 12], speed: [0.22, 0.38], scale: [0.26, 0.52], complexity: [0.36, 0.68], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  78: { palettes: [20, 12, 14, 21], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
+  79: { palettes: [21, 20, 13, 17], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.18] }
 };
 
 /**
@@ -1160,9 +1264,9 @@ const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (72 LOOPS PRO)',
+    title: 'TODO EN AUTO (80 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 72 loops (Pexels Art, Anyma/Prydz, Visual Lab y clásicos) más de 1 hora sin repetir.',
+    desc: 'Recorre los 80 loops (Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) más de 1 hora sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1170,7 +1274,22 @@ const WIZARD_PRESETS = [
     speed: 0.24,
     styleMode: 0,
     startGen: 48,
-    palettes: [10, 11, 14, 15, 16, 17, 18, 19]
+    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21]
+  },
+  {
+    id: 'TUNNELS_3D',
+    icon: '🌀',
+    title: 'TÚNELES 3D INFINITOS (NEÓN)',
+    badge: 'NUEVO 3D',
+    desc: '8 túneles 3D psicodélicos, portales infinitos futuristas, panal hexagonal, prisma láser e hiperespacio.',
+    pool: 'TUN',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 72,
+    palettes: [20, 21, 0, 14, 17]
   },
   {
     id: 'ORGANIC_ART',
@@ -1732,8 +1851,8 @@ function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 72)
-      lapTotalLoops: 72,       // Total de loops en la vuelta actual (72 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 80)
+      lapTotalLoops: 80,       // Total de loops en la vuelta actual (80 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
@@ -5798,6 +5917,480 @@ void main() {
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
 `;
+
+// ============================================================================
+// BANK J (72..79) [TUN]: 3D LOOPING TUNNELS & INFINITY PORTALS
+// ============================================================================
+
+/**
+ * 72. TUN-73: TÚNEL PSICODÉLICO NEÓN 3D (Curved Raymarched Helical Ribbon Wormhole)
+ */
+const SHADER_TUN_PSYCHEDELIC_NEON = `${COMMON_GLSL_HEADER}
+vec2 tunPath72(float z, float bendAmt) {
+  return vec2(sin(z * 0.24) * 0.85, cos(z * 0.19) * 0.65) * bendAmt;
+}
+
+float mapPsyTunnel72(vec3 pos, float t, float bendAmt, float ribFreq) {
+  vec2 c = tunPath72(pos.z, bendAmt);
+  vec2 q = pos.xy - c;
+  float ang = atan(q.y, q.x);
+  float r = length(q);
+  float twist = pos.z * (0.45 + 0.35 * uComplexity) + t * 0.35;
+  float wave = sin(ang * ribFreq + twist) * 0.10 + cos(pos.z * 1.4 - t * 1.2) * 0.06;
+  float rad = 1.05 - 0.15 * uScale + wave;
+  return rad - r;
+}
+
+vec3 calcPsyNormal72(vec3 pos, float t, float bendAmt, float ribFreq) {
+  vec2 e = vec2(0.012, 0.0);
+  return normalize(vec3(
+    mapPsyTunnel72(pos + e.xyy, t, bendAmt, ribFreq) - mapPsyTunnel72(pos - e.xyy, t, bendAmt, ribFreq),
+    mapPsyTunnel72(pos + e.yxy, t, bendAmt, ribFreq) - mapPsyTunnel72(pos - e.yxy, t, bendAmt, ribFreq),
+    mapPsyTunnel72(pos + e.yyx, t, bendAmt, ribFreq) - mapPsyTunnel72(pos - e.yyx, t, bendAmt, ribFreq)
+  ));
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.65 + uSpeed * 1.35);
+  float bendAmt = 0.55 + uChaos * 0.65;
+  float ribFreq = floor(4.0 + uComplexity * 6.0);
+
+  float camZ = t * 2.8;
+  vec2 roXY = tunPath72(camZ, bendAmt);
+  vec2 lookXY = tunPath72(camZ + 2.4, bendAmt);
+  vec3 ro = vec3(roXY, camZ);
+  vec3 fw = normalize(vec3(lookXY - roXY, 2.4));
+  vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
+  vec3 up = cross(fw, rt);
+  vec3 rd = normalize(fw * (1.35 - uScale * 0.25) + rt * p.x + up * p.y);
+
+  float dist = 0.0;
+  float d = 1.0;
+  vec3 hitPos = ro;
+  for (int i = 0; i < 36; i++) {
+    hitPos = ro + rd * dist;
+    d = mapPsyTunnel72(hitPos, t, bendAmt, ribFreq);
+    if (d < 0.008 || dist > 18.0) break;
+    dist += clamp(d * 0.68, 0.03, 0.75);
+  }
+
+  vec3 cGlow = mix(proPalette(0.85), vec3(1.0), 0.28);
+  vec3 color = cGlow * exp(-length(p) * 3.2) * (0.55 + uBeatPulse * 0.30);
+
+  if (d < 0.05) {
+    vec2 rel = hitPos.xy - tunPath72(hitPos.z, bendAmt);
+    float ang = atan(rel.y, rel.x);
+    vec3 n = calcPsyNormal72(hitPos, t, bendAmt, ribFreq);
+    float fres = pow(max(1.0 - abs(dot(n, -rd)), 0.0001), 2.2);
+
+    float helix = ang / TAU * ribFreq + hitPos.z * 0.28 + sin(hitPos.z * 0.45 - t * 0.8) * 0.4;
+    float ringZ = fract(hitPos.z * (0.45 + 0.35 * uComplexity) - t * 0.35);
+    float tubeLine = exp(-abs(fract(helix) - 0.5) * mix(16.0, 7.0, uThickness));
+    float crossRing = exp(-abs(ringZ - 0.5) * mix(14.0, 6.0, uThickness));
+
+    vec3 cBandA = proPalette(fract(helix * 0.35 + hitPos.z * 0.04));
+    vec3 cBandB = proPalette(fract(helix * 0.35 + 0.48 + sin(hitPos.z * 0.15) * 0.2));
+    vec3 surf = mix(cBandA * 0.35, cBandB * 1.15, clamp(tubeLine + crossRing * 0.75, 0.0, 1.0));
+    surf += cGlow * fres * (0.65 + uBeatPulse * 0.25);
+
+    float fog = exp(-dist * 0.085);
+    color = mix(cGlow * 0.90, surf, fog);
+  }
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 73. TUN-74: PORTAL INFINITO FUTURISTA 3D (Receding Beveled Infinity Mirror Portals & Rails)
+ */
+const SHADER_TUN_FUTURISTIC_INFINITY = `${COMMON_GLSL_HEADER}
+float sdOctaBox73(vec2 p, float s, float bevel) {
+  vec2 q = abs(p);
+  float dBox = max(q.x, q.y) - s;
+  float dDia = (q.x + q.y) * 0.70710678 - (s * (1.41421356 - bevel));
+  return max(dBox, dDia);
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.55 + uSpeed * 1.25);
+
+  float r = length(p);
+  float ang = atan(p.y, p.x);
+
+  vec3 cBg = proPalette(0.06) * 0.12;
+  vec3 cNeonA = proPalette(0.22);
+  vec3 cNeonB = proPalette(0.68);
+  vec3 cCore = mix(proPalette(0.88), vec3(1.0), 0.40);
+
+  vec3 color = cBg;
+
+  // Longitudinal corner laser guide rails receding into infinity
+  float sectorAng = mod(ang + PI * 0.125, PI * 0.25) - PI * 0.125;
+  float railDist = abs(sectorAng) * max(r, 0.02);
+  float rails = exp(-railDist * mix(55.0, 28.0, uThickness)) * smoothstep(0.05, 0.35, r);
+  color += mix(cNeonA, cNeonB, 0.5) * rails * 0.55;
+
+  // 20 depth-sorted futuristic octagonal infinity frames
+  float thick = mix(0.012, 0.036, uThickness);
+  float bevel = 0.26 + 0.18 * uComplexity;
+  float depthBase = fract(t * 0.65);
+
+  for (int i = 0; i < 20; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.42;
+    float persp = 1.65 / max(z, 0.16);
+    float depthFade = exp(-z * 0.26);
+
+    vec2 drift = vec2(sin(z * 0.45 + t * 0.5), cos(z * 0.38 - t * 0.4)) * (0.04 + 0.10 * uChaos) * z;
+    vec2 qp = (p - drift) * rot2D(z * 0.08 * uRotation + sin(t * 0.3 + z * 0.2) * 0.12);
+    float dFrame = sdOctaBox73(qp, 0.46 * persp * (1.05 - 0.15 * uScale), bevel);
+
+    float coreEdge = exp(-abs(dFrame) / max(thick * persp * 0.35, 0.0035));
+    float haloEdge = exp(-abs(dFrame) * mix(16.0, 7.0, uThickness));
+    float innerWall = smoothstep(0.03, -0.02, abs(dFrame) - 0.03 * persp) * 0.10;
+
+    vec3 frameCol = mix(cNeonA, cNeonB, fract(fi * 0.14 + t * 0.12));
+    color += frameCol * (coreEdge * 0.72 + haloEdge * 0.28 + innerWall) * depthFade * (0.85 + 0.22 * uBeatPulse);
+  }
+
+  // Radiant infinity core flare
+  float corePortal = sdOctaBox73(p, 0.11, bevel);
+  color += cCore * exp(-max(corePortal, 0.0) * 14.0) * (0.75 + uBeatPulse * 0.35);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 74. TUN-75: TÚNEL HEXAGONAL CYBER 3D (Glowing 3D Honeycomb Shaft)
+ */
+const SHADER_TUN_HEX_CYBER_HONEYCOMB = `${COMMON_GLSL_HEADER}
+vec4 tunHexGrid74(vec2 uv) {
+  vec2 s = vec2(1.0, 1.7320508);
+  vec2 a = mod(uv, s) - s * 0.5;
+  vec2 b = mod(uv - s * 0.5, s) - s * 0.5;
+  vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+  vec2 id = uv - gv;
+  vec2 av = abs(gv);
+  float edgeDist = 0.5 - max(dot(av, normalize(s)), av.x);
+  return vec4(edgeDist, gv.x, id.x, id.y);
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.55 + uSpeed * 1.15);
+
+  vec2 bend = vec2(sin(t * 0.55), cos(t * 0.42)) * (0.08 + 0.14 * uChaos);
+  vec2 q = p - bend * (1.0 - smoothstep(0.0, 0.9, length(p)));
+  float r = length(q);
+  float ang = atan(q.y, q.x) + t * 0.14 * (uRotation * 2.0 - 0.5);
+
+  float depth = (0.75 + 0.35 * (1.0 - uScale)) / max(r, 0.055);
+  float zFlow = depth * 1.35 + t * 2.4;
+
+  // Map cylinder circumference seamlessly into honeycomb coordinates
+  float hexRows = 6.0 + floor(uComplexity * 6.0);
+  vec2 cylUv = vec2(ang / TAU * hexRows, zFlow * 0.85);
+  vec4 hx = tunHexGrid74(cylUv);
+
+  float cellEdge = hx.x;
+  float cellRand = hash21(floor(hx.zw * 2.0 + 0.5));
+  float rimW = mix(0.035, 0.11, uThickness);
+  float rimMask = smoothstep(rimW + 0.025, rimW * 0.25, cellEdge);
+  float rimGlow = exp(-max(cellEdge - rimW * 0.3, 0.0) * 18.0);
+
+  // Energy pulse sweeping down the honeycomb cells
+  float wavePulse = exp(-abs(fract(zFlow * 0.12 - t * 0.35) - 0.5) * 10.0);
+  float cellActive = smoothstep(0.45, 0.95, sin(cellRand * TAU + t * 1.5) * 0.5 + 0.5);
+
+  vec3 cMetal = proPalette(0.10) * 0.18;
+  vec3 cRimA = proPalette(0.26 + cellRand * 0.25);
+  vec3 cRimB = mix(proPalette(0.76), vec3(1.0), 0.25);
+
+  vec3 wall = cMetal * (0.55 + 0.45 * cellEdge);
+  wall += cRimA * (rimMask * 0.85 + rimGlow * 0.42);
+  wall += cRimB * rimMask * (wavePulse * 0.75 + cellActive * 0.35 * (0.5 + uBeatPulse * 0.5));
+
+  float fog = smoothstep(0.04, 0.48, r);
+  vec3 coreGlow = cRimB * exp(-r * 6.5) * (0.85 + uBeatPulse * 0.30);
+  vec3 color = wall * fog + coreGlow;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 75. TUN-76: AGUJERO GUSANO CROMO LÍQUIDO (Undulating Glossy Iridescent Wormhole)
+ */
+const SHADER_TUN_LIQUID_CHROME_WORMHOLE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.48 + uSpeed * 1.05);
+
+  float r = length(p);
+  float ang = atan(p.y, p.x);
+
+  float z = 1.05 / max(r, 0.055);
+  vec2 offset = vec2(sin(z * 0.42 - t * 0.85), cos(z * 0.36 - t * 0.72)) * (0.12 + 0.16 * uChaos);
+  vec2 qp = p - offset * smoothstep(0.85, 0.05, r);
+  float qr = length(qp);
+  float qa = atan(qp.y, qp.x);
+  float qz = 1.05 / max(qr, 0.055) + t * 1.85;
+
+  // Fluid liquid surface distortion along cylinder coordinates
+  vec2 nCoord = vec2(cos(qa) * 1.6, sin(qa) * 1.6) + vec2(qz * 0.32, qz * 0.18 - t * 0.4);
+  float n1 = proFbm(nCoord * (1.2 + uScale * 0.8));
+  float n2 = proFbm(nCoord * 2.1 - vec2(t * 0.3, n1 * 1.4));
+
+  // Finite-difference pseudo-normal for glossy chrome & iridescent reflections
+  float eps = 0.06;
+  float nx = proFbm((nCoord + vec2(eps, 0.0)) * 1.5) - n1;
+  float ny = proFbm((nCoord + vec2(0.0, eps)) * 1.5) - n1;
+  vec3 surfN = normalize(vec3(-cos(qa) + nx * 3.8, -sin(qa) + ny * 3.8, 0.65));
+  vec3 viewDir = normalize(vec3(-qp, 1.0));
+  vec3 refl = reflect(-viewDir, surfN);
+
+  float spec = pow(max(dot(refl, normalize(vec3(0.4, 0.7, 0.6))), 0.0001), mix(18.0, 6.0, uThickness));
+  float fres = pow(max(1.0 - abs(dot(surfN, viewDir)), 0.0001), 2.2);
+
+  float colorCoord = fract(n1 * 0.65 + n2 * 0.45 + qz * 0.05 + qa / TAU);
+  vec3 cLiquid = proPalette(colorCoord);
+  vec3 cHighlight = mix(proPalette(fract(colorCoord + 0.35)), vec3(1.0), 0.55);
+
+  vec3 surf = cLiquid * (0.35 + 0.85 * abs(sin(n2 * PI * (1.5 + uComplexity))));
+  surf += cHighlight * (spec * 0.85 + fres * 0.45) * (0.85 + uBeatPulse * 0.25);
+
+  float fog = smoothstep(0.03, 0.44, qr);
+  vec3 core = cHighlight * exp(-qr * 6.0) * 0.85;
+  vec3 color = surf * fog + core;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 76. TUN-77: TÚNEL PRISMA TRIANGULAR LÁSER (Twisting 3D Equilateral Triangle Portals)
+ */
+const SHADER_TUN_PRISM_TRIANGLE_LASER = `${COMMON_GLSL_HEADER}
+float sdTriPrism2D(vec2 p, float r) {
+  const float k = 1.73205080757;
+  p.x = abs(p.x) - r;
+  p.y = p.y + r / k;
+  if (p.x + k * p.y > 0.0) {
+    p = vec2(p.x - k * p.y, -k * p.x - p.y) / 2.0;
+  }
+  p.x -= clamp(p.x, -2.0 * r, 0.0);
+  return -length(p) * sign(p.y);
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.55 + uSpeed * 1.15);
+
+  vec3 cBg = proPalette(0.05) * 0.10;
+  vec3 cLaserA = proPalette(0.20);
+  vec3 cLaserB = proPalette(0.75);
+  vec3 cCore = mix(cLaserB, vec3(1.0), 0.45);
+
+  vec3 color = cBg;
+  float depthBase = fract(t * 0.62);
+  float lineW = mix(0.010, 0.032, uThickness);
+  float twistScale = 0.18 + uComplexity * 0.30 + uRotation * 0.25;
+
+  for (int i = 0; i < 20; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.40;
+    float persp = 1.60 / max(z, 0.15);
+    float depthFade = exp(-z * 0.25);
+
+    vec2 center = vec2(sin(z * 0.5 - t * 0.4), cos(z * 0.4 - t * 0.35)) * (0.04 + 0.10 * uChaos) * z;
+    float rotA = z * twistScale + sin(t * 0.4) * 0.5 + mod(fi, 2.0) * 0.04;
+    vec2 qp = (p - center) * rot2D(rotA);
+
+    float dTri = sdTriPrism2D(qp, 0.48 * persp * (1.05 - 0.15 * uScale));
+    float crisp = exp(-abs(dTri) / max(lineW * persp * 0.35, 0.0032));
+    float aura = exp(-abs(dTri) * mix(16.0, 7.0, uThickness));
+
+    vec3 triCol = mix(cLaserA, cLaserB, fract(fi * 0.16 + t * 0.10));
+    color += triCol * (crisp * 0.78 + aura * 0.26) * depthFade * (0.85 + 0.22 * uBeatPulse);
+  }
+
+  float centerTri = sdTriPrism2D(p * rot2D(t * 0.35), 0.10);
+  color += cCore * exp(-max(centerTri, 0.0) * 14.0) * (0.70 + uBeatPulse * 0.30);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 77. TUN-78: TÚNEL HIPERESPACIO & ANILLOS (Hyper-Warp Starlight Streaks + Energy Rings)
+ */
+const SHADER_TUN_HYPERWARP_STREAKS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.75 + uSpeed * 1.45);
+
+  vec2 drift = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.04 + 0.10 * uChaos);
+  vec2 q = p - drift;
+  float r = length(q);
+  float ang = atan(q.y, q.x);
+
+  float depth = 1.0 / max(r, 0.04);
+  vec3 cDeep = proPalette(0.05) * 0.12;
+  vec3 cWarpA = proPalette(0.28);
+  vec3 cWarpB = proPalette(0.78);
+  vec3 cWhite = mix(cWarpB, vec3(1.0), 0.55);
+
+  vec3 color = cDeep;
+
+  // 3 concentric warp starlight streak layers flying past camera
+  float sectors = floor(28.0 + uComplexity * 36.0);
+  for (int layer = 0; layer < 3; layer++) {
+    float fl = float(layer);
+    float sCount = sectors * (0.6 + fl * 0.35);
+    float aCoord = (ang + fl * 0.37 + t * 0.06 * (fl - 1.0)) * sCount / TAU;
+    float rayId = floor(aCoord);
+    float aDist = abs(fract(aCoord) - 0.5);
+
+    float hSeed = hash11(rayId * 1.37 + fl * 17.3);
+    float zCoord = depth * (0.85 + fl * 0.45) + t * (2.6 + fl * 1.1) + hSeed * 9.0;
+    float streakCell = fract(zCoord * 0.38);
+    float streakMask = smoothstep(0.0, 0.18, streakCell) * smoothstep(0.92, 0.28, streakCell);
+
+    float rayWidth = mix(0.22, 0.44, uThickness);
+    float beam = exp(-aDist / max(rayWidth * 0.35, 0.04)) * streakMask;
+    vec3 sCol = mix(cWarpA, cWarpB, fract(hSeed + fl * 0.31));
+    color += sCol * beam * smoothstep(0.04, 0.32, r) * (0.55 + 0.35 * uBeatPulse);
+  }
+
+  // Pulsing circular warp shockwave rings rushing outward
+  float ringPhase = fract(depth * (0.45 + 0.25 * uScale) + t * 0.75);
+  float warpRing = exp(-abs(ringPhase - 0.5) * mix(22.0, 10.0, uThickness)) * smoothstep(0.06, 0.38, r);
+  color += mix(cWarpB, cWhite, 0.4) * warpRing * 0.55;
+
+  // Hyperspace singularity core
+  color += cWhite * exp(-r * 6.8) * (0.95 + uBeatPulse * 0.35);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 78. TUN-79: TÚNEL OP-ART ESPIRAL 3D (Hypnotic Curved Optical Checkered Vortex)
+ */
+const SHADER_TUN_OPART_TWIST_VORTEX = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.52 + uSpeed * 1.05);
+
+  vec2 bend = vec2(sin(t * 0.62), cos(t * 0.48)) * (0.10 + 0.16 * uChaos);
+  vec2 q = p - bend * smoothstep(0.95, 0.08, length(p));
+  float r = length(q);
+  float ang = atan(q.y, q.x);
+
+  float depth = (0.90 + 0.35 * (1.0 - uScale)) / max(r, 0.05);
+  float twist = depth * (0.45 + uComplexity * 0.55) * (uRotation > 0.5 ? -1.0 : 1.0);
+
+  float angularCells = 8.0 + floor(uComplexity * 8.0);
+  float uCoord = (ang + twist * 0.35 + t * 0.25) * angularCells / TAU;
+  float vCoord = depth * 1.65 + t * 2.2;
+
+  float su = sin(uCoord * PI);
+  float sv = sin(vCoord * PI);
+  float checker = smoothstep(-0.08, 0.08, su * sv);
+
+  // Subtle ribbon border accent between tiles
+  float borderMask = exp(-abs(su * sv) * mix(16.0, 6.0, uThickness));
+
+  vec3 cA = proPalette(fract(depth * 0.08 - t * 0.08));
+  vec3 cB = proPalette(fract(depth * 0.08 - t * 0.08 + 0.48)) * 0.16;
+  vec3 cRim = mix(proPalette(0.86), vec3(1.0), 0.35);
+
+  // Cylindrical depth shading for crisp 3D depth perception
+  float shade = 0.65 + 0.35 * cos(ang * 2.0 - t * 0.5);
+  vec3 surf = mix(cB, cA, checker) * shade + cRim * borderMask * 0.42;
+
+  float fog = smoothstep(0.03, 0.38, r);
+  vec3 core = cRim * exp(-r * 7.5) * (0.85 + uBeatPulse * 0.25);
+  vec3 color = surf * fog + core;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 79. TUN-80: VÓRTICE DE ANILLOS NEÓN 3D (Floating Stadium Neon Rings Flowing Into Infinity)
+ */
+const SHADER_TUN_NEON_RINGS_STADIUM = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.55 + uSpeed * 1.15);
+
+  vec3 cVoid = proPalette(0.04) * 0.08;
+  vec3 cRingA = proPalette(0.24);
+  vec3 cRingB = proPalette(0.72);
+  vec3 cCore = mix(proPalette(0.90), vec3(1.0), 0.45);
+
+  vec3 color = cVoid;
+  float depthBase = fract(t * 0.68);
+  float ringThick = mix(0.008, 0.030, uThickness);
+
+  for (int i = 0; i < 22; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.38;
+    float persp = 1.68 / max(z, 0.16);
+    float depthFade = exp(-z * 0.23);
+
+    vec2 center = vec2(sin(z * 0.52 - t * 0.65), cos(z * 0.44 - t * 0.52)) * (0.05 + 0.12 * uChaos) * z;
+    float radius = 0.46 * persp * (1.05 - 0.14 * uScale) * (1.0 + 0.06 * sin(fi * 0.9 - t * 2.0) * uBeatPulse);
+    float dRing = length(p - center) - radius;
+
+    float core = exp(-abs(dRing) / max(ringThick * persp * 0.35, 0.003));
+    float halo = exp(-abs(dRing) * mix(18.0, 7.5, uThickness));
+
+    // Arc segments modulation on alternating rings
+    float ang = atan(p.y - center.y, p.x - center.x);
+    float seg = (mod(fi, 3.0) < 0.5)
+      ? (0.45 + 0.55 * smoothstep(-0.2, 0.2, sin(ang * (3.0 + floor(uComplexity * 4.0)) + t * 0.8 + fi)))
+      : 1.0;
+
+    vec3 rCol = mix(cRingA, cRingB, fract(fi * 0.13 + t * 0.09));
+    color += rCol * (core * 0.78 + halo * 0.26) * seg * depthFade * (0.85 + 0.24 * uBeatPulse);
+  }
+
+  // Luminous vanishing tunnel aura
+  color += cCore * exp(-length(p) * 5.2) * (0.68 + uBeatPulse * 0.32);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
 const GENERATOR_SHADERS = [
   // BANK A (0..7) [GEO]: Orthographic 2D Geometry, Squares, Triangles & Polygons
   SHADER_KINETIC_SQUARES,
@@ -5887,7 +6480,17 @@ const GENERATOR_SHADERS = [
   SHADER_ART_REACTOR_CORE,
   SHADER_ART_WHITE_BRUTALIST,
   SHADER_ART_REFRACTIVE_LATTICE,
-  SHADER_ART_OPART_STAR_ZOOM
+  SHADER_ART_OPART_STAR_ZOOM,
+
+  // BANK J (72..79) [TUN]: 3D Looping Tunnels & Infinity Portals
+  SHADER_TUN_PSYCHEDELIC_NEON,
+  SHADER_TUN_FUTURISTIC_INFINITY,
+  SHADER_TUN_HEX_CYBER_HONEYCOMB,
+  SHADER_TUN_LIQUID_CHROME_WORMHOLE,
+  SHADER_TUN_PRISM_TRIANGLE_LASER,
+  SHADER_TUN_HYPERWARP_STREAKS,
+  SHADER_TUN_OPART_TWIST_VORTEX,
+  SHADER_TUN_NEON_RINGS_STADIUM
 ];
 
 
@@ -8631,8 +9234,8 @@ class AutopilotBrain {
   _getAllowedGenerators() {
     const bankPool = this.state.autopilotBankPool || 'ALL';
     const WIZ_POOLS = {
-      WIZ_TECHNO: [50, 55, 57, 58, 60, 68, 69, 70, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
-      WIZ_COLOR:  [48, 49, 51, 54, 64, 65, 66, 67, 70, 71, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
+      WIZ_TECHNO: [50, 55, 57, 58, 60, 68, 69, 70, 72, 73, 74, 76, 77, 79, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
+      WIZ_COLOR:  [48, 49, 51, 54, 64, 65, 66, 67, 70, 71, 72, 75, 78, 79, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
       WIZ_CHILL:  [48, 51, 52, 56, 61, 62, 64, 65, 66, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
       WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 57, 58, 32, 33, 37, 0, 1, 18, 21, 24, 29]
     };
@@ -8641,10 +9244,11 @@ class AutopilotBrain {
       if (bankPool === 'PRO') return g.bank === 'PRO';
       if (bankPool === 'HOLO') return g.bank === 'HOLO';
       if (bankPool === 'ART') return g.bank === 'ART';
+      if (bankPool === 'TUN') return g.bank === 'TUN';
       if (bankPool === 'PRO_MIX') {
-        return g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'ART' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
+        return g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'ART' || g.bank === 'TUN' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
       }
-      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO' && g.bank !== 'ART';
+      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO' && g.bank !== 'ART' && g.bank !== 'TUN';
       if (bankPool === 'FLT') return g.bank === 'FLT';
       if (bankPool === 'MIN') return g.bank === 'MIN';
       if (bankPool === 'MOT') return g.bank === 'MOT';
@@ -11469,7 +12073,7 @@ class SyncBridge {
       case 'SELECT_POOL':
         if (cmd.pool) {
           st.autopilotBankPool = cmd.pool;
-          if (['PRO', 'HOLO', 'ART', 'FLT', 'MIN', 'MOT', 'GEO', 'KIN', 'SPC'].includes(cmd.pool)) {
+          if (['PRO', 'HOLO', 'ART', 'TUN', 'FLT', 'MIN', 'MOT', 'GEO', 'KIN', 'SPC'].includes(cmd.pool)) {
             st.activeBankTab = cmd.pool;
             if (this.onBankChanged) this.onBankChanged();
           }
@@ -13031,6 +13635,8 @@ class ConsoleController {
         titleEl.textContent = '🌌 FAMILIA HOLO: AFTERLIFE & ERIC PRYDZ — COLUMNAS, PORTALES Y HOLOGRAMAS 3D';
       } else if (activeBank === 'ART') {
         titleEl.textContent = '🧬 FAMILIA ART: PEXELS — CÁUSTICAS, NEBULOSAS, MANDALAS, ÓPTICO Y HIGH-KEY';
+      } else if (activeBank === 'TUN') {
+        titleEl.textContent = '🌀 FAMILIA TUN: TÚNELES 3D INFINITOS — PSICODÉLICO, NEÓN, HEXAGONAL Y PORTALES';
       } else if (activeBank === 'FLT') {
         titleEl.textContent = 'FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)';
       } else if (activeBank === 'MIN') {
@@ -13341,7 +13947,7 @@ class ConsoleController {
     d.apPoolBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         st.autopilotBankPool = btn.getAttribute('data-pool');
-        if (['PRO', 'HOLO', 'ART', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
+        if (['PRO', 'HOLO', 'ART', 'TUN', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
           st.activeBankTab = st.autopilotBankPool;
           this._buildGeneratorBanks();
         }
