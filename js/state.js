@@ -923,6 +923,80 @@ export const GENERATORS = [
     shortName: 'ANILLOS NEÓN 3D',
     category: 'TÚNEL 3D / ESTADIO',
     description: 'Anillos luminosos 3D flotando en curva infinita sincronizados con la música.'
+  },
+
+  // ================= BANK K (80..87) [OPT]: TÚNELES ÓPTICOS & HIPNÓTICOS (PEXELS 17320176) =================
+  {
+    id: 80,
+    bank: 'OPT',
+    code: 'OPT-81',
+    name: 'TÚNEL ESTRELLA 5 PUNTAS HIPNO',
+    shortName: 'ESTRELLA HIPNO',
+    category: 'ÓPTICO / ESTRELLA',
+    description: 'Estrellas de 5 puntas concéntricas en rotación helicoidal con brillo cobalto sobre negro puro.'
+  },
+  {
+    id: 81,
+    bank: 'OPT',
+    code: 'OPT-82',
+    name: 'REJILLA HIPERBÓLICA NEÓN 4-EJES',
+    shortName: 'REJILLA HIPERBÓLICA',
+    category: 'ÓPTICO / WIREFRAME',
+    description: 'Corredor de malla hiperbólica de 4 ejes convergiendo hacia un portal cuadrado central luminoso.'
+  },
+  {
+    id: 82,
+    bank: 'OPT',
+    code: 'OPT-83',
+    name: 'VÓRTICE POLIGONAL ENMALLADO',
+    shortName: 'VÓRTICE POLIGONAL',
+    category: 'ÓPTICO / MALLA',
+    description: 'Polígonos en giro progresivo creando un enmallado geométrico neón hacia pupila negra.'
+  },
+  {
+    id: 83,
+    bank: 'OPT',
+    code: 'OPT-84',
+    name: 'ESPIRAL MOIRÉ TOPOGRÁFICA',
+    shortName: 'MOIRÉ ESPIRAL',
+    category: 'ILUSIÓN ÓPTICA',
+    description: 'Ondas de contorno ultrafinas con interferencia óptica moiré y vibración perceptual.'
+  },
+  {
+    id: 84,
+    bank: 'OPT',
+    code: 'OPT-85',
+    name: 'ESPIRAL LOGARÍTMICA 3D NEÓN',
+    shortName: 'ESPIRAL LOG 3D',
+    category: 'TÚNEL / ESPIRAL',
+    description: 'Cinta espiral logarítmica continua descendiendo en relieve 3D oscuro con arista neón.'
+  },
+  {
+    id: 85,
+    bank: 'OPT',
+    code: 'OPT-86',
+    name: 'TÚNEL PLACAS ENGRANAJE 3D',
+    shortName: 'PLACAS ENGRANAJE',
+    category: 'TÚNEL / ARMADURA',
+    description: 'Placas metálicas escalonadas en espiral con biseles neón rodeando un núcleo luminoso.'
+  },
+  {
+    id: 86,
+    bank: 'OPT',
+    code: 'OPT-87',
+    name: 'SUNBURST POP-ART & TÚNEL CUADRADO',
+    shortName: 'SUNBURST TÚNEL',
+    category: 'POP-ART / 2D',
+    description: 'Rayos sunburst de alto contraste enmarcando un túnel de marcos cuadrados sobre negro puro.'
+  },
+  {
+    id: 87,
+    bank: 'OPT',
+    code: 'OPT-88',
+    name: 'TÚNEL OCTOGONAL CIRCUITO HUD',
+    shortName: 'CIRCUITO OCTOGONAL',
+    category: 'SCI-FI / HUD',
+    description: 'Marcos octogonales futuristas segmentados con muescas técnicas y guías radiales HUD.'
   }
 ];
 
@@ -1029,7 +1103,17 @@ export const CURATED_ART_LOOKS = {
   76: { palettes: [21, 20, 0, 13],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
   77: { palettes: [17, 21, 20, 12], speed: [0.22, 0.38], scale: [0.26, 0.52], complexity: [0.36, 0.68], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
   78: { palettes: [20, 12, 14, 21], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.35, 0.60], chaos: [0.05, 0.18] },
-  79: { palettes: [21, 20, 13, 17], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.18] }
+  79: { palettes: [21, 20, 13, 17], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.18] },
+
+  // BANK K (80..87) [OPT]: HYPNOTIC OPTICAL TUNNELS
+  80: { palettes: [22, 17, 21, 1],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.05, 0.16] },
+  81: { palettes: [21, 22, 7, 17],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  82: { palettes: [23, 20, 22, 7],  speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  83: { palettes: [1, 22, 17, 16],  speed: [0.18, 0.34], scale: [0.22, 0.48], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.05, 0.16] },
+  84: { palettes: [22, 21, 13, 20], speed: [0.20, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.60], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
+  85: { palettes: [22, 21, 7, 17],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  86: { palettes: [23, 14, 20, 13], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.04, 0.14] },
+  87: { palettes: [22, 17, 1, 21],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] }
 };
 
 /**
@@ -1039,9 +1123,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (80 LOOPS PRO)',
+    title: 'TODO EN AUTO (88 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 80 loops (Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) más de 1 hora sin repetir.',
+    desc: 'Recorre los 88 loops (Óptico Hipno, Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) más de 1 hora sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1049,7 +1133,22 @@ export const WIZARD_PRESETS = [
     speed: 0.24,
     styleMode: 0,
     startGen: 48,
-    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21]
+    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  },
+  {
+    id: 'OPTICAL_HYPNO',
+    icon: '👁️',
+    title: 'ÓPTICO & TÚNELES HIPNO',
+    badge: 'NUEVO PEXELS',
+    desc: 'Estrella 5 puntas hipnótica, rejilla hiperbólica, vórtice poligonal, moiré, espiral 3D y sunburst.',
+    pool: 'OPT',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 80,
+    palettes: [22, 23, 21, 17, 20]
   },
   {
     id: 'TUNNELS_3D',
@@ -1634,8 +1733,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 80)
-      lapTotalLoops: 80,       // Total de loops en la vuelta actual (80 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 88)
+      lapTotalLoops: 88,       // Total de loops en la vuelta actual (88 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

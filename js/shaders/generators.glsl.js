@@ -4127,6 +4127,383 @@ void main() {
 }
 `;
 
+// ============================================================================
+// BANK K (80..87) [OPT]: HYPNOTIC OPTICAL TUNNELS (PEXELS 17320176 & SIMILAR)
+// ============================================================================
+
+/**
+ * 80. OPT-81: TÚNEL ESTRELLA 5 PUNTAS HIPNÓTICO (Pexels 17320176 Exact Archetype)
+ */
+const SHADER_OPT_STAR_TUNNEL = `${COMMON_GLSL_HEADER}
+float sdStar5Opt80(vec2 p, float r, float rf) {
+  const vec2 k1 = vec2(0.809016994375, -0.587785252292);
+  const vec2 k2 = vec2(-k1.x, k1.y);
+  p.x = abs(p.x);
+  p -= 2.0 * max(dot(k1, p), 0.0) * k1;
+  p -= 2.0 * max(dot(k2, p), 0.0) * k2;
+  p.x = abs(p.x);
+  p.y -= r;
+  vec2 ba = rf * vec2(-k1.y, k1.x) - vec2(0.0, 1.0);
+  float h = clamp(dot(p, ba) / max(dot(ba, ba), 0.0001), 0.0, r);
+  return length(p - ba * h) * sign(p.y * ba.x - p.x * ba.y);
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.58 + uSpeed * 1.25);
+
+  vec3 cGlow = mix(proPalette(0.28), vec3(0.22, 0.55, 1.0), 0.35);
+  vec3 cCore = mix(proPalette(0.82), vec3(0.96, 0.98, 1.0), 0.72);
+  vec3 color = vec3(0.0);
+
+  float depthBase = fract(t * 0.65);
+  float ribbonW = mix(0.010, 0.036, uThickness);
+  float twistAmt = 0.14 + uComplexity * 0.24 + uRotation * 0.22;
+
+  for (int i = 0; i < 20; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.38;
+    float persp = 1.65 / max(z, 0.15);
+    float depthFade = exp(-z * 0.22);
+
+    vec2 axisShift = vec2(0.10 + 0.10 * sin(z * 0.35 - t * 0.4), 0.06 * cos(z * 0.3 - t * 0.35)) * (0.35 + uChaos * 0.65) * z * 0.22;
+    vec2 qp = (p - axisShift) * rot2D(z * twistAmt - t * 0.42);
+    float dStar = sdStar5Opt80(qp, 0.46 * persp * (1.06 - 0.14 * uScale), 0.46);
+
+    float crisp = exp(-abs(dStar) / max(ribbonW * persp * 0.32, 0.0032));
+    float bloom = exp(-abs(dStar) * mix(16.0, 7.0, uThickness));
+
+    color += (cCore * crisp * 0.92 + cGlow * bloom * 0.52) * depthFade * (0.85 + 0.22 * uBeatPulse);
+  }
+
+  color += cGlow * exp(-length(p - vec2(0.04, 0.0)) * 5.2) * 0.45;
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 81. OPT-82: REJILLA HIPERBÓLICA NEÓN 4-EJES (Pexels 36029107 Style)
+ */
+const SHADER_OPT_HYPERBOLIC_GRID = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.55 + uSpeed * 1.15);
+
+  vec2 q = p - vec2(sin(t * 0.35), cos(t * 0.28)) * (0.04 + 0.08 * uChaos);
+  float r = length(q);
+  float rSafe = max(r, 0.05);
+  float invR = 1.0 / rSafe;
+
+  // Coordenadas hiperbólicas de corredor 4-ejes
+  float gridDens = 3.5 + floor(uComplexity * 4.5);
+  float gx = abs(fract((q.x * invR) * gridDens * 0.5) - 0.5);
+  float gy = abs(fract((q.y * invR) * gridDens * 0.5) - 0.5);
+  float gz = abs(fract(invR * (0.85 + 0.35 * uScale) - t * 0.85) - 0.5);
+
+  float lineW = mix(0.025, 0.095, uThickness);
+  float wireX = exp(-gx / max(lineW * 0.42, 0.008));
+  float wireY = exp(-gy / max(lineW * 0.42, 0.008));
+  float wireZ = exp(-gz / max(lineW * 0.48, 0.010));
+  float gridVal = clamp(wireX + wireY + wireZ * 0.95, 0.0, 1.5);
+
+  vec3 cGrid = proPalette(0.68);
+  vec3 cHot = mix(proPalette(0.22), vec3(1.0), 0.55);
+
+  float depthMask = smoothstep(0.06, 0.42, r);
+  vec3 color = (cGrid * gridVal * 0.65 + cHot * pow(max(gridVal * 0.5, 0.0001), 2.0) * 0.55) * depthMask;
+
+  // Portal cuadrado focal central + cruz luminosa
+  float dBox = max(abs(q.x), abs(q.y)) - (0.08 + 0.04 * uScale);
+  float boxRim = exp(-abs(dBox) * 28.0);
+  float crossBeam = exp(-min(abs(q.x), abs(q.y)) * 18.0) * exp(-r * 2.2);
+  color += mix(cGrid, cHot, 0.65) * (boxRim + crossBeam * 0.65) * (0.85 + uBeatPulse * 0.35);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 82. OPT-83: VÓRTICE POLIGONAL ENMALLADO (Pexels 34506997 Style)
+ */
+const SHADER_OPT_POLYGON_MESH_VORTEX = `${COMMON_GLSL_HEADER}
+float sdOctaOpt82(vec2 p, float r) {
+  vec2 q = abs(p);
+  return max(max(q.x, q.y) - r, (q.x + q.y) * 0.70710678 - r * 1.15);
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.50 + uSpeed * 1.10);
+
+  vec3 cDeep = proPalette(0.06) * 0.08;
+  vec3 cLineA = proPalette(0.22);
+  vec3 cLineB = proPalette(0.76);
+  vec3 color = cDeep;
+
+  float depthBase = fract(t * 0.58);
+  float lineW = mix(0.008, 0.026, uThickness);
+  float rotTwist = 0.22 + uComplexity * 0.26;
+
+  for (int i = 0; i < 20; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.36;
+    float persp = 1.72 / max(z, 0.16);
+    float fade = exp(-z * 0.21);
+
+    vec2 qp = p * rot2D(z * rotTwist + t * 0.28 * (1.0 + uRotation * 0.5));
+    float dPoly = (mod(fi, 2.0) < 0.5)
+      ? sdHexagon(qp, 0.44 * persp * (1.06 - 0.14 * uScale))
+      : sdOctaOpt82(qp, 0.44 * persp * (1.06 - 0.14 * uScale));
+
+    float edge = exp(-abs(dPoly) / max(lineW * persp * 0.32, 0.003));
+    float glow = exp(-abs(dPoly) * 16.0) * 0.28;
+    vec3 lCol = mix(cLineA, cLineB, fract(fi * 0.12 + t * 0.08));
+    color += lCol * (edge * 0.78 + glow) * fade * (0.88 + 0.20 * uBeatPulse);
+  }
+
+  // Pupila negra central nítida rodeada de halo
+  float pupil = smoothstep(0.11, 0.06, length(p));
+  color *= (1.0 - pupil * 0.92);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 83. OPT-84: ESPIRAL MOIRÉ TOPOGRÁFICA (Pexels 35667586 / 35667479 Style)
+ */
+const SHADER_OPT_MOIRE_CONTOUR = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.45 + uSpeed * 0.95);
+
+  vec2 p1 = p - vec2(sin(t * 0.42), cos(t * 0.36)) * (0.04 + 0.12 * uChaos);
+  vec2 p2 = p + vec2(sin(t * 0.42), cos(t * 0.36)) * (0.04 + 0.12 * uChaos);
+
+  float r1 = length(p1);
+  float r2 = length(p2);
+  float a1 = atan(p1.y, p1.x);
+
+  float ringFreq = 24.0 + floor(uComplexity * 26.0);
+  float depthWarp = log(max(r1, 0.04)) * ringFreq * (0.45 + 0.25 * uScale);
+  float phaseA = depthWarp - t * 4.5 + a1 * (2.0 + floor(uRotation * 4.0));
+  float phaseB = r2 * ringFreq * 0.85 - t * 3.8 + sin(a1 * 3.0 + t) * 1.2;
+
+  float lineW = mix(1.4, 0.45, uThickness);
+  float cA = smoothstep(0.0, 0.88, pow(max(abs(sin(phaseA)), 0.0001), lineW));
+  float cB = smoothstep(0.0, 0.88, pow(max(abs(sin(phaseB)), 0.0001), lineW));
+  float moire = 1.0 - min(cA, cB);
+
+  vec3 cBg = proPalette(0.06) * 0.10;
+  vec3 cHair = mix(proPalette(0.55), vec3(0.94, 0.96, 1.0), 0.55);
+  float coreFade = smoothstep(0.04, 0.22, r1);
+  vec3 color = mix(cBg, cHair * (0.85 + 0.18 * uBeatPulse), moire) * coreFade;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 84. OPT-85: ESPIRAL LOGARÍTMICA 3D NEÓN (Pexels 38921097 Style)
+ */
+const SHADER_OPT_LOG_SPIRAL_3D = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.55 + uSpeed * 1.15);
+
+  vec2 cShift = vec2(sin(t * 0.35), cos(t * 0.28)) * (0.04 + 0.10 * uChaos);
+  vec2 q = p - cShift;
+  float r = length(q);
+  float a = atan(q.y, q.x);
+
+  float arms = 1.0 + floor(uComplexity * 2.5);
+  float logR = log(max(r, 0.02)) * (2.4 + uScale * 1.2);
+  float spiralCoord = fract((a / TAU) * arms + logR - t * 0.55);
+  float distToRibbon = abs(spiralCoord - 0.5) * 2.0;
+
+  float wallTex = proFbm(vec2(a * 2.0, logR * 1.5 - t * 0.3));
+  vec3 cWall = proPalette(0.12) * (0.12 + 0.22 * wallTex);
+  vec3 cEdge = proPalette(0.35);
+  vec3 cWhite = mix(proPalette(0.84), vec3(1.0), 0.58);
+
+  float edgeBand = exp(-abs(distToRibbon - mix(0.22, 0.45, uThickness)) * 22.0);
+  float centerPip = exp(-distToRibbon * 18.0);
+  float shade3D = 0.55 + 0.45 * cos(spiralCoord * TAU);
+
+  vec3 color = cWall * shade3D + cEdge * edgeBand * 0.95 + cWhite * centerPip * 0.85 * (0.85 + uBeatPulse * 0.30);
+  color *= smoothstep(0.02, 0.24, r);
+  color += cWhite * exp(-r * 8.0) * 0.42;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 85. OPT-86: TÚNEL PLACAS ENGRANAJE 3D (Pexels 34188077 / 38920931 Style)
+ */
+const SHADER_OPT_ARMOR_GEAR_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.55 + uSpeed * 1.15);
+
+  float r = length(p);
+  float a = atan(p.y, p.x);
+
+  vec3 cMetal = proPalette(0.08) * 0.20;
+  vec3 cBevel = proPalette(0.32);
+  vec3 cWhite = mix(proPalette(0.84), vec3(1.0), 0.55);
+  vec3 color = vec3(0.0);
+
+  float blades = 8.0 + floor(uComplexity * 6.0);
+  float depthBase = fract(t * 0.62);
+
+  for (int i = 0; i < 18; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.42;
+    float persp = 1.55 / max(z, 0.16);
+    float fade = exp(-z * 0.24);
+
+    float rotAngle = a + z * (0.28 + uRotation * 0.25) - t * 0.45;
+    float sector = fract(rotAngle * blades / TAU);
+    float toothStep = smoothstep(0.0, 0.15, sector) * (1.0 - smoothstep(0.65, 0.85, sector));
+
+    float innerR = (0.34 + toothStep * 0.09) * persp * (1.06 - 0.14 * uScale);
+    float dPlate = r - innerR;
+    float plateFace = smoothstep(-0.02, 0.02, dPlate);
+    float plateEdge = exp(-abs(dPlate) * mix(30.0, 14.0, uThickness));
+    float seamEdge = exp(-abs(sector - 0.72) * 26.0) * smoothstep(0.0, 0.06, dPlate);
+
+    vec3 ringCol = cMetal * (0.4 + 0.6 * toothStep) * plateFace
+                 + mix(cBevel, cWhite, 0.45) * (plateEdge + seamEdge * 0.75) * (0.85 + 0.25 * uBeatPulse);
+    color = mix(color, ringCol, clamp(plateFace * 0.78 + plateEdge, 0.0, 1.0) * fade);
+  }
+
+  color += cWhite * exp(-r * 6.2) * (0.85 + uBeatPulse * 0.35);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 86. OPT-87: SUNBURST POP-ART & TÚNEL CUADRADO (Pexels 34185541 Style)
+ */
+const SHADER_OPT_SUNBURST_SQUARE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.55 + uSpeed * 1.15);
+
+  float ang = atan(p.y, p.x);
+  float numRays = 16.0 + floor(uComplexity * 12.0);
+  float rays = smoothstep(-0.06, 0.06, sin(ang * numRays + t * 0.9 * (uRotation > 0.5 ? -1.0 : 1.0)));
+
+  vec3 cSunA = proPalette(0.24);
+  vec3 cSunB = proPalette(0.68) * 0.24;
+  vec3 color = mix(cSunB, cSunA, rays);
+
+  // Máscara cuadrada central negra con marcos en zoom infinito
+  float boxBoundary = 0.52 - 0.10 * uScale;
+  float dMask = max(abs(p.x), abs(p.y)) - boxBoundary;
+  float insideMask = flatFill(dMask);
+  color = mix(color, vec3(0.0), insideMask);
+
+  // Anillos cuadrados concéntricos avanzando dentro de la ventana
+  float depthBase = fract(t * 0.75);
+  float lineW = mix(0.010, 0.038, uThickness);
+  for (int i = 0; i < 14; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.45;
+    float persp = 0.55 / max(z, 0.18);
+    float dSq = sdSquare(p, persp);
+    float stroke = flatStroke(dSq, lineW * persp * 0.45) * insideMask;
+    vec3 sqCol = mix(cSunA, proPalette(0.86), fract(fi * 0.2));
+    color = mix(color, sqCol * (0.9 + 0.25 * uBeatPulse), stroke * exp(-z * 0.24));
+  }
+
+  float rim = flatStroke(dMask, 0.012);
+  color += mix(cSunA, vec3(1.0), 0.35) * rim;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 87. OPT-88: TÚNEL OCTOGONAL CIRCUITO HUD (Pexels 39086836 / 36113187 Style)
+ */
+const SHADER_OPT_CIRCUIT_OCTAGON = `${COMMON_GLSL_HEADER}
+float sdOctaHud87(vec2 p, float r) {
+  vec2 q = abs(p);
+  return max(max(q.x, q.y) - r, (q.x + q.y) * 0.70710678 - r * 1.24);
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.55 + uSpeed * 1.15);
+
+  float r = length(p);
+  float a = atan(p.y, p.x);
+
+  vec3 cBg = proPalette(0.05) * 0.08;
+  vec3 cHudA = proPalette(0.28);
+  vec3 cHudB = mix(proPalette(0.80), vec3(1.0), 0.52);
+  vec3 color = cBg;
+
+  // Guías radiales octogonales con muescas técnicas
+  float radialSec = abs(mod(a + PI * 0.125, PI * 0.25) - PI * 0.125) * max(r, 0.02);
+  float guideBeams = exp(-radialSec * mix(55.0, 26.0, uThickness)) * smoothstep(0.05, 0.35, r);
+  color += cHudA * guideBeams * 0.45;
+
+  float depthBase = fract(t * 0.60);
+  float lineW = mix(0.008, 0.028, uThickness);
+
+  for (int i = 0; i < 18; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.44;
+    float persp = 1.60 / max(z, 0.16);
+    float fade = exp(-z * 0.24);
+
+    float rotA = (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) * 0.08 * sin(t * 0.4 + z * 0.3) + z * 0.05 * uRotation;
+    vec2 qp = p * rot2D(rotA);
+    float dOct = sdOctaHud87(qp, 0.48 * persp * (1.06 - 0.14 * uScale));
+
+    // Segmentos HUD cortados por ángulo
+    float seg = 0.35 + 0.65 * smoothstep(-0.1, 0.1, sin(a * (4.0 + floor(uComplexity * 4.0)) + fi * 1.1 + t * 0.6));
+    float frameEdge = exp(-abs(dOct) / max(lineW * persp * 0.32, 0.003));
+    float notch = exp(-abs(dOct - 0.04 * persp) * 32.0) * step(0.3, sin(a * 8.0 + fi));
+
+    vec3 hCol = mix(cHudA, cHudB, fract(fi * 0.15 + t * 0.1));
+    color += hCol * (frameEdge * 0.85 * seg + notch * 0.42) * fade * (0.85 + 0.22 * uBeatPulse);
+  }
+
+  color += cHudB * exp(-abs(sdOctaHud87(p, 0.09)) * 18.0) * (0.75 + uBeatPulse * 0.30);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
 export const GENERATOR_SHADERS = [
   // BANK A (0..7) [GEO]: Orthographic 2D Geometry, Squares, Triangles & Polygons
   SHADER_KINETIC_SQUARES,
@@ -4226,5 +4603,15 @@ export const GENERATOR_SHADERS = [
   SHADER_TUN_PRISM_TRIANGLE_LASER,
   SHADER_TUN_HYPERWARP_STREAKS,
   SHADER_TUN_OPART_TWIST_VORTEX,
-  SHADER_TUN_NEON_RINGS_STADIUM
+  SHADER_TUN_NEON_RINGS_STADIUM,
+
+  // BANK K (80..87) [OPT]: Hypnotic Optical Tunnels (Pexels 17320176 & Similar)
+  SHADER_OPT_STAR_TUNNEL,
+  SHADER_OPT_HYPERBOLIC_GRID,
+  SHADER_OPT_POLYGON_MESH_VORTEX,
+  SHADER_OPT_MOIRE_CONTOUR,
+  SHADER_OPT_LOG_SPIRAL_3D,
+  SHADER_OPT_ARMOR_GEAR_TUNNEL,
+  SHADER_OPT_SUNBURST_SQUARE,
+  SHADER_OPT_CIRCUIT_OCTAGON
 ];
