@@ -184,6 +184,39 @@ float renderStrokeOrStyle(float signedDist, float width) {
   return clamp(core + rim, 0.0, 1.35);
 }
 
+/**
+ * Vecteezy-style Architectural Line Triplet (Bold Solid + Pill-Dashed + Micro-Dotted)
+ * When using angular alongCoord = atan(y, x) / TAU, pass integer dashFreq & dotFreq for seamless wrap.
+ */
+float renderTripletStroke(float signedDist, float alongCoord, float baseW, float gap, float dashFreq, float dotFreq) {
+  if (uStyleMode == 3) {
+    return flatFill(signedDist);
+  }
+  float solidCore = flatStroke(signedDist, baseW);
+  float solidGlow = (uStyleMode == 0) ? exp(-max(abs(signedDist) - baseW, 0.0) * 34.0) * 0.28 : 0.0;
+
+  // Middle pill-capped dashed echo (~48% thickness)
+  float dDash = signedDist - gap;
+  float dashW = max(baseW * 0.48, 0.0022);
+  float dashPhase = fract(alongCoord * dashFreq);
+  float dashSeg = smoothstep(0.06, 0.14, dashPhase) * (1.0 - smoothstep(0.56, 0.64, dashPhase));
+  float dashed = flatStroke(dDash, dashW) * dashSeg;
+
+  // Outer micro-dotted halo echo (~24% thickness)
+  float dDot = signedDist - gap * 2.15;
+  float dotW = max(baseW * 0.24, 0.0016);
+  float dotPhase = fract(alongCoord * dotFreq);
+  float dotSeg = smoothstep(0.18, 0.28, dotPhase) * (1.0 - smoothstep(0.36, 0.46, dotPhase));
+  float dotted = flatStroke(dDot, dotW) * dotSeg;
+
+  return clamp(solidCore + solidGlow + dashed * 0.85 + dotted * 0.68, 0.0, 1.25);
+}
+
+vec3 tripletHueColor(float depthLag) {
+  float phase = fract(uTime * 0.038 + uColorPhase * 0.45 + depthLag);
+  return proPalette(phase);
+}
+
 // Exact 2D Signed Distance Fields (Inigo Quilez)
 float sdCircle(vec2 p, float r) {
   return length(p) - r;
@@ -305,7 +338,7 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
     studioBg = mix(outerCol, innerCol, insidePanel)
              + rimCol * (panelRim * 0.55 + innerRing * 0.35);
   } else if (bgMode == 2) {
-    // 2. LÍNEAS ARQUITECTÓNICAS + DEGRADADO VIRTUAL DESDE LAS LÍNEAS
+    // 2. LÍNEAS ARQUITECTÓNICAS + DEGRADADO VIRTUAL + RIELES TRIPLET (SÓLIDO + GUIONES + PUNTOS)
     float tiltA = floor(mod(uEntropy * 0.37, 3.0)) * 0.52 + 0.22 * sin(uTime * 0.14);
     vec2 lp = pCentered * rot2D(tiltA);
     float freq = mix(2.5, 6.5, uScale);
@@ -313,11 +346,12 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
     float lineId = floor(coord);
     float distLine = abs(fract(coord) - 0.5) * 2.0; // 0 en línea .. 1 en el centro
     float gradFromLine = pow(max(1.0 - distLine, 0.0001), 2.3);
-    float lineCore = flatFill(distLine - 0.08);
+    float alongCoord = lp.y * 0.85 - uTime * 0.14 * ((mod(lineId, 2.0) < 0.5) ? 1.0 : -1.0);
+    float tripletMask = renderTripletStroke(distLine - 0.06, alongCoord, 0.025, 0.14, 3.0, 9.0);
     vec3 colLine = proPalette(0.16 + mod(abs(lineId), 3.0) * 0.24);
     vec3 colDeep = proPalette(0.62) * 0.22;
     float breathGain = 0.90 + 0.12 * uBeatPulse + 0.08 * sin(uTime * 0.45);
-    studioBg = (mix(colDeep, colLine * 0.78, gradFromLine) + colLine * lineCore * 0.32) * breathGain;
+    studioBg = (mix(colDeep, colLine * 0.72, gradFromLine) + colLine * tripletMask * 0.28) * breathGain;
   } else if (bgMode == 3) {
     // 3. CUADROS Y FIGURAS SÓLIDAS ALTERNAS CON COLORES REALES
     float gridN = floor(2.0 + uScale * 3.0);

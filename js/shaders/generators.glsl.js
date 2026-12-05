@@ -25,38 +25,40 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   vec3 color = vec3(0.0);
 
-  // De 2 a 6 grandes marcos concéntricos que alternan e intercalan formas en movimiento sereno
-  int numFrames = 2 + int(uComplexity * 4.0);
+  // Vecteezy-inspired 3D Triplet Frames (Solid + Pill-Dashed + Micro-Dotted) morphing smoothly
+  const int NUM_FRAMES = 8;
+  float numActive = float(3 + int(uComplexity * 5.0));
   float morphT = uTime * 0.14 + uEntropy * 0.13;
   float baseShape = floor(morphT);
   float blend = smoothstep(0.70, 0.98, fract(morphT));
+  float flowRate = 0.10 + uSpeed * 0.22;
 
-  for (int i = 0; i < 6; i++) {
-    if (i >= numFrames) break;
+  for (int i = 0; i < NUM_FRAMES; i++) {
     float fi = float(i);
-    float normI = (fi + 1.0) / float(numFrames);
+    if (fi >= numActive) break;
+    float z = fract(fi / numActive + uTime * flowRate);
+    float radius = 0.07 * exp(z * 2.95) * (0.82 + uScale * 0.40);
 
-    float frameGlow = computeDynamicWeight(p, fi, 0.004, 0.038);
+    float baseW = mix(0.0022, 0.018 + uThickness * 0.022, z * z);
+    float gap = baseW * 2.6 + 0.012 * z;
     float dirSign = (mod(fi, 2.0) < 0.5) ? 1.0 : -1.0;
-    float rotStep = sin(uTime * 0.32 + fi * 0.55) * (0.14 + uChaos * 0.55) * dirSign;
-    vec2 offset = vec2(cos(uTime * 0.35 + fi * 0.8), sin(uTime * 0.35 + fi * 0.8)) * (uChaos * 0.14);
+    float rotStep = (1.0 - z) * (0.28 + uChaos * 0.45) * dirSign + sin(uTime * 0.26 + fi * 0.4) * 0.18;
+    vec2 sway = vec2(cos(uTime * 0.31), sin(uTime * 0.25)) * (0.14 + uChaos * 0.16) * (1.0 - z);
 
-    vec2 qp = (p - offset) * rot2D(rotStep);
-    float radius = mix(0.18, 0.88, normI) * (0.85 + uScale * 0.35);
-
+    vec2 qp = (p - sway) * rot2D(rotStep);
     float dFrame = (uShapeMode > 0)
       ? sdShape(qp, radius, 1)
       : mix(geoFrameSdf0(qp, radius, baseShape + fi), geoFrameSdf0(qp, radius, baseShape + fi + 1.0), blend);
-    float frameLine = renderStrokeOrStyle(dFrame, frameGlow);
 
-    vec2 cornerP = abs(qp) - vec2(radius);
-    float cornerDot = flatFill(sdSquare(cornerP, 0.015 + frameGlow * 0.45));
+    float angU = atan(qp.y, qp.x) / TAU;
+    float tripletMask = renderTripletStroke(dFrame, angU, baseW, gap, 24.0, 72.0);
+    float depthFade = smoothstep(0.03, 0.20, z) * smoothstep(1.0, 0.85, z);
 
-    vec3 frameCol = proPalette(normI * 0.72 + fi * 0.12);
-    color += frameCol * (frameLine * 0.76 + cornerDot * 0.55);
+    vec3 frameCol = mix(tripletHueColor(z * 0.15), proPalette(0.18 + z * 0.55), 0.35);
+    color += frameCol * tripletMask * depthFade * 0.88;
   }
 
-  if (uStyleMode == 0) color = color / (1.0 + color * 0.28);
+  if (uStyleMode == 0) color = color / (1.0 + color * 0.25);
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -67,32 +69,38 @@ void main() {
 const SHADER_TRIANGLE_DELTAS = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  vec3 color = vec3(0.0);
+  vec3 color = (uBgFillMode == 5) ? vec3(0.032, 0.034, 0.042) * exp(-dot(p, p) * 0.85) : vec3(0.0);
 
-  int count = 2 + int(uComplexity * 4.0); // 2 a 6 grandes triángulos monumentales
-  for (int i = 0; i < 6; i++) {
-    if (i >= count) break;
+  // Flagship Vecteezy 63180990 3D Architectural Triplet Triangle Tunnel (Solid + Pill-Dashed + Micro-Dotted)
+  const int SHELLS = 10;
+  float flowSpeed = 0.14 + uSpeed * 0.26;
+  float swayAmp = 0.24 + uChaos * 0.20;
+  float twistRate = 0.75 + uComplexity * 0.95;
+
+  for (int i = 0; i < SHELLS; i++) {
     float fi = float(i);
-    float ratio = (fi + 1.0) / float(count);
+    float z = fract(fi / float(SHELLS) + uTime * flowSpeed);
+    float size = 0.055 * exp(z * 3.15) * (0.82 + uScale * 0.42);
 
-    float triW = computeDynamicWeight(p, fi, 0.004, 0.042);
-    float flipSign = (mod(fi, 2.0) < 0.5) ? 1.0 : -1.0;
-    float rot = (uChaos * 0.35) * sin(uTime * 0.30 + fi * 0.5) * flipSign;
-    vec2 slide = vec2(sin(uTime * 0.40 + fi * 0.7) * uChaos * 0.18, 0.0);
+    vec2 sway = vec2(sin(uTime * 0.34), cos(uTime * 0.27)) * swayAmp * (1.0 - z);
+    float twist = (1.0 - z) * twistRate + uTime * 0.14;
+    vec2 qp = (p - sway) * rot2D(twist);
 
-    vec2 qp = (p - slide) * rot2D(rot);
-    qp.y *= flipSign;
-
-    float size = mix(0.20, 0.92, ratio) * (0.80 + uScale * 0.40);
     float dTri = sdShape(qp, size, 2);
+    float baseW = mix(0.0022, 0.022 + uThickness * 0.026, z * z);
+    float gap = baseW * 2.8 + 0.008 * z;
+    float angU = atan(qp.y, qp.x) / TAU;
 
-    float triStroke = renderStrokeOrStyle(dTri, triW);
-    color += iqPalette(ratio * 0.6 + 0.15) * triStroke * 0.75;
+    float triMask = renderTripletStroke(dTri, angU, baseW, gap, 24.0, 72.0);
+    float depthFog = smoothstep(0.03, 0.20, z) * smoothstep(1.0, 0.86, z);
+
+    vec3 triCol = tripletHueColor(z * 0.14);
+    color += triCol * triMask * depthFog * (0.90 + 0.16 * uBeatPulse);
   }
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
-  if (uStyleMode == 0) color = color / (1.0 + color * 0.30);
+  if (uStyleMode == 0) color = color / (1.0 + color * 0.26);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -101,34 +109,36 @@ void main() {
 const SHADER_PARALLEL_LINES = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float freq = floor(2.0 + uScale * 6.0); // 2 a 8 líneas limpias y espaciadas
+  float freq = floor(2.0 + uScale * 5.0); // 2 a 7 haces triplet limpios
   vec3 color = vec3(0.0);
 
   float xCoord = p.x * freq * 0.5;
   float barId1 = floor(xCoord);
   float barLocal1 = abs(fract(xCoord) - 0.5);
 
-  float glow = computeDynamicWeight(p, barId1, 0.005, 0.18);
+  float baseW1 = computeDynamicWeight(p, barId1, 0.005, 0.042);
+  float gap1 = baseW1 * 2.4 + 0.028;
+  float slideDir1 = (mod(barId1, 2.0) < 0.5) ? 1.0 : -1.0;
+  float along1 = p.y * 0.85 - uTime * (0.28 + uSpeed * 0.40) * slideDir1;
 
-  float slideY = uTime * 0.35 * ((mod(barId1, 2.0) < 0.5) ? 1.0 : -1.0);
-  float segMask1 = (uChaos > 0.15) ? step(0.22, fract(p.y * 0.5 + slideY)) : 1.0;
+  float line1 = renderTripletStroke(barLocal1, along1, baseW1, gap1, 4.0, 12.0);
+  color += mix(tripletHueColor(barId1 * 0.04), iqPalette(barId1 * 0.12), 0.35) * line1 * 0.86;
 
-  float line1 = renderStrokeOrStyle(barLocal1, glow) * segMask1;
-  color += iqPalette(barId1 * 0.12) * line1 * 0.80;
-
-  if (uComplexity > 0.35) {
+  if (uComplexity > 0.30) {
     vec2 p2 = p * rot2D(PI * 0.5);
-    float yCoord = p2.x * floor(1.0 + uComplexity * 4.0) * 0.5 - uTime * 0.30;
+    float yCoord = p2.x * floor(1.0 + uComplexity * 3.0) * 0.5 - uTime * 0.24;
     float barId2 = floor(yCoord);
     float barLocal2 = abs(fract(yCoord) - 0.5);
-    float glow2 = computeDynamicWeight(p2, barId2, 0.005, 0.14);
+    float baseW2 = computeDynamicWeight(p2, barId2, 0.004, 0.032);
+    float gap2 = baseW2 * 2.3 + 0.026;
+    float along2 = p2.y * 0.85 + uTime * 0.26;
 
-    float line2 = renderStrokeOrStyle(barLocal2, glow2);
-    vec3 col2 = iqPalette(barId2 * 0.15 + 0.45);
-    color += col2 * line2 * 0.55;
+    float line2 = renderTripletStroke(barLocal2, along2, baseW2, gap2, 4.0, 12.0);
+    vec3 col2 = mix(tripletHueColor(barId2 * 0.06 + 0.14), iqPalette(barId2 * 0.15 + 0.45), 0.35);
+    color += col2 * line2 * 0.58;
   }
 
-  if (uStyleMode == 0) color = color / (1.0 + color * 0.28);
+  if (uStyleMode == 0) color = color / (1.0 + color * 0.24);
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -359,19 +369,24 @@ void main() {
 
   float colPhase = colId * 0.65 + id.y * 1.15 - uTime * 0.65;
   float breathe = 0.5 + 0.5 * sin(colPhase);
-  float dynWidth = computeDynamicWeight(p, colId + id.y * 4.0, 0.005, 0.26) * (0.25 + 0.95 * breathe);
-  dynWidth = clamp(dynWidth, 0.004, 0.28);
+  float dynWidth = computeDynamicWeight(p, colId + id.y * 4.0, 0.005, 0.18) * (0.25 + 0.90 * breathe);
+  dynWidth = clamp(dynWidth, 0.004, 0.20);
 
-  float solidBar = flatFill(localX - dynWidth);
+  float dEdge = localX - dynWidth;
+  float solidBar = flatFill(dEdge);
+  float alongY = p.y * 0.90 + uTime * 0.32 * rowDir;
+  float dashRail = flatStroke(dEdge - 0.036, 0.008) * smoothstep(0.08, 0.16, fract(alongY * 4.0)) * (1.0 - smoothstep(0.54, 0.62, fract(alongY * 4.0)));
+  float dotRail = flatStroke(dEdge - 0.072, 0.004) * smoothstep(0.18, 0.28, fract(alongY * 12.0)) * (1.0 - smoothstep(0.36, 0.46, fract(alongY * 12.0)));
+  float barMask = clamp(solidBar + dashRail * 0.78 + dotRail * 0.62, 0.0, 1.0);
   float rowMargin = flatFill(abs(f.y) - 0.42);
 
   if (uShapeMode > 0 && uShapeMode < 5) {
     float dPoly = sdShape(vec2(fract(driftX) - 0.5, f.y), dynWidth * 0.95, uShapeMode);
-    solidBar = flatFill(dPoly);
+    barMask = flatFill(dPoly);
   }
 
-  vec3 colBar = iqPalette(colId * 0.12 + id.y * 0.25);
-  vec3 color = colBar * solidBar * rowMargin;
+  vec3 colBar = mix(tripletHueColor(colId * 0.04 + breathe * 0.10), iqPalette(colId * 0.12 + id.y * 0.25), 0.35);
+  vec3 color = colBar * barMask * rowMargin;
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -398,21 +413,21 @@ void main() {
   float trailDist = fract(scanPhase - normX);
   float headDist = abs(normX - scanPhase);
 
-  float headWidth = computeDynamicWeight(p, laneId, 0.004, 0.065);
-  float laserHead = renderStrokeOrStyle(headDist, headWidth);
+  float headWidth = computeDynamicWeight(p, laneId, 0.004, 0.032);
+  float laserHead = renderTripletStroke(headDist, p.y + uTime * 0.45 * dir, headWidth, headWidth * 2.5 + 0.014, 6.0, 18.0);
 
   float gridCols = floor(3.0 + uScale * 6.0);
   vec2 cellUv = vec2(fract(p.x * gridCols * 0.5) - 0.5, localY);
   float wakeSize = clamp((1.0 - trailDist * 1.45), 0.0, 1.0) * 0.36;
 
   float dWakeShape = sdShape(cellUv, wakeSize, 1);
-  float wakeGeom = renderStrokeOrStyle(dWakeShape, 0.018) * smoothstep(0.75, 0.0, trailDist);
+  float wakeGeom = renderTripletStroke(dWakeShape, atan(cellUv.y, cellUv.x) / TAU, 0.012, 0.030, 16.0, 48.0) * smoothstep(0.75, 0.0, trailDist);
   float laneBorder = flatFill(abs(localY) - 0.44);
 
-  vec3 colHead = iqPalette(laneId * 0.22 + 0.5);
-  vec3 colTrail = iqPalette(trailDist * 0.45 + laneId * 0.18);
+  vec3 colHead = mix(tripletHueColor(laneId * 0.06), iqPalette(laneId * 0.22 + 0.5), 0.35);
+  vec3 colTrail = mix(tripletHueColor(trailDist * 0.14), iqPalette(trailDist * 0.45 + laneId * 0.18), 0.40);
 
-  color = (colHead * laserHead * 0.85 + colTrail * wakeGeom * 0.75) * laneBorder;
+  color = (colHead * laserHead * 0.85 + colTrail * wakeGeom * 0.72) * laneBorder;
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -424,7 +439,7 @@ const SHADER_ACCORDION_SHUTTERS = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
 
-  float baseFreq = mix(2.5, 7.0, uScale);
+  float baseFreq = mix(2.2, 6.2, uScale);
   float modWave = sin(p.x * 1.4 - uTime * 0.55);
 
   float warpedX = p.x * baseFreq + modWave * (1.2 + uComplexity * 1.8);
@@ -432,13 +447,14 @@ void main() {
   float f = abs(fract(warpedX) - 0.5);
 
   float compression = 0.5 + 0.5 * cos(p.x * 1.4 - uTime * 0.55);
-  float strokeW = computeDynamicWeight(p, lineId, 0.008, 0.24) * (0.25 + 0.95 * compression);
-  strokeW = clamp(strokeW, 0.006, 0.28);
+  float strokeW = computeDynamicWeight(p, lineId, 0.006, 0.075) * (0.28 + 0.85 * compression);
+  strokeW = clamp(strokeW, 0.005, 0.085);
 
-  float bar = flatFill(f - strokeW);
-  float verticalMargin = flatFill(abs(p.y) - 0.82);
+  float alongY = p.y * 0.90 - uTime * 0.35 * ((mod(lineId, 2.0) < 0.5) ? 1.0 : -1.0);
+  float bar = renderTripletStroke(f - strokeW * 0.45, alongY, strokeW * 0.55, strokeW * 0.75 + 0.035, 4.0, 12.0);
+  float verticalMargin = flatFill(abs(p.y) - 0.84);
 
-  vec3 col = iqPalette(compression * 0.45 + lineId * 0.08);
+  vec3 col = mix(tripletHueColor(compression * 0.16 + lineId * 0.03), iqPalette(compression * 0.45 + lineId * 0.08), 0.35);
   vec3 color = col * bar * verticalMargin * 0.90;
 
   color = proStageFinish(color, vUv);
@@ -532,12 +548,13 @@ void main() {
   float chevId = floor(chevX);
   float f = abs(fract(chevX) - 0.5);
 
-  float w = computeDynamicWeight(p, chevId + laneId * 4.0, 0.010, 0.22);
-  float chevron = flatFill(f - w);
-  float laneMask = flatFill(abs(localY) - 0.40);
+  float w = computeDynamicWeight(p, chevId + laneId * 4.0, 0.006, 0.070);
+  float alongC = abs(localY) * 2.5 - uTime * 0.55;
+  float chevron = renderTripletStroke(f - w * 0.42, alongC, w * 0.52, w * 0.75 + 0.04, 4.0, 12.0);
+  float laneMask = flatFill(abs(localY) - 0.42);
 
-  vec3 col = iqPalette(chevId * 0.14 + laneId * 0.25);
-  vec3 color = col * chevron * laneMask * 0.88;
+  vec3 col = mix(tripletHueColor(chevId * 0.05 + laneId * 0.08), iqPalette(chevId * 0.14 + laneId * 0.25), 0.35);
+  vec3 color = col * chevron * laneMask * 0.90;
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -554,10 +571,10 @@ void main() {
   float scanX1 = sin(uTime * 0.38) * 1.15;
   float scanY1 = cos(uTime * 0.31) * 0.78;
 
-  float w = computeDynamicWeight(p, 1.0, 0.004, 0.032);
+  float w = computeDynamicWeight(p, 1.0, 0.004, 0.022);
 
-  float beamX1 = renderStrokeOrStyle(p.x - scanX1, w);
-  float beamY1 = renderStrokeOrStyle(p.y - scanY1, w);
+  float beamX1 = renderTripletStroke(p.x - scanX1, p.y - uTime * 0.40, w, w * 2.6 + 0.015, 5.0, 15.0);
+  float beamY1 = renderTripletStroke(p.y - scanY1, p.x + uTime * 0.40, w, w * 2.6 + 0.015, 5.0, 15.0);
 
   float gridScale = floor(2.0 + uScale * 3.0);
   vec2 grid = p * gridScale * 0.5;
@@ -566,17 +583,17 @@ void main() {
   float cellHash = hash21(cellId);
 
   int polyType = 1 + int(mod(abs(cellId.x + cellId.y), 3.0));
-  float dPoly = sdShape(cellUv, 0.30, polyType);
-  float polyStroke = renderStrokeOrStyle(dPoly, w * 0.9);
+  float dPoly = sdShape(cellUv, 0.28, polyType);
+  float polyStroke = renderTripletStroke(dPoly, atan(cellUv.y, cellUv.x) / TAU, w * 0.85, w * 2.0 + 0.025, 16.0, 48.0);
 
   float prox = exp(-min(abs(p.x - scanX1), abs(p.y - scanY1)) * 2.8);
   float baseVis = 0.18 + 0.82 * prox;
 
-  vec3 colGrid = iqPalette(cellHash * 0.4 + prox * 0.25);
-  vec3 colLaser = iqPalette(0.65);
+  vec3 colGrid = mix(tripletHueColor(prox * 0.14), iqPalette(cellHash * 0.4 + prox * 0.25), 0.35);
+  vec3 colLaser = tripletHueColor(0.22);
 
-  color = colGrid * polyStroke * baseVis * 0.80
-        + colLaser * (beamX1 + beamY1) * 0.70;
+  color = colGrid * polyStroke * baseVis * 0.82
+        + colLaser * (beamX1 + beamY1) * 0.72;
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -604,14 +621,19 @@ void main() {
   float localX = abs(fract(streamX) - 0.5);
 
   float dataHash = hash21(vec2(cellId, trackId));
-  float packetWidth = computeDynamicWeight(p, cellId + trackId, 0.015, 0.28) * (0.3 + 0.7 * dataHash);
+  float packetWidth = computeDynamicWeight(p, cellId + trackId, 0.015, 0.26) * (0.3 + 0.7 * dataHash);
   float bitOn = step(0.42, dataHash);
   float bar = flatFill(localX - packetWidth) * bitOn;
 
-  float rowMask = flatFill(abs(localY) - 0.38);
-  vec3 colData = iqPalette(trackRand * 0.5 + step(0.85, dataHash) * 0.35);
+  // Rieles de sincronía triplet (línea + guiones + puntos) en los bordes del carril de datos
+  float railAlong = p.x * 1.4 - uTime * speed * 0.55;
+  float carrierDash = flatStroke(abs(localY) - 0.24, 0.008) * smoothstep(0.08, 0.16, fract(railAlong * 6.0)) * (1.0 - smoothstep(0.54, 0.62, fract(railAlong * 6.0)));
+  float carrierDot = flatStroke(abs(localY) - 0.34, 0.004) * smoothstep(0.18, 0.28, fract(railAlong * 18.0)) * (1.0 - smoothstep(0.36, 0.46, fract(railAlong * 18.0)));
 
-  vec3 color = colData * bar * rowMask * 0.88;
+  float rowMask = flatFill(abs(localY) - 0.40);
+  vec3 colData = mix(tripletHueColor(trackRand * 0.14), iqPalette(trackRand * 0.5 + step(0.85, dataHash) * 0.35), 0.35);
+
+  vec3 color = colData * clamp(bar + carrierDash * 0.65 + carrierDot * 0.50, 0.0, 1.0) * rowMask * 0.88;
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -798,15 +820,19 @@ void main() {
   float stripeId = floor(coord);
   float localX = abs(fract(coord) - 0.5);
 
-  // El grosor nunca supera 0.30 para dejar siempre al menos 40% de negro puro entre barras
+  // El grosor de banda deja espacio limpio para los rieles guion y punto flanqueantes (100% plano)
   float wMod = 0.5 + 0.5 * sin(stripeId * 0.9 - uTime * 0.65);
-  float barW = mix(0.008, 0.28, clamp(uThickness * (0.30 + 0.95 * wMod) + uAudioFFT.x * 0.18, 0.015, 1.0));
+  float barW = mix(0.008, 0.16, clamp(uThickness * (0.30 + 0.90 * wMod) + uAudioFFT.x * 0.18, 0.015, 1.0));
 
-  float barMask = flatFill(localX - barW);
-  float verticalMargin = flatFill(abs(p.y) - 0.82);
+  float dBar = localX - barW;
+  float barMask = flatFill(dBar);
+  float alongY = p.y * 0.95 - uTime * 0.30 * zoneDir;
+  float flatDash = flatStroke(dBar - 0.042, 0.009) * smoothstep(0.08, 0.16, fract(alongY * 4.0)) * (1.0 - smoothstep(0.54, 0.62, fract(alongY * 4.0)));
+  float flatDot = flatStroke(dBar - 0.082, 0.004) * smoothstep(0.18, 0.28, fract(alongY * 12.0)) * (1.0 - smoothstep(0.36, 0.46, fract(alongY * 12.0)));
+  float verticalMargin = flatFill(abs(p.y) - 0.84);
 
-  vec3 stripeCol = iqPalette(stripeId * 0.16 + zoneId * 0.35);
-  vec3 color = stripeCol * barMask * verticalMargin;
+  vec3 stripeCol = mix(tripletHueColor(stripeId * 0.04 + zoneId * 0.08), iqPalette(stripeId * 0.16 + zoneId * 0.35), 0.35);
+  vec3 color = stripeCol * clamp(barMask + flatDash * 0.78 + flatDot * 0.62, 0.0, 1.0) * verticalMargin;
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -817,38 +843,34 @@ void main() {
 
 /**
  * 21. FLT-21: CAPAS POLIGONALES SUPERPUESTAS (Minimal Layered Polygons)
- * 3 a 5 polígonos planos con rotación lenta e hipnótica y bordes limpios.
+ * 3 a 6 polígonos planos con triple contorno arquitectónico (sólido + guión + punto) y giro helicoidal.
  */
 const SHADER_FLAT_POLY_STACK = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   vec3 color = vec3(0.0);
 
-  int layers = 2 + int(uComplexity * 4.0); // 2 a 6 capas limpias
+  int layers = 3 + int(uComplexity * 4.0); // 3 a 7 capas limpias
   int defaultPoly = 1 + int(mod(floor(uScale * 3.99), 4.0));
 
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < 7; i++) {
     if (i >= layers) break;
     float fi = float(i);
     float ratio = 1.0 - (fi / float(layers + 1));
 
-    float stepAngle = sin(uTime * 0.30 - fi * 0.45) * (0.18 + uChaos * 0.55);
+    float stepAngle = sin(uTime * 0.30 - fi * 0.45) * (0.20 + uChaos * 0.55) + fi * 0.12;
     vec2 qp = p * rot2D(stepAngle);
 
     float rad = ratio * (0.68 + uScale * 0.22);
     float d = sdShape(qp, rad, defaultPoly);
 
-    float fillMask = flatFill(d);
-    float borderW = mix(0.004, 0.035, uThickness) * (0.6 + 0.4 * ratio);
-    float borderMask = flatStroke(d, borderW);
+    float borderW = mix(0.0035, 0.022, uThickness) * (0.55 + 0.45 * ratio);
+    float tripletMask = renderTripletStroke(d, atan(qp.y, qp.x) / TAU, borderW, borderW * 2.5 + 0.012, 20.0, 60.0);
+    float fillMask = flatFill(d) * smoothstep(0.45, 0.90, uThickness) * 0.22;
 
-    vec3 layerFillCol = iqPalette(fi * 0.20) * 0.28;
-    vec3 layerBorderCol = iqPalette(fi * 0.20 + 0.45);
-
-    float fillOpacity = smoothstep(0.25, 0.75, uThickness);
-    vec3 layerCol = mix(layerFillCol * fillOpacity, layerBorderCol, borderMask);
-
-    color = mix(color, layerCol, max(fillMask * fillOpacity, borderMask));
+    vec3 layerCol = mix(tripletHueColor(fi * 0.04), iqPalette(fi * 0.20 + 0.35), 0.35);
+    float depthFade = 0.45 + 0.55 * ratio;
+    color = max(color, layerCol * max(tripletMask, fillMask) * depthFade);
   }
 
   color = proStageFinish(color, vUv);
