@@ -1730,6 +1730,57 @@ const WIZARD_PRESETS = [
     palettes: [28, 1, 29, 16, 22]
   },
   {
+    id: 'BEAT_LINES_DARK',
+    icon: '⬛',
+    title: 'LÍNEAS BEAT · FONDO NEGRO',
+    badge: 'CADA BEAT',
+    desc: 'Líneas paralelas y tubos LED alternando 2 colores entre sí en cada beat sobre fondo negro puro.',
+    pool: 'WIZ_LINES_BEAT',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    bgFillMode: 5,
+    lineBeatMode: 1,
+    startGen: 2,
+    palettes: [0, 20, 24, 26, 21, 12]
+  },
+  {
+    id: 'BEAT_LINES_BG',
+    icon: '🎨',
+    title: 'LÍNEAS BEAT · FONDO COLOR',
+    badge: 'CADA BEAT',
+    desc: 'Bandas de fondo entre líneas alternando 2 colores en cada beat con separadores luminosos de alto contraste.',
+    pool: 'WIZ_LINES_BEAT',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    bgFillMode: 2,
+    lineBeatMode: 2,
+    startGen: 8,
+    palettes: [20, 14, 24, 0, 23, 11]
+  },
+  {
+    id: 'BEAT_LINES_HYBRID',
+    icon: '⚡',
+    title: 'LÍNEAS BEAT · HÍBRIDO AUTO',
+    badge: 'CADA BEAT',
+    desc: 'Combina automáticamente fondo negro con líneas bicolor y bandas de color alternas al ritmo de cada beat.',
+    pool: 'WIZ_LINES_BEAT',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    bgFillMode: 0,
+    lineBeatMode: 3,
+    startGen: 104,
+    palettes: [24, 20, 26, 21, 0, 14]
+  },
+  {
     id: 'PIXABAY_BEST',
     icon: '🎬',
     title: 'TOP PIXABAY (SYNTHWAVE, 3D & FRACTAL)',
@@ -2088,6 +2139,7 @@ function createInitialState() {
     bgMode: 'SOLID',          // 'SOLID' | 'ALPHA' | 'CHROMA'
     bgFillMode: 0,            // 0: Auto Variado, 1: Colores Reales, 2: Líneas+Degradado, 3: Cuadros, 4: Acuarela/Seda, 5: Negro Puro
     bgFillAutoResolved: 1,    // Valor efectivo cuando bgFillMode === 0 (rota 1 -> 2 -> 3 -> 4)
+    lineBeatMode: 0,          // 0: Normal, 1: Líneas Bicolor/Beat (Negro), 2: Fondo Bicolor/Beat, 3: Híbrido Auto
     uiHidden: (typeof window !== 'undefined' && window.location && window.location.search.includes('kiosk=1')),
     simpleUiMode: true,       // Abre por defecto en MODO FÁCIL / INTUITIVO
     helpModalOpen: false,
@@ -2406,6 +2458,7 @@ uniform int uStyleMode;         // 0: NATIVE, 1: 100% FLAT (NO GLOW), 2: CRISP W
 uniform int uBgFillMode;        // 1: Colores Reales (Dentro/Fuera), 2: Líneas+Degradado Virtual, 3: Cuadros Sólidos, 4: Acuarela/Seda, 5: Negro Puro
 uniform int uSweepMode;         // 0: OFF, 1: L->R, 2: R->L, 3: PING-PONG, 4: SPLIT, 5: CURTAIN WIPE
 uniform int uWeightMode;        // 0: UNIFORM, 1: PULSE THIN<->THICK, 2: WAVE L->R, 3: ALT THIN/GIANT
+uniform int uLineBeatMode;      // 0: OFF, 1: DARK BG + BICOLOR LINES/BEAT, 2: BICOLOR BG BANDS/BEAT, 3: HYBRID
 
 // 8 Real-Time Macro Uniforms (Normalized 0.0 -> 1.0)
 uniform float uSpeed;           // M1: Speed
@@ -2587,6 +2640,33 @@ vec3 tripletHueColor(float depthLag) {
   return proPalette(phase);
 }
 
+float beatSwapFactor() {
+  float beatIdx = floor(uBarPhase * 4.0);
+  float beatFrac = fract(uBarPhase * 4.0);
+  float isOdd = mod(beatIdx, 2.0);
+  float ramp = smoothstep(0.0, 0.14, beatFrac);
+  return mix(1.0 - isOdd, isOdd, ramp);
+}
+
+int resolveLineBeatMode(bool isStudioRig) {
+  if (uLineBeatMode == 0) return 0;
+  if (uLineBeatMode == 1) return 1;
+  if (uLineBeatMode == 2) return 2;
+  if (isStudioRig) {
+    return (mod(floor(uRawTime * 0.25), 2.0) < 0.5) ? 1 : 2;
+  }
+  return (uBgFillMode == 5) ? 1 : 2;
+}
+
+vec3 beatAltColor(float laneIndex) {
+  vec3 colA = proPalette(0.12 + uColorShift);
+  vec3 colB = proPalette(0.64 + uColorShift);
+  float parity = mod(abs(floor(laneIndex)), 2.0);
+  float swapT = beatSwapFactor();
+  float mixT = mix(parity, 1.0 - parity, swapT);
+  return mix(colA, colB, mixT);
+}
+
 // Exact 2D Signed Distance Fields (Inigo Quilez)
 float sdCircle(vec2 p, float r) {
   return length(p) - r;
@@ -2721,7 +2801,13 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
     vec3 colLine = proPalette(0.16 + mod(abs(lineId), 3.0) * 0.24);
     vec3 colDeep = proPalette(0.62) * 0.22;
     float breathGain = 0.90 + 0.12 * uBeatPulse + 0.08 * sin(uTime * 0.45);
-    studioBg = (mix(colDeep, colLine * 0.72, gradFromLine) + colLine * tripletMask * 0.28) * breathGain;
+    if (resolveLineBeatMode(false) == 2) {
+      vec3 bandAlt = beatAltColor(lineId);
+      vec3 oppAlt = mix(vec3(1.0), beatAltColor(lineId + 1.0), 0.30);
+      studioBg = (mix(bandAlt * 0.58, bandAlt * 0.85, gradFromLine) + oppAlt * tripletMask * 0.34) * breathGain;
+    } else {
+      studioBg = (mix(colDeep, colLine * 0.72, gradFromLine) + colLine * tripletMask * 0.28) * breathGain;
+    }
   } else if (bgMode == 3) {
     // 3. CUADROS Y FIGURAS SÓLIDAS ALTERNAS CON COLORES REALES
     float gridN = floor(2.0 + uScale * 3.0);
@@ -3052,7 +3138,16 @@ void main() {
   float along1 = p.y * 0.85 - uTime * (0.28 + uSpeed * 0.40) * slideDir1;
 
   float line1 = renderTripletStroke(barLocal1, along1, baseW1, gap1, 4.0, 12.0);
-  color += mix(tripletHueColor(barId1 * 0.04), iqPalette(barId1 * 0.12), 0.35) * line1 * 0.86;
+  int lbm = resolveLineBeatMode(false);
+  if (lbm == 1) {
+    color += beatAltColor(barId1) * line1 * 1.05;
+  } else if (lbm == 2) {
+    vec3 bandCol = beatAltColor(barId1) * 0.56;
+    vec3 sepCol = mix(vec3(1.0), beatAltColor(barId1 + 1.0), 0.25);
+    color = mix(bandCol, sepCol, clamp(line1, 0.0, 1.0));
+  } else {
+    color += mix(tripletHueColor(barId1 * 0.04), iqPalette(barId1 * 0.12), 0.35) * line1 * 0.86;
+  }
 
   if (uComplexity > 0.30) {
     vec2 p2 = p * rot2D(PI * 0.5);
@@ -3064,8 +3159,10 @@ void main() {
     float along2 = p2.y * 0.85 + uTime * 0.26;
 
     float line2 = renderTripletStroke(barLocal2, along2, baseW2, gap2, 4.0, 12.0);
-    vec3 col2 = mix(tripletHueColor(barId2 * 0.06 + 0.14), iqPalette(barId2 * 0.15 + 0.45), 0.35);
-    color += col2 * line2 * 0.58;
+    vec3 col2 = (lbm > 0)
+      ? beatAltColor(barId2 + 1.0)
+      : mix(tripletHueColor(barId2 * 0.06 + 0.14), iqPalette(barId2 * 0.15 + 0.45), 0.35);
+    color += col2 * line2 * ((lbm == 2) ? 0.42 : 0.58);
   }
 
   if (uStyleMode == 0) color = color / (1.0 + color * 0.24);
@@ -3315,8 +3412,18 @@ void main() {
     barMask = flatFill(dPoly);
   }
 
-  vec3 colBar = mix(tripletHueColor(colId * 0.04 + breathe * 0.10), iqPalette(colId * 0.12 + id.y * 0.25), 0.35);
-  vec3 color = colBar * barMask * rowMargin;
+  int lbm = resolveLineBeatMode(false);
+  vec3 color = vec3(0.0);
+  if (lbm == 1) {
+    color = beatAltColor(colId + id.y) * barMask * rowMargin * 1.05;
+  } else if (lbm == 2) {
+    vec3 bandCol = beatAltColor(colId + id.y) * 0.56;
+    vec3 lineCol = mix(vec3(1.0), beatAltColor(colId + id.y + 1.0), 0.28);
+    color = mix(bandCol, lineCol, clamp(barMask, 0.0, 1.0)) * rowMargin;
+  } else {
+    vec3 colBar = mix(tripletHueColor(colId * 0.04 + breathe * 0.10), iqPalette(colId * 0.12 + id.y * 0.25), 0.35);
+    color = colBar * barMask * rowMargin;
+  }
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -3354,10 +3461,22 @@ void main() {
   float wakeGeom = renderTripletStroke(dWakeShape, atan(cellUv.y, cellUv.x) / TAU, 0.012, 0.030, 16.0, 48.0) * smoothstep(0.75, 0.0, trailDist);
   float laneBorder = flatFill(abs(localY) - 0.44);
 
-  vec3 colHead = mix(tripletHueColor(laneId * 0.06), iqPalette(laneId * 0.22 + 0.5), 0.35);
-  vec3 colTrail = mix(tripletHueColor(trailDist * 0.14), iqPalette(trailDist * 0.45 + laneId * 0.18), 0.40);
+  int lbm = resolveLineBeatMode(false);
+  vec3 colHead = (lbm > 0)
+    ? beatAltColor(laneId)
+    : mix(tripletHueColor(laneId * 0.06), iqPalette(laneId * 0.22 + 0.5), 0.35);
+  vec3 colTrail = (lbm > 0)
+    ? beatAltColor(laneId + 1.0)
+    : mix(tripletHueColor(trailDist * 0.14), iqPalette(trailDist * 0.45 + laneId * 0.18), 0.40);
 
-  color = (colHead * laserHead * 0.85 + colTrail * wakeGeom * 0.72) * laneBorder;
+  if (lbm == 2) {
+    vec3 bandCol = beatAltColor(laneId) * 0.52;
+    vec3 sepCol = mix(vec3(1.0), beatAltColor(laneId + 1.0), 0.25);
+    float scanMask = clamp(laserHead * 0.85 + wakeGeom * 0.72, 0.0, 1.0);
+    color = mix(bandCol, sepCol, scanMask) * laneBorder;
+  } else {
+    color = (colHead * laserHead * 0.85 + colTrail * wakeGeom * 0.72) * laneBorder;
+  }
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -3384,8 +3503,18 @@ void main() {
   float bar = renderTripletStroke(f - strokeW * 0.45, alongY, strokeW * 0.55, strokeW * 0.75 + 0.035, 4.0, 12.0);
   float verticalMargin = flatFill(abs(p.y) - 0.84);
 
-  vec3 col = mix(tripletHueColor(compression * 0.16 + lineId * 0.03), iqPalette(compression * 0.45 + lineId * 0.08), 0.35);
-  vec3 color = col * bar * verticalMargin * 0.90;
+  int lbm = resolveLineBeatMode(false);
+  vec3 color = vec3(0.0);
+  if (lbm == 1) {
+    color = beatAltColor(lineId) * bar * verticalMargin * 1.02;
+  } else if (lbm == 2) {
+    vec3 bandCol = beatAltColor(lineId) * 0.56;
+    vec3 sepCol = mix(vec3(1.0), beatAltColor(lineId + 1.0), 0.25);
+    color = mix(bandCol, sepCol, clamp(bar, 0.0, 1.0)) * verticalMargin;
+  } else {
+    vec3 col = mix(tripletHueColor(compression * 0.16 + lineId * 0.03), iqPalette(compression * 0.45 + lineId * 0.08), 0.35);
+    color = col * bar * verticalMargin * 0.90;
+  }
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -3483,8 +3612,18 @@ void main() {
   float chevron = renderTripletStroke(f - w * 0.42, alongC, w * 0.52, w * 0.75 + 0.04, 4.0, 12.0);
   float laneMask = flatFill(abs(localY) - 0.42);
 
-  vec3 col = mix(tripletHueColor(chevId * 0.05 + laneId * 0.08), iqPalette(chevId * 0.14 + laneId * 0.25), 0.35);
-  vec3 color = col * chevron * laneMask * 0.90;
+  int lbm = resolveLineBeatMode(false);
+  vec3 color = vec3(0.0);
+  if (lbm == 1) {
+    color = beatAltColor(chevId + laneId) * chevron * laneMask * 1.02;
+  } else if (lbm == 2) {
+    vec3 bandCol = beatAltColor(chevId + laneId) * 0.56;
+    vec3 sepCol = mix(vec3(1.0), beatAltColor(chevId + laneId + 1.0), 0.25);
+    color = mix(bandCol, sepCol, clamp(chevron, 0.0, 1.0)) * laneMask;
+  } else {
+    vec3 col = mix(tripletHueColor(chevId * 0.05 + laneId * 0.08), iqPalette(chevId * 0.14 + laneId * 0.25), 0.35);
+    color = col * chevron * laneMask * 0.90;
+  }
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -3519,11 +3658,20 @@ void main() {
   float prox = exp(-min(abs(p.x - scanX1), abs(p.y - scanY1)) * 2.8);
   float baseVis = 0.18 + 0.82 * prox;
 
-  vec3 colGrid = mix(tripletHueColor(prox * 0.14), iqPalette(cellHash * 0.4 + prox * 0.25), 0.35);
-  vec3 colLaser = tripletHueColor(0.22);
+  int lbm = resolveLineBeatMode(false);
+  vec3 colGrid = (lbm > 0)
+    ? beatAltColor(cellId.x + cellId.y)
+    : mix(tripletHueColor(prox * 0.14), iqPalette(cellHash * 0.4 + prox * 0.25), 0.35);
+  vec3 colLaser = (lbm > 0) ? beatAltColor(cellId.x + cellId.y + 1.0) : tripletHueColor(0.22);
 
-  color = colGrid * polyStroke * baseVis * 0.82
-        + colLaser * (beamX1 + beamY1) * 0.72;
+  if (lbm == 2) {
+    vec3 bandCol = beatAltColor(cellId.x + cellId.y) * 0.50;
+    vec3 sepCol = mix(vec3(1.0), colLaser, 0.28);
+    color = mix(bandCol, sepCol, clamp(polyStroke * baseVis * 0.8 + (beamX1 + beamY1) * 0.7, 0.0, 1.0));
+  } else {
+    color = colGrid * polyStroke * baseVis * 0.82
+          + colLaser * (beamX1 + beamY1) * 0.72;
+  }
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -3561,9 +3709,19 @@ void main() {
   float carrierDot = flatStroke(abs(localY) - 0.34, 0.004) * smoothstep(0.18, 0.28, fract(railAlong * 18.0)) * (1.0 - smoothstep(0.36, 0.46, fract(railAlong * 18.0)));
 
   float rowMask = flatFill(abs(localY) - 0.40);
-  vec3 colData = mix(tripletHueColor(trackRand * 0.14), iqPalette(trackRand * 0.5 + step(0.85, dataHash) * 0.35), 0.35);
-
-  vec3 color = colData * clamp(bar + carrierDash * 0.65 + carrierDot * 0.50, 0.0, 1.0) * rowMask * 0.88;
+  int lbm = resolveLineBeatMode(false);
+  float streamMask = clamp(bar + carrierDash * 0.65 + carrierDot * 0.50, 0.0, 1.0);
+  vec3 color = vec3(0.0);
+  if (lbm == 1) {
+    color = beatAltColor(trackId + cellId) * streamMask * rowMask * 1.02;
+  } else if (lbm == 2) {
+    vec3 bandCol = beatAltColor(trackId) * 0.54;
+    vec3 sepCol = mix(vec3(1.0), beatAltColor(trackId + 1.0), 0.25);
+    color = mix(bandCol, sepCol, streamMask) * rowMask;
+  } else {
+    vec3 colData = mix(tripletHueColor(trackRand * 0.14), iqPalette(trackRand * 0.5 + step(0.85, dataHash) * 0.35), 0.35);
+    color = colData * streamMask * rowMask * 0.88;
+  }
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -3761,8 +3919,19 @@ void main() {
   float flatDot = flatStroke(dBar - 0.082, 0.004) * smoothstep(0.18, 0.28, fract(alongY * 12.0)) * (1.0 - smoothstep(0.36, 0.46, fract(alongY * 12.0)));
   float verticalMargin = flatFill(abs(p.y) - 0.84);
 
-  vec3 stripeCol = mix(tripletHueColor(stripeId * 0.04 + zoneId * 0.08), iqPalette(stripeId * 0.16 + zoneId * 0.35), 0.35);
-  vec3 color = stripeCol * clamp(barMask + flatDash * 0.78 + flatDot * 0.62, 0.0, 1.0) * verticalMargin;
+  int lbm = resolveLineBeatMode(false);
+  float stripeMask = clamp(barMask + flatDash * 0.78 + flatDot * 0.62, 0.0, 1.0);
+  vec3 color = vec3(0.0);
+  if (lbm == 1) {
+    color = beatAltColor(stripeId + zoneId) * stripeMask * verticalMargin * 1.02;
+  } else if (lbm == 2) {
+    vec3 bandCol = beatAltColor(stripeId + zoneId) * 0.56;
+    vec3 sepCol = mix(vec3(1.0), beatAltColor(stripeId + zoneId + 1.0), 0.26);
+    color = mix(bandCol, sepCol, stripeMask) * verticalMargin;
+  } else {
+    vec3 stripeCol = mix(tripletHueColor(stripeId * 0.04 + zoneId * 0.08), iqPalette(stripeId * 0.16 + zoneId * 0.35), 0.35);
+    color = stripeCol * stripeMask * verticalMargin;
+  }
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -8638,11 +8807,15 @@ void main() {
   float onTruss = 1.0 - smoothstep(trussW, trussW + 0.015, trussDist);
   float trussRim = ledTube104(abs(trussDist - trussW), 0.012);
 
-  vec3 gunmetal = vec3(0.05, 0.055, 0.065) * (0.7 + 0.5 * slatSheen);
-  vec3 bayCol = gunmetal + tint * ribLED * (0.42 + 0.48 * chase + 0.22 * bass);
+  int lbm = resolveLineBeatMode(true);
+  vec3 tintRib = (lbm == 1) ? beatAltColor(ribId) : tint;
+  vec3 gunmetal = (lbm == 2)
+    ? beatAltColor(ribId) * (0.48 + 0.16 * slatSheen)
+    : vec3(0.05, 0.055, 0.065) * (0.7 + 0.5 * slatSheen);
+  vec3 bayCol = gunmetal + tintRib * ribLED * (0.42 + 0.48 * chase + 0.22 * bass);
   // Darken inside truss structural beams with bright metallic rim LEDs on both edges
   vec3 col = mix(bayCol, vec3(0.03, 0.032, 0.04), onTruss * 0.85);
-  col += tintWarm * trussRim * (0.58 + 0.28 * bass);
+  col += ((lbm == 1) ? beatAltColor(bayId + 1.0) : tintWarm) * trussRim * (0.58 + 0.28 * bass);
 
   // Subtle central vertical architectural spine shadow
   col *= smoothstep(0.0, 0.035, ax) * 0.35 + 0.65;
@@ -8697,9 +8870,15 @@ void main() {
   float innerChase = 0.55 + 0.45 * cos(floor(innerCoord) * 0.55 - t * 2.6);
   float innerLED = tubeBar105(innerF, barW * 0.95) * innerChase;
 
-  vec3 metalBase = vec3(0.055, 0.06, 0.07);
-  vec3 outerCol = metalBase * (0.7 + 0.4 * outerF) + tint * outerLED * (0.72 + 0.25 * bass);
-  vec3 innerCol = vec3(0.035, 0.038, 0.045) + tint * innerLED * (0.80 + 0.28 * bass);
+  int lbm = resolveLineBeatMode(true);
+  float outerId = floor(outerCoord);
+  float innerId = floor(innerCoord);
+  vec3 outerTint = (lbm == 1) ? beatAltColor(outerId) : tint;
+  vec3 innerTint = (lbm == 1) ? beatAltColor(innerId) : tint;
+  vec3 metalBase = (lbm == 2) ? beatAltColor(outerId) * 0.48 : vec3(0.055, 0.06, 0.07);
+  vec3 innerBase = (lbm == 2) ? beatAltColor(innerId) * 0.45 : vec3(0.035, 0.038, 0.045);
+  vec3 outerCol = metalBase * (0.7 + 0.4 * outerF) + outerTint * outerLED * (0.72 + 0.25 * bass);
+  vec3 innerCol = innerBase + innerTint * innerLED * (0.80 + 0.28 * bass);
 
   float inDia = 1.0 - smoothstep(-0.01, 0.01, diaDist);
   vec3 col = mix(outerCol, innerCol, inDia);
@@ -8742,7 +8921,10 @@ void main() {
   float louverFreq = 18.0 + uComplexity * 14.0;
   float louverF = abs(fract(p.x * louverFreq * 0.5) - 0.5);
   float louverHighlight = smoothstep(0.32, 0.02, louverF) * exp(-abs(ay - bandH) * 1.4);
-  vec3 shutterCol = vec3(0.04, 0.044, 0.052) + tint * louverHighlight * (0.28 + 0.12 * bass);
+  int lbm = resolveLineBeatMode(true);
+  vec3 shutAlt = (lbm == 1) ? beatAltColor(floor(p.x * louverFreq * 0.5)) : tint;
+  vec3 shutBg = (lbm == 2) ? beatAltColor(floor(p.x * louverFreq * 0.5)) * 0.40 : vec3(0.04, 0.044, 0.052);
+  vec3 shutterCol = shutBg + shutAlt * louverHighlight * (0.28 + 0.12 * bass);
 
   // Inner horizontal perspective corridor with converging V-chevrons
   float chevFreq = 7.0 + uComplexity * 5.0;
@@ -8755,7 +8937,9 @@ void main() {
   float ribCore = 1.0 - smoothstep(barW, barW + 0.018, chevF);
   float ribBloom = exp(-chevF * 15.0) * 0.42;
 
-  vec3 corridorCol = vec3(0.025, 0.028, 0.036) + tint * (ribCore + ribBloom) * (0.35 + 0.85 * chase + 0.22 * bass);
+  vec3 corrTint = (lbm == 1) ? beatAltColor(chevId) : tint;
+  vec3 corrBg = (lbm == 2) ? beatAltColor(chevId) * 0.48 : vec3(0.025, 0.028, 0.036);
+  vec3 corridorCol = corrBg + corrTint * (ribCore + ribBloom) * (0.35 + 0.85 * chase + 0.22 * bass);
   // Central glowing horizontal bridge spine inside corridor
   float centerSpine = exp(-ay * 28.0) * (0.45 + 0.25 * bass);
   corridorCol += tint * centerSpine * 0.42;
@@ -8793,17 +8977,24 @@ void main() {
   float shaftW = 0.26 + uScale * 0.12;
   float wingW = 0.68 + uScale * 0.18;
 
+  int lbm = resolveLineBeatMode(true);
   // Zone 1 (outer): horizontal metallic shutters
+  float shutId = floor(p.y * (10.0 + uComplexity * 6.0));
   float shutF = abs(fract(p.y * (10.0 + uComplexity * 6.0)) - 0.5);
-  vec3 outerCol = vec3(0.05, 0.055, 0.065) + tint * smoothstep(0.28, 0.02, shutF) * 0.24;
+  vec3 outerBase = (lbm == 2) ? beatAltColor(shutId) * 0.36 : vec3(0.05, 0.055, 0.065);
+  vec3 outerTint = (lbm == 1) ? beatAltColor(shutId) : tint;
+  vec3 outerCol = outerBase + outerTint * smoothstep(0.28, 0.02, shutF) * 0.28;
 
   // Zone 2 (angled wing panels): diagonal parallel LED slats chasing inward
   float wingCoord = (p.y * 1.15 + ax * 0.85) * (8.0 + uComplexity * 5.0) - t * 1.5;
+  float wingId = floor(wingCoord);
   float wingF = abs(fract(wingCoord) - 0.5);
   float wingWBar = 0.055 + uThickness * 0.075;
-  float wingChase = 0.50 + 0.50 * sin(floor(wingCoord) * 0.5 - t * 2.4);
+  float wingChase = 0.50 + 0.50 * sin(wingId * 0.5 - t * 2.4);
   float wingLED = (1.0 - smoothstep(wingWBar, wingWBar + 0.018, wingF)) + exp(-wingF * 15.0) * 0.36;
-  vec3 wingCol = vec3(0.035, 0.04, 0.05) + tint * wingLED * (0.45 + 0.55 * wingChase + 0.20 * bass);
+  vec3 wingBase = (lbm == 2) ? beatAltColor(wingId) * 0.48 : vec3(0.035, 0.04, 0.05);
+  vec3 wingTint = (lbm == 1) ? beatAltColor(wingId) : tint;
+  vec3 wingCol = wingBase + wingTint * wingLED * (0.45 + 0.55 * wingChase + 0.20 * bass);
 
   // Zone 3 (deep pitch-black central vertical shaft): receding nested octagon wireframe + bridge bar
   vec3 shaftCol = vec3(0.008, 0.01, 0.015);
@@ -8861,9 +9052,11 @@ void main() {
 
   vec3 tint = mix(vec3(0.95, 0.97, 1.0), proPalette(0.54 + uColorShift), 0.25);
 
+  int lbm = resolveLineBeatMode(true);
   // Outer diagonal LED fan matrix
   float outerScale = 12.0 + uComplexity * 10.0;
   float fanCoord = (q.x + q.y) * outerScale * 0.5 - t * 1.25;
+  float fanId = floor(fanCoord);
   float fanF = abs(fract(fanCoord) - 0.5);
   float wTube = 0.045 + uThickness * 0.065;
   float fanGlow = (1.0 - smoothstep(wTube, wTube + 0.016, fanF)) + exp(-fanF * 16.0) * 0.32;
@@ -8871,7 +9064,9 @@ void main() {
   float mainR = 0.88 + uScale * 0.16;
   float insideMain = 1.0 - smoothstep(mainR - 0.01, mainR + 0.01, q.x + q.y);
 
-  vec3 col = vec3(0.035, 0.04, 0.048) + tint * fanGlow * (0.68 - 0.36 * insideMain) * (0.75 + 0.25 * bass);
+  vec3 fanBase = (lbm == 2) ? beatAltColor(fanId) * 0.45 : vec3(0.035, 0.04, 0.048);
+  vec3 fanTint = (lbm == 1) ? beatAltColor(fanId) : tint;
+  vec3 col = fanBase + fanTint * fanGlow * (0.68 - 0.36 * insideMain) * (0.75 + 0.25 * bass);
 
   // Nested diamond architecture: large outer diamond, twin flanking diamonds, twin inner eyes
   float lineW = 0.010 + uThickness * 0.016;
@@ -8924,7 +9119,10 @@ void main() {
   float trussF = abs(fract(trussCoord) - 0.5);
   float beam = 1.0 - smoothstep(0.08, 0.12, trussF);
 
-  vec3 steel = vec3(0.04, 0.044, 0.052) + tint * batten * (0.40 + 0.80 * chase + 0.22 * bass);
+  int lbm = resolveLineBeatMode(true);
+  vec3 rowBase = (lbm == 2) ? beatAltColor(rowId) * 0.46 : vec3(0.04, 0.044, 0.052);
+  vec3 rowTint = (lbm == 1) ? beatAltColor(rowId) : tint;
+  vec3 steel = rowBase + rowTint * batten * (0.40 + 0.80 * chase + 0.22 * bass);
   steel = mix(steel, vec3(0.02, 0.022, 0.028) + tint * 0.18, beam * 0.65);
 
   vec3 col = steel * fog + tint * exp(-abs(p.y) * 14.0) * (0.28 + 0.20 * bass);
@@ -8956,6 +9154,7 @@ void main() {
   float wTube = 0.055 + uThickness * 0.075;
   float freq = 10.0 + uComplexity * 8.0;
 
+  int lbm = resolveLineBeatMode(true);
   // 4 nested beveled architectural hexagon bays with alternating LED slat directions
   for (int i = 0; i < 4; i++) {
     float fi = float(i);
@@ -8967,13 +9166,16 @@ void main() {
 
     float angle = (mod(fi, 2.0) < 0.5) ? 0.5236 : -0.5236;
     vec2 rp = p * rot2D(angle);
+    float ribId = floor(rp.x * freq * 0.5 - t * 0.9 * (1.0 - 2.0 * mod(fi, 2.0)));
     float ribF = abs(fract(rp.x * freq * 0.5 - t * 0.9 * (1.0 - 2.0 * mod(fi, 2.0))) - 0.5);
-    float chase = 0.55 + 0.45 * sin(t * 2.2 - fi * 1.1 + floor(rp.x * freq * 0.5) * 0.4);
+    float chase = 0.55 + 0.45 * sin(t * 2.2 - fi * 1.1 + ribId * 0.4);
     float ribLED = (1.0 - smoothstep(wTube, wTube + 0.018, ribF)) + exp(-ribF * 15.0) * 0.35;
 
     float rim = exp(-abs(dOut) * 42.0) * 0.85;
-    col = mix(col, vec3(0.038, 0.042, 0.052) + tint * ribLED * chase * (0.82 + 0.25 * bass), bayMask);
-    col += tint * rim;
+    vec3 bayBg = (lbm == 2) ? beatAltColor(fi + ribId) * 0.44 : vec3(0.038, 0.042, 0.052);
+    vec3 bayTint = (lbm == 1) ? beatAltColor(fi + ribId) : tint;
+    col = mix(col, bayBg + bayTint * ribLED * chase * (0.82 + 0.25 * bass), bayMask);
+    col += ((lbm == 1) ? beatAltColor(fi) : tint) * rim;
   }
 
   vec3 color = proGrade(col);
@@ -9005,15 +9207,19 @@ void main() {
   float axisDist = min(q.x, q.y);
   float beamW = 0.055 + uScale * 0.035;
 
+  int lbm = resolveLineBeatMode(true);
   // Converging V-cascade linear LED bars filling the 4 quadrants
   float ribFreq = 11.0 + uComplexity * 9.0;
   float chevCoord = max(q.x, q.y) * ribFreq * 0.5 - t * 1.5;
+  float chevId = floor(chevCoord);
   float chevF = abs(fract(chevCoord) - 0.5);
   float barW = 0.05 + uThickness * 0.07;
-  float wave = 0.50 + 0.50 * sin(floor(chevCoord) * 0.55 - t * 2.6);
+  float wave = 0.50 + 0.50 * sin(chevId * 0.55 - t * 2.6);
   float ribLED = (1.0 - smoothstep(barW, barW + 0.018, chevF)) + exp(-chevF * 15.0) * 0.36;
 
-  vec3 col = vec3(0.032, 0.036, 0.044) + tint * ribLED * (0.45 + 0.55 * wave + 0.22 * bass);
+  vec3 colBase = (lbm == 2) ? beatAltColor(chevId) * 0.46 : vec3(0.032, 0.036, 0.044);
+  vec3 colTint = (lbm == 1) ? beatAltColor(chevId) : tint;
+  vec3 col = colBase + colTint * ribLED * (0.45 + 0.55 * wave + 0.22 * bass);
 
   // Dark steel X-truss + white glowing edge rails
   float onX = 1.0 - smoothstep(beamW, beamW + 0.015, diagDist);
@@ -11041,7 +11247,7 @@ class WebGLRenderer {
     // 2. Compile all 32 Generator Programs
     const genUniformNames = [
       'uResolution', 'uTime', 'uRawTime', 'uEntropy',
-      'uShapeMode', 'uStyleMode', 'uBgFillMode', 'uSweepMode', 'uWeightMode',
+      'uShapeMode', 'uStyleMode', 'uBgFillMode', 'uLineBeatMode', 'uSweepMode', 'uWeightMode',
       'uSpeed', 'uScale', 'uComplexity', 'uThickness',
       'uRotation', 'uChaos', 'uStrobe', 'uColorShift',
       'uBeatPhase', 'uBarPhase', 'uBeatPulse', 'uAudioFFT',
@@ -11447,6 +11653,7 @@ class WebGLRenderer {
     gl.uniform1i(u.uStyleMode, state.styleMode || 0);
     const effBgFill = (state.bgFillMode === 0) ? (state.bgFillAutoResolved || 1) : (state.bgFillMode || 1);
     gl.uniform1i(u.uBgFillMode, effBgFill);
+    gl.uniform1i(u.uLineBeatMode, state.lineBeatMode || 0);
     gl.uniform1i(u.uSweepMode, state.sweepMode || 0);
     gl.uniform1i(u.uWeightMode, state.weightMode || 0);
 
@@ -12328,7 +12535,8 @@ class AutopilotBrain {
       WIZ_TECHNO: [50, 55, 57, 58, 60, 68, 69, 70, 72, 73, 74, 76, 77, 79, 80, 81, 82, 84, 85, 87, 88, 89, 90, 94, 95, 96, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
       WIZ_COLOR:  [48, 49, 51, 54, 64, 65, 66, 67, 70, 71, 72, 75, 78, 79, 80, 82, 86, 90, 92, 93, 96, 100, 101, 102, 103, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
       WIZ_CHILL:  [48, 51, 52, 56, 61, 62, 64, 65, 66, 91, 92, 94, 97, 99, 100, 101, 105, 106, 108, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
-      WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 57, 58, 104, 105, 107, 109, 32, 33, 37, 0, 1, 18, 21, 24, 29]
+      WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 57, 58, 104, 105, 107, 109, 32, 33, 37, 0, 1, 18, 21, 24, 29],
+      WIZ_LINES_BEAT: [2, 8, 9, 10, 13, 14, 15, 19, 104, 105, 106, 107, 108, 109, 110, 111]
     };
     return GENERATORS.filter((g) => {
       if (WIZ_POOLS[bankPool]) return WIZ_POOLS[bankPool].includes(g.id);
@@ -12607,8 +12815,12 @@ class AutopilotBrain {
 
     // Si el Fondo/Relleno está en "Auto Variado" (0), rotar en cada escena entre Colores Reales, Líneas, Cuadros y Acuarela
     if ((st.bgFillMode || 0) === 0) {
-      const bgChoices = [1, 2, 3, 4].filter((v) => v !== (st.bgFillAutoResolved || 1));
-      st.bgFillAutoResolved = bgChoices[Math.floor(Math.random() * bgChoices.length)] || 1;
+      if ((st.lineBeatMode || 0) === 3) {
+        st.bgFillAutoResolved = (st.bgFillAutoResolved === 5) ? 2 : 5;
+      } else {
+        const bgChoices = [1, 2, 3, 4].filter((v) => v !== (st.bgFillAutoResolved || 1));
+        st.bgFillAutoResolved = bgChoices[Math.floor(Math.random() * bgChoices.length)] || 1;
+      }
     }
 
     // Si acabamos de completar la vuelta entera de loops (o si está configurado en cada cambio de loop),
@@ -12865,6 +13077,13 @@ class AutopilotBrain {
     st.styleMode = preset.styleMode ?? 0;
     st.weightMode = 1;
     st.sweepMode = 0;
+    st.lineBeatMode = preset.lineBeatMode ?? 0;
+    if (typeof preset.bgFillMode === 'number') {
+      st.bgFillMode = preset.bgFillMode;
+      if (st.lineBeatMode === 3 && preset.bgFillMode === 0) {
+        st.bgFillAutoResolved = 5;
+      }
+    }
 
     st.autopilotBankPool = preset.pool;
     st.autopilot.enabled = true;
@@ -13334,6 +13553,7 @@ class Persistence {
       safeStrobe: st.fx.safeStrobe !== false,
       calmColor: st.calmColor !== false,
       bgFillMode: Number(st.bgFillMode) || 0,
+      lineBeatMode: Number(st.lineBeatMode) || 0,
       autoRotatePalette: Boolean(st.autoRotatePalette),
       autopilotBankPool: st.autopilotBankPool,
       macroBarSteps,
@@ -13513,6 +13733,9 @@ class Persistence {
     }
     if (typeof cfg.bgFillMode === 'number') {
       st.bgFillMode = Math.max(0, Math.min(5, cfg.bgFillMode | 0));
+    }
+    if (typeof cfg.lineBeatMode === 'number') {
+      st.lineBeatMode = Math.max(0, Math.min(3, cfg.lineBeatMode | 0));
     }
     if (typeof cfg.autoRotatePalette === 'boolean') {
       st.autoRotatePalette = cfg.autoRotatePalette;
@@ -14809,6 +15032,7 @@ class SyncBridge {
       bgMode: 'SOLID',
       bgFillMode: 0,
       bgFillAutoResolved: 1,
+      lineBeatMode: 0,
       deckA: 0,
       deckB: 1,
       crossfade: 0,
@@ -15089,6 +15313,7 @@ class SyncBridge {
       bgMode: st.bgMode,
       bgFillMode: Number(st.bgFillMode) || 0,
       bgFillAutoResolved: Number(st.bgFillAutoResolved) || 1,
+      lineBeatMode: Number(st.lineBeatMode) || 0,
       fps: Math.round(st.fps),
       activeWizardPreset: st.activeWizardPreset || '',
       wizardSpeed: st.wizardSpeed || 'normal',
@@ -15820,6 +16045,7 @@ class SyncBridge {
     p.bgMode = st.bgMode;
     p.bgFillMode = Number(st.bgFillMode) || 0;
     p.bgFillAutoResolved = Number(st.bgFillAutoResolved) || 1;
+    p.lineBeatMode = Number(st.lineBeatMode) || 0;
     p.deckA = st.deckA;
     p.deckB = st.deckB;
     p.crossfade = st.crossfade;
@@ -15928,6 +16154,7 @@ class SyncBridge {
     st.bgMode = p.bgMode;
     if (typeof p.bgFillMode === 'number') st.bgFillMode = p.bgFillMode;
     if (typeof p.bgFillAutoResolved === 'number') st.bgFillAutoResolved = p.bgFillAutoResolved;
+    if (typeof p.lineBeatMode === 'number') st.lineBeatMode = p.lineBeatMode;
     st.deckA = p.deckA;
     st.deckB = p.deckB;
     st.crossfade = p.crossfade;

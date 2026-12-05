@@ -36,6 +36,7 @@ uniform int uStyleMode;         // 0: NATIVE, 1: 100% FLAT (NO GLOW), 2: CRISP W
 uniform int uBgFillMode;        // 1: Colores Reales (Dentro/Fuera), 2: Líneas+Degradado Virtual, 3: Cuadros Sólidos, 4: Acuarela/Seda, 5: Negro Puro
 uniform int uSweepMode;         // 0: OFF, 1: L->R, 2: R->L, 3: PING-PONG, 4: SPLIT, 5: CURTAIN WIPE
 uniform int uWeightMode;        // 0: UNIFORM, 1: PULSE THIN<->THICK, 2: WAVE L->R, 3: ALT THIN/GIANT
+uniform int uLineBeatMode;      // 0: OFF, 1: DARK BG + BICOLOR LINES/BEAT, 2: BICOLOR BG BANDS/BEAT, 3: HYBRID
 
 // 8 Real-Time Macro Uniforms (Normalized 0.0 -> 1.0)
 uniform float uSpeed;           // M1: Speed
@@ -217,6 +218,33 @@ vec3 tripletHueColor(float depthLag) {
   return proPalette(phase);
 }
 
+float beatSwapFactor() {
+  float beatIdx = floor(uBarPhase * 4.0);
+  float beatFrac = fract(uBarPhase * 4.0);
+  float isOdd = mod(beatIdx, 2.0);
+  float ramp = smoothstep(0.0, 0.14, beatFrac);
+  return mix(1.0 - isOdd, isOdd, ramp);
+}
+
+int resolveLineBeatMode(bool isStudioRig) {
+  if (uLineBeatMode == 0) return 0;
+  if (uLineBeatMode == 1) return 1;
+  if (uLineBeatMode == 2) return 2;
+  if (isStudioRig) {
+    return (mod(floor(uRawTime * 0.25), 2.0) < 0.5) ? 1 : 2;
+  }
+  return (uBgFillMode == 5) ? 1 : 2;
+}
+
+vec3 beatAltColor(float laneIndex) {
+  vec3 colA = proPalette(0.12 + uColorShift);
+  vec3 colB = proPalette(0.64 + uColorShift);
+  float parity = mod(abs(floor(laneIndex)), 2.0);
+  float swapT = beatSwapFactor();
+  float mixT = mix(parity, 1.0 - parity, swapT);
+  return mix(colA, colB, mixT);
+}
+
 // Exact 2D Signed Distance Fields (Inigo Quilez)
 float sdCircle(vec2 p, float r) {
   return length(p) - r;
@@ -351,7 +379,13 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
     vec3 colLine = proPalette(0.16 + mod(abs(lineId), 3.0) * 0.24);
     vec3 colDeep = proPalette(0.62) * 0.22;
     float breathGain = 0.90 + 0.12 * uBeatPulse + 0.08 * sin(uTime * 0.45);
-    studioBg = (mix(colDeep, colLine * 0.72, gradFromLine) + colLine * tripletMask * 0.28) * breathGain;
+    if (resolveLineBeatMode(false) == 2) {
+      vec3 bandAlt = beatAltColor(lineId);
+      vec3 oppAlt = mix(vec3(1.0), beatAltColor(lineId + 1.0), 0.30);
+      studioBg = (mix(bandAlt * 0.58, bandAlt * 0.85, gradFromLine) + oppAlt * tripletMask * 0.34) * breathGain;
+    } else {
+      studioBg = (mix(colDeep, colLine * 0.72, gradFromLine) + colLine * tripletMask * 0.28) * breathGain;
+    }
   } else if (bgMode == 3) {
     // 3. CUADROS Y FIGURAS SÓLIDAS ALTERNAS CON COLORES REALES
     float gridN = floor(2.0 + uScale * 3.0);

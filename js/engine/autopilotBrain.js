@@ -276,7 +276,8 @@ export class AutopilotBrain {
       WIZ_TECHNO: [50, 55, 57, 58, 60, 68, 69, 70, 72, 73, 74, 76, 77, 79, 80, 81, 82, 84, 85, 87, 88, 89, 90, 94, 95, 96, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
       WIZ_COLOR:  [48, 49, 51, 54, 64, 65, 66, 67, 70, 71, 72, 75, 78, 79, 80, 82, 86, 90, 92, 93, 96, 100, 101, 102, 103, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
       WIZ_CHILL:  [48, 51, 52, 56, 61, 62, 64, 65, 66, 91, 92, 94, 97, 99, 100, 101, 105, 106, 108, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
-      WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 57, 58, 104, 105, 107, 109, 32, 33, 37, 0, 1, 18, 21, 24, 29]
+      WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 57, 58, 104, 105, 107, 109, 32, 33, 37, 0, 1, 18, 21, 24, 29],
+      WIZ_LINES_BEAT: [2, 8, 9, 10, 13, 14, 15, 19, 104, 105, 106, 107, 108, 109, 110, 111]
     };
     return GENERATORS.filter((g) => {
       if (WIZ_POOLS[bankPool]) return WIZ_POOLS[bankPool].includes(g.id);
@@ -555,8 +556,12 @@ export class AutopilotBrain {
 
     // Si el Fondo/Relleno está en "Auto Variado" (0), rotar en cada escena entre Colores Reales, Líneas, Cuadros y Acuarela
     if ((st.bgFillMode || 0) === 0) {
-      const bgChoices = [1, 2, 3, 4].filter((v) => v !== (st.bgFillAutoResolved || 1));
-      st.bgFillAutoResolved = bgChoices[Math.floor(Math.random() * bgChoices.length)] || 1;
+      if ((st.lineBeatMode || 0) === 3) {
+        st.bgFillAutoResolved = (st.bgFillAutoResolved === 5) ? 2 : 5;
+      } else {
+        const bgChoices = [1, 2, 3, 4].filter((v) => v !== (st.bgFillAutoResolved || 1));
+        st.bgFillAutoResolved = bgChoices[Math.floor(Math.random() * bgChoices.length)] || 1;
+      }
     }
 
     // Si acabamos de completar la vuelta entera de loops (o si está configurado en cada cambio de loop),
@@ -813,6 +818,13 @@ export class AutopilotBrain {
     st.styleMode = preset.styleMode ?? 0;
     st.weightMode = 1;
     st.sweepMode = 0;
+    st.lineBeatMode = preset.lineBeatMode ?? 0;
+    if (typeof preset.bgFillMode === 'number') {
+      st.bgFillMode = preset.bgFillMode;
+      if (st.lineBeatMode === 3 && preset.bgFillMode === 0) {
+        st.bgFillAutoResolved = 5;
+      }
+    }
 
     st.autopilotBankPool = preset.pool;
     st.autopilot.enabled = true;

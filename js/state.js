@@ -1403,6 +1403,57 @@ export const WIZARD_PRESETS = [
     palettes: [28, 1, 29, 16, 22]
   },
   {
+    id: 'BEAT_LINES_DARK',
+    icon: '⬛',
+    title: 'LÍNEAS BEAT · FONDO NEGRO',
+    badge: 'CADA BEAT',
+    desc: 'Líneas paralelas y tubos LED alternando 2 colores entre sí en cada beat sobre fondo negro puro.',
+    pool: 'WIZ_LINES_BEAT',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    bgFillMode: 5,
+    lineBeatMode: 1,
+    startGen: 2,
+    palettes: [0, 20, 24, 26, 21, 12]
+  },
+  {
+    id: 'BEAT_LINES_BG',
+    icon: '🎨',
+    title: 'LÍNEAS BEAT · FONDO COLOR',
+    badge: 'CADA BEAT',
+    desc: 'Bandas de fondo entre líneas alternando 2 colores en cada beat con separadores luminosos de alto contraste.',
+    pool: 'WIZ_LINES_BEAT',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    bgFillMode: 2,
+    lineBeatMode: 2,
+    startGen: 8,
+    palettes: [20, 14, 24, 0, 23, 11]
+  },
+  {
+    id: 'BEAT_LINES_HYBRID',
+    icon: '⚡',
+    title: 'LÍNEAS BEAT · HÍBRIDO AUTO',
+    badge: 'CADA BEAT',
+    desc: 'Combina automáticamente fondo negro con líneas bicolor y bandas de color alternas al ritmo de cada beat.',
+    pool: 'WIZ_LINES_BEAT',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    bgFillMode: 0,
+    lineBeatMode: 3,
+    startGen: 104,
+    palettes: [24, 20, 26, 21, 0, 14]
+  },
+  {
     id: 'PIXABAY_BEST',
     icon: '🎬',
     title: 'TOP PIXABAY (SYNTHWAVE, 3D & FRACTAL)',
@@ -1767,6 +1818,7 @@ export function createInitialState() {
     bgMode: 'SOLID',          // 'SOLID' | 'ALPHA' | 'CHROMA'
     bgFillMode: 0,            // 0: Auto Variado, 1: Colores Reales, 2: Líneas+Degradado, 3: Cuadros, 4: Acuarela/Seda, 5: Negro Puro
     bgFillAutoResolved: 1,    // Valor efectivo cuando bgFillMode === 0 (rota 1 -> 2 -> 3 -> 4)
+    lineBeatMode: 0,          // 0: Normal, 1: Líneas Bicolor/Beat (Negro), 2: Fondo Bicolor/Beat, 3: Híbrido Auto
     uiHidden: (typeof window !== 'undefined' && window.location && window.location.search.includes('kiosk=1')),
     simpleUiMode: true,       // Abre por defecto en MODO FÁCIL / INTUITIVO
     helpModalOpen: false,

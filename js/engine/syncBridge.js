@@ -52,6 +52,7 @@ export class SyncBridge {
       bgMode: 'SOLID',
       bgFillMode: 0,
       bgFillAutoResolved: 1,
+      lineBeatMode: 0,
       deckA: 0,
       deckB: 1,
       crossfade: 0,
@@ -332,6 +333,7 @@ export class SyncBridge {
       bgMode: st.bgMode,
       bgFillMode: Number(st.bgFillMode) || 0,
       bgFillAutoResolved: Number(st.bgFillAutoResolved) || 1,
+      lineBeatMode: Number(st.lineBeatMode) || 0,
       fps: Math.round(st.fps),
       activeWizardPreset: st.activeWizardPreset || '',
       wizardSpeed: st.wizardSpeed || 'normal',
@@ -1063,6 +1065,7 @@ export class SyncBridge {
     p.bgMode = st.bgMode;
     p.bgFillMode = Number(st.bgFillMode) || 0;
     p.bgFillAutoResolved = Number(st.bgFillAutoResolved) || 1;
+    p.lineBeatMode = Number(st.lineBeatMode) || 0;
     p.deckA = st.deckA;
     p.deckB = st.deckB;
     p.crossfade = st.crossfade;
@@ -1171,6 +1174,7 @@ export class SyncBridge {
     st.bgMode = p.bgMode;
     if (typeof p.bgFillMode === 'number') st.bgFillMode = p.bgFillMode;
     if (typeof p.bgFillAutoResolved === 'number') st.bgFillAutoResolved = p.bgFillAutoResolved;
+    if (typeof p.lineBeatMode === 'number') st.lineBeatMode = p.lineBeatMode;
     st.deckA = p.deckA;
     st.deckB = p.deckB;
     st.crossfade = p.crossfade;

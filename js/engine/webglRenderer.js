@@ -180,7 +180,7 @@ export class WebGLRenderer {
     // 2. Compile all 32 Generator Programs
     const genUniformNames = [
       'uResolution', 'uTime', 'uRawTime', 'uEntropy',
-      'uShapeMode', 'uStyleMode', 'uBgFillMode', 'uSweepMode', 'uWeightMode',
+      'uShapeMode', 'uStyleMode', 'uBgFillMode', 'uLineBeatMode', 'uSweepMode', 'uWeightMode',
       'uSpeed', 'uScale', 'uComplexity', 'uThickness',
       'uRotation', 'uChaos', 'uStrobe', 'uColorShift',
       'uBeatPhase', 'uBarPhase', 'uBeatPulse', 'uAudioFFT',
@@ -586,6 +586,7 @@ export class WebGLRenderer {
     gl.uniform1i(u.uStyleMode, state.styleMode || 0);
     const effBgFill = (state.bgFillMode === 0) ? (state.bgFillAutoResolved || 1) : (state.bgFillMode || 1);
     gl.uniform1i(u.uBgFillMode, effBgFill);
+    gl.uniform1i(u.uLineBeatMode, state.lineBeatMode || 0);
     gl.uniform1i(u.uSweepMode, state.sweepMode || 0);
     gl.uniform1i(u.uWeightMode, state.weightMode || 0);
 
