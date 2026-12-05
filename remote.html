@@ -1340,10 +1340,11 @@
         <span id="m-wiz-active-badge" style="color:var(--amber);font-weight:900">TODO EN AUTO</span>
       </div>
       <div class="help-text" style="margin-bottom:8px">
-        Pulsa el estilo del evento y olvídate: deja los 88 loops mejorados en automático sin parpadeos raros.
+        Pulsa el estilo del evento y olvídate: deja los 96 loops mejorados en automático sin parpadeos raros.
       </div>
       <div class="grid-2" id="m-wizard-preset-grid" style="margin-bottom:8px">
-        <button type="button" class="btn-pad active" data-wiz-preset="AUTO_PRO_56">✨ AUTO 88 LOOPS</button>
+        <button type="button" class="btn-pad active" data-wiz-preset="AUTO_PRO_56" style="grid-column: span 2;">✨ AUTO 96 LOOPS PRO (TODO EN AUTO)</button>
+        <button type="button" class="btn-pad" data-wiz-preset="FESTIVAL_CINEMA" style="border-color: #fb923c; color: #fed7aa;">🪩 REFLEJOS / 4K</button>
         <button type="button" class="btn-pad" data-wiz-preset="OPTICAL_HYPNO" style="border-color: #38bdf8; color: #bae6fd;">👁️ ÓPTICO HIPNO</button>
         <button type="button" class="btn-pad" data-wiz-preset="TUNNELS_3D" style="border-color: #f472b6; color: #fbcfe8;">🌀 TÚNELES 3D</button>
         <button type="button" class="btn-pad" data-wiz-preset="ORGANIC_ART" style="border-color: #4ade80; color: #bbf7d0;">🧬 PEXELS / ART</button>
@@ -1382,7 +1383,7 @@
     <div class="card" style="border-color: rgba(0, 240, 255, 0.45)">
       <div class="card-title">
         <span>🤖 PILOTO AUTO Y MUTACIÓN POR VUELTA</span>
-        <span id="m-lap-readout" style="color:var(--cyan);font-weight:900">VUELTA #1 · LOOP 1/88</span>
+        <span id="m-lap-readout" style="color:var(--cyan);font-weight:900">VUELTA #1 · LOOP 1/96</span>
       </div>
 
       <button type="button" id="btn-m-all-auto" class="btn-pad amber-active btn-big btn-full" style="margin-bottom:8px;font-size:12px">
@@ -1416,15 +1417,16 @@
         <button type="button" class="btn-pad" data-pool="ART" style="border-color: #4ade80; color: #bbf7d0;">🧬 ART / Pexels</button>
         <button type="button" class="btn-pad" data-pool="TUN" style="border-color: #f472b6; color: #fbcfe8;">🌀 Túneles 3D</button>
         <button type="button" class="btn-pad" data-pool="OPT" style="border-color: #38bdf8; color: #bae6fd;">👁️ Óptico Hipno</button>
-        <button type="button" class="btn-pad" data-pool="PRO_MIX" style="border-color: var(--cyan); color: var(--cyan);">🎨 Mix PRO+ART</button>
+        <button type="button" class="btn-pad" data-pool="FLX" style="border-color: #fb923c; color: #fed7aa;">🪩 Reflejos 4K</button>
         <button type="button" class="btn-pad" data-pool="FLT">1. Planos (8)</button>
         <button type="button" class="btn-pad" data-pool="MIN">2. Arcos (8)</button>
         <button type="button" class="btn-pad" data-pool="MOT">3. Escena (8)</button>
         <button type="button" class="btn-pad" data-pool="GEO">4. Formas (8)</button>
         <button type="button" class="btn-pad" data-pool="KIN">5. Barrido (8)</button>
         <button type="button" class="btn-pad" data-pool="SPC">6. 🧊 3D (8)</button>
+        <button type="button" class="btn-pad" data-pool="PRO_MIX" style="border-color: var(--cyan); color: var(--cyan);">🎨 Mix PRO+ART</button>
         <button type="button" class="btn-pad" data-pool="FLAT_GEO_KIN">40 Planos/2D</button>
-        <button type="button" class="btn-pad active" data-pool="ALL" style="grid-column: span 2;">🌐 TODOS (88 LOOPS)</button>
+        <button type="button" class="btn-pad active" data-pool="ALL">🌐 TODOS (96)</button>
       </div>
 
       <div class="card-title" style="margin-top:10px;margin-bottom:6px">
@@ -1446,17 +1448,18 @@
       </div>
     </div>
 
-    <!-- TARJETA 2: 88 LOOPS MANUALES POR FAMILIA -->
+    <!-- TARJETA 2: 96 LOOPS MANUALES POR FAMILIA -->
     <div class="card">
       <div class="card-title">
-        <span>🌀 ELEGIR LOOP MANUALMENTE (88 GENERADORES)</span>
+        <span>🌀 ELEGIR LOOP MANUALMENTE (96 GENERADORES)</span>
       </div>
       <div class="grid-6" id="m-bank-tabs" style="margin-bottom:10px">
         <button type="button" class="btn-pad amber-active" data-bank="PRO" style="grid-column: span 3; border-color: var(--amber);">★ PRO LAB (8)</button>
         <button type="button" class="btn-pad" data-bank="HOLO" style="grid-column: span 3; border-color: #c084fc; color: #e9d5ff;">🌌 HOLO (8)</button>
         <button type="button" class="btn-pad" data-bank="ART" style="grid-column: span 3; border-color: #4ade80; color: #bbf7d0;">🧬 PEXELS/ART (8)</button>
         <button type="button" class="btn-pad" data-bank="TUN" style="grid-column: span 3; border-color: #f472b6; color: #fbcfe8;">🌀 TÚNELES 3D (8)</button>
-        <button type="button" class="btn-pad" data-bank="OPT" style="grid-column: span 6; border-color: #38bdf8; color: #bae6fd;">👁️ ÓPTICO / TÚNELES HIPNO (8)</button>
+        <button type="button" class="btn-pad" data-bank="OPT" style="grid-column: span 3; border-color: #38bdf8; color: #bae6fd;">👁️ ÓPTICO HIPNO (8)</button>
+        <button type="button" class="btn-pad" data-bank="FLX" style="grid-column: span 3; border-color: #fb923c; color: #fed7aa;">🪩 REFLEJOS 4K (8)</button>
         <button type="button" class="btn-pad" data-bank="FLT">1. PLANOS</button>
         <button type="button" class="btn-pad" data-bank="MIN">2. ARCOS</button>
         <button type="button" class="btn-pad" data-bank="MOT">3. ESCENA</button>
@@ -1610,7 +1613,7 @@
   <section id="tab-color" class="tab-pane admin-only">
     <div class="card">
       <div class="card-title">
-        <span>🎨 24 PALETAS DE COLOR</span>
+        <span>🎨 26 PALETAS DE COLOR</span>
         <button type="button" class="btn-auto-badge active" data-auto-mod="palette">🤖 AUTO: SÍ</button>
       </div>
       <div class="grid-2" id="m-palette-grid">
@@ -1638,6 +1641,8 @@
         <button type="button" class="btn-pad" data-pal="21">Hyper Infinity</button>
         <button type="button" class="btn-pad" data-pal="22">Cobalt Hypno</button>
         <button type="button" class="btn-pad" data-pal="23">Magenta Vortex</button>
+        <button type="button" class="btn-pad" data-pal="24">Amber Cyan Truss</button>
+        <button type="button" class="btn-pad" data-pal="25">Liminal Sage</button>
       </div>
       <button type="button" id="btn-m-calm-color" class="btn-pad active" style="width:100%;margin-top:10px">
         🐢 COLOR SUAVE (ANTI-FERIA): ACTIVO
@@ -2100,6 +2105,16 @@
           { id: 85, code: 'OPT-86', name: 'PLACAS ENGRANAJE' },
           { id: 86, code: 'OPT-87', name: 'SUNBURST TÚNEL' },
           { id: 87, code: 'OPT-88', name: 'CIRCUITO OCTOGONAL' }
+        ],
+        FLX: [
+          { id: 88, code: 'FLX-89', name: 'CORCHETES RAYOS' },
+          { id: 89, code: 'FLX-90', name: 'CORREDOR ACANALADO' },
+          { id: 90, code: 'FLX-91', name: 'CÁPSULAS WARP' },
+          { id: 91, code: 'FLX-92', name: 'TÚNEL ESFERAS LED' },
+          { id: 92, code: 'FLX-93', name: 'NUBE BOKEH 3D' },
+          { id: 93, code: 'FLX-94', name: 'SEDA CÁUSTICA ◇' },
+          { id: 94, code: 'FLX-95', name: 'CUBO LIMINAL 3D' },
+          { id: 95, code: 'FLX-96', name: 'SALA ESPEJO 4K' }
         ]
       };
 
@@ -5089,7 +5104,8 @@
           const wizBadge = document.getElementById('m-wiz-active-badge');
           if (wizBadge) {
             const labels = {
-              AUTO_PRO_56: 'AUTO 88 LOOPS',
+              AUTO_PRO_56: 'AUTO 96 LOOPS',
+              FESTIVAL_CINEMA: 'REFLEJOS / 4K',
               OPTICAL_HYPNO: 'ÓPTICO HIPNO',
               TUNNELS_3D: 'TÚNELES 3D',
               ORGANIC_ART: 'PEXELS / ART',

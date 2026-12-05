@@ -251,6 +251,26 @@ const PALETTES = [
     c: [0.95, 0.90, 0.95],
     d: [0.00, 0.16, 0.55],
     preview: ['#1e0038', '#ff1e8e', '#ff8c24']
+  },
+  {
+    id: 24,
+    name: 'AMBER CYAN TRUSS',
+    code: 'ACT-25',
+    a: [0.54, 0.44, 0.42],
+    b: [0.46, 0.42, 0.48],
+    c: [0.95, 0.90, 0.95],
+    d: [0.00, 0.24, 0.56],
+    preview: ['#071224', '#ff6a00', '#00e5ff']
+  },
+  {
+    id: 25,
+    name: 'LIMINAL SAGE',
+    code: 'LMS-26',
+    a: [0.46, 0.54, 0.52],
+    b: [0.42, 0.42, 0.40],
+    c: [0.85, 0.85, 0.85],
+    d: [0.35, 0.28, 0.30],
+    preview: ['#070b0a', '#a8d5c2', '#f2faf6']
   }
 ];
 
@@ -1264,6 +1284,80 @@ const GENERATORS = [
     shortName: 'CIRCUITO OCTOGONAL',
     category: 'SCI-FI / HUD',
     description: 'Marcos octogonales futuristas segmentados con muescas técnicas y guías radiales HUD.'
+  },
+
+  // ================= BANK L (88..95) [FLX]: FESTIVAL, LIMINAL, BOKEH & REFLEJOS 4K =================
+  {
+    id: 88,
+    bank: 'FLX',
+    code: 'FLX-89',
+    name: 'CORCHETES NEÓN & RAYOS CROMÁTICOS',
+    shortName: 'CORCHETES RAYOS',
+    category: 'NEÓN / GOD RAYS',
+    description: 'Corchetes cuadrados segmentados con aberración cyan/naranja y rayos volumétricos desde esquinas.'
+  },
+  {
+    id: 89,
+    bank: 'FLX',
+    code: 'FLX-90',
+    name: 'CORREDOR ACANALADO 3D & LEDS',
+    shortName: 'CORREDOR ACANALADO',
+    category: 'INDUSTRIAL / 3D',
+    description: 'Corredor metálico inclinado de láminas paralelas con rieles láser cyan y nodos LED.'
+  },
+  {
+    id: 90,
+    bank: 'FLX',
+    code: 'FLX-91',
+    name: 'CÁPSULAS NEÓN HIPERESPACIO',
+    shortName: 'CÁPSULAS WARP',
+    category: 'TECHNO / WARP',
+    description: 'Corredor hiperespacial de barras neón multicolor volando hacia cámara alrededor de vacío central.'
+  },
+  {
+    id: 91,
+    bank: 'FLX',
+    code: 'FLX-92',
+    name: 'TÚNEL DE ESFERAS LED BOKEH',
+    shortName: 'TÚNEL ESFERAS LED',
+    category: 'BOKEH / TÚNEL',
+    description: 'Anillos helicoidales de esferas luminosas con desenfoque óptico bokeh hacia núcleo helado.'
+  },
+  {
+    id: 92,
+    bank: 'FLX',
+    code: 'FLX-93',
+    name: 'NUBE BOKEH 3D & VACÍO CENTRAL',
+    shortName: 'NUBE BOKEH 3D',
+    category: 'PARTÍCULAS / BOKEH',
+    description: 'Nube cilíndrica de discos bokeh suaves en 3 planos rodeando un centro oscuro con microestrellas.'
+  },
+  {
+    id: 93,
+    bank: 'FLX',
+    code: 'FLX-94',
+    name: 'CELOSÍA SEDA CÁUSTICA ROMBO',
+    shortName: 'SEDA CÁUSTICA ◇',
+    category: 'CÁUSTICAS / SEDA',
+    description: 'Cintas cáusticas de seda trenzada formando una celosía romboidal cálida con destellos dorados.'
+  },
+  {
+    id: 94,
+    bank: 'FLX',
+    code: 'FLX-95',
+    name: 'CUBO LIMINAL & ANILLOS ESPEJO',
+    shortName: 'CUBO LIMINAL 3D',
+    category: 'REFLEJOS / 3D',
+    description: 'Corredor cúbico infinito en perspectiva exacta con plafones toro iluminados y niebla liminal.'
+  },
+  {
+    id: 95,
+    bank: 'FLX',
+    code: 'FLX-96',
+    name: 'SALA ESPEJO & PORTALES PRISMA',
+    shortName: 'SALA ESPEJO 4K',
+    category: 'REFLEJOS / ESTADIO',
+    description: 'Sala espejada infinita combinando portales geométricos, anillos luminosos y reflejos en suelo y techo.'
   }
 ];
 
@@ -1380,7 +1474,17 @@ const CURATED_ART_LOOKS = {
   84: { palettes: [22, 21, 13, 20], speed: [0.20, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.60], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
   85: { palettes: [22, 21, 7, 17],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
   86: { palettes: [23, 14, 20, 13], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.04, 0.14] },
-  87: { palettes: [22, 17, 1, 21],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] }
+  87: { palettes: [22, 17, 1, 21],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+
+  // BANK L (88..95) [FLX]: FESTIVAL, LIMINAL, BOKEH & CHROMATIC REFLECTIONS
+  88: { palettes: [24, 21, 0, 22],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.05, 0.16] },
+  89: { palettes: [24, 5, 21, 12],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
+  90: { palettes: [20, 14, 24, 22], speed: [0.22, 0.38], scale: [0.24, 0.52], complexity: [0.36, 0.68], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  91: { palettes: [22, 17, 25, 21], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
+  92: { palettes: [25, 13, 18, 22], speed: [0.16, 0.32], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.04, 0.14] },
+  93: { palettes: [23, 19, 10, 24], speed: [0.18, 0.34], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  94: { palettes: [25, 1, 16, 22],  speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  95: { palettes: [24, 25, 21, 20], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.16] }
 };
 
 /**
@@ -1390,9 +1494,9 @@ const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (88 LOOPS PRO)',
+    title: 'TODO EN AUTO (96 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 88 loops (Óptico Hipno, Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) más de 1 hora sin repetir.',
+    desc: 'Recorre los 96 loops (Reflejos/Bokeh, Óptico Hipno, Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) casi 2 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1400,7 +1504,22 @@ const WIZARD_PRESETS = [
     speed: 0.24,
     styleMode: 0,
     startGen: 48,
-    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  },
+  {
+    id: 'FESTIVAL_CINEMA',
+    icon: '🪩',
+    title: 'REFLEJOS, BOKEH & CINE 4K',
+    badge: 'NUEVO 4K',
+    desc: 'Corredor liminal espejo, túnel acanalado con LEDs, corchetes con god rays, esferas bokeh y seda cáustica.',
+    pool: 'FLX',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 88,
+    palettes: [24, 25, 22, 23, 20]
   },
   {
     id: 'OPTICAL_HYPNO',
@@ -1994,8 +2113,8 @@ function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 88)
-      lapTotalLoops: 88,       // Total de loops en la vuelta actual (88 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 96)
+      lapTotalLoops: 96,       // Total de loops en la vuelta actual (96 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
@@ -7042,6 +7161,399 @@ void main() {
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
 `;
+
+// ============================================================================
+// BANK L (88..95) [FLX]: FESTIVAL, LIMINAL, BOKEH & CHROMATIC REFLECTIONS (4K)
+// ============================================================================
+
+/**
+ * 88. FLX-89: CORCHETES NEÓN & RAYOS CROMÁTICOS (iStock gm2165996929 Style)
+ */
+const SHADER_FLX_BRACKET_GODRAYS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.52 + uSpeed * 1.15);
+
+  vec3 cCyan = mix(proPalette(0.68), vec3(0.05, 0.90, 1.0), 0.38);
+  vec3 cOrange = mix(proPalette(0.22), vec3(1.0, 0.36, 0.05), 0.38);
+  vec3 color = vec3(0.0);
+
+  float depthBase = fract(t * 0.55);
+  float lineW = mix(0.006, 0.022, uThickness);
+  float chromaSpread = 0.007 + 0.009 * uChaos;
+
+  for (int i = 0; i < 18; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.42;
+    float persp = 1.60 / max(z, 0.16);
+    float fade = exp(-z * 0.22);
+
+    float s = 0.44 * persp * (1.06 - 0.14 * uScale);
+    vec2 qp = p;
+
+    // Corchetes de esquina y segmentos horizontales/verticales alternos
+    float segGateX = smoothstep(0.12, 0.25, abs(abs(qp.x) - s * 0.52) / max(s, 0.05));
+    float segGateY = smoothstep(0.12, 0.25, abs(abs(qp.y) - s * 0.52) / max(s, 0.05));
+    float cornerMask = max(segGateX, segGateY);
+    float sideFlick = 0.42 + 0.58 * step(0.32, hash11(fi * 3.7 + floor(t * 1.4) * 1.3));
+
+    float dSqL = sdSquare(qp - vec2(chromaSpread, 0.0), s);
+    float dSqC = sdSquare(qp, s);
+    float dSqR = sdSquare(qp + vec2(chromaSpread, 0.0), s);
+
+    float wSq = max(lineW * persp * 0.32, 0.003);
+    float cL = exp(-abs(dSqL) / wSq) * cornerMask;
+    float cC = exp(-abs(dSqC) / wSq) * cornerMask;
+    float cR = exp(-abs(dSqR) / wSq) * cornerMask;
+
+    // Rayos volumétricos radiales desde las esquinas
+    vec2 relCorner = abs(qp) - vec2(s);
+    float cornerFlare = exp(-length(relCorner) * 7.5) * 0.42;
+
+    vec3 ringCol = cCyan * cL + vec3(1.0) * cC * 0.72 + cOrange * cR + mix(cCyan, cOrange, fract(fi * 0.25)) * cornerFlare;
+    color += ringCol * fade * sideFlick * (0.85 + 0.28 * uBeatPulse);
+  }
+
+  // Rayos radiales suaves desde el centro hacia las esquinas
+  float a = atan(p.y, p.x);
+  float radialRays = pow(max(abs(cos(a * 4.0)), 0.0001), 6.0) * exp(-length(p) * 1.35);
+  color += mix(cCyan, cOrange, 0.5 + 0.5 * sin(t * 0.6)) * radialRays * (0.32 + 0.25 * uBeatPulse);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 89. FLX-90: CORREDOR ACANALADO 3D & LEDS (iStock gm2254036330 Style)
+ */
+const SHADER_FLX_RIBBED_INDUSTRIAL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.62 + uSpeed * 1.25);
+
+  float roll = sin(t * 0.32) * 0.38 + uRotation * 0.65;
+  vec2 q = (p - vec2(sin(t * 0.38) * 0.06 * uChaos, cos(t * 0.29) * 0.05 * uChaos)) * rot2D(roll);
+
+  float boxDist = max(abs(q.x), abs(q.y));
+  float depth = 1.05 / max(boxDist, 0.05);
+  float zFlow = depth * 1.65 + t * 2.8;
+
+  // Láminas paralelas metálicas densas iluminadas por núcleo ámbar
+  float ribFreq = 5.5 + floor(uComplexity * 6.0);
+  float ribPhase = fract(zFlow * ribFreq * 0.16);
+  float ribSlats = smoothstep(0.18, 0.50, ribPhase) * (1.0 - smoothstep(0.65, 0.92, ribPhase));
+  float ribEdge = exp(-abs(ribPhase - 0.5) * mix(16.0, 7.0, uThickness));
+
+  // Rieles láser en las 4 esquinas y nodos LED azul/cyan
+  float diagDist = abs(abs(q.x) - abs(q.y));
+  float cornerRail = exp(-diagDist / max(boxDist * 0.06, 0.006)) * smoothstep(0.05, 0.32, boxDist);
+  float ledSpacing = fract(zFlow * 0.55);
+  float ledNode = exp(-length(vec2(diagDist * 14.0, (ledSpacing - 0.5) * 4.5)) * 2.8) * smoothstep(0.06, 0.38, boxDist);
+
+  vec3 cAmber = mix(proPalette(0.22), vec3(1.0, 0.48, 0.05), 0.35);
+  vec3 cCyan = mix(proPalette(0.74), vec3(0.05, 0.85, 1.0), 0.38);
+  vec3 cDark = proPalette(0.05) * 0.10;
+
+  float radialMask = smoothstep(0.04, 0.35, boxDist);
+  vec3 walls = cDark + cAmber * (ribSlats * 0.28 + ribEdge * 0.88) * exp(-boxDist * 0.55);
+  walls += cCyan * (cornerRail * 0.72 + ledNode * 1.25) * (0.85 + 0.25 * uBeatPulse);
+
+  vec3 coreGlow = mix(cAmber, vec3(1.0, 0.92, 0.78), 0.45) * exp(-boxDist * 6.5) * (0.92 + uBeatPulse * 0.35);
+  vec3 color = walls * radialMask + coreGlow;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 90. FLX-91: CÁPSULAS NEÓN HIPERESPACIO (Pexels 17486488 Style)
+ */
+const SHADER_FLX_NEON_WARP_CAPSULES = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.72 + uSpeed * 1.35);
+
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float depth = 1.0 / max(r, 0.045);
+
+  vec3 color = vec3(0.0);
+  float lanes = 24.0 + floor(uComplexity * 24.0);
+
+  for (int l = 0; l < 3; l++) {
+    float fl = float(l);
+    float laneCount = lanes * (0.7 + fl * 0.3);
+    float aCoord = (a + fl * 0.41) * laneCount / TAU;
+    float laneId = floor(aCoord);
+    float aOff = abs(fract(aCoord) - 0.5);
+
+    float hSeed = hash11(laneId * 2.17 + fl * 19.7);
+    float zCoord = depth * (0.8 + fl * 0.45) + t * (2.4 + fl * 1.1) + hSeed * 12.0;
+    float seg = fract(zCoord * 0.35);
+
+    // Cápsula / tubo luminoso redondeado
+    float rodEnv = smoothstep(0.08, 0.24, seg) * smoothstep(0.86, 0.56, seg);
+    float tubeW = mix(0.16, 0.36, uThickness);
+    float capsule = exp(-aOff / max(tubeW * 0.35, 0.04)) * rodEnv;
+
+    vec3 capCol = mix(proPalette(fract(hSeed * 1.73 + fl * 0.29)), vec3(1.0), 0.25);
+    color += capCol * capsule * smoothstep(0.06, 0.30, r) * (0.82 + 0.30 * uBeatPulse);
+  }
+
+  // Vacío central oscuro rodeado de ligero halo radial
+  float voidCore = smoothstep(0.10, 0.04, r);
+  color *= (1.0 - voidCore * 0.92);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 91. FLX-92: TÚNEL DE ESFERAS LED BOKEH (Pexels 18196311 Style)
+ */
+const SHADER_FLX_LED_BEADS_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.52 + uSpeed * 1.10);
+
+  vec2 curveShift = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.06 + 0.12 * uChaos);
+  vec2 q = p - curveShift * smoothstep(0.95, 0.10, length(p));
+  float r = length(q);
+  float a = atan(q.y, q.x);
+
+  float depth = (0.95 + 0.30 * (1.0 - uScale)) / max(r, 0.055);
+  float zFlow = depth * 1.45 + t * 2.2;
+
+  float beadsPerRing = 18.0 + floor(uComplexity * 18.0);
+  vec2 grid = vec2((a + depth * 0.12) * beadsPerRing / TAU, zFlow * 1.1);
+  vec2 f = fract(grid) - 0.5;
+  vec2 id = floor(grid);
+
+  // Esferas más suaves (DoF bokeh) en el perímetro exterior y más nítidas en el fondo
+  float dofSoftness = mix(0.05, 0.28, smoothstep(0.25, 0.95, r));
+  float rad = mix(0.18, 0.36, uThickness);
+  float dBead = length(f) - rad;
+  float beadMask = 1.0 - smoothstep(-dofSoftness, dofSoftness + 0.04, dBead);
+
+  vec3 cOuter = proPalette(0.24);
+  vec3 cCore = mix(proPalette(0.80), vec3(0.94, 0.98, 1.0), 0.65);
+
+  float ringGrad = exp(-r * 1.45);
+  vec3 beadCol = mix(cOuter, cCore, clamp(ringGrad + 0.15 * sin(id.y * 0.4 - t), 0.0, 1.0));
+  vec3 color = beadCol * beadMask * (0.75 + 0.35 * uBeatPulse) * smoothstep(0.03, 0.22, r);
+  color += cCore * exp(-r * 6.5) * (0.90 + uBeatPulse * 0.28);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 92. FLX-93: NUBE BOKEH 3D & VACÍO CENTRAL (Pexels 40116745 Style)
+ */
+const SHADER_FLX_BOKEH_CLOUD_VOID = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.36 + uSpeed * 0.85);
+
+  float r = length(p);
+  vec3 color = vec3(0.0);
+
+  // 3 capas de discos bokeh desplazándose en túnel cilíndrico alrededor de vacío central
+  for (int layer = 0; layer < 3; layer++) {
+    float fl = float(layer);
+    float scaleG = (5.5 - fl * 1.35) * (0.85 + 0.30 * uScale);
+    vec2 radialMove = p * (1.0 - fract(t * (0.18 + fl * 0.07)) * 0.45) * scaleG;
+    vec2 g = radialMove + vec2(fl * 4.7, -t * (0.35 + fl * 0.20));
+    vec2 cid = floor(g);
+    vec2 cf = fract(g) - 0.5;
+
+    float hSeed = hash21(cid + fl * 19.3);
+    vec2 off = (vec2(hash21(cid * 1.7 + fl), hash21(cid * 2.3 - fl)) - 0.5) * 0.52;
+    float d = length(cf - off);
+
+    float edgeDist = smoothstep(0.14, 0.85, r);
+    float discRad = mix(0.12, 0.34, fract(hSeed * 3.7)) * (0.65 + 0.65 * edgeDist) * (0.75 + 0.45 * uThickness);
+    float softEdge = mix(0.03, 0.16, edgeDist);
+    float disc = (1.0 - smoothstep(discRad - softEdge, discRad + softEdge, d)) * step(0.46 - 0.14 * uComplexity, hSeed);
+
+    vec3 pCol = mix(proPalette(fract(hSeed * 1.9 + fl * 0.24)), vec3(1.0), 0.25);
+    color += pCol * disc * (0.42 + 0.28 * fl) * edgeDist * (0.88 + 0.20 * uBeatPulse);
+  }
+
+  // Centro circular sereno oscuro con micropartículas lejanas
+  float stars = step(0.975, hash21(floor(p * 65.0 + t * 2.0))) * smoothstep(0.35, 0.05, r) * 0.38;
+  color += proPalette(0.84) * stars;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 93. FLX-94: CELOSÍA SEDA CÁUSTICA ROMBO (Pexels 33995341 Style)
+ */
+const SHADER_FLX_SILK_DIAMOND_CAUSTIC = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.40 + uSpeed * 0.85);
+
+  float rotAngle = 0.24 * sin(t * 0.35) + uRotation * 0.6;
+  vec2 qp = p * rot2D(rotAngle);
+
+  // Malla diagonal rotada en 45 grados para celosía de rombos entrelazados
+  vec2 diag = vec2(qp.x + qp.y, qp.x - qp.y) * (1.4 + uScale * 1.2);
+  float waveA = sin(diag.x * 3.0 + sin(diag.y * 2.2 - t * 0.9) * 1.4 + t * 0.6);
+  float waveB = sin(diag.y * 3.0 - cos(diag.x * 2.2 + t * 0.8) * 1.4 - t * 0.6);
+
+  float ribbonW = mix(0.28, 0.72, uThickness);
+  float strandA = exp(-abs(waveA) / max(ribbonW * 0.42, 0.08));
+  float strandB = exp(-abs(waveB) / max(ribbonW * 0.42, 0.08));
+
+  // Estriaciones finas tipo hilo de seda luminosa
+  float silkTex = 0.55 + 0.45 * sin((diag.x - diag.y) * (16.0 + uComplexity * 18.0) - t * 2.2);
+  float overlapHot = strandA * strandB;
+
+  vec3 cDeep = proPalette(0.16);
+  vec3 cCoral = proPalette(0.54);
+  vec3 cGold = mix(proPalette(0.88), vec3(1.0, 0.92, 0.76), 0.50);
+
+  vec3 color = (cDeep * strandA + cCoral * strandB) * (0.65 + 0.55 * silkTex);
+  color += cGold * overlapHot * (0.95 + 0.35 * uBeatPulse);
+
+  // Apertura romboidal hueca en el centro
+  float dCenterDiamond = sdDiamond(qp, 0.20 + 0.08 * sin(t * 0.5));
+  color *= smoothstep(-0.04, 0.14, dCenterDiamond);
+  color += cGold * exp(-abs(dCenterDiamond) * 18.0) * 0.38;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 94. FLX-95: CUBO LIMINAL & ANILLOS ESPEJO (Pexels 17552070 Colin Jones Style)
+ */
+const SHADER_FLX_LIMINAL_CUBE_TORUS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.48 + uSpeed * 1.05);
+
+  float cheb = max(abs(p.x), abs(p.y));
+  float zMax = 1.0 / max(cheb, 0.035);
+  float zFlow = zMax * 0.65 + t * 1.65;
+
+  vec3 cSage = mix(proPalette(0.76), vec3(0.86, 0.94, 0.90), 0.55);
+  vec3 cHaze = mix(proPalette(0.32), vec3(0.68, 0.78, 0.74), 0.45);
+  vec3 color = vec3(0.0);
+
+  // 16 marcos cúbicos concéntricos en perspectiva estricta de 1 punto de fuga
+  float depthBase = fract(t * 0.58);
+  float beamW = mix(0.008, 0.022, uThickness);
+  float subDiv = (uComplexity > 0.45) ? 2.0 : 1.0;
+
+  for (int i = 0; i < 16; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.46;
+    float persp = 1.68 / max(z, 0.18);
+    float fog = exp(-z * 0.24);
+    float s = 0.44 * persp * (1.04 - 0.12 * uScale);
+
+    // Vigas exteriores de cada tramo cúbico
+    float dBox = sdSquare(p, s);
+    float frame = exp(-abs(dBox) / max(beamW * persp * 0.35, 0.003));
+
+    // Plafones circulares (toro con agujero negro central) en techo y suelo
+    float puckR = 0.14 * persp;
+    float dTopPuck = length((p - vec2(0.0, s * 0.88)) * vec2(1.0, 2.4)) - puckR;
+    float dBotPuck = length((p - vec2(0.0, -s * 0.88)) * vec2(1.0, 2.4)) - puckR;
+    float pucks = (smoothstep(0.02, -0.01, dTopPuck) * smoothstep(-puckR * 0.75, -puckR * 0.45, dTopPuck))
+                + (smoothstep(0.02, -0.01, dBotPuck) * smoothstep(-puckR * 0.75, -puckR * 0.45, dBotPuck));
+
+    // Sub-rejilla lateral reflejada cuando hay complejidad
+    float innerWire = (subDiv > 1.5) ? exp(-abs(sdSquare(p, s * 0.58)) / max(beamW * persp * 0.25, 0.003)) * 0.35 : 0.0;
+
+    color += (cSage * (frame * 0.85 + innerWire) + vec3(0.95, 0.99, 0.97) * pucks * 0.75) * fog;
+  }
+
+  // Vigas longitudinales y reflejo en esquinas + niebla liminal
+  float diag = exp(-abs(abs(p.x) - abs(p.y)) * 38.0) * smoothstep(0.05, 0.28, cheb);
+  color += cSage * diag * 0.38;
+  color += cHaze * exp(-cheb * 3.8) * (0.48 + 0.12 * uBeatPulse);
+
+  // Pequeño cuadrado negro exacto en el punto de fuga central
+  float vanishSquare = flatFill(sdSquare(p, 0.032));
+  color *= (1.0 - vanishSquare * 0.96);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 95. FLX-96: SALA ESPEJO & PORTALES PRISMA (Synthesis 17552070 + gm2165996929)
+ */
+const SHADER_FLX_MIRROR_PRISM_MATRIX = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.50 + uSpeed * 1.10);
+
+  // Simetría de sala espejo arriba/abajo + izquierda/derecha
+  vec2 mp = vec2(abs(p.x), abs(p.y));
+  vec3 cA = proPalette(0.24);
+  vec3 cB = proPalette(0.76);
+  vec3 cWhite = mix(cB, vec3(1.0), 0.52);
+
+  vec3 color = proPalette(0.06) * 0.08;
+  float depthBase = fract(t * 0.62);
+  float lineW = mix(0.008, 0.026, uThickness);
+
+  for (int i = 0; i < 16; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.44;
+    float persp = 1.58 / max(z, 0.16);
+    float fade = exp(-z * 0.24);
+
+    float s = 0.44 * persp * (1.05 - 0.14 * uScale);
+    vec2 qp = p * rot2D(0.08 * sin(t * 0.4 + fi * 0.3) * (0.4 + uChaos));
+
+    float dOct = sdHexagon(qp, s * 0.92);
+    float dRing = length(qp) - s * 0.62;
+    float rimA = exp(-abs(dOct) / max(lineW * persp * 0.34, 0.003));
+    float rimB = exp(-abs(dRing) / max(lineW * persp * 0.28, 0.003));
+
+    // Reflejos especulares en el suelo y techo espejados
+    float floorRefl = exp(-abs(mp.y - 0.68) * 6.5) * exp(-abs(mp.x - s * 0.45) * 8.0) * 0.35;
+
+    vec3 lCol = mix(cA, cB, fract(fi * 0.16 + t * 0.09));
+    color += (lCol * (rimA * 0.78 + rimB * 0.55) + cWhite * floorRefl) * fade * (0.85 + 0.25 * uBeatPulse);
+  }
+
+  color += cWhite * exp(-length(p) * 5.2) * (0.72 + uBeatPulse * 0.32);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
 const GENERATOR_SHADERS = [
   // BANK A (0..7) [GEO]: Orthographic 2D Geometry, Squares, Triangles & Polygons
   SHADER_KINETIC_SQUARES,
@@ -7151,7 +7663,17 @@ const GENERATOR_SHADERS = [
   SHADER_OPT_LOG_SPIRAL_3D,
   SHADER_OPT_ARMOR_GEAR_TUNNEL,
   SHADER_OPT_SUNBURST_SQUARE,
-  SHADER_OPT_CIRCUIT_OCTAGON
+  SHADER_OPT_CIRCUIT_OCTAGON,
+
+  // BANK L (88..95) [FLX]: Festival, Liminal, Bokeh & Chromatic Reflections (4K)
+  SHADER_FLX_BRACKET_GODRAYS,
+  SHADER_FLX_RIBBED_INDUSTRIAL,
+  SHADER_FLX_NEON_WARP_CAPSULES,
+  SHADER_FLX_LED_BEADS_TUNNEL,
+  SHADER_FLX_BOKEH_CLOUD_VOID,
+  SHADER_FLX_SILK_DIAMOND_CAUSTIC,
+  SHADER_FLX_LIMINAL_CUBE_TORUS,
+  SHADER_FLX_MIRROR_PRISM_MATRIX
 ];
 
 
@@ -10307,9 +10829,9 @@ class AutopilotBrain {
   _getAllowedGenerators() {
     const bankPool = this.state.autopilotBankPool || 'ALL';
     const WIZ_POOLS = {
-      WIZ_TECHNO: [50, 55, 57, 58, 60, 68, 69, 70, 72, 73, 74, 76, 77, 79, 80, 81, 82, 84, 85, 87, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
-      WIZ_COLOR:  [48, 49, 51, 54, 64, 65, 66, 67, 70, 71, 72, 75, 78, 79, 80, 82, 86, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
-      WIZ_CHILL:  [48, 51, 52, 56, 61, 62, 64, 65, 66, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
+      WIZ_TECHNO: [50, 55, 57, 58, 60, 68, 69, 70, 72, 73, 74, 76, 77, 79, 80, 81, 82, 84, 85, 87, 88, 89, 90, 94, 95, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
+      WIZ_COLOR:  [48, 49, 51, 54, 64, 65, 66, 67, 70, 71, 72, 75, 78, 79, 80, 82, 86, 90, 92, 93, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
+      WIZ_CHILL:  [48, 51, 52, 56, 61, 62, 64, 65, 66, 91, 92, 94, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
       WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 57, 58, 32, 33, 37, 0, 1, 18, 21, 24, 29]
     };
     return GENERATORS.filter((g) => {
@@ -10319,10 +10841,11 @@ class AutopilotBrain {
       if (bankPool === 'ART') return g.bank === 'ART';
       if (bankPool === 'TUN') return g.bank === 'TUN';
       if (bankPool === 'OPT') return g.bank === 'OPT';
+      if (bankPool === 'FLX') return g.bank === 'FLX';
       if (bankPool === 'PRO_MIX') {
-        return g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'ART' || g.bank === 'TUN' || g.bank === 'OPT' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
+        return g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'ART' || g.bank === 'TUN' || g.bank === 'OPT' || g.bank === 'FLX' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
       }
-      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO' && g.bank !== 'ART' && g.bank !== 'TUN' && g.bank !== 'OPT';
+      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO' && g.bank !== 'ART' && g.bank !== 'TUN' && g.bank !== 'OPT' && g.bank !== 'FLX';
       if (bankPool === 'FLT') return g.bank === 'FLT';
       if (bankPool === 'MIN') return g.bank === 'MIN';
       if (bankPool === 'MOT') return g.bank === 'MOT';
@@ -13151,7 +13674,7 @@ class SyncBridge {
       case 'SELECT_POOL':
         if (cmd.pool) {
           st.autopilotBankPool = cmd.pool;
-          if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLT', 'MIN', 'MOT', 'GEO', 'KIN', 'SPC'].includes(cmd.pool)) {
+          if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'FLT', 'MIN', 'MOT', 'GEO', 'KIN', 'SPC'].includes(cmd.pool)) {
             st.activeBankTab = cmd.pool;
             if (this.onBankChanged) this.onBankChanged();
           }
@@ -14743,6 +15266,8 @@ class ConsoleController {
         titleEl.textContent = '🌀 FAMILIA TUN: TÚNELES 3D INFINITOS — PSICODÉLICO, NEÓN, HEXAGONAL Y PORTALES';
       } else if (activeBank === 'OPT') {
         titleEl.textContent = '👁️ FAMILIA OPT: TÚNELES ÓPTICOS & HIPNÓTICOS — ESTRELLA, MOIRÉ, ESPIRAL Y CIRCUITOS';
+      } else if (activeBank === 'FLX') {
+        titleEl.textContent = '🪩 FAMILIA FLX: REFLEJOS 4K, BOKEH, CUBO LIMINAL Y CORREDORES INDUSTRIALES';
       } else if (activeBank === 'FLT') {
         titleEl.textContent = 'FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)';
       } else if (activeBank === 'MIN') {
@@ -15053,7 +15578,7 @@ class ConsoleController {
     d.apPoolBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         st.autopilotBankPool = btn.getAttribute('data-pool');
-        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
+        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
           st.activeBankTab = st.autopilotBankPool;
           this._buildGeneratorBanks();
         }

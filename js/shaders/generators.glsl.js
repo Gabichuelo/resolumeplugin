@@ -4504,6 +4504,399 @@ void main() {
 }
 `;
 
+// ============================================================================
+// BANK L (88..95) [FLX]: FESTIVAL, LIMINAL, BOKEH & CHROMATIC REFLECTIONS (4K)
+// ============================================================================
+
+/**
+ * 88. FLX-89: CORCHETES NEÓN & RAYOS CROMÁTICOS (iStock gm2165996929 Style)
+ */
+const SHADER_FLX_BRACKET_GODRAYS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.52 + uSpeed * 1.15);
+
+  vec3 cCyan = mix(proPalette(0.68), vec3(0.05, 0.90, 1.0), 0.38);
+  vec3 cOrange = mix(proPalette(0.22), vec3(1.0, 0.36, 0.05), 0.38);
+  vec3 color = vec3(0.0);
+
+  float depthBase = fract(t * 0.55);
+  float lineW = mix(0.006, 0.022, uThickness);
+  float chromaSpread = 0.007 + 0.009 * uChaos;
+
+  for (int i = 0; i < 18; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.42;
+    float persp = 1.60 / max(z, 0.16);
+    float fade = exp(-z * 0.22);
+
+    float s = 0.44 * persp * (1.06 - 0.14 * uScale);
+    vec2 qp = p;
+
+    // Corchetes de esquina y segmentos horizontales/verticales alternos
+    float segGateX = smoothstep(0.12, 0.25, abs(abs(qp.x) - s * 0.52) / max(s, 0.05));
+    float segGateY = smoothstep(0.12, 0.25, abs(abs(qp.y) - s * 0.52) / max(s, 0.05));
+    float cornerMask = max(segGateX, segGateY);
+    float sideFlick = 0.42 + 0.58 * step(0.32, hash11(fi * 3.7 + floor(t * 1.4) * 1.3));
+
+    float dSqL = sdSquare(qp - vec2(chromaSpread, 0.0), s);
+    float dSqC = sdSquare(qp, s);
+    float dSqR = sdSquare(qp + vec2(chromaSpread, 0.0), s);
+
+    float wSq = max(lineW * persp * 0.32, 0.003);
+    float cL = exp(-abs(dSqL) / wSq) * cornerMask;
+    float cC = exp(-abs(dSqC) / wSq) * cornerMask;
+    float cR = exp(-abs(dSqR) / wSq) * cornerMask;
+
+    // Rayos volumétricos radiales desde las esquinas
+    vec2 relCorner = abs(qp) - vec2(s);
+    float cornerFlare = exp(-length(relCorner) * 7.5) * 0.42;
+
+    vec3 ringCol = cCyan * cL + vec3(1.0) * cC * 0.72 + cOrange * cR + mix(cCyan, cOrange, fract(fi * 0.25)) * cornerFlare;
+    color += ringCol * fade * sideFlick * (0.85 + 0.28 * uBeatPulse);
+  }
+
+  // Rayos radiales suaves desde el centro hacia las esquinas
+  float a = atan(p.y, p.x);
+  float radialRays = pow(max(abs(cos(a * 4.0)), 0.0001), 6.0) * exp(-length(p) * 1.35);
+  color += mix(cCyan, cOrange, 0.5 + 0.5 * sin(t * 0.6)) * radialRays * (0.32 + 0.25 * uBeatPulse);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 89. FLX-90: CORREDOR ACANALADO 3D & LEDS (iStock gm2254036330 Style)
+ */
+const SHADER_FLX_RIBBED_INDUSTRIAL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.62 + uSpeed * 1.25);
+
+  float roll = sin(t * 0.32) * 0.38 + uRotation * 0.65;
+  vec2 q = (p - vec2(sin(t * 0.38) * 0.06 * uChaos, cos(t * 0.29) * 0.05 * uChaos)) * rot2D(roll);
+
+  float boxDist = max(abs(q.x), abs(q.y));
+  float depth = 1.05 / max(boxDist, 0.05);
+  float zFlow = depth * 1.65 + t * 2.8;
+
+  // Láminas paralelas metálicas densas iluminadas por núcleo ámbar
+  float ribFreq = 5.5 + floor(uComplexity * 6.0);
+  float ribPhase = fract(zFlow * ribFreq * 0.16);
+  float ribSlats = smoothstep(0.18, 0.50, ribPhase) * (1.0 - smoothstep(0.65, 0.92, ribPhase));
+  float ribEdge = exp(-abs(ribPhase - 0.5) * mix(16.0, 7.0, uThickness));
+
+  // Rieles láser en las 4 esquinas y nodos LED azul/cyan
+  float diagDist = abs(abs(q.x) - abs(q.y));
+  float cornerRail = exp(-diagDist / max(boxDist * 0.06, 0.006)) * smoothstep(0.05, 0.32, boxDist);
+  float ledSpacing = fract(zFlow * 0.55);
+  float ledNode = exp(-length(vec2(diagDist * 14.0, (ledSpacing - 0.5) * 4.5)) * 2.8) * smoothstep(0.06, 0.38, boxDist);
+
+  vec3 cAmber = mix(proPalette(0.22), vec3(1.0, 0.48, 0.05), 0.35);
+  vec3 cCyan = mix(proPalette(0.74), vec3(0.05, 0.85, 1.0), 0.38);
+  vec3 cDark = proPalette(0.05) * 0.10;
+
+  float radialMask = smoothstep(0.04, 0.35, boxDist);
+  vec3 walls = cDark + cAmber * (ribSlats * 0.28 + ribEdge * 0.88) * exp(-boxDist * 0.55);
+  walls += cCyan * (cornerRail * 0.72 + ledNode * 1.25) * (0.85 + 0.25 * uBeatPulse);
+
+  vec3 coreGlow = mix(cAmber, vec3(1.0, 0.92, 0.78), 0.45) * exp(-boxDist * 6.5) * (0.92 + uBeatPulse * 0.35);
+  vec3 color = walls * radialMask + coreGlow;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 90. FLX-91: CÁPSULAS NEÓN HIPERESPACIO (Pexels 17486488 Style)
+ */
+const SHADER_FLX_NEON_WARP_CAPSULES = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.72 + uSpeed * 1.35);
+
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float depth = 1.0 / max(r, 0.045);
+
+  vec3 color = vec3(0.0);
+  float lanes = 24.0 + floor(uComplexity * 24.0);
+
+  for (int l = 0; l < 3; l++) {
+    float fl = float(l);
+    float laneCount = lanes * (0.7 + fl * 0.3);
+    float aCoord = (a + fl * 0.41) * laneCount / TAU;
+    float laneId = floor(aCoord);
+    float aOff = abs(fract(aCoord) - 0.5);
+
+    float hSeed = hash11(laneId * 2.17 + fl * 19.7);
+    float zCoord = depth * (0.8 + fl * 0.45) + t * (2.4 + fl * 1.1) + hSeed * 12.0;
+    float seg = fract(zCoord * 0.35);
+
+    // Cápsula / tubo luminoso redondeado
+    float rodEnv = smoothstep(0.08, 0.24, seg) * smoothstep(0.86, 0.56, seg);
+    float tubeW = mix(0.16, 0.36, uThickness);
+    float capsule = exp(-aOff / max(tubeW * 0.35, 0.04)) * rodEnv;
+
+    vec3 capCol = mix(proPalette(fract(hSeed * 1.73 + fl * 0.29)), vec3(1.0), 0.25);
+    color += capCol * capsule * smoothstep(0.06, 0.30, r) * (0.82 + 0.30 * uBeatPulse);
+  }
+
+  // Vacío central oscuro rodeado de ligero halo radial
+  float voidCore = smoothstep(0.10, 0.04, r);
+  color *= (1.0 - voidCore * 0.92);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 91. FLX-92: TÚNEL DE ESFERAS LED BOKEH (Pexels 18196311 Style)
+ */
+const SHADER_FLX_LED_BEADS_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.52 + uSpeed * 1.10);
+
+  vec2 curveShift = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.06 + 0.12 * uChaos);
+  vec2 q = p - curveShift * smoothstep(0.95, 0.10, length(p));
+  float r = length(q);
+  float a = atan(q.y, q.x);
+
+  float depth = (0.95 + 0.30 * (1.0 - uScale)) / max(r, 0.055);
+  float zFlow = depth * 1.45 + t * 2.2;
+
+  float beadsPerRing = 18.0 + floor(uComplexity * 18.0);
+  vec2 grid = vec2((a + depth * 0.12) * beadsPerRing / TAU, zFlow * 1.1);
+  vec2 f = fract(grid) - 0.5;
+  vec2 id = floor(grid);
+
+  // Esferas más suaves (DoF bokeh) en el perímetro exterior y más nítidas en el fondo
+  float dofSoftness = mix(0.05, 0.28, smoothstep(0.25, 0.95, r));
+  float rad = mix(0.18, 0.36, uThickness);
+  float dBead = length(f) - rad;
+  float beadMask = 1.0 - smoothstep(-dofSoftness, dofSoftness + 0.04, dBead);
+
+  vec3 cOuter = proPalette(0.24);
+  vec3 cCore = mix(proPalette(0.80), vec3(0.94, 0.98, 1.0), 0.65);
+
+  float ringGrad = exp(-r * 1.45);
+  vec3 beadCol = mix(cOuter, cCore, clamp(ringGrad + 0.15 * sin(id.y * 0.4 - t), 0.0, 1.0));
+  vec3 color = beadCol * beadMask * (0.75 + 0.35 * uBeatPulse) * smoothstep(0.03, 0.22, r);
+  color += cCore * exp(-r * 6.5) * (0.90 + uBeatPulse * 0.28);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 92. FLX-93: NUBE BOKEH 3D & VACÍO CENTRAL (Pexels 40116745 Style)
+ */
+const SHADER_FLX_BOKEH_CLOUD_VOID = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.36 + uSpeed * 0.85);
+
+  float r = length(p);
+  vec3 color = vec3(0.0);
+
+  // 3 capas de discos bokeh desplazándose en túnel cilíndrico alrededor de vacío central
+  for (int layer = 0; layer < 3; layer++) {
+    float fl = float(layer);
+    float scaleG = (5.5 - fl * 1.35) * (0.85 + 0.30 * uScale);
+    vec2 radialMove = p * (1.0 - fract(t * (0.18 + fl * 0.07)) * 0.45) * scaleG;
+    vec2 g = radialMove + vec2(fl * 4.7, -t * (0.35 + fl * 0.20));
+    vec2 cid = floor(g);
+    vec2 cf = fract(g) - 0.5;
+
+    float hSeed = hash21(cid + fl * 19.3);
+    vec2 off = (vec2(hash21(cid * 1.7 + fl), hash21(cid * 2.3 - fl)) - 0.5) * 0.52;
+    float d = length(cf - off);
+
+    float edgeDist = smoothstep(0.14, 0.85, r);
+    float discRad = mix(0.12, 0.34, fract(hSeed * 3.7)) * (0.65 + 0.65 * edgeDist) * (0.75 + 0.45 * uThickness);
+    float softEdge = mix(0.03, 0.16, edgeDist);
+    float disc = (1.0 - smoothstep(discRad - softEdge, discRad + softEdge, d)) * step(0.46 - 0.14 * uComplexity, hSeed);
+
+    vec3 pCol = mix(proPalette(fract(hSeed * 1.9 + fl * 0.24)), vec3(1.0), 0.25);
+    color += pCol * disc * (0.42 + 0.28 * fl) * edgeDist * (0.88 + 0.20 * uBeatPulse);
+  }
+
+  // Centro circular sereno oscuro con micropartículas lejanas
+  float stars = step(0.975, hash21(floor(p * 65.0 + t * 2.0))) * smoothstep(0.35, 0.05, r) * 0.38;
+  color += proPalette(0.84) * stars;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 93. FLX-94: CELOSÍA SEDA CÁUSTICA ROMBO (Pexels 33995341 Style)
+ */
+const SHADER_FLX_SILK_DIAMOND_CAUSTIC = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.40 + uSpeed * 0.85);
+
+  float rotAngle = 0.24 * sin(t * 0.35) + uRotation * 0.6;
+  vec2 qp = p * rot2D(rotAngle);
+
+  // Malla diagonal rotada en 45 grados para celosía de rombos entrelazados
+  vec2 diag = vec2(qp.x + qp.y, qp.x - qp.y) * (1.4 + uScale * 1.2);
+  float waveA = sin(diag.x * 3.0 + sin(diag.y * 2.2 - t * 0.9) * 1.4 + t * 0.6);
+  float waveB = sin(diag.y * 3.0 - cos(diag.x * 2.2 + t * 0.8) * 1.4 - t * 0.6);
+
+  float ribbonW = mix(0.28, 0.72, uThickness);
+  float strandA = exp(-abs(waveA) / max(ribbonW * 0.42, 0.08));
+  float strandB = exp(-abs(waveB) / max(ribbonW * 0.42, 0.08));
+
+  // Estriaciones finas tipo hilo de seda luminosa
+  float silkTex = 0.55 + 0.45 * sin((diag.x - diag.y) * (16.0 + uComplexity * 18.0) - t * 2.2);
+  float overlapHot = strandA * strandB;
+
+  vec3 cDeep = proPalette(0.16);
+  vec3 cCoral = proPalette(0.54);
+  vec3 cGold = mix(proPalette(0.88), vec3(1.0, 0.92, 0.76), 0.50);
+
+  vec3 color = (cDeep * strandA + cCoral * strandB) * (0.65 + 0.55 * silkTex);
+  color += cGold * overlapHot * (0.95 + 0.35 * uBeatPulse);
+
+  // Apertura romboidal hueca en el centro
+  float dCenterDiamond = sdDiamond(qp, 0.20 + 0.08 * sin(t * 0.5));
+  color *= smoothstep(-0.04, 0.14, dCenterDiamond);
+  color += cGold * exp(-abs(dCenterDiamond) * 18.0) * 0.38;
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 94. FLX-95: CUBO LIMINAL & ANILLOS ESPEJO (Pexels 17552070 Colin Jones Style)
+ */
+const SHADER_FLX_LIMINAL_CUBE_TORUS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.48 + uSpeed * 1.05);
+
+  float cheb = max(abs(p.x), abs(p.y));
+  float zMax = 1.0 / max(cheb, 0.035);
+  float zFlow = zMax * 0.65 + t * 1.65;
+
+  vec3 cSage = mix(proPalette(0.76), vec3(0.86, 0.94, 0.90), 0.55);
+  vec3 cHaze = mix(proPalette(0.32), vec3(0.68, 0.78, 0.74), 0.45);
+  vec3 color = vec3(0.0);
+
+  // 16 marcos cúbicos concéntricos en perspectiva estricta de 1 punto de fuga
+  float depthBase = fract(t * 0.58);
+  float beamW = mix(0.008, 0.022, uThickness);
+  float subDiv = (uComplexity > 0.45) ? 2.0 : 1.0;
+
+  for (int i = 0; i < 16; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.46;
+    float persp = 1.68 / max(z, 0.18);
+    float fog = exp(-z * 0.24);
+    float s = 0.44 * persp * (1.04 - 0.12 * uScale);
+
+    // Vigas exteriores de cada tramo cúbico
+    float dBox = sdSquare(p, s);
+    float frame = exp(-abs(dBox) / max(beamW * persp * 0.35, 0.003));
+
+    // Plafones circulares (toro con agujero negro central) en techo y suelo
+    float puckR = 0.14 * persp;
+    float dTopPuck = length((p - vec2(0.0, s * 0.88)) * vec2(1.0, 2.4)) - puckR;
+    float dBotPuck = length((p - vec2(0.0, -s * 0.88)) * vec2(1.0, 2.4)) - puckR;
+    float pucks = (smoothstep(0.02, -0.01, dTopPuck) * smoothstep(-puckR * 0.75, -puckR * 0.45, dTopPuck))
+                + (smoothstep(0.02, -0.01, dBotPuck) * smoothstep(-puckR * 0.75, -puckR * 0.45, dBotPuck));
+
+    // Sub-rejilla lateral reflejada cuando hay complejidad
+    float innerWire = (subDiv > 1.5) ? exp(-abs(sdSquare(p, s * 0.58)) / max(beamW * persp * 0.25, 0.003)) * 0.35 : 0.0;
+
+    color += (cSage * (frame * 0.85 + innerWire) + vec3(0.95, 0.99, 0.97) * pucks * 0.75) * fog;
+  }
+
+  // Vigas longitudinales y reflejo en esquinas + niebla liminal
+  float diag = exp(-abs(abs(p.x) - abs(p.y)) * 38.0) * smoothstep(0.05, 0.28, cheb);
+  color += cSage * diag * 0.38;
+  color += cHaze * exp(-cheb * 3.8) * (0.48 + 0.12 * uBeatPulse);
+
+  // Pequeño cuadrado negro exacto en el punto de fuga central
+  float vanishSquare = flatFill(sdSquare(p, 0.032));
+  color *= (1.0 - vanishSquare * 0.96);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 95. FLX-96: SALA ESPEJO & PORTALES PRISMA (Synthesis 17552070 + gm2165996929)
+ */
+const SHADER_FLX_MIRROR_PRISM_MATRIX = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * (0.50 + uSpeed * 1.10);
+
+  // Simetría de sala espejo arriba/abajo + izquierda/derecha
+  vec2 mp = vec2(abs(p.x), abs(p.y));
+  vec3 cA = proPalette(0.24);
+  vec3 cB = proPalette(0.76);
+  vec3 cWhite = mix(cB, vec3(1.0), 0.52);
+
+  vec3 color = proPalette(0.06) * 0.08;
+  float depthBase = fract(t * 0.62);
+  float lineW = mix(0.008, 0.026, uThickness);
+
+  for (int i = 0; i < 16; i++) {
+    float fi = float(i);
+    float z = (fi + (1.0 - depthBase)) * 0.44;
+    float persp = 1.58 / max(z, 0.16);
+    float fade = exp(-z * 0.24);
+
+    float s = 0.44 * persp * (1.05 - 0.14 * uScale);
+    vec2 qp = p * rot2D(0.08 * sin(t * 0.4 + fi * 0.3) * (0.4 + uChaos));
+
+    float dOct = sdHexagon(qp, s * 0.92);
+    float dRing = length(qp) - s * 0.62;
+    float rimA = exp(-abs(dOct) / max(lineW * persp * 0.34, 0.003));
+    float rimB = exp(-abs(dRing) / max(lineW * persp * 0.28, 0.003));
+
+    // Reflejos especulares en el suelo y techo espejados
+    float floorRefl = exp(-abs(mp.y - 0.68) * 6.5) * exp(-abs(mp.x - s * 0.45) * 8.0) * 0.35;
+
+    vec3 lCol = mix(cA, cB, fract(fi * 0.16 + t * 0.09));
+    color += (lCol * (rimA * 0.78 + rimB * 0.55) + cWhite * floorRefl) * fade * (0.85 + 0.25 * uBeatPulse);
+  }
+
+  color += cWhite * exp(-length(p) * 5.2) * (0.72 + uBeatPulse * 0.32);
+
+  color = proGrade(color);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
 export const GENERATOR_SHADERS = [
   // BANK A (0..7) [GEO]: Orthographic 2D Geometry, Squares, Triangles & Polygons
   SHADER_KINETIC_SQUARES,
@@ -4613,5 +5006,15 @@ export const GENERATOR_SHADERS = [
   SHADER_OPT_LOG_SPIRAL_3D,
   SHADER_OPT_ARMOR_GEAR_TUNNEL,
   SHADER_OPT_SUNBURST_SQUARE,
-  SHADER_OPT_CIRCUIT_OCTAGON
+  SHADER_OPT_CIRCUIT_OCTAGON,
+
+  // BANK L (88..95) [FLX]: Festival, Liminal, Bokeh & Chromatic Reflections (4K)
+  SHADER_FLX_BRACKET_GODRAYS,
+  SHADER_FLX_RIBBED_INDUSTRIAL,
+  SHADER_FLX_NEON_WARP_CAPSULES,
+  SHADER_FLX_LED_BEADS_TUNNEL,
+  SHADER_FLX_BOKEH_CLOUD_VOID,
+  SHADER_FLX_SILK_DIAMOND_CAUSTIC,
+  SHADER_FLX_LIMINAL_CUBE_TORUS,
+  SHADER_FLX_MIRROR_PRISM_MATRIX
 ];

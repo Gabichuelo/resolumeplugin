@@ -273,9 +273,9 @@ export class AutopilotBrain {
   _getAllowedGenerators() {
     const bankPool = this.state.autopilotBankPool || 'ALL';
     const WIZ_POOLS = {
-      WIZ_TECHNO: [50, 55, 57, 58, 60, 68, 69, 70, 72, 73, 74, 76, 77, 79, 80, 81, 82, 84, 85, 87, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
-      WIZ_COLOR:  [48, 49, 51, 54, 64, 65, 66, 67, 70, 71, 72, 75, 78, 79, 80, 82, 86, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
-      WIZ_CHILL:  [48, 51, 52, 56, 61, 62, 64, 65, 66, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
+      WIZ_TECHNO: [50, 55, 57, 58, 60, 68, 69, 70, 72, 73, 74, 76, 77, 79, 80, 81, 82, 84, 85, 87, 88, 89, 90, 94, 95, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
+      WIZ_COLOR:  [48, 49, 51, 54, 64, 65, 66, 67, 70, 71, 72, 75, 78, 79, 80, 82, 86, 90, 92, 93, 4, 5, 7, 16, 17, 18, 22, 26, 30, 31, 40, 45],
+      WIZ_CHILL:  [48, 51, 52, 56, 61, 62, 64, 65, 66, 91, 92, 94, 32, 33, 34, 35, 36, 37, 38, 39, 17, 20, 23, 41, 42],
       WIZ_LOGO:   [41, 40, 45, 47, 48, 50, 52, 57, 58, 32, 33, 37, 0, 1, 18, 21, 24, 29]
     };
     return GENERATORS.filter((g) => {
@@ -285,10 +285,11 @@ export class AutopilotBrain {
       if (bankPool === 'ART') return g.bank === 'ART';
       if (bankPool === 'TUN') return g.bank === 'TUN';
       if (bankPool === 'OPT') return g.bank === 'OPT';
+      if (bankPool === 'FLX') return g.bank === 'FLX';
       if (bankPool === 'PRO_MIX') {
-        return g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'ART' || g.bank === 'TUN' || g.bank === 'OPT' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
+        return g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'ART' || g.bank === 'TUN' || g.bank === 'OPT' || g.bank === 'FLX' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
       }
-      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO' && g.bank !== 'ART' && g.bank !== 'TUN' && g.bank !== 'OPT';
+      if (bankPool === 'FLAT_GEO_KIN') return g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO' && g.bank !== 'ART' && g.bank !== 'TUN' && g.bank !== 'OPT' && g.bank !== 'FLX';
       if (bankPool === 'FLT') return g.bank === 'FLT';
       if (bankPool === 'MIN') return g.bank === 'MIN';
       if (bankPool === 'MOT') return g.bank === 'MOT';

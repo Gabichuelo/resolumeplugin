@@ -997,6 +997,80 @@ export const GENERATORS = [
     shortName: 'CIRCUITO OCTOGONAL',
     category: 'SCI-FI / HUD',
     description: 'Marcos octogonales futuristas segmentados con muescas técnicas y guías radiales HUD.'
+  },
+
+  // ================= BANK L (88..95) [FLX]: FESTIVAL, LIMINAL, BOKEH & REFLEJOS 4K =================
+  {
+    id: 88,
+    bank: 'FLX',
+    code: 'FLX-89',
+    name: 'CORCHETES NEÓN & RAYOS CROMÁTICOS',
+    shortName: 'CORCHETES RAYOS',
+    category: 'NEÓN / GOD RAYS',
+    description: 'Corchetes cuadrados segmentados con aberración cyan/naranja y rayos volumétricos desde esquinas.'
+  },
+  {
+    id: 89,
+    bank: 'FLX',
+    code: 'FLX-90',
+    name: 'CORREDOR ACANALADO 3D & LEDS',
+    shortName: 'CORREDOR ACANALADO',
+    category: 'INDUSTRIAL / 3D',
+    description: 'Corredor metálico inclinado de láminas paralelas con rieles láser cyan y nodos LED.'
+  },
+  {
+    id: 90,
+    bank: 'FLX',
+    code: 'FLX-91',
+    name: 'CÁPSULAS NEÓN HIPERESPACIO',
+    shortName: 'CÁPSULAS WARP',
+    category: 'TECHNO / WARP',
+    description: 'Corredor hiperespacial de barras neón multicolor volando hacia cámara alrededor de vacío central.'
+  },
+  {
+    id: 91,
+    bank: 'FLX',
+    code: 'FLX-92',
+    name: 'TÚNEL DE ESFERAS LED BOKEH',
+    shortName: 'TÚNEL ESFERAS LED',
+    category: 'BOKEH / TÚNEL',
+    description: 'Anillos helicoidales de esferas luminosas con desenfoque óptico bokeh hacia núcleo helado.'
+  },
+  {
+    id: 92,
+    bank: 'FLX',
+    code: 'FLX-93',
+    name: 'NUBE BOKEH 3D & VACÍO CENTRAL',
+    shortName: 'NUBE BOKEH 3D',
+    category: 'PARTÍCULAS / BOKEH',
+    description: 'Nube cilíndrica de discos bokeh suaves en 3 planos rodeando un centro oscuro con microestrellas.'
+  },
+  {
+    id: 93,
+    bank: 'FLX',
+    code: 'FLX-94',
+    name: 'CELOSÍA SEDA CÁUSTICA ROMBO',
+    shortName: 'SEDA CÁUSTICA ◇',
+    category: 'CÁUSTICAS / SEDA',
+    description: 'Cintas cáusticas de seda trenzada formando una celosía romboidal cálida con destellos dorados.'
+  },
+  {
+    id: 94,
+    bank: 'FLX',
+    code: 'FLX-95',
+    name: 'CUBO LIMINAL & ANILLOS ESPEJO',
+    shortName: 'CUBO LIMINAL 3D',
+    category: 'REFLEJOS / 3D',
+    description: 'Corredor cúbico infinito en perspectiva exacta con plafones toro iluminados y niebla liminal.'
+  },
+  {
+    id: 95,
+    bank: 'FLX',
+    code: 'FLX-96',
+    name: 'SALA ESPEJO & PORTALES PRISMA',
+    shortName: 'SALA ESPEJO 4K',
+    category: 'REFLEJOS / ESTADIO',
+    description: 'Sala espejada infinita combinando portales geométricos, anillos luminosos y reflejos en suelo y techo.'
   }
 ];
 
@@ -1113,7 +1187,17 @@ export const CURATED_ART_LOOKS = {
   84: { palettes: [22, 21, 13, 20], speed: [0.20, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.60], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
   85: { palettes: [22, 21, 7, 17],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
   86: { palettes: [23, 14, 20, 13], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.04, 0.14] },
-  87: { palettes: [22, 17, 1, 21],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] }
+  87: { palettes: [22, 17, 1, 21],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+
+  // BANK L (88..95) [FLX]: FESTIVAL, LIMINAL, BOKEH & CHROMATIC REFLECTIONS
+  88: { palettes: [24, 21, 0, 22],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.05, 0.16] },
+  89: { palettes: [24, 5, 21, 12],  speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.60], chaos: [0.05, 0.16] },
+  90: { palettes: [20, 14, 24, 22], speed: [0.22, 0.38], scale: [0.24, 0.52], complexity: [0.36, 0.68], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  91: { palettes: [22, 17, 25, 21], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.35, 0.60], chaos: [0.05, 0.16] },
+  92: { palettes: [25, 13, 18, 22], speed: [0.16, 0.32], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.35, 0.60], chaos: [0.04, 0.14] },
+  93: { palettes: [23, 19, 10, 24], speed: [0.18, 0.34], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  94: { palettes: [25, 1, 16, 22],  speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  95: { palettes: [24, 25, 21, 20], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.16] }
 };
 
 /**
@@ -1123,9 +1207,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (88 LOOPS PRO)',
+    title: 'TODO EN AUTO (96 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 88 loops (Óptico Hipno, Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) más de 1 hora sin repetir.',
+    desc: 'Recorre los 96 loops (Reflejos/Bokeh, Óptico Hipno, Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) casi 2 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1133,7 +1217,22 @@ export const WIZARD_PRESETS = [
     speed: 0.24,
     styleMode: 0,
     startGen: 48,
-    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  },
+  {
+    id: 'FESTIVAL_CINEMA',
+    icon: '🪩',
+    title: 'REFLEJOS, BOKEH & CINE 4K',
+    badge: 'NUEVO 4K',
+    desc: 'Corredor liminal espejo, túnel acanalado con LEDs, corchetes con god rays, esferas bokeh y seda cáustica.',
+    pool: 'FLX',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 88,
+    palettes: [24, 25, 22, 23, 20]
   },
   {
     id: 'OPTICAL_HYPNO',
@@ -1733,8 +1832,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 88)
-      lapTotalLoops: 88,       // Total de loops en la vuelta actual (88 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 96)
+      lapTotalLoops: 96,       // Total de loops en la vuelta actual (96 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

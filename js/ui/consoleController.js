@@ -762,6 +762,8 @@ export class ConsoleController {
         titleEl.textContent = '🌀 FAMILIA TUN: TÚNELES 3D INFINITOS — PSICODÉLICO, NEÓN, HEXAGONAL Y PORTALES';
       } else if (activeBank === 'OPT') {
         titleEl.textContent = '👁️ FAMILIA OPT: TÚNELES ÓPTICOS & HIPNÓTICOS — ESTRELLA, MOIRÉ, ESPIRAL Y CIRCUITOS';
+      } else if (activeBank === 'FLX') {
+        titleEl.textContent = '🪩 FAMILIA FLX: REFLEJOS 4K, BOKEH, CUBO LIMINAL Y CORREDORES INDUSTRIALES';
       } else if (activeBank === 'FLT') {
         titleEl.textContent = 'FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)';
       } else if (activeBank === 'MIN') {
@@ -1072,7 +1074,7 @@ export class ConsoleController {
     d.apPoolBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         st.autopilotBankPool = btn.getAttribute('data-pool');
-        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
+        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
           st.activeBankTab = st.autopilotBankPool;
           this._buildGeneratorBanks();
         }
