@@ -176,12 +176,104 @@ export function defaultMasks() {
   ];
 }
 
+export function defaultCustomSlices() {
+  return [
+    { enabled: true,  x: 0.03, y: 0.08, w: 0.20, h: 0.84 },
+    { enabled: true,  x: 0.27, y: 0.34, w: 0.46, h: 0.58 },
+    { enabled: true,  x: 0.77, y: 0.08, w: 0.20, h: 0.84 },
+    { enabled: false, x: 0.27, y: 0.06, w: 0.46, h: 0.22 },
+    { enabled: false, x: 0.04, y: 0.08, w: 0.20, h: 0.40 },
+    { enabled: false, x: 0.28, y: 0.08, w: 0.20, h: 0.40 },
+    { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+    { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+  ];
+}
+
+export const CUSTOM_SLICE_PRESETS = {
+  'booth-totems': {
+    name: '🎧 Cabina + 2 Tótems',
+    slices: [
+      { enabled: true,  x: 0.03, y: 0.08, w: 0.20, h: 0.84 },
+      { enabled: true,  x: 0.27, y: 0.34, w: 0.46, h: 0.58 },
+      { enabled: true,  x: 0.77, y: 0.08, w: 0.20, h: 0.84 },
+      { enabled: false, x: 0.27, y: 0.06, w: 0.46, h: 0.22 },
+      { enabled: false, x: 0.04, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.28, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+    ]
+  },
+  'booth-header': {
+    name: '🏟 Cabina + 2 Tótems + Cabecera',
+    slices: [
+      { enabled: true,  x: 0.03, y: 0.06, w: 0.20, h: 0.88 },
+      { enabled: true,  x: 0.27, y: 0.36, w: 0.46, h: 0.58 },
+      { enabled: true,  x: 0.77, y: 0.06, w: 0.20, h: 0.88 },
+      { enabled: true,  x: 0.27, y: 0.06, w: 0.46, h: 0.24 },
+      { enabled: false, x: 0.04, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.28, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+    ]
+  },
+  'festival-v': {
+    name: '⚡ 5 Tótems en V',
+    slices: [
+      { enabled: true,  x: 0.03, y: 0.06, w: 0.16, h: 0.88 },
+      { enabled: true,  x: 0.22, y: 0.16, w: 0.16, h: 0.76 },
+      { enabled: true,  x: 0.42, y: 0.28, w: 0.16, h: 0.62 },
+      { enabled: true,  x: 0.62, y: 0.16, w: 0.16, h: 0.76 },
+      { enabled: true,  x: 0.81, y: 0.06, w: 0.16, h: 0.88 },
+      { enabled: false, x: 0.28, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+    ]
+  },
+  'grid-2x3': {
+    name: '⊞ 6 Módulos (2×3)',
+    slices: [
+      { enabled: true,  x: 0.04, y: 0.06, w: 0.28, h: 0.41 },
+      { enabled: true,  x: 0.36, y: 0.06, w: 0.28, h: 0.41 },
+      { enabled: true,  x: 0.68, y: 0.06, w: 0.28, h: 0.41 },
+      { enabled: true,  x: 0.04, y: 0.53, w: 0.28, h: 0.41 },
+      { enabled: true,  x: 0.36, y: 0.53, w: 0.28, h: 0.41 },
+      { enabled: true,  x: 0.68, y: 0.53, w: 0.28, h: 0.41 },
+      { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+    ]
+  }
+};
+
 export const SLICE_MODES = [
   { id: 0, code: 'FULL', name: '🖥 1 Pantalla Completa' },
   { id: 1, code: 'TOTEMS', name: '▮▮▮ Tótems Verticales' },
   { id: 2, code: 'STAGE_DJ', name: '🎧 Cabina DJ + 2 Tótems' },
   { id: 3, code: 'BANDS', name: '☰ Bandas Horizontales' },
-  { id: 4, code: 'GRID', name: '⊞ Matriz de Paneles LED' }
+  { id: 4, code: 'GRID', name: '⊞ Matriz de Paneles LED' },
+  { id: 5, code: 'CUSTOM', name: '📐 Módulos a Medida (8)' }
+];
+
+export const SLICE_OUTLINE_MODES = [
+  { id: 0,  code: 'OFF',      name: '⏹ Apagado' },
+  { id: 1,  code: 'SOLID',    name: '💡 Neón Fijo' },
+  { id: 2,  code: 'CHASER',   name: '⚡ Chaser Perímetro' },
+  { id: 3,  code: 'DUAL',     name: '🔥 Doble Chaser Opuesto' },
+  { id: 4,  code: 'BEAT_SEQ', name: '🥁 Secuencia al Beat' },
+  { id: 5,  code: 'PINGPONG', name: '🏓 Ping-Pong Slices' },
+  { id: 6,  code: 'BASS',     name: '💓 Latido de Graves' },
+  { id: 7,  code: 'CORNERS',  name: '⌜⌟ Esquinas LED' },
+  { id: 8,  code: 'DASHES',   name: '━ ━ Segmentos Giratorios' },
+  { id: 9,  code: 'WAVE',     name: '🌊 Ola de Barrido' },
+  { id: 10, code: 'SPARK',    name: '✨ Chispas / Estrobo Borde' },
+  { id: 11, code: 'MIRROR',   name: '🌈 Doble Marco + Eco' }
+];
+
+export const SLICE_OUTLINE_COLORS = [
+  { id: 0, name: '🎨 Paleta' },
+  { id: 1, name: '⚪ Blanco LED' },
+  { id: 2, name: '🥁 2 Colores Beat' },
+  { id: 3, name: '🌈 Arcoíris' },
+  { id: 4, name: '🧩 Color/Slice' }
 ];
 
 export const GENERATORS = [
@@ -1979,10 +2071,18 @@ export function createInitialState() {
         scaleY: 1.0,            // Alto de Pantalla (0.15 .. 1.50)
         keystoneX: 0.0,         // Corrección Trapezoidal Horizontal (-0.60 .. +0.60)
         keystoneY: 0.0,         // Corrección Trapezoidal Vertical (-0.60 .. +0.60)
-        sliceMode: 0,           // 0: 1 Pantalla, 1: Tótems Verticales, 2: Cabina DJ + 2 Tótems, 3: Bandas Horizontales, 4: Matriz LED
+        sliceMode: 0,           // 0: 1 Pantalla, 1: Tótems Verticales, 2: Cabina DJ + 2 Tótems, 3: Bandas Horizontales, 4: Matriz LED, 5: Módulos a Medida (8)
         sliceCount: 3,          // Número de Tótems/Slices (2 a 6)
         sliceGap: 0.04,         // Hueco negro entre Slices (0.00 .. 0.18)
         sliceClone: true,       // true: Re-encuadrar visual en cada Slice | false: Cortar como máscara
+        sliceOutlineMode: 0,    // 0..11 (SLICE_OUTLINE_MODES)
+        sliceOutlineWidth: 0.35,// Grosor del borde animado (0.05 .. 1.0)
+        sliceOutlineIntensity: 0.90, // Brillo / intensidad del outline (0.10 .. 1.0)
+        sliceOutlineSpeed: 0.50,// Velocidad de recorrido / chaser (0.05 .. 1.0)
+        sliceOutlineColor: 0,   // 0..4 (SLICE_OUTLINE_COLORS)
+        sliceOutlineOnly: false,// true = Fondo negro puro + solo contornos de los slices
+        sliceOutlineAuto: false,// true = Cambia automáticamente de efecto de outline cada 8 compases
+        customSlices: defaultCustomSlices(), // Hasta 8 módulos rectangulares a medida (x, y, w, h en 0..1 desde arriba-izq.)
         showTestGrid: false,    // Muestra Carta de Ajuste / Rejilla de Encuadre en pantalla
         cornerPin: false,       // Corner-pin: arrastrar las 4 esquinas para encajar en cualquier superficie
         corners: defaultCorners(),  // Proyector 1: TL, TR, BR, BL (x→derecha, y→abajo, 0..1)

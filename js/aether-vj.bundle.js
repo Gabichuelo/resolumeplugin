@@ -504,12 +504,100 @@ function defaultMasks() {
     { enabled: false, x: 0.40, y: 0.05, w: 0.20, h: 0.15, feather: 0.01 }
   ];
 }
+function defaultCustomSlices() {
+  return [
+    { enabled: true,  x: 0.03, y: 0.08, w: 0.20, h: 0.84 },
+    { enabled: true,  x: 0.27, y: 0.34, w: 0.46, h: 0.58 },
+    { enabled: true,  x: 0.77, y: 0.08, w: 0.20, h: 0.84 },
+    { enabled: false, x: 0.27, y: 0.06, w: 0.46, h: 0.22 },
+    { enabled: false, x: 0.04, y: 0.08, w: 0.20, h: 0.40 },
+    { enabled: false, x: 0.28, y: 0.08, w: 0.20, h: 0.40 },
+    { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+    { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+  ];
+}
+const CUSTOM_SLICE_PRESETS = {
+  'booth-totems': {
+    name: '🎧 Cabina + 2 Tótems',
+    slices: [
+      { enabled: true,  x: 0.03, y: 0.08, w: 0.20, h: 0.84 },
+      { enabled: true,  x: 0.27, y: 0.34, w: 0.46, h: 0.58 },
+      { enabled: true,  x: 0.77, y: 0.08, w: 0.20, h: 0.84 },
+      { enabled: false, x: 0.27, y: 0.06, w: 0.46, h: 0.22 },
+      { enabled: false, x: 0.04, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.28, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+    ]
+  },
+  'booth-header': {
+    name: '🏟 Cabina + 2 Tótems + Cabecera',
+    slices: [
+      { enabled: true,  x: 0.03, y: 0.06, w: 0.20, h: 0.88 },
+      { enabled: true,  x: 0.27, y: 0.36, w: 0.46, h: 0.58 },
+      { enabled: true,  x: 0.77, y: 0.06, w: 0.20, h: 0.88 },
+      { enabled: true,  x: 0.27, y: 0.06, w: 0.46, h: 0.24 },
+      { enabled: false, x: 0.04, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.28, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+    ]
+  },
+  'festival-v': {
+    name: '⚡ 5 Tótems en V',
+    slices: [
+      { enabled: true,  x: 0.03, y: 0.06, w: 0.16, h: 0.88 },
+      { enabled: true,  x: 0.22, y: 0.16, w: 0.16, h: 0.76 },
+      { enabled: true,  x: 0.42, y: 0.28, w: 0.16, h: 0.62 },
+      { enabled: true,  x: 0.62, y: 0.16, w: 0.16, h: 0.76 },
+      { enabled: true,  x: 0.81, y: 0.06, w: 0.16, h: 0.88 },
+      { enabled: false, x: 0.28, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+    ]
+  },
+  'grid-2x3': {
+    name: '⊞ 6 Módulos (2×3)',
+    slices: [
+      { enabled: true,  x: 0.04, y: 0.06, w: 0.28, h: 0.41 },
+      { enabled: true,  x: 0.36, y: 0.06, w: 0.28, h: 0.41 },
+      { enabled: true,  x: 0.68, y: 0.06, w: 0.28, h: 0.41 },
+      { enabled: true,  x: 0.04, y: 0.53, w: 0.28, h: 0.41 },
+      { enabled: true,  x: 0.36, y: 0.53, w: 0.28, h: 0.41 },
+      { enabled: true,  x: 0.68, y: 0.53, w: 0.28, h: 0.41 },
+      { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+      { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+    ]
+  }
+};
 const SLICE_MODES = [
   { id: 0, code: 'FULL', name: '🖥 1 Pantalla Completa' },
   { id: 1, code: 'TOTEMS', name: '▮▮▮ Tótems Verticales' },
   { id: 2, code: 'STAGE_DJ', name: '🎧 Cabina DJ + 2 Tótems' },
   { id: 3, code: 'BANDS', name: '☰ Bandas Horizontales' },
-  { id: 4, code: 'GRID', name: '⊞ Matriz de Paneles LED' }
+  { id: 4, code: 'GRID', name: '⊞ Matriz de Paneles LED' },
+  { id: 5, code: 'CUSTOM', name: '📐 Módulos a Medida (8)' }
+];
+const SLICE_OUTLINE_MODES = [
+  { id: 0,  code: 'OFF',      name: '⏹ Apagado' },
+  { id: 1,  code: 'SOLID',    name: '💡 Neón Fijo' },
+  { id: 2,  code: 'CHASER',   name: '⚡ Chaser Perímetro' },
+  { id: 3,  code: 'DUAL',     name: '🔥 Doble Chaser Opuesto' },
+  { id: 4,  code: 'BEAT_SEQ', name: '🥁 Secuencia al Beat' },
+  { id: 5,  code: 'PINGPONG', name: '🏓 Ping-Pong Slices' },
+  { id: 6,  code: 'BASS',     name: '💓 Latido de Graves' },
+  { id: 7,  code: 'CORNERS',  name: '⌜⌟ Esquinas LED' },
+  { id: 8,  code: 'DASHES',   name: '━ ━ Segmentos Giratorios' },
+  { id: 9,  code: 'WAVE',     name: '🌊 Ola de Barrido' },
+  { id: 10, code: 'SPARK',    name: '✨ Chispas / Estrobo Borde' },
+  { id: 11, code: 'MIRROR',   name: '🌈 Doble Marco + Eco' }
+];
+const SLICE_OUTLINE_COLORS = [
+  { id: 0, name: '🎨 Paleta' },
+  { id: 1, name: '⚪ Blanco LED' },
+  { id: 2, name: '🥁 2 Colores Beat' },
+  { id: 3, name: '🌈 Arcoíris' },
+  { id: 4, name: '🧩 Color/Slice' }
 ];
 const GENERATORS = [
   // ================= BANK A (0..7) [GEO]: FORMAS GEOMÉTRICAS 2D =================
@@ -2300,10 +2388,18 @@ function createInitialState() {
         scaleY: 1.0,            // Alto de Pantalla (0.15 .. 1.50)
         keystoneX: 0.0,         // Corrección Trapezoidal Horizontal (-0.60 .. +0.60)
         keystoneY: 0.0,         // Corrección Trapezoidal Vertical (-0.60 .. +0.60)
-        sliceMode: 0,           // 0: 1 Pantalla, 1: Tótems Verticales, 2: Cabina DJ + 2 Tótems, 3: Bandas Horizontales, 4: Matriz LED
+        sliceMode: 0,           // 0: 1 Pantalla, 1: Tótems Verticales, 2: Cabina DJ + 2 Tótems, 3: Bandas Horizontales, 4: Matriz LED, 5: Módulos a Medida (8)
         sliceCount: 3,          // Número de Tótems/Slices (2 a 6)
         sliceGap: 0.04,         // Hueco negro entre Slices (0.00 .. 0.18)
         sliceClone: true,       // true: Re-encuadrar visual en cada Slice | false: Cortar como máscara
+        sliceOutlineMode: 0,    // 0..11 (SLICE_OUTLINE_MODES)
+        sliceOutlineWidth: 0.35,// Grosor del borde animado (0.05 .. 1.0)
+        sliceOutlineIntensity: 0.90, // Brillo / intensidad del outline (0.10 .. 1.0)
+        sliceOutlineSpeed: 0.50,// Velocidad de recorrido / chaser (0.05 .. 1.0)
+        sliceOutlineColor: 0,   // 0..4 (SLICE_OUTLINE_COLORS)
+        sliceOutlineOnly: false,// true = Fondo negro puro + solo contornos de los slices
+        sliceOutlineAuto: false,// true = Cambia automáticamente de efecto de outline cada 8 compases
+        customSlices: defaultCustomSlices(), // Hasta 8 módulos rectangulares a medida (x, y, w, h en 0..1 desde arriba-izq.)
         showTestGrid: false,    // Muestra Carta de Ajuste / Rejilla de Encuadre en pantalla
         cornerPin: false,       // Corner-pin: arrastrar las 4 esquinas para encajar en cualquier superficie
         corners: defaultCorners(),  // Proyector 1: TL, TR, BR, BL (x→derecha, y→abajo, 0..1)
@@ -9808,6 +9904,15 @@ uniform int uSliceCount;         // 2 .. 6 slices
 uniform float uSliceGap;         // 0.0 .. 0.18 black gap between slices
 uniform int uSliceClone;         // 1 = Re-center visual inside each slice, 0 = Cut mask over full screen
 uniform int uMapTestGrid;        // 1 = Show Calibration Test Card / Slice Borders
+uniform int uCustomSliceCount;   // Active custom slice count (1..8)
+uniform vec4 uCustomSliceRect[8];// (x, y_topLeft, w, h) in 0..1 UI coordinates
+uniform int uSliceOutlineMode;   // 0..11 (Off, Neon, Chaser, Dual, BeatSeq, PingPong, Bass, Corners, Dashes, Wave, Spark, Mirror)
+uniform float uSliceOutlineWidth;     // 0.05..1.0
+uniform float uSliceOutlineIntensity; // 0.10..1.0
+uniform float uOutlinePhase;          // JS-accumulated phase (no uTime whiplash)
+uniform int uSliceOutlineColor;       // 0..4 (Palette, WhiteLED, DualBeat, Rainbow, PerSlice)
+uniform int uSliceOutlineOnly;        // 1 = black background + only slice outlines
+uniform float uBeatIndex;             // floor(totalBeats) for beat-stepped outlines
 
 // Output Master (LED walls / projectors) & Photosensitive Safety
 uniform float uMasterBright;     // 0.10 .. 1.00 master output brightness
@@ -10131,11 +10236,14 @@ void main() {
     return;
   }
 
-  // 0.5 MULTI-SLICE STAGE ENGINE (TOTEMS, DJ BOOTH + TOTEMS, BANDS, LED MATRIX)
+  // 0.5 MULTI-SLICE STAGE ENGINE (TOTEMS, DJ BOOTH + TOTEMS, BANDS, LED MATRIX, CUSTOM RECTS)
   vec2 sliceBoxUv = canvasUv;
   vec2 sliceAspectScale = vec2(1.0, 1.0);
   bool insideSlice = true;
   bool sliceHasLogo = true;
+  float sliceIndex = 0.0;
+  float sliceTotal = 1.0;
+  vec2 sliceSizeNorm = vec2(1.0, 1.0);
   float sliceCountF = clamp(float(uSliceCount), 2.0, 6.0);
   float gap = clamp(uSliceGap, 0.0, 0.22);
 
@@ -10151,33 +10259,44 @@ void main() {
       float localX = (fX - halfGap) / max(0.05, 1.0 - 2.0 * halfGap);
       sliceBoxUv = vec2(localX, canvasUv.y);
       sliceAspectScale = vec2(1.0 / sliceCountF, 1.0);
+      sliceIndex = colIdx;
+      sliceTotal = sliceCountF;
+      sliceSizeNorm = vec2(max(0.05, 1.0 - 2.0 * halfGap) / sliceCountF, 1.0);
     }
   } else if (uSliceMode == 2) {
     // MODE 2: CLASSIC STAGE SETUP — 2 SIDE TOTEMS (LEFT/RIGHT) + 1 CENTER DJ BOOTH FRONT
     float totemW = 0.21;
     float boothLeft = totemW + max(0.02, gap * 0.8);
     float boothRight = 1.0 - boothLeft;
+    sliceTotal = 3.0;
     if (canvasUv.x >= 0.02 && canvasUv.x <= totemW && canvasUv.y >= 0.05 && canvasUv.y <= 0.95) {
       // Left Vertical Totem
       sliceBoxUv = vec2((canvasUv.x - 0.02) / (totemW - 0.02), (canvasUv.y - 0.05) / 0.90);
       sliceAspectScale = vec2(0.28, 1.0);
       sliceHasLogo = false;
+      sliceIndex = 0.0;
+      sliceSizeNorm = vec2(totemW - 0.02, 0.90);
     } else if (canvasUv.x >= (1.0 - totemW) && canvasUv.x <= 0.98 && canvasUv.y >= 0.05 && canvasUv.y <= 0.95) {
       // Right Vertical Totem
       sliceBoxUv = vec2((canvasUv.x - (1.0 - totemW)) / (totemW - 0.02), (canvasUv.y - 0.05) / 0.90);
       sliceAspectScale = vec2(0.28, 1.0);
       sliceHasLogo = false;
+      sliceIndex = 2.0;
+      sliceSizeNorm = vec2(totemW - 0.02, 0.90);
     } else if (canvasUv.x >= boothLeft && canvasUv.x <= boothRight && canvasUv.y >= 0.05 && canvasUv.y <= 0.56) {
       // Center DJ Booth Front Screen
       sliceBoxUv = vec2((canvasUv.x - boothLeft) / max(0.05, boothRight - boothLeft), (canvasUv.y - 0.05) / 0.51);
       sliceAspectScale = vec2(1.0, 0.65);
       sliceHasLogo = true;
+      sliceIndex = 1.0;
+      sliceSizeNorm = vec2(max(0.05, boothRight - boothLeft), 0.51);
     } else {
       insideSlice = false;
     }
   } else if (uSliceMode == 3) {
     // MODE 3: HORIZONTAL STAGE BANDS / STRIPS
     float cellY = canvasUv.y * sliceCountF;
+    float rowIdx = floor(cellY);
     float fY = fract(cellY);
     float halfGap = gap * sliceCountF * 0.35;
     if (fY < halfGap || fY > (1.0 - halfGap)) {
@@ -10186,16 +10305,46 @@ void main() {
       float localY = (fY - halfGap) / max(0.05, 1.0 - 2.0 * halfGap);
       sliceBoxUv = vec2(canvasUv.x, localY);
       sliceAspectScale = vec2(1.0, 1.0 / sliceCountF);
+      sliceIndex = rowIdx;
+      sliceTotal = sliceCountF;
+      sliceSizeNorm = vec2(1.0, max(0.05, 1.0 - 2.0 * halfGap) / sliceCountF);
     }
   } else if (uSliceMode == 4) {
     // MODE 4: LED PANEL MATRIX (N x N Independent Panels)
     vec2 cell = canvasUv * sliceCountF;
+    vec2 cellId = floor(cell);
     vec2 f = fract(cell);
     float halfGap = gap * sliceCountF * 0.35;
     if (f.x < halfGap || f.x > (1.0 - halfGap) || f.y < halfGap || f.y > (1.0 - halfGap)) {
       insideSlice = false;
     } else {
       sliceBoxUv = (f - halfGap) / max(0.05, 1.0 - 2.0 * halfGap);
+      sliceIndex = cellId.y * sliceCountF + cellId.x;
+      sliceTotal = sliceCountF * sliceCountF;
+      float pW = max(0.05, 1.0 - 2.0 * halfGap) / sliceCountF;
+      sliceSizeNorm = vec2(pW, pW);
+    }
+  } else if (uSliceMode == 5) {
+    // MODE 5: CUSTOM RECTANGULAR MODULES (up to 8 user-defined squares/rectangles)
+    vec2 canvasUi = vec2(canvasUv.x, 1.0 - canvasUv.y);
+    insideSlice = false;
+    sliceTotal = max(float(uCustomSliceCount), 1.0);
+    for (int si = 0; si < 8; si++) {
+      vec4 sr = uCustomSliceRect[si];
+      if (sr.z > 0.002 && sr.w > 0.002 &&
+          canvasUi.x >= sr.x && canvasUi.x <= (sr.x + sr.z) &&
+          canvasUi.y >= sr.y && canvasUi.y <= (sr.y + sr.w)) {
+        insideSlice = true;
+        float lx = (canvasUi.x - sr.x) / max(sr.z, 0.001);
+        float ly = 1.0 - (canvasUi.y - sr.y) / max(sr.w, 0.001);
+        sliceBoxUv = vec2(lx, ly);
+        sliceSizeNorm = vec2(sr.z, sr.w);
+        vec2 physRect = vec2(sr.z * aspect, sr.w);
+        sliceAspectScale = physRect / max(max(physRect.x, physRect.y), 0.001);
+        sliceIndex = float(si);
+        sliceHasLogo = (si == 0 || sr.z >= 0.32);
+        break;
+      }
     }
   }
 
@@ -10412,6 +10561,11 @@ void main() {
 
   // Apply LED Wall Matrix mask
   color *= ledMask;
+
+  // Optional "SOLO OUTLINES" mode: black background under logo/text + animated slice outlines
+  if (uSliceOutlineMode > 0 && uSliceOutlineOnly == 1) {
+    color = vec3(0.0);
+  }
 
   // 4.5 DYNAMIC DJ / BRAND PNG LOGO OVERLAY ENGINE (WITH REAL-TIME GPU EFFECTS)
   if (uLogoEnabled > 0.005 && uLogoOpacity > 0.005 && sliceHasLogo) {
@@ -10931,6 +11085,154 @@ void main() {
     color = 1.0 - color;
   }
 
+  // 5.3 SLICE OUTLINE FX ENGINE (11 ANIMATED BORDER / CHASER / BEAT MODES)
+  if (uSliceOutlineMode > 0) {
+    vec2 physSize = max(sliceSizeNorm * vec2(aspect, 1.0), vec2(0.02));
+    float dLeft   = sliceBoxUv.x * physSize.x;
+    float dRight  = (1.0 - sliceBoxUv.x) * physSize.x;
+    float dTop    = (1.0 - sliceBoxUv.y) * physSize.y;
+    float dBottom = sliceBoxUv.y * physSize.y;
+
+    float edgeDist = min(min(dLeft, dRight), min(dTop, dBottom));
+    float perimLen = 2.0 * (physSize.x + physSize.y);
+
+    float perimPos = 0.0;
+    float edgeSideId = 0.0;
+    if (dTop <= dRight && dTop <= dBottom && dTop <= dLeft) {
+      perimPos = sliceBoxUv.x * physSize.x;
+      edgeSideId = 0.0;
+    } else if (dRight <= dTop && dRight <= dBottom && dRight <= dLeft) {
+      perimPos = physSize.x + (1.0 - sliceBoxUv.y) * physSize.y;
+      edgeSideId = 1.0;
+    } else if (dBottom <= dTop && dBottom <= dRight && dBottom <= dLeft) {
+      perimPos = physSize.x + physSize.y + (1.0 - sliceBoxUv.x) * physSize.x;
+      edgeSideId = 2.0;
+    } else {
+      perimPos = 2.0 * physSize.x + physSize.y + sliceBoxUv.y * physSize.y;
+      edgeSideId = 3.0;
+    }
+    float perimT = fract(perimPos / max(perimLen, 0.001));
+
+    float alongX = min(sliceBoxUv.x, 1.0 - sliceBoxUv.x) * physSize.x;
+    float alongY = min(sliceBoxUv.y, 1.0 - sliceBoxUv.y) * physSize.y;
+    float cornerDist = max(alongX, alongY);
+
+    float baseW = mix(0.004, 0.036, clamp(uSliceOutlineWidth, 0.0, 1.0));
+    float wCur = baseW;
+    float intensity = clamp(uSliceOutlineIntensity, 0.05, 1.0);
+    float sliceRatio = (sliceTotal > 1.5) ? (sliceIndex / max(sliceTotal - 1.0, 1.0)) : 0.0;
+
+    float effMask = 0.0;
+    float glowAmt = 0.0;
+
+    if (uSliceOutlineMode == 1) {
+      // 1. Neón Fijo
+      effMask = 0.85 + 0.15 * uBeatPulse;
+    } else if (uSliceOutlineMode == 2) {
+      // 2. Chaser Perímetro
+      float head = fract(uOutlinePhase * 0.45 + sliceIndex * 0.17);
+      float distBehind = fract(head - perimT);
+      float trail = smoothstep(0.42, 0.0, distBehind);
+      float tip = smoothstep(0.06, 0.0, min(distBehind, 1.0 - distBehind));
+      effMask = 0.10 + trail * 0.85 + tip * 0.35;
+    } else if (uSliceOutlineMode == 3) {
+      // 3. Doble Chaser Opuesto
+      float h1 = fract(uOutlinePhase * 0.48 + sliceIndex * 0.13);
+      float h2 = fract(-uOutlinePhase * 0.48 - sliceIndex * 0.13 + 0.5);
+      float d1 = min(abs(perimT - h1), 1.0 - abs(perimT - h1));
+      float d2 = min(abs(perimT - h2), 1.0 - abs(perimT - h2));
+      float b1 = smoothstep(0.18, 0.0, d1);
+      float b2 = smoothstep(0.18, 0.0, d2);
+      effMask = 0.08 + max(b1, b2) * 0.90 + (b1 * b2) * 0.45;
+    } else if (uSliceOutlineMode == 4) {
+      // 4. Secuencia al Beat
+      if (sliceTotal > 1.5) {
+        float activeIdx = mod(uBeatIndex, sliceTotal);
+        float isCurrent = step(abs(activeIdx - sliceIndex), 0.25);
+        float prevIdx = mod(uBeatIndex - 1.0 + sliceTotal, sliceTotal);
+        float isPrev = step(abs(prevIdx - sliceIndex), 0.25);
+        effMask = 0.10 + isCurrent * (0.75 + 0.35 * uBeatPulse) + isPrev * 0.28 * (1.0 - uBeatPhase);
+      } else {
+        float activeSide = mod(uBeatIndex, 4.0);
+        float isCurrentSide = step(abs(activeSide - edgeSideId), 0.25);
+        effMask = 0.12 + isCurrentSide * (0.75 + 0.35 * uBeatPulse);
+      }
+    } else if (uSliceOutlineMode == 5) {
+      // 5. Ping-Pong Slices
+      if (sliceTotal > 1.5) {
+        float ping = abs(fract(uOutlinePhase * 0.28) * 2.0 - 1.0) * (sliceTotal - 1.0);
+        float prox = smoothstep(1.15, 0.0, abs(ping - sliceIndex));
+        effMask = 0.08 + prox * 0.95;
+      } else {
+        float sidePing = abs(fract(uOutlinePhase * 0.35) * 2.0 - 1.0) * 3.0;
+        float proxS = smoothstep(1.1, 0.0, abs(sidePing - edgeSideId));
+        effMask = 0.10 + proxS * 0.92;
+      }
+    } else if (uSliceOutlineMode == 6) {
+      // 6. Latido de Graves
+      float k = max(uAudioFFT.x, uBeatPulse);
+      wCur = baseW * (0.75 + k * 1.15);
+      effMask = 0.72 + 0.35 * k;
+      float echoPos = baseW * (1.8 + fract(uOutlinePhase * 0.5) * 3.2);
+      float echoLine = smoothstep(baseW * 0.9, 0.0, abs(edgeDist - echoPos)) * (0.35 + 0.45 * k);
+      glowAmt += echoLine * 0.55;
+    } else if (uSliceOutlineMode == 7) {
+      // 7. Esquinas LED
+      float bracketLen = min(physSize.x, physSize.y) * (0.20 + 0.12 * uBeatPulse);
+      float inBracket = smoothstep(bracketLen + baseW, bracketLen * 0.78, cornerDist);
+      effMask = inBracket * (0.88 + 0.20 * uBeatPulse);
+    } else if (uSliceOutlineMode == 8) {
+      // 8. Segmentos Giratorios
+      float dashPhase = fract(perimT * 8.0 - uOutlinePhase * 0.85);
+      float dash = smoothstep(0.55, 0.45, dashPhase) * smoothstep(0.0, 0.08, dashPhase);
+      effMask = 0.08 + dash * 0.94;
+    } else if (uSliceOutlineMode == 9) {
+      // 9. Ola de Barrido
+      float waveCoord = canvasUv.x * 0.8 + canvasUv.y * 0.45 - uOutlinePhase * 0.75;
+      float wBand = 0.5 + 0.5 * cos(waveCoord * TAU);
+      effMask = 0.12 + pow(max(wBand, 0.0001), 2.5) * 0.95;
+    } else if (uSliceOutlineMode == 10) {
+      // 10. Chispas / Estrobo Borde
+      float segId = floor(perimT * 24.0);
+      float tRate = (uSafeStrobe == 1) ? 2.8 : 9.0;
+      float tick = floor(uTime * tRate + uOutlinePhase);
+      float rnd = fract(sin((segId * 17.31 + tick * 53.7 + sliceIndex * 11.1) * 12.9898) * 43758.5453);
+      float spark = smoothstep(0.45, 0.92, rnd);
+      effMask = 0.08 + spark * 0.96;
+    } else {
+      // 11. Doble Marco + Eco
+      effMask = 0.82 + 0.18 * uBeatPulse;
+      float innerOffset = baseW * (2.6 + 1.4 * sin(uOutlinePhase * 1.4));
+      float innerRing = smoothstep(baseW * 1.1, baseW * 0.25, abs(edgeDist - innerOffset));
+      glowAmt += innerRing * 0.80;
+    }
+
+    float borderLine = smoothstep(wCur * 1.15, wCur * 0.35, edgeDist);
+    float borderBloom = exp(-max(edgeDist - wCur * 0.35, 0.0) / max(wCur * 1.85, 0.004)) * 0.55;
+    float finalMask = clamp((borderLine * 0.92 + borderBloom) * effMask + glowAmt, 0.0, 1.35);
+
+    vec3 accentA = clamp(uLogoAccentCol, vec3(0.08), vec3(0.92));
+    vec3 accentB = clamp(0.5 + 0.5 * cos(TAU * (vec3(0.55, 0.72, 0.92) + vec3(0.12) + perimT * 0.08)), vec3(0.08), vec3(0.92));
+    vec3 outCol = accentA;
+    if (uSliceOutlineColor == 1) {
+      outCol = vec3(0.84, 0.87, 0.92);
+    } else if (uSliceOutlineColor == 2) {
+      float beatParity = mod(uBeatIndex + sliceIndex, 2.0);
+      outCol = mix(accentA, accentB, beatParity);
+    } else if (uSliceOutlineColor == 3) {
+      float hueT = fract(perimT + uOutlinePhase * 0.18 + sliceRatio * 0.35);
+      outCol = clamp(0.52 + 0.45 * cos(TAU * (hueT + vec3(0.0, 0.33, 0.67))), vec3(0.05), vec3(0.92));
+    } else if (uSliceOutlineColor == 4) {
+      float idHue = fract(sliceIndex * 0.27 + 0.12);
+      outCol = clamp(0.52 + 0.45 * cos(TAU * (idHue + vec3(0.0, 0.33, 0.67))), vec3(0.05), vec3(0.92));
+    }
+
+    vec3 neonOut = outCol * finalMask * intensity;
+    float oPeak = max(neonOut.r, max(neonOut.g, neonOut.b));
+    if (oPeak > 0.88) neonOut *= 0.88 / oPeak;
+    color = clamp(color + neonOut, 0.0, 0.96);
+  }
+
   // 5.5 STAGE MAPPING & SLICE CALIBRATION TEST CARD OVERLAY
   if (uMapTestGrid == 1) {
     vec2 bDist = min(sliceBoxUv, 1.0 - sliceBoxUv);
@@ -11307,6 +11609,8 @@ class WebGLRenderer {
     this._cornerCache1 = new Float64Array(8).fill(NaN);
     this._maskRects = new Float32Array(16);
     this._maskFeather = new Float32Array(4);
+    this._customSliceRects = new Float32Array(32);
+    this._outlinePhase = 0.0;
     this._genAspectFactor = 1.0;
 
     this.contextLost = false;
@@ -11444,6 +11748,9 @@ class WebGLRenderer {
       'uLogoBackdrop', 'uLogoAspect', 'uLogoPos', 'uLogoTint', 'uLogoAccentCol',
       'uMapOffset', 'uMapScale', 'uMapKeystone', 'uSliceMode', 'uSliceCount',
       'uSliceGap', 'uSliceClone', 'uMapTestGrid',
+      'uCustomSliceCount', 'uCustomSliceRect',
+      'uSliceOutlineMode', 'uSliceOutlineWidth', 'uSliceOutlineIntensity',
+      'uOutlinePhase', 'uSliceOutlineColor', 'uSliceOutlineOnly', 'uBeatIndex',
       'uMasterBright', 'uColorTemp', 'uSafeStrobe',
       'uFlash', 'uInvert', 'uMonochrome', 'uBlackout', 'uStrobeBurst', 'uBgMode',
       'uCornerOn', 'uCornerH0', 'uCornerH1',
@@ -12114,6 +12421,36 @@ class WebGLRenderer {
     gl.uniform1f(postU.uSliceGap, map.sliceGap ?? 0.04);
     gl.uniform1i(postU.uSliceClone, map.sliceClone !== false ? 1 : 0);
     gl.uniform1i(postU.uMapTestGrid, map.showTestGrid ? 1 : 0);
+
+    // Custom Rectangular Slices (up to 8 active modules packed contiguously) & Slice Outline FX
+    const cSlices = Array.isArray(map.customSlices) ? map.customSlices : [];
+    this._customSliceRects.fill(0.0);
+    let activeCustomCount = 0;
+    for (let i = 0; i < cSlices.length && activeCustomCount < 8; i++) {
+      const s = cSlices[i];
+      if (!s || !s.enabled) continue;
+      const w = Math.max(0.0, Number(s.w) || 0);
+      const h = Math.max(0.0, Number(s.h) || 0);
+      if (w <= 0.005 || h <= 0.005) continue;
+      this._customSliceRects[activeCustomCount * 4]     = Math.max(0.0, Math.min(0.98, Number(s.x) || 0));
+      this._customSliceRects[activeCustomCount * 4 + 1] = Math.max(0.0, Math.min(0.98, Number(s.y) || 0));
+      this._customSliceRects[activeCustomCount * 4 + 2] = Math.min(1.0, w);
+      this._customSliceRects[activeCustomCount * 4 + 3] = Math.min(1.0, h);
+      activeCustomCount++;
+    }
+    gl.uniform1i(postU.uCustomSliceCount, Math.max(1, activeCustomCount));
+    gl.uniform4fv(postU.uCustomSliceRect, this._customSliceRects);
+
+    const outlineSpd = map.sliceOutlineSpeed ?? 0.50;
+    this._outlinePhase = (this._outlinePhase + dtRender * (0.18 + outlineSpd * 1.35)) % 10000.0;
+    const activeOutlineMode = isSignage ? 0 : (map.sliceOutlineMode || 0);
+    gl.uniform1i(postU.uSliceOutlineMode, activeOutlineMode);
+    gl.uniform1f(postU.uSliceOutlineWidth, map.sliceOutlineWidth ?? 0.35);
+    gl.uniform1f(postU.uSliceOutlineIntensity, map.sliceOutlineIntensity ?? 0.90);
+    gl.uniform1f(postU.uOutlinePhase, this._outlinePhase);
+    gl.uniform1i(postU.uSliceOutlineColor, map.sliceOutlineColor || 0);
+    gl.uniform1i(postU.uSliceOutlineOnly, (!isSignage && map.sliceOutlineOnly) ? 1 : 0);
+    gl.uniform1f(postU.uBeatIndex, Math.floor(state.bpm.totalBeats || 0));
 
     // Output Master & Photosensitive Safety
     const out = fx.output || { brightness: 1.0, colorTemp: 0.0 };
@@ -13409,6 +13746,11 @@ class AutopilotBrain {
             this.macroBaseTargets[def.key] = nextVal;
           }
         }
+
+        // Rotación automática de efecto de Outline cada 8 compases si está activada
+        if (st.fx.mapping && st.fx.mapping.sliceOutlineAuto && barZeroIdx > 0 && barZeroIdx % 8 === 0) {
+          st.fx.mapping.sliceOutlineMode = ((st.fx.mapping.sliceOutlineMode || 0) % 11) + 1;
+        }
       }
     } else {
       st.bpm.syncPulse *= Math.pow(0.04, dt);
@@ -13813,6 +14155,27 @@ class Persistence {
       st.fx.mapping = Object.assign(st.fx.mapping || {}, cfg.mapping);
       // Never boot with the calibration grid covering the show
       st.fx.mapping.showTestGrid = false;
+      const m = st.fx.mapping;
+      const fallbackSlices = defaultCustomSlices();
+      const rawSlices = Array.isArray(m.customSlices) ? m.customSlices : fallbackSlices;
+      m.customSlices = fallbackSlices.map((def, idx) => {
+        const s = rawSlices[idx];
+        if (!s || typeof s !== 'object') return { ...def };
+        return {
+          enabled: Boolean(s.enabled),
+          x: Math.max(0, Math.min(0.96, Number.isFinite(Number(s.x)) ? Number(s.x) : def.x)),
+          y: Math.max(0, Math.min(0.96, Number.isFinite(Number(s.y)) ? Number(s.y) : def.y)),
+          w: Math.max(0.04, Math.min(1.0, Number.isFinite(Number(s.w)) ? Number(s.w) : def.w)),
+          h: Math.max(0.04, Math.min(1.0, Number.isFinite(Number(s.h)) ? Number(s.h) : def.h))
+        };
+      });
+      m.sliceOutlineMode = Math.max(0, Math.min(11, Math.round(Number(m.sliceOutlineMode) || 0)));
+      m.sliceOutlineWidth = Math.max(0.05, Math.min(1.0, Number.isFinite(Number(m.sliceOutlineWidth)) ? Number(m.sliceOutlineWidth) : 0.35));
+      m.sliceOutlineIntensity = Math.max(0.10, Math.min(1.0, Number.isFinite(Number(m.sliceOutlineIntensity)) ? Number(m.sliceOutlineIntensity) : 0.90));
+      m.sliceOutlineSpeed = Math.max(0.05, Math.min(1.0, Number.isFinite(Number(m.sliceOutlineSpeed)) ? Number(m.sliceOutlineSpeed) : 0.50));
+      m.sliceOutlineColor = Math.max(0, Math.min(4, Math.round(Number(m.sliceOutlineColor) || 0)));
+      m.sliceOutlineOnly = Boolean(m.sliceOutlineOnly);
+      m.sliceOutlineAuto = Boolean(m.sliceOutlineAuto);
     }
     if (cfg.output && typeof cfg.output === 'object') {
       st.fx.output = Object.assign(st.fx.output || {}, cfg.output);
@@ -15957,8 +16320,34 @@ class SyncBridge {
       case 'SET_MAP_PROP':
         if (cmd.prop && st.fx.mapping && cmd.prop in st.fx.mapping) {
           st.fx.mapping[cmd.prop] = cmd.value;
+          if (cmd.prop === 'sliceOutlineAuto' && Boolean(cmd.value) && !(st.fx.mapping.sliceOutlineMode > 0)) {
+            st.fx.mapping.sliceOutlineMode = 2;
+          }
         }
         break;
+      case 'SET_CUSTOM_SLICE': {
+        const map = st.fx.mapping;
+        const idx = Number(cmd.index);
+        if (!Array.isArray(map.customSlices)) map.customSlices = defaultCustomSlices();
+        const ALLOWED_SLICE_PROPS = new Set(['enabled', 'x', 'y', 'w', 'h']);
+        if (idx >= 0 && idx < 8 && ALLOWED_SLICE_PROPS.has(cmd.prop)) {
+          const next = map.customSlices.map((s) => ({ ...s }));
+          if (cmd.prop === 'enabled') next[idx].enabled = Boolean(cmd.value);
+          else if (cmd.prop === 'x' || cmd.prop === 'y') next[idx][cmd.prop] = clampNum(cmd.value, 0, 0.96, next[idx][cmd.prop]);
+          else next[idx][cmd.prop] = clampNum(cmd.value, 0.04, 1.0, next[idx][cmd.prop]);
+          map.customSlices = next;
+        }
+        break;
+      }
+      case 'APPLY_CUSTOM_SLICE_PRESET': {
+        const map = st.fx.mapping;
+        const preset = CUSTOM_SLICE_PRESETS[String(cmd.presetId || '')];
+        if (map && preset && Array.isArray(preset.slices)) {
+          map.customSlices = preset.slices.map((s) => ({ ...s }));
+          map.sliceMode = 5;
+        }
+        break;
+      }
       case 'SET_OUTPUT_PROP':
         if (cmd.prop && st.fx.output && cmd.prop in st.fx.output) {
           const val = Number(cmd.value);
@@ -16117,6 +16506,14 @@ class SyncBridge {
           sliceCount: 3,
           sliceGap: 0.04,
           sliceClone: true,
+          sliceOutlineMode: 0,
+          sliceOutlineWidth: 0.35,
+          sliceOutlineIntensity: 0.90,
+          sliceOutlineSpeed: 0.50,
+          sliceOutlineColor: 0,
+          sliceOutlineOnly: false,
+          sliceOutlineAuto: false,
+          customSlices: defaultCustomSlices(),
           showTestGrid: false,
           cornerPin: false,
           corners: defaultCorners(),
@@ -16439,6 +16836,8 @@ class ConsoleController {
     this.logoRevealButtons = [];
     this.logoPosButtons = [];
     this.sliceModeButtons = [];
+    this.sliceOutlineButtons = [];
+    this.sliceOutlineColorButtons = [];
     this.presetButtons = [];
     this.presetArmMode = null;     // null | 'save' | 'clear'
     this._presetSignature = '';
@@ -16463,6 +16862,10 @@ class ConsoleController {
     this.cornerProj = 0;            // 0 = proyector 1 (corners) | 1 = proyector 2 (corners2)
     this.cornerSel = 0;             // esquina seleccionada 0..3 (TL, TR, BR, BL)
     this.maskSel = 0;               // máscara seleccionada 0..3
+    this.csliceSel = 0;             // módulo rectangular a medida seleccionado 0..7
+    this._csliceDrag = null;
+    this._csliceSelSig = '';
+    this._cslicePreviewSig = '';
     this._cornerDrag = null;
     this._editorSig = '';
     this._mediaBusy = '';
@@ -16713,6 +17116,42 @@ class ConsoleController {
       grid.appendChild(btn);
       this.sliceModeButtons.push({ id: mode.id, el: btn });
     });
+
+    const outGrid = document.getElementById('slice-outline-mode-grid');
+    if (outGrid) {
+      outGrid.innerHTML = '';
+      this.sliceOutlineButtons = [];
+      SLICE_OUTLINE_MODES.forEach((om) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-weight-mode ${(this.state.fx.mapping.sliceOutlineMode || 0) === om.id ? 'active' : ''}`;
+        btn.textContent = om.name;
+        btn.addEventListener('click', () => {
+          this.state.fx.mapping.sliceOutlineMode = om.id;
+        });
+        outGrid.appendChild(btn);
+        this.sliceOutlineButtons.push({ id: om.id, el: btn });
+      });
+    }
+
+    const colGrid = document.getElementById('slice-outline-color-grid');
+    if (colGrid) {
+      colGrid.innerHTML = '';
+      this.sliceOutlineColorButtons = [];
+      SLICE_OUTLINE_COLORS.forEach((cm) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-sweep-mode ${(this.state.fx.mapping.sliceOutlineColor || 0) === cm.id ? 'active' : ''}`;
+        btn.textContent = cm.name;
+        btn.style.fontSize = '10px';
+        btn.style.padding = '4px 2px';
+        btn.addEventListener('click', () => {
+          this.state.fx.mapping.sliceOutlineColor = cm.id;
+        });
+        colGrid.appendChild(btn);
+        this.sliceOutlineColorButtons.push({ id: cm.id, el: btn });
+      });
+    }
   }
 
   _buildPresetPads() {
@@ -17281,6 +17720,14 @@ class ConsoleController {
       btnSliceClone: $('btn-slice-clone'),
       sliceCountBtns: Array.from(document.querySelectorAll('.btn-slice-count')),
       sliceGapSlider: $('slice-gap-slider'),
+      btnSliceOutlineOnly: $('btn-slice-outline-only'),
+      btnSliceOutlineAuto: $('btn-slice-outline-auto'),
+      sliceOutlineWidth: $('slice-outline-width'),
+      sliceOutlineWidthVal: $('slice-outline-width-val'),
+      sliceOutlineIntensity: $('slice-outline-intensity'),
+      sliceOutlineIntensityVal: $('slice-outline-intensity-val'),
+      sliceOutlineSpeed: $('slice-outline-speed'),
+      sliceOutlineSpeedVal: $('slice-outline-speed-val'),
       mapOffsetX: $('map-offset-x'),
       mapOffsetXVal: $('map-offset-x-val'),
       mapOffsetY: $('map-offset-y'),
@@ -17567,6 +18014,32 @@ class ConsoleController {
     d.sliceGapSlider?.addEventListener('input', (e) => {
       st.fx.mapping.sliceGap = parseFloat(e.target.value);
     });
+
+    d.btnSliceOutlineOnly?.addEventListener('click', () => {
+      st.fx.mapping.sliceOutlineOnly = !st.fx.mapping.sliceOutlineOnly;
+      if (st.fx.mapping.sliceOutlineOnly && !(st.fx.mapping.sliceOutlineMode > 0)) {
+        st.fx.mapping.sliceOutlineMode = 2;
+      }
+    });
+    d.btnSliceOutlineAuto?.addEventListener('click', () => {
+      st.fx.mapping.sliceOutlineAuto = !st.fx.mapping.sliceOutlineAuto;
+      if (st.fx.mapping.sliceOutlineAuto && !(st.fx.mapping.sliceOutlineMode > 0)) {
+        st.fx.mapping.sliceOutlineMode = 2;
+      }
+    });
+    const bindOutlineSlider = (el, prop, defVal) => {
+      if (!el) return;
+      el.addEventListener('input', (e) => {
+        st.fx.mapping[prop] = parseFloat(e.target.value);
+      });
+      el.addEventListener('dblclick', () => {
+        st.fx.mapping[prop] = defVal;
+        el.value = defVal;
+      });
+    };
+    bindOutlineSlider(d.sliceOutlineWidth, 'sliceOutlineWidth', 0.35);
+    bindOutlineSlider(d.sliceOutlineIntensity, 'sliceOutlineIntensity', 0.90);
+    bindOutlineSlider(d.sliceOutlineSpeed, 'sliceOutlineSpeed', 0.50);
 
     const bindMapSlider = (el, prop, defaultVal) => {
       if (!el) return;
@@ -18104,6 +18577,32 @@ class ConsoleController {
     if (d.sliceGapSlider && document.activeElement !== d.sliceGapSlider) {
       d.sliceGapSlider.value = map.sliceGap;
     }
+    for (let i = 0; i < this.sliceOutlineButtons.length; i++) {
+      const ob = this.sliceOutlineButtons[i];
+      ob.el.classList.toggle('active', (map.sliceOutlineMode || 0) === ob.id);
+    }
+    for (let i = 0; i < this.sliceOutlineColorButtons.length; i++) {
+      const cb = this.sliceOutlineColorButtons[i];
+      cb.el.classList.toggle('active', (map.sliceOutlineColor || 0) === cb.id);
+    }
+    if (d.btnSliceOutlineOnly) {
+      d.btnSliceOutlineOnly.classList.toggle('active', Boolean(map.sliceOutlineOnly));
+    }
+    if (d.btnSliceOutlineAuto) {
+      d.btnSliceOutlineAuto.classList.toggle('active', Boolean(map.sliceOutlineAuto));
+    }
+    if (d.sliceOutlineWidth && document.activeElement !== d.sliceOutlineWidth) {
+      d.sliceOutlineWidth.value = map.sliceOutlineWidth ?? 0.35;
+    }
+    if (d.sliceOutlineWidthVal) d.sliceOutlineWidthVal.textContent = `${Math.round((map.sliceOutlineWidth ?? 0.35) * 100)}%`;
+    if (d.sliceOutlineIntensity && document.activeElement !== d.sliceOutlineIntensity) {
+      d.sliceOutlineIntensity.value = map.sliceOutlineIntensity ?? 0.90;
+    }
+    if (d.sliceOutlineIntensityVal) d.sliceOutlineIntensityVal.textContent = `${Math.round((map.sliceOutlineIntensity ?? 0.90) * 100)}%`;
+    if (d.sliceOutlineSpeed && document.activeElement !== d.sliceOutlineSpeed) {
+      d.sliceOutlineSpeed.value = map.sliceOutlineSpeed ?? 0.50;
+    }
+    if (d.sliceOutlineSpeedVal) d.sliceOutlineSpeedVal.textContent = `${Math.round((map.sliceOutlineSpeed ?? 0.50) * 100)}%`;
     if (d.mapOffsetX && document.activeElement !== d.mapOffsetX) d.mapOffsetX.value = map.offsetX;
     if (d.mapOffsetXVal) d.mapOffsetXVal.textContent = `${Math.round(map.offsetX * 100)}%`;
     if (d.mapOffsetY && document.activeElement !== d.mapOffsetY) d.mapOffsetY.value = map.offsetY;
@@ -18587,6 +19086,18 @@ class ConsoleController {
       maskHVal: $('mask-h-val'),
       maskFeather: $('mask-feather-slider'),
       maskFeatherVal: $('mask-feather-val'),
+      csliceCanvas: $('custom-slices-canvas'),
+      cslicePresetBtns: Array.from(document.querySelectorAll('.btn-custom-slice-preset')),
+      csliceSelectBtns: toBtns('.btn-cslice-select', 'data-cslice', (s) => parseInt(s, 10) || 0),
+      btnCsliceEnable: $('btn-cslice-enable'),
+      csliceX: $('cslice-x-slider'),
+      csliceXVal: $('cslice-x-val'),
+      csliceY: $('cslice-y-slider'),
+      csliceYVal: $('cslice-y-val'),
+      csliceW: $('cslice-w-slider'),
+      csliceWVal: $('cslice-w-val'),
+      csliceH: $('cslice-h-slider'),
+      csliceHVal: $('cslice-h-val'),
       edgeOverlap: $('edge-overlap-slider'),
       edgeOverlapVal: $('edge-overlap-val'),
       edgeGamma: $('edge-gamma-slider'),
@@ -19105,6 +19616,78 @@ class ConsoleController {
     this._bindCmdSlider(d.maskW, maskCmd('w'));
     this._bindCmdSlider(d.maskH, maskCmd('h'));
     this._bindCmdSlider(d.maskFeather, maskCmd('feather'), 0.01);
+
+    // ---- Módulos Rectangulares a Medida (1-8) ----
+    const getCustomSlices = () => {
+      const m = st.fx && st.fx.mapping;
+      if (m && Array.isArray(m.customSlices) && m.customSlices.length === 8) return m.customSlices;
+      return defaultCustomSlices();
+    };
+    d.cslicePresetBtns?.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const presetId = btn.getAttribute('data-preset');
+        if (presetId) this._cmd({ action: 'APPLY_CUSTOM_SLICE_PRESET', presetId });
+      });
+    });
+    d.csliceSelectBtns?.forEach((b) => {
+      b.el.addEventListener('click', () => {
+        this.csliceSel = Math.max(0, Math.min(7, b.id));
+        this._csliceSelSig = '';
+        this._cslicePreviewSig = '';
+      });
+    });
+    d.btnCsliceEnable?.addEventListener('click', () => {
+      const sl = getCustomSlices()[this.csliceSel] || {};
+      const nextOn = !sl.enabled;
+      this._cmd({ action: 'SET_CUSTOM_SLICE', index: this.csliceSel, prop: 'enabled', value: nextOn });
+      if (nextOn) this._cmd({ action: 'SET_MAP_PROP', prop: 'sliceMode', value: 5 });
+    });
+    const csliceCmd = (prop) => (value) => ({ action: 'SET_CUSTOM_SLICE', index: this.csliceSel, prop, value });
+    this._bindCmdSlider(d.csliceX, csliceCmd('x'));
+    this._bindCmdSlider(d.csliceY, csliceCmd('y'));
+    this._bindCmdSlider(d.csliceW, csliceCmd('w'));
+    this._bindCmdSlider(d.csliceH, csliceCmd('h'));
+    if (d.csliceCanvas) {
+      const toNorm = (ev) => {
+        const rect = d.csliceCanvas.getBoundingClientRect();
+        return [
+          Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width))),
+          Math.max(0, Math.min(1, (ev.clientY - rect.top) / Math.max(1, rect.height)))
+        ];
+      };
+      d.csliceCanvas.addEventListener('pointerdown', (ev) => {
+        const [nx, ny] = toNorm(ev);
+        const slices = getCustomSlices();
+        let hit = -1;
+        for (let i = 7; i >= 0; i--) {
+          const s = slices[i];
+          if (s && s.enabled && nx >= s.x && nx <= s.x + s.w && ny >= s.y && ny <= s.y + s.h) {
+            hit = i;
+            break;
+          }
+        }
+        if (hit < 0) hit = this.csliceSel;
+        this.csliceSel = hit;
+        this._csliceSelSig = '';
+        this._cslicePreviewSig = '';
+        const cur = slices[hit] || { x: 0.1, y: 0.1, w: 0.2, h: 0.2 };
+        this._csliceDrag = { idx: hit, ox: nx - cur.x, oy: ny - cur.y };
+        d.csliceCanvas.setPointerCapture?.(ev.pointerId);
+      });
+      d.csliceCanvas.addEventListener('pointermove', (ev) => {
+        if (!this._csliceDrag) return;
+        const [nx, ny] = toNorm(ev);
+        const cur = getCustomSlices()[this._csliceDrag.idx] || { w: 0.2, h: 0.2 };
+        const x = Math.max(0, Math.min(1 - (cur.w || 0.04), nx - this._csliceDrag.ox));
+        const y = Math.max(0, Math.min(1 - (cur.h || 0.04), ny - this._csliceDrag.oy));
+        this._cmd({ action: 'SET_CUSTOM_SLICE', index: this._csliceDrag.idx, prop: 'x', value: x });
+        this._cmd({ action: 'SET_CUSTOM_SLICE', index: this._csliceDrag.idx, prop: 'y', value: y });
+        this._cmd({ action: 'SET_MAP_PROP', prop: 'sliceMode', value: 5 });
+      });
+      const stopDrag = () => { this._csliceDrag = null; };
+      d.csliceCanvas.addEventListener('pointerup', stopDrag);
+      d.csliceCanvas.addEventListener('pointercancel', stopDrag);
+    }
 
     // ---- Edge blending ----
     const edgeCmd = (prop) => (value) => ({ action: 'SET_EDGE_PROP', prop, value });
@@ -20036,6 +20619,73 @@ class ConsoleController {
     this._syncSlider(d.maskW, d.maskWVal, mw, pct(mw));
     this._syncSlider(d.maskH, d.maskHVal, mh, pct(mh));
     this._syncSlider(d.maskFeather, d.maskFeatherVal, mf, `${(mf * 100).toFixed(1)}%`);
+
+    // ---- Módulos Rectangulares a Medida (1-8) ----
+    const mapCfg = st.fx && st.fx.mapping;
+    const cslices = (mapCfg && Array.isArray(mapCfg.customSlices) && mapCfg.customSlices.length === 8)
+      ? mapCfg.customSlices : defaultCustomSlices();
+    let csSig = String(this.csliceSel);
+    for (let i = 0; i < 8; i++) csSig += cslices[i] && cslices[i].enabled ? '1' : '0';
+    if (csSig !== this._csliceSelSig) {
+      this._csliceSelSig = csSig;
+      d.csliceSelectBtns?.forEach((b) => {
+        const s = cslices[b.id];
+        b.el.classList.toggle('active', b.id === this.csliceSel);
+        b.el.textContent = `M${b.id + 1}${s && s.enabled ? ' ●' : ''}`;
+      });
+      if (d.btnCsliceEnable) {
+        const cur = cslices[this.csliceSel] || EMPTY;
+        d.btnCsliceEnable.classList.toggle('logo-live', Boolean(cur.enabled));
+        d.btnCsliceEnable.textContent = cur.enabled
+          ? `🟩 MÓDULO ${this.csliceSel + 1}: ACTIVO`
+          : `▢ MÓDULO ${this.csliceSel + 1}: APAGADO`;
+      }
+    }
+    const cs = cslices[this.csliceSel] || EMPTY;
+    const refW = (mapCfg && mapCfg.ledScalerEnabled && mapCfg.ledWidthPx) ? mapCfg.ledWidthPx : 1920;
+    const refH = (mapCfg && mapCfg.ledScalerEnabled && mapCfg.ledHeightPx) ? mapCfg.ledHeightPx : 1080;
+    const cx = n(cs.x, 0.03), cy = n(cs.y, 0.08), cw = n(cs.w, 0.20), ch = n(cs.h, 0.84);
+    this._syncSlider(d.csliceX, d.csliceXVal, cx, `${Math.round(cx * 100)}% · ${Math.round(cx * refW)}px`);
+    this._syncSlider(d.csliceY, d.csliceYVal, cy, `${Math.round(cy * 100)}% · ${Math.round(cy * refH)}px`);
+    this._syncSlider(d.csliceW, d.csliceWVal, cw, `${Math.round(cw * 100)}% · ${Math.round(cw * refW)}px`);
+    this._syncSlider(d.csliceH, d.csliceHVal, ch, `${Math.round(ch * 100)}% · ${Math.round(ch * refH)}px`);
+    if (d.csliceCanvas) {
+      const prevSig = csSig + '|' + cslices.map((s) => `${(s.x||0).toFixed(3)},${(s.y||0).toFixed(3)},${(s.w||0).toFixed(3)},${(s.h||0).toFixed(3)}`).join(';');
+      if (prevSig !== this._cslicePreviewSig) {
+        this._cslicePreviewSig = prevSig;
+        const cv = d.csliceCanvas;
+        const wPx = cv.clientWidth || 260;
+        const hPx = cv.clientHeight || 84;
+        if (cv.width !== wPx || cv.height !== hPx) { cv.width = wPx; cv.height = hPx; }
+        const ctx = cv.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#07090e';
+          ctx.fillRect(0, 0, wPx, hPx);
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.lineWidth = 1;
+          for (let g = 1; g < 4; g++) {
+            ctx.beginPath(); ctx.moveTo((wPx * g) / 4, 0); ctx.lineTo((wPx * g) / 4, hPx); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, (hPx * g) / 4); ctx.lineTo(wPx, (hPx * g) / 4); ctx.stroke();
+          }
+          cslices.forEach((s, i) => {
+            if (!s) return;
+            const rx = (s.x || 0) * wPx, ry = (s.y || 0) * hPx, rw = (s.w || 0) * wPx, rh = (s.h || 0) * hPx;
+            const isSel = i === this.csliceSel;
+            if (!s.enabled && !isSel) return;
+            ctx.fillStyle = s.enabled ? (isSel ? 'rgba(255,179,0,0.30)' : 'rgba(0,229,255,0.18)') : 'rgba(255,255,255,0.05)';
+            ctx.fillRect(rx, ry, rw, rh);
+            ctx.strokeStyle = isSel ? '#ffb300' : '#00e5ff';
+            ctx.lineWidth = isSel ? 2 : 1;
+            ctx.setLineDash(s.enabled ? [] : [3, 3]);
+            ctx.strokeRect(rx + 0.5, ry + 0.5, Math.max(1, rw - 1), Math.max(1, rh - 1));
+            ctx.setLineDash([]);
+            ctx.fillStyle = isSel ? '#ffe082' : '#80f3ff';
+            ctx.font = 'bold 10px monospace';
+            ctx.fillText(`M${i + 1}`, rx + 4, Math.min(hPx - 4, ry + 12));
+          });
+        }
+      }
+    }
 
     this._syncGroup('edgeMode', v.edgeModeBtns, edgeMode);
     const eo = n(edge.overlap, 0.15), eg = n(edge.gamma, 2.2), ec = n(edge.curve, 2.0);

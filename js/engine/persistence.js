@@ -7,6 +7,8 @@
  *  - Sin servidor (doble clic en index.html): se guarda en localStorage del navegador (los logos pueden no caber).
  */
 
+import { defaultCustomSlices } from '../state.js';
+
 const LS_CONFIG_KEY = 'aether_vj_config_v1';
 const LS_LOGOS_KEY = 'aether_vj_logos_v1';
 const SAVE_INTERVAL_SEC = 1.5;
@@ -144,6 +146,27 @@ export class Persistence {
       st.fx.mapping = Object.assign(st.fx.mapping || {}, cfg.mapping);
       // Never boot with the calibration grid covering the show
       st.fx.mapping.showTestGrid = false;
+      const m = st.fx.mapping;
+      const fallbackSlices = defaultCustomSlices();
+      const rawSlices = Array.isArray(m.customSlices) ? m.customSlices : fallbackSlices;
+      m.customSlices = fallbackSlices.map((def, idx) => {
+        const s = rawSlices[idx];
+        if (!s || typeof s !== 'object') return { ...def };
+        return {
+          enabled: Boolean(s.enabled),
+          x: Math.max(0, Math.min(0.96, Number.isFinite(Number(s.x)) ? Number(s.x) : def.x)),
+          y: Math.max(0, Math.min(0.96, Number.isFinite(Number(s.y)) ? Number(s.y) : def.y)),
+          w: Math.max(0.04, Math.min(1.0, Number.isFinite(Number(s.w)) ? Number(s.w) : def.w)),
+          h: Math.max(0.04, Math.min(1.0, Number.isFinite(Number(s.h)) ? Number(s.h) : def.h))
+        };
+      });
+      m.sliceOutlineMode = Math.max(0, Math.min(11, Math.round(Number(m.sliceOutlineMode) || 0)));
+      m.sliceOutlineWidth = Math.max(0.05, Math.min(1.0, Number.isFinite(Number(m.sliceOutlineWidth)) ? Number(m.sliceOutlineWidth) : 0.35));
+      m.sliceOutlineIntensity = Math.max(0.10, Math.min(1.0, Number.isFinite(Number(m.sliceOutlineIntensity)) ? Number(m.sliceOutlineIntensity) : 0.90));
+      m.sliceOutlineSpeed = Math.max(0.05, Math.min(1.0, Number.isFinite(Number(m.sliceOutlineSpeed)) ? Number(m.sliceOutlineSpeed) : 0.50));
+      m.sliceOutlineColor = Math.max(0, Math.min(4, Math.round(Number(m.sliceOutlineColor) || 0)));
+      m.sliceOutlineOnly = Boolean(m.sliceOutlineOnly);
+      m.sliceOutlineAuto = Boolean(m.sliceOutlineAuto);
     }
     if (cfg.output && typeof cfg.output === 'object') {
       st.fx.output = Object.assign(st.fx.output || {}, cfg.output);

@@ -992,6 +992,11 @@ export class AutopilotBrain {
             this.macroBaseTargets[def.key] = nextVal;
           }
         }
+
+        // Rotación automática de efecto de Outline cada 8 compases si está activada
+        if (st.fx.mapping && st.fx.mapping.sliceOutlineAuto && barZeroIdx > 0 && barZeroIdx % 8 === 0) {
+          st.fx.mapping.sliceOutlineMode = ((st.fx.mapping.sliceOutlineMode || 0) % 11) + 1;
+        }
       }
     } else {
       st.bpm.syncPulse *= Math.pow(0.04, dt);

@@ -4,7 +4,7 @@
  * via BroadcastChannel and direct window reference for zero-latency Resolume / NDI / Spout capture.
  */
 
-import { MACRO_DEFS, TRANSITION_BARS, BAR_STEP_OPTIONS, BAR_STEP_SEQUENCES, defaultCorners, defaultMasks } from '../state.js';
+import { MACRO_DEFS, TRANSITION_BARS, BAR_STEP_OPTIONS, BAR_STEP_SEQUENCES, defaultCorners, defaultMasks, defaultCustomSlices, CUSTOM_SLICE_PRESETS } from '../state.js';
 import { capturePreset, applyPreset } from './presetManager.js';
 import { processLogoDataUrl } from './logoProcessor.js';
 import { detectMediaKind } from './mediaLayer.js';
@@ -819,8 +819,34 @@ export class SyncBridge {
       case 'SET_MAP_PROP':
         if (cmd.prop && st.fx.mapping && cmd.prop in st.fx.mapping) {
           st.fx.mapping[cmd.prop] = cmd.value;
+          if (cmd.prop === 'sliceOutlineAuto' && Boolean(cmd.value) && !(st.fx.mapping.sliceOutlineMode > 0)) {
+            st.fx.mapping.sliceOutlineMode = 2;
+          }
         }
         break;
+      case 'SET_CUSTOM_SLICE': {
+        const map = st.fx.mapping;
+        const idx = Number(cmd.index);
+        if (!Array.isArray(map.customSlices)) map.customSlices = defaultCustomSlices();
+        const ALLOWED_SLICE_PROPS = new Set(['enabled', 'x', 'y', 'w', 'h']);
+        if (idx >= 0 && idx < 8 && ALLOWED_SLICE_PROPS.has(cmd.prop)) {
+          const next = map.customSlices.map((s) => ({ ...s }));
+          if (cmd.prop === 'enabled') next[idx].enabled = Boolean(cmd.value);
+          else if (cmd.prop === 'x' || cmd.prop === 'y') next[idx][cmd.prop] = clampNum(cmd.value, 0, 0.96, next[idx][cmd.prop]);
+          else next[idx][cmd.prop] = clampNum(cmd.value, 0.04, 1.0, next[idx][cmd.prop]);
+          map.customSlices = next;
+        }
+        break;
+      }
+      case 'APPLY_CUSTOM_SLICE_PRESET': {
+        const map = st.fx.mapping;
+        const preset = CUSTOM_SLICE_PRESETS[String(cmd.presetId || '')];
+        if (map && preset && Array.isArray(preset.slices)) {
+          map.customSlices = preset.slices.map((s) => ({ ...s }));
+          map.sliceMode = 5;
+        }
+        break;
+      }
       case 'SET_OUTPUT_PROP':
         if (cmd.prop && st.fx.output && cmd.prop in st.fx.output) {
           const val = Number(cmd.value);
@@ -979,6 +1005,14 @@ export class SyncBridge {
           sliceCount: 3,
           sliceGap: 0.04,
           sliceClone: true,
+          sliceOutlineMode: 0,
+          sliceOutlineWidth: 0.35,
+          sliceOutlineIntensity: 0.90,
+          sliceOutlineSpeed: 0.50,
+          sliceOutlineColor: 0,
+          sliceOutlineOnly: false,
+          sliceOutlineAuto: false,
+          customSlices: defaultCustomSlices(),
           showTestGrid: false,
           cornerPin: false,
           corners: defaultCorners(),

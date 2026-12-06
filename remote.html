@@ -1769,6 +1769,7 @@
         <button type="button" class="btn-pad" data-slice="2">🎧 Cabina DJ + 2 Tótems</button>
         <button type="button" class="btn-pad" data-slice="3">☰ Bandas Horizontales</button>
         <button type="button" class="btn-pad" data-slice="4">⊞ Matriz Paneles LED</button>
+        <button type="button" class="btn-pad" data-slice="5" style="grid-column: span 2">📐 Módulos a Medida (8 cuadrados/rectángulos)</button>
       </div>
 
       <div class="card-title" style="margin-top:12px;margin-bottom:6px"><span>CANTIDAD DE TÓTEMS / SLICES Y ENCUADRE</span></div>
@@ -1786,6 +1787,93 @@
       <div class="slider-row">
         <span>SEPARACIÓN</span>
         <input type="range" id="m-slice-gap" min="0" max="0.18" step="0.005" value="0.04" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>✨ OUTLINES DE SLICES (BORDES ANIMADOS)</span>
+        <span id="m-outline-badge" style="color:var(--amber)">APAGADO</span>
+      </div>
+      <div class="grid-2" id="m-outline-mode-grid" style="margin-bottom:8px">
+        <button type="button" class="btn-pad active" data-omode="0">⏹ Apagado</button>
+        <button type="button" class="btn-pad" data-omode="1">💡 Neón Fijo</button>
+        <button type="button" class="btn-pad" data-omode="2">⚡ Chaser Perímetro</button>
+        <button type="button" class="btn-pad" data-omode="3">🔥 Doble Chaser</button>
+        <button type="button" class="btn-pad" data-omode="4">🥁 Secuencia Beat</button>
+        <button type="button" class="btn-pad" data-omode="5">🏓 Ping-Pong</button>
+        <button type="button" class="btn-pad" data-omode="6">💓 Latido Graves</button>
+        <button type="button" class="btn-pad" data-omode="7">⌜⌟ Esquinas LED</button>
+        <button type="button" class="btn-pad" data-omode="8">━ ━ Giratorios</button>
+        <button type="button" class="btn-pad" data-omode="9">🌊 Ola Barrido</button>
+        <button type="button" class="btn-pad" data-omode="10">✨ Chispas Borde</button>
+        <button type="button" class="btn-pad" data-omode="11">🌈 Doble Marco+Eco</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:8px">
+        <button type="button" id="btn-m-outline-only" class="btn-pad">⬛ SOLO OUTLINES</button>
+        <button type="button" id="btn-m-outline-auto" class="btn-pad">🤖 AUTO VARIAR (8C)</button>
+      </div>
+      <div class="grid-5" id="m-outline-color-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px">
+        <button type="button" class="btn-pad active" data-ocol="0" style="font-size:10px;padding:7px 2px">🎨 Paleta</button>
+        <button type="button" class="btn-pad" data-ocol="1" style="font-size:10px;padding:7px 2px">⚪ Blanco</button>
+        <button type="button" class="btn-pad" data-ocol="2" style="font-size:10px;padding:7px 2px">🥁 2 Col</button>
+        <button type="button" class="btn-pad" data-ocol="3" style="font-size:10px;padding:7px 2px">🌈 Arcoíris</button>
+        <button type="button" class="btn-pad" data-ocol="4" style="font-size:10px;padding:7px 2px">🧩 Slice</button>
+      </div>
+      <div class="slider-row">
+        <span>GROSOR</span>
+        <input type="range" id="m-outline-width" min="0.05" max="1" step="0.01" value="0.35" />
+      </div>
+      <div class="slider-row">
+        <span>BRILLO</span>
+        <input type="range" id="m-outline-intensity" min="0.10" max="1" step="0.01" value="0.90" />
+      </div>
+      <div class="slider-row">
+        <span>VELOCIDAD</span>
+        <input type="range" id="m-outline-speed" min="0.05" max="1" step="0.01" value="0.50" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📐 MÓDULOS A MEDIDA (1–8 RECTÁNGULOS)</span>
+        <span id="m-cslice-active-count" style="color:var(--cyan)">3 ACTIVOS</span>
+      </div>
+      <div class="grid-2" id="m-cslice-presets" style="margin-bottom:8px">
+        <button type="button" class="btn-pad" data-cpreset="booth-totems">🎧 Cabina + 2 Tótems</button>
+        <button type="button" class="btn-pad" data-cpreset="booth-header">🏟 + Cabecera Arriba</button>
+        <button type="button" class="btn-pad" data-cpreset="festival-v">⚡ 5 Tótems en V</button>
+        <button type="button" class="btn-pad" data-cpreset="grid-2x3">⊞ 6 Módulos (2×3)</button>
+      </div>
+      <canvas id="m-cslice-canvas" style="width:100%;height:110px;display:block;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:#07090e;touch-action:none;margin-bottom:8px"></canvas>
+      <div class="grid-4" id="m-cslice-tabs" style="margin-bottom:8px">
+        <button type="button" class="btn-pad active" data-csel="0">M1</button>
+        <button type="button" class="btn-pad" data-csel="1">M2</button>
+        <button type="button" class="btn-pad" data-csel="2">M3</button>
+        <button type="button" class="btn-pad" data-csel="3">M4</button>
+        <button type="button" class="btn-pad" data-csel="4">M5</button>
+        <button type="button" class="btn-pad" data-csel="5">M6</button>
+        <button type="button" class="btn-pad" data-csel="6">M7</button>
+        <button type="button" class="btn-pad" data-csel="7">M8</button>
+      </div>
+      <button type="button" id="btn-m-cslice-enable" class="btn-pad active" style="width:100%;margin-bottom:8px">
+        🟩 MÓDULO 1: ACTIVO
+      </button>
+      <div class="slider-row">
+        <span>POS X <small id="m-cslice-x-val" style="color:var(--cyan)"></small></span>
+        <input type="range" id="m-cslice-x" min="0" max="0.96" step="0.005" value="0.03" />
+      </div>
+      <div class="slider-row">
+        <span>POS Y <small id="m-cslice-y-val" style="color:var(--cyan)"></small></span>
+        <input type="range" id="m-cslice-y" min="0" max="0.96" step="0.005" value="0.08" />
+      </div>
+      <div class="slider-row">
+        <span>ANCHO <small id="m-cslice-w-val" style="color:var(--cyan)"></small></span>
+        <input type="range" id="m-cslice-w" min="0.04" max="1" step="0.005" value="0.20" />
+      </div>
+      <div class="slider-row">
+        <span>ALTO <small id="m-cslice-h-val" style="color:var(--cyan)"></small></span>
+        <input type="range" id="m-cslice-h" min="0.04" max="1" step="0.005" value="0.84" />
       </div>
     </div>
 
@@ -3114,6 +3202,231 @@
       bindMapRange('m-map-kx', 'keystoneX');
       bindMapRange('m-map-ky', 'keystoneY');
 
+      // ---- OUTLINES DE SLICES + MÓDULOS A MEDIDA ----
+      let outlineModeLocal = 0;
+      let outlineColorLocal = 0;
+      let outlineOnlyLocal = false;
+      let outlineAutoLocal = false;
+      let csliceSelLocal = 0;
+      let csliceLastEdit = 0;
+      let cslicesLocal = [
+        { enabled: true,  x: 0.03, y: 0.08, w: 0.20, h: 0.84 },
+        { enabled: true,  x: 0.27, y: 0.34, w: 0.46, h: 0.58 },
+        { enabled: true,  x: 0.77, y: 0.08, w: 0.20, h: 0.84 },
+        { enabled: false, x: 0.27, y: 0.06, w: 0.46, h: 0.22 },
+        { enabled: false, x: 0.04, y: 0.08, w: 0.20, h: 0.40 },
+        { enabled: false, x: 0.28, y: 0.08, w: 0.20, h: 0.40 },
+        { enabled: false, x: 0.52, y: 0.08, w: 0.20, h: 0.40 },
+        { enabled: false, x: 0.76, y: 0.08, w: 0.20, h: 0.40 }
+      ];
+      const outlineBadge = document.getElementById('m-outline-badge');
+      const btnOutlineOnly = document.getElementById('btn-m-outline-only');
+      const btnOutlineAuto = document.getElementById('btn-m-outline-auto');
+      const btnCsliceEnable = document.getElementById('btn-m-cslice-enable');
+      const csliceCountTag = document.getElementById('m-cslice-active-count');
+      const csliceCanvas = document.getElementById('m-cslice-canvas');
+
+      function renderOutlineUI() {
+        document.querySelectorAll('#m-outline-mode-grid .btn-pad').forEach((b) => {
+          b.classList.toggle('active', parseInt(b.getAttribute('data-omode'), 10) === outlineModeLocal);
+        });
+        document.querySelectorAll('#m-outline-color-grid .btn-pad').forEach((b) => {
+          b.classList.toggle('active', parseInt(b.getAttribute('data-ocol'), 10) === outlineColorLocal);
+        });
+        if (btnOutlineOnly) btnOutlineOnly.classList.toggle('active', outlineOnlyLocal);
+        if (btnOutlineAuto) btnOutlineAuto.classList.toggle('active', outlineAutoLocal);
+        if (outlineBadge) {
+          outlineBadge.textContent = outlineModeLocal > 0 ? ('MODO ' + outlineModeLocal + (outlineOnlyLocal ? ' · SOLO' : '')) : 'APAGADO';
+          outlineBadge.style.color = outlineModeLocal > 0 ? '#00e676' : 'var(--amber)';
+        }
+      }
+
+      document.querySelectorAll('#m-outline-mode-grid .btn-pad').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          outlineModeLocal = parseInt(btn.getAttribute('data-omode'), 10) || 0;
+          renderOutlineUI();
+          sendCommand({ action: 'SET_MAP_PROP', prop: 'sliceOutlineMode', value: outlineModeLocal });
+        });
+      });
+      document.querySelectorAll('#m-outline-color-grid .btn-pad').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          outlineColorLocal = parseInt(btn.getAttribute('data-ocol'), 10) || 0;
+          renderOutlineUI();
+          sendCommand({ action: 'SET_MAP_PROP', prop: 'sliceOutlineColor', value: outlineColorLocal });
+        });
+      });
+      if (btnOutlineOnly) {
+        btnOutlineOnly.addEventListener('click', () => {
+          outlineOnlyLocal = !outlineOnlyLocal;
+          if (outlineOnlyLocal && outlineModeLocal === 0) {
+            outlineModeLocal = 2;
+            sendCommand({ action: 'SET_MAP_PROP', prop: 'sliceOutlineMode', value: 2 });
+          }
+          renderOutlineUI();
+          sendCommand({ action: 'SET_MAP_PROP', prop: 'sliceOutlineOnly', value: outlineOnlyLocal });
+        });
+      }
+      if (btnOutlineAuto) {
+        btnOutlineAuto.addEventListener('click', () => {
+          outlineAutoLocal = !outlineAutoLocal;
+          if (outlineAutoLocal && outlineModeLocal === 0) {
+            outlineModeLocal = 2;
+            sendCommand({ action: 'SET_MAP_PROP', prop: 'sliceOutlineMode', value: 2 });
+          }
+          renderOutlineUI();
+          sendCommand({ action: 'SET_MAP_PROP', prop: 'sliceOutlineAuto', value: outlineAutoLocal });
+        });
+      }
+      bindMapRange('m-outline-width', 'sliceOutlineWidth');
+      bindMapRange('m-outline-intensity', 'sliceOutlineIntensity');
+      bindMapRange('m-outline-speed', 'sliceOutlineSpeed');
+
+      function drawRemoteCustomSlices() {
+        if (!csliceCanvas) return;
+        const w = csliceCanvas.clientWidth || 300;
+        const h = csliceCanvas.clientHeight || 110;
+        if (csliceCanvas.width !== w || csliceCanvas.height !== h) {
+          csliceCanvas.width = w; csliceCanvas.height = h;
+        }
+        const ctx = csliceCanvas.getContext('2d');
+        if (!ctx) return;
+        ctx.fillStyle = '#07090e';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        for (let g = 1; g < 4; g++) {
+          ctx.beginPath(); ctx.moveTo((w * g) / 4, 0); ctx.lineTo((w * g) / 4, h); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, (h * g) / 4); ctx.lineTo(w, (h * g) / 4); ctx.stroke();
+        }
+        cslicesLocal.forEach((s, i) => {
+          const isSel = i === csliceSelLocal;
+          if (!s.enabled && !isSel) return;
+          const rx = s.x * w, ry = s.y * h, rw = s.w * w, rh = s.h * h;
+          ctx.fillStyle = s.enabled ? (isSel ? 'rgba(255,179,0,0.32)' : 'rgba(0,229,255,0.18)') : 'rgba(255,255,255,0.06)';
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeStyle = isSel ? '#ffb300' : '#00e5ff';
+          ctx.lineWidth = isSel ? 2 : 1;
+          ctx.setLineDash(s.enabled ? [] : [3, 3]);
+          ctx.strokeRect(rx + 0.5, ry + 0.5, Math.max(1, rw - 1), Math.max(1, rh - 1));
+          ctx.setLineDash([]);
+          ctx.fillStyle = isSel ? '#ffe082' : '#80f3ff';
+          ctx.font = 'bold 11px monospace';
+          ctx.fillText('M' + (i + 1), rx + 4, Math.min(h - 4, ry + 13));
+        });
+      }
+
+      function renderCustomSlicesUI() {
+        const activeN = cslicesLocal.filter((s) => s.enabled).length;
+        if (csliceCountTag) csliceCountTag.textContent = activeN + ' ACTIVOS';
+        document.querySelectorAll('#m-cslice-tabs .btn-pad').forEach((b) => {
+          const idx = parseInt(b.getAttribute('data-csel'), 10);
+          b.classList.toggle('active', idx === csliceSelLocal);
+          b.textContent = 'M' + (idx + 1) + (cslicesLocal[idx] && cslicesLocal[idx].enabled ? ' ●' : '');
+        });
+        const s = cslicesLocal[csliceSelLocal] || { enabled: false, x: 0, y: 0, w: 0.2, h: 0.2 };
+        if (btnCsliceEnable) {
+          btnCsliceEnable.classList.toggle('active', Boolean(s.enabled));
+          btnCsliceEnable.textContent = s.enabled
+            ? '🟩 MÓDULO ' + (csliceSelLocal + 1) + ': ACTIVO'
+            : '▢ MÓDULO ' + (csliceSelLocal + 1) + ': APAGADO';
+        }
+        const refW = ledScalerOn ? ledWLocal : 1920;
+        const refH = ledScalerOn ? ledHLocal : 1080;
+        const pairs = [
+          ['m-cslice-x', s.x, refW],
+          ['m-cslice-y', s.y, refH],
+          ['m-cslice-w', s.w, refW],
+          ['m-cslice-h', s.h, refH]
+        ];
+        pairs.forEach(([id, v, refPx]) => {
+          const inp = document.getElementById(id);
+          if (inp && document.activeElement !== inp) inp.value = v;
+          const lbl = document.getElementById(id + '-val');
+          if (lbl) lbl.textContent = Math.round(v * 100) + '% · ' + Math.round(v * refPx) + 'px';
+        });
+        drawRemoteCustomSlices();
+      }
+
+      document.querySelectorAll('#m-cslice-presets .btn-pad').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const presetId = btn.getAttribute('data-cpreset');
+          if (!presetId) return;
+          csliceLastEdit = Date.now();
+          document.querySelectorAll('#m-slice-mode-grid .btn-pad').forEach((b) => {
+            b.classList.toggle('active', parseInt(b.getAttribute('data-slice'), 10) === 5);
+          });
+          sendCommand({ action: 'APPLY_CUSTOM_SLICE_PRESET', presetId });
+        });
+      });
+      document.querySelectorAll('#m-cslice-tabs .btn-pad').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          csliceSelLocal = parseInt(btn.getAttribute('data-csel'), 10) || 0;
+          renderCustomSlicesUI();
+        });
+      });
+      if (btnCsliceEnable) {
+        btnCsliceEnable.addEventListener('click', () => {
+          csliceLastEdit = Date.now();
+          const cur = cslicesLocal[csliceSelLocal];
+          cur.enabled = !cur.enabled;
+          renderCustomSlicesUI();
+          sendCommand({ action: 'SET_CUSTOM_SLICE', index: csliceSelLocal, prop: 'enabled', value: cur.enabled });
+          if (cur.enabled) {
+            document.querySelectorAll('#m-slice-mode-grid .btn-pad').forEach((b) => {
+              b.classList.toggle('active', parseInt(b.getAttribute('data-slice'), 10) === 5);
+            });
+            sendCommand({ action: 'SET_MAP_PROP', prop: 'sliceMode', value: 5 });
+          }
+        });
+      }
+      [['m-cslice-x', 'x'], ['m-cslice-y', 'y'], ['m-cslice-w', 'w'], ['m-cslice-h', 'h']].forEach(([id, prop]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          csliceLastEdit = Date.now();
+          const val = parseFloat(e.target.value);
+          cslicesLocal[csliceSelLocal][prop] = val;
+          renderCustomSlicesUI();
+          sendCommand({ action: 'SET_CUSTOM_SLICE', index: csliceSelLocal, prop, value: val });
+        });
+      });
+      if (csliceCanvas) {
+        let csDrag = null;
+        const toN = (ev) => {
+          const r = csliceCanvas.getBoundingClientRect();
+          return [Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width))),
+                  Math.max(0, Math.min(1, (ev.clientY - r.top) / Math.max(1, r.height)))];
+        };
+        csliceCanvas.addEventListener('pointerdown', (ev) => {
+          const [nx, ny] = toN(ev);
+          let hit = -1;
+          for (let i = 7; i >= 0; i--) {
+            const s = cslicesLocal[i];
+            if (s && s.enabled && nx >= s.x && nx <= s.x + s.w && ny >= s.y && ny <= s.y + s.h) { hit = i; break; }
+          }
+          if (hit >= 0) csliceSelLocal = hit;
+          const s = cslicesLocal[csliceSelLocal];
+          csDrag = { idx: csliceSelLocal, ox: nx - s.x, oy: ny - s.y };
+          renderCustomSlicesUI();
+          csliceCanvas.setPointerCapture && csliceCanvas.setPointerCapture(ev.pointerId);
+        });
+        csliceCanvas.addEventListener('pointermove', (ev) => {
+          if (!csDrag) return;
+          csliceLastEdit = Date.now();
+          const [nx, ny] = toN(ev);
+          const s = cslicesLocal[csDrag.idx];
+          s.x = Math.max(0, Math.min(1 - s.w, nx - csDrag.ox));
+          s.y = Math.max(0, Math.min(1 - s.h, ny - csDrag.oy));
+          renderCustomSlicesUI();
+          sendCommand({ action: 'SET_CUSTOM_SLICE', index: csDrag.idx, prop: 'x', value: s.x });
+          sendCommand({ action: 'SET_CUSTOM_SLICE', index: csDrag.idx, prop: 'y', value: s.y });
+        });
+        const endCsDrag = () => { csDrag = null; };
+        csliceCanvas.addEventListener('pointerup', endCsDrag);
+        csliceCanvas.addEventListener('pointercancel', endCsDrag);
+      }
+      renderOutlineUI();
+      renderCustomSlicesUI();
+
       // Escalador LED por Píxeles (X × Y)
       let ledScalerOn = false;
       let ledWLocal = 1024;
@@ -4351,6 +4664,51 @@
               }
             });
           });
+        }
+        if (typeof mp.sliceMode === 'number' && isIdle(document.getElementById('m-slice-mode-grid'))) {
+          reflectChoiceGrid('m-slice-mode-grid', 'data-slice', mp.sliceMode);
+        }
+        if (typeof mp.sliceCount === 'number' && isIdle(document.getElementById('m-slice-count-grid'))) {
+          reflectChoiceGrid('m-slice-count-grid', 'data-scount', mp.sliceCount);
+        }
+        if (typeof mp.sliceClone === 'boolean' && isIdle(btnSliceClone)) {
+          sliceCloneOn = mp.sliceClone;
+          btnSliceClone.classList.toggle('active', sliceCloneOn);
+          btnSliceClone.textContent = sliceCloneOn
+            ? '🔄 MODO: CLONAR VISUAL EN CADA SLICE'
+            : '✂️ MODO: CORTAR PANTALLA COMO MÁSCARA';
+        }
+        if (typeof mp.sliceGap === 'number') setRangeIfIdle('m-slice-gap', mp.sliceGap);
+        if (typeof mp.sliceOutlineMode === 'number' && isIdle(document.getElementById('m-outline-mode-grid'))) {
+          outlineModeLocal = mp.sliceOutlineMode;
+          renderOutlineUI();
+        }
+        if (typeof mp.sliceOutlineColor === 'number' && isIdle(document.getElementById('m-outline-color-grid'))) {
+          outlineColorLocal = mp.sliceOutlineColor;
+          renderOutlineUI();
+        }
+        if (typeof mp.sliceOutlineOnly === 'boolean' && isIdle(btnOutlineOnly)) {
+          outlineOnlyLocal = mp.sliceOutlineOnly;
+          renderOutlineUI();
+        }
+        if (typeof mp.sliceOutlineAuto === 'boolean' && isIdle(btnOutlineAuto)) {
+          outlineAutoLocal = mp.sliceOutlineAuto;
+          renderOutlineUI();
+        }
+        if (typeof mp.sliceOutlineWidth === 'number') setRangeIfIdle('m-outline-width', mp.sliceOutlineWidth);
+        if (typeof mp.sliceOutlineIntensity === 'number') setRangeIfIdle('m-outline-intensity', mp.sliceOutlineIntensity);
+        if (typeof mp.sliceOutlineSpeed === 'number') setRangeIfIdle('m-outline-speed', mp.sliceOutlineSpeed);
+        if (Array.isArray(mp.customSlices) && mp.customSlices.length === 8 && Date.now() - csliceLastEdit > TOUCH_GUARD_MS) {
+          let changedCs = false;
+          mp.customSlices.forEach((s, i) => {
+            if (!s) return;
+            const cur = cslicesLocal[i];
+            if (Boolean(s.enabled) !== Boolean(cur.enabled) || s.x !== cur.x || s.y !== cur.y || s.w !== cur.w || s.h !== cur.h) {
+              cslicesLocal[i] = { enabled: Boolean(s.enabled), x: Number(s.x) || 0, y: Number(s.y) || 0, w: Number(s.w) || 0.2, h: Number(s.h) || 0.2 };
+              changedCs = true;
+            }
+          });
+          if (changedCs) renderCustomSlicesUI();
         }
         if (redraw) refreshCpEditor();
       }

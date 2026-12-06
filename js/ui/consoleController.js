@@ -16,6 +16,9 @@ import {
   LOGO_POS_MODES,
   OVERLAY_REVEAL_MODES,
   SLICE_MODES,
+  SLICE_OUTLINE_MODES,
+  SLICE_OUTLINE_COLORS,
+  defaultCustomSlices,
   MACRO_DEFS,
   LFO_WAVES,
   AUTOPILOT_MODES,
@@ -52,6 +55,8 @@ export class ConsoleController {
     this.logoRevealButtons = [];
     this.logoPosButtons = [];
     this.sliceModeButtons = [];
+    this.sliceOutlineButtons = [];
+    this.sliceOutlineColorButtons = [];
     this.presetButtons = [];
     this.presetArmMode = null;     // null | 'save' | 'clear'
     this._presetSignature = '';
@@ -76,6 +81,10 @@ export class ConsoleController {
     this.cornerProj = 0;            // 0 = proyector 1 (corners) | 1 = proyector 2 (corners2)
     this.cornerSel = 0;             // esquina seleccionada 0..3 (TL, TR, BR, BL)
     this.maskSel = 0;               // máscara seleccionada 0..3
+    this.csliceSel = 0;             // módulo rectangular a medida seleccionado 0..7
+    this._csliceDrag = null;
+    this._csliceSelSig = '';
+    this._cslicePreviewSig = '';
     this._cornerDrag = null;
     this._editorSig = '';
     this._mediaBusy = '';
@@ -326,6 +335,42 @@ export class ConsoleController {
       grid.appendChild(btn);
       this.sliceModeButtons.push({ id: mode.id, el: btn });
     });
+
+    const outGrid = document.getElementById('slice-outline-mode-grid');
+    if (outGrid) {
+      outGrid.innerHTML = '';
+      this.sliceOutlineButtons = [];
+      SLICE_OUTLINE_MODES.forEach((om) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-weight-mode ${(this.state.fx.mapping.sliceOutlineMode || 0) === om.id ? 'active' : ''}`;
+        btn.textContent = om.name;
+        btn.addEventListener('click', () => {
+          this.state.fx.mapping.sliceOutlineMode = om.id;
+        });
+        outGrid.appendChild(btn);
+        this.sliceOutlineButtons.push({ id: om.id, el: btn });
+      });
+    }
+
+    const colGrid = document.getElementById('slice-outline-color-grid');
+    if (colGrid) {
+      colGrid.innerHTML = '';
+      this.sliceOutlineColorButtons = [];
+      SLICE_OUTLINE_COLORS.forEach((cm) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-sweep-mode ${(this.state.fx.mapping.sliceOutlineColor || 0) === cm.id ? 'active' : ''}`;
+        btn.textContent = cm.name;
+        btn.style.fontSize = '10px';
+        btn.style.padding = '4px 2px';
+        btn.addEventListener('click', () => {
+          this.state.fx.mapping.sliceOutlineColor = cm.id;
+        });
+        colGrid.appendChild(btn);
+        this.sliceOutlineColorButtons.push({ id: cm.id, el: btn });
+      });
+    }
   }
 
   _buildPresetPads() {
@@ -894,6 +939,14 @@ export class ConsoleController {
       btnSliceClone: $('btn-slice-clone'),
       sliceCountBtns: Array.from(document.querySelectorAll('.btn-slice-count')),
       sliceGapSlider: $('slice-gap-slider'),
+      btnSliceOutlineOnly: $('btn-slice-outline-only'),
+      btnSliceOutlineAuto: $('btn-slice-outline-auto'),
+      sliceOutlineWidth: $('slice-outline-width'),
+      sliceOutlineWidthVal: $('slice-outline-width-val'),
+      sliceOutlineIntensity: $('slice-outline-intensity'),
+      sliceOutlineIntensityVal: $('slice-outline-intensity-val'),
+      sliceOutlineSpeed: $('slice-outline-speed'),
+      sliceOutlineSpeedVal: $('slice-outline-speed-val'),
       mapOffsetX: $('map-offset-x'),
       mapOffsetXVal: $('map-offset-x-val'),
       mapOffsetY: $('map-offset-y'),
@@ -1180,6 +1233,32 @@ export class ConsoleController {
     d.sliceGapSlider?.addEventListener('input', (e) => {
       st.fx.mapping.sliceGap = parseFloat(e.target.value);
     });
+
+    d.btnSliceOutlineOnly?.addEventListener('click', () => {
+      st.fx.mapping.sliceOutlineOnly = !st.fx.mapping.sliceOutlineOnly;
+      if (st.fx.mapping.sliceOutlineOnly && !(st.fx.mapping.sliceOutlineMode > 0)) {
+        st.fx.mapping.sliceOutlineMode = 2;
+      }
+    });
+    d.btnSliceOutlineAuto?.addEventListener('click', () => {
+      st.fx.mapping.sliceOutlineAuto = !st.fx.mapping.sliceOutlineAuto;
+      if (st.fx.mapping.sliceOutlineAuto && !(st.fx.mapping.sliceOutlineMode > 0)) {
+        st.fx.mapping.sliceOutlineMode = 2;
+      }
+    });
+    const bindOutlineSlider = (el, prop, defVal) => {
+      if (!el) return;
+      el.addEventListener('input', (e) => {
+        st.fx.mapping[prop] = parseFloat(e.target.value);
+      });
+      el.addEventListener('dblclick', () => {
+        st.fx.mapping[prop] = defVal;
+        el.value = defVal;
+      });
+    };
+    bindOutlineSlider(d.sliceOutlineWidth, 'sliceOutlineWidth', 0.35);
+    bindOutlineSlider(d.sliceOutlineIntensity, 'sliceOutlineIntensity', 0.90);
+    bindOutlineSlider(d.sliceOutlineSpeed, 'sliceOutlineSpeed', 0.50);
 
     const bindMapSlider = (el, prop, defaultVal) => {
       if (!el) return;
@@ -1717,6 +1796,32 @@ export class ConsoleController {
     if (d.sliceGapSlider && document.activeElement !== d.sliceGapSlider) {
       d.sliceGapSlider.value = map.sliceGap;
     }
+    for (let i = 0; i < this.sliceOutlineButtons.length; i++) {
+      const ob = this.sliceOutlineButtons[i];
+      ob.el.classList.toggle('active', (map.sliceOutlineMode || 0) === ob.id);
+    }
+    for (let i = 0; i < this.sliceOutlineColorButtons.length; i++) {
+      const cb = this.sliceOutlineColorButtons[i];
+      cb.el.classList.toggle('active', (map.sliceOutlineColor || 0) === cb.id);
+    }
+    if (d.btnSliceOutlineOnly) {
+      d.btnSliceOutlineOnly.classList.toggle('active', Boolean(map.sliceOutlineOnly));
+    }
+    if (d.btnSliceOutlineAuto) {
+      d.btnSliceOutlineAuto.classList.toggle('active', Boolean(map.sliceOutlineAuto));
+    }
+    if (d.sliceOutlineWidth && document.activeElement !== d.sliceOutlineWidth) {
+      d.sliceOutlineWidth.value = map.sliceOutlineWidth ?? 0.35;
+    }
+    if (d.sliceOutlineWidthVal) d.sliceOutlineWidthVal.textContent = `${Math.round((map.sliceOutlineWidth ?? 0.35) * 100)}%`;
+    if (d.sliceOutlineIntensity && document.activeElement !== d.sliceOutlineIntensity) {
+      d.sliceOutlineIntensity.value = map.sliceOutlineIntensity ?? 0.90;
+    }
+    if (d.sliceOutlineIntensityVal) d.sliceOutlineIntensityVal.textContent = `${Math.round((map.sliceOutlineIntensity ?? 0.90) * 100)}%`;
+    if (d.sliceOutlineSpeed && document.activeElement !== d.sliceOutlineSpeed) {
+      d.sliceOutlineSpeed.value = map.sliceOutlineSpeed ?? 0.50;
+    }
+    if (d.sliceOutlineSpeedVal) d.sliceOutlineSpeedVal.textContent = `${Math.round((map.sliceOutlineSpeed ?? 0.50) * 100)}%`;
     if (d.mapOffsetX && document.activeElement !== d.mapOffsetX) d.mapOffsetX.value = map.offsetX;
     if (d.mapOffsetXVal) d.mapOffsetXVal.textContent = `${Math.round(map.offsetX * 100)}%`;
     if (d.mapOffsetY && document.activeElement !== d.mapOffsetY) d.mapOffsetY.value = map.offsetY;
@@ -2200,6 +2305,18 @@ export class ConsoleController {
       maskHVal: $('mask-h-val'),
       maskFeather: $('mask-feather-slider'),
       maskFeatherVal: $('mask-feather-val'),
+      csliceCanvas: $('custom-slices-canvas'),
+      cslicePresetBtns: Array.from(document.querySelectorAll('.btn-custom-slice-preset')),
+      csliceSelectBtns: toBtns('.btn-cslice-select', 'data-cslice', (s) => parseInt(s, 10) || 0),
+      btnCsliceEnable: $('btn-cslice-enable'),
+      csliceX: $('cslice-x-slider'),
+      csliceXVal: $('cslice-x-val'),
+      csliceY: $('cslice-y-slider'),
+      csliceYVal: $('cslice-y-val'),
+      csliceW: $('cslice-w-slider'),
+      csliceWVal: $('cslice-w-val'),
+      csliceH: $('cslice-h-slider'),
+      csliceHVal: $('cslice-h-val'),
       edgeOverlap: $('edge-overlap-slider'),
       edgeOverlapVal: $('edge-overlap-val'),
       edgeGamma: $('edge-gamma-slider'),
@@ -2718,6 +2835,78 @@ export class ConsoleController {
     this._bindCmdSlider(d.maskW, maskCmd('w'));
     this._bindCmdSlider(d.maskH, maskCmd('h'));
     this._bindCmdSlider(d.maskFeather, maskCmd('feather'), 0.01);
+
+    // ---- Módulos Rectangulares a Medida (1-8) ----
+    const getCustomSlices = () => {
+      const m = st.fx && st.fx.mapping;
+      if (m && Array.isArray(m.customSlices) && m.customSlices.length === 8) return m.customSlices;
+      return defaultCustomSlices();
+    };
+    d.cslicePresetBtns?.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const presetId = btn.getAttribute('data-preset');
+        if (presetId) this._cmd({ action: 'APPLY_CUSTOM_SLICE_PRESET', presetId });
+      });
+    });
+    d.csliceSelectBtns?.forEach((b) => {
+      b.el.addEventListener('click', () => {
+        this.csliceSel = Math.max(0, Math.min(7, b.id));
+        this._csliceSelSig = '';
+        this._cslicePreviewSig = '';
+      });
+    });
+    d.btnCsliceEnable?.addEventListener('click', () => {
+      const sl = getCustomSlices()[this.csliceSel] || {};
+      const nextOn = !sl.enabled;
+      this._cmd({ action: 'SET_CUSTOM_SLICE', index: this.csliceSel, prop: 'enabled', value: nextOn });
+      if (nextOn) this._cmd({ action: 'SET_MAP_PROP', prop: 'sliceMode', value: 5 });
+    });
+    const csliceCmd = (prop) => (value) => ({ action: 'SET_CUSTOM_SLICE', index: this.csliceSel, prop, value });
+    this._bindCmdSlider(d.csliceX, csliceCmd('x'));
+    this._bindCmdSlider(d.csliceY, csliceCmd('y'));
+    this._bindCmdSlider(d.csliceW, csliceCmd('w'));
+    this._bindCmdSlider(d.csliceH, csliceCmd('h'));
+    if (d.csliceCanvas) {
+      const toNorm = (ev) => {
+        const rect = d.csliceCanvas.getBoundingClientRect();
+        return [
+          Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width))),
+          Math.max(0, Math.min(1, (ev.clientY - rect.top) / Math.max(1, rect.height)))
+        ];
+      };
+      d.csliceCanvas.addEventListener('pointerdown', (ev) => {
+        const [nx, ny] = toNorm(ev);
+        const slices = getCustomSlices();
+        let hit = -1;
+        for (let i = 7; i >= 0; i--) {
+          const s = slices[i];
+          if (s && s.enabled && nx >= s.x && nx <= s.x + s.w && ny >= s.y && ny <= s.y + s.h) {
+            hit = i;
+            break;
+          }
+        }
+        if (hit < 0) hit = this.csliceSel;
+        this.csliceSel = hit;
+        this._csliceSelSig = '';
+        this._cslicePreviewSig = '';
+        const cur = slices[hit] || { x: 0.1, y: 0.1, w: 0.2, h: 0.2 };
+        this._csliceDrag = { idx: hit, ox: nx - cur.x, oy: ny - cur.y };
+        d.csliceCanvas.setPointerCapture?.(ev.pointerId);
+      });
+      d.csliceCanvas.addEventListener('pointermove', (ev) => {
+        if (!this._csliceDrag) return;
+        const [nx, ny] = toNorm(ev);
+        const cur = getCustomSlices()[this._csliceDrag.idx] || { w: 0.2, h: 0.2 };
+        const x = Math.max(0, Math.min(1 - (cur.w || 0.04), nx - this._csliceDrag.ox));
+        const y = Math.max(0, Math.min(1 - (cur.h || 0.04), ny - this._csliceDrag.oy));
+        this._cmd({ action: 'SET_CUSTOM_SLICE', index: this._csliceDrag.idx, prop: 'x', value: x });
+        this._cmd({ action: 'SET_CUSTOM_SLICE', index: this._csliceDrag.idx, prop: 'y', value: y });
+        this._cmd({ action: 'SET_MAP_PROP', prop: 'sliceMode', value: 5 });
+      });
+      const stopDrag = () => { this._csliceDrag = null; };
+      d.csliceCanvas.addEventListener('pointerup', stopDrag);
+      d.csliceCanvas.addEventListener('pointercancel', stopDrag);
+    }
 
     // ---- Edge blending ----
     const edgeCmd = (prop) => (value) => ({ action: 'SET_EDGE_PROP', prop, value });
@@ -3649,6 +3838,73 @@ export class ConsoleController {
     this._syncSlider(d.maskW, d.maskWVal, mw, pct(mw));
     this._syncSlider(d.maskH, d.maskHVal, mh, pct(mh));
     this._syncSlider(d.maskFeather, d.maskFeatherVal, mf, `${(mf * 100).toFixed(1)}%`);
+
+    // ---- Módulos Rectangulares a Medida (1-8) ----
+    const mapCfg = st.fx && st.fx.mapping;
+    const cslices = (mapCfg && Array.isArray(mapCfg.customSlices) && mapCfg.customSlices.length === 8)
+      ? mapCfg.customSlices : defaultCustomSlices();
+    let csSig = String(this.csliceSel);
+    for (let i = 0; i < 8; i++) csSig += cslices[i] && cslices[i].enabled ? '1' : '0';
+    if (csSig !== this._csliceSelSig) {
+      this._csliceSelSig = csSig;
+      d.csliceSelectBtns?.forEach((b) => {
+        const s = cslices[b.id];
+        b.el.classList.toggle('active', b.id === this.csliceSel);
+        b.el.textContent = `M${b.id + 1}${s && s.enabled ? ' ●' : ''}`;
+      });
+      if (d.btnCsliceEnable) {
+        const cur = cslices[this.csliceSel] || EMPTY;
+        d.btnCsliceEnable.classList.toggle('logo-live', Boolean(cur.enabled));
+        d.btnCsliceEnable.textContent = cur.enabled
+          ? `🟩 MÓDULO ${this.csliceSel + 1}: ACTIVO`
+          : `▢ MÓDULO ${this.csliceSel + 1}: APAGADO`;
+      }
+    }
+    const cs = cslices[this.csliceSel] || EMPTY;
+    const refW = (mapCfg && mapCfg.ledScalerEnabled && mapCfg.ledWidthPx) ? mapCfg.ledWidthPx : 1920;
+    const refH = (mapCfg && mapCfg.ledScalerEnabled && mapCfg.ledHeightPx) ? mapCfg.ledHeightPx : 1080;
+    const cx = n(cs.x, 0.03), cy = n(cs.y, 0.08), cw = n(cs.w, 0.20), ch = n(cs.h, 0.84);
+    this._syncSlider(d.csliceX, d.csliceXVal, cx, `${Math.round(cx * 100)}% · ${Math.round(cx * refW)}px`);
+    this._syncSlider(d.csliceY, d.csliceYVal, cy, `${Math.round(cy * 100)}% · ${Math.round(cy * refH)}px`);
+    this._syncSlider(d.csliceW, d.csliceWVal, cw, `${Math.round(cw * 100)}% · ${Math.round(cw * refW)}px`);
+    this._syncSlider(d.csliceH, d.csliceHVal, ch, `${Math.round(ch * 100)}% · ${Math.round(ch * refH)}px`);
+    if (d.csliceCanvas) {
+      const prevSig = csSig + '|' + cslices.map((s) => `${(s.x||0).toFixed(3)},${(s.y||0).toFixed(3)},${(s.w||0).toFixed(3)},${(s.h||0).toFixed(3)}`).join(';');
+      if (prevSig !== this._cslicePreviewSig) {
+        this._cslicePreviewSig = prevSig;
+        const cv = d.csliceCanvas;
+        const wPx = cv.clientWidth || 260;
+        const hPx = cv.clientHeight || 84;
+        if (cv.width !== wPx || cv.height !== hPx) { cv.width = wPx; cv.height = hPx; }
+        const ctx = cv.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#07090e';
+          ctx.fillRect(0, 0, wPx, hPx);
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.lineWidth = 1;
+          for (let g = 1; g < 4; g++) {
+            ctx.beginPath(); ctx.moveTo((wPx * g) / 4, 0); ctx.lineTo((wPx * g) / 4, hPx); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, (hPx * g) / 4); ctx.lineTo(wPx, (hPx * g) / 4); ctx.stroke();
+          }
+          cslices.forEach((s, i) => {
+            if (!s) return;
+            const rx = (s.x || 0) * wPx, ry = (s.y || 0) * hPx, rw = (s.w || 0) * wPx, rh = (s.h || 0) * hPx;
+            const isSel = i === this.csliceSel;
+            if (!s.enabled && !isSel) return;
+            ctx.fillStyle = s.enabled ? (isSel ? 'rgba(255,179,0,0.30)' : 'rgba(0,229,255,0.18)') : 'rgba(255,255,255,0.05)';
+            ctx.fillRect(rx, ry, rw, rh);
+            ctx.strokeStyle = isSel ? '#ffb300' : '#00e5ff';
+            ctx.lineWidth = isSel ? 2 : 1;
+            ctx.setLineDash(s.enabled ? [] : [3, 3]);
+            ctx.strokeRect(rx + 0.5, ry + 0.5, Math.max(1, rw - 1), Math.max(1, rh - 1));
+            ctx.setLineDash([]);
+            ctx.fillStyle = isSel ? '#ffe082' : '#80f3ff';
+            ctx.font = 'bold 10px monospace';
+            ctx.fillText(`M${i + 1}`, rx + 4, Math.min(hPx - 4, ry + 12));
+          });
+        }
+      }
+    }
 
     this._syncGroup('edgeMode', v.edgeModeBtns, edgeMode);
     const eo = n(edge.overlap, 0.15), eg = n(edge.gamma, 2.2), ec = n(edge.curve, 2.0);

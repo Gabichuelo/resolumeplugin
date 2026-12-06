@@ -270,6 +270,15 @@ uniform int uSliceCount;         // 2 .. 6 slices
 uniform float uSliceGap;         // 0.0 .. 0.18 black gap between slices
 uniform int uSliceClone;         // 1 = Re-center visual inside each slice, 0 = Cut mask over full screen
 uniform int uMapTestGrid;        // 1 = Show Calibration Test Card / Slice Borders
+uniform int uCustomSliceCount;   // Active custom slice count (1..8)
+uniform vec4 uCustomSliceRect[8];// (x, y_topLeft, w, h) in 0..1 UI coordinates
+uniform int uSliceOutlineMode;   // 0..11 (Off, Neon, Chaser, Dual, BeatSeq, PingPong, Bass, Corners, Dashes, Wave, Spark, Mirror)
+uniform float uSliceOutlineWidth;     // 0.05..1.0
+uniform float uSliceOutlineIntensity; // 0.10..1.0
+uniform float uOutlinePhase;          // JS-accumulated phase (no uTime whiplash)
+uniform int uSliceOutlineColor;       // 0..4 (Palette, WhiteLED, DualBeat, Rainbow, PerSlice)
+uniform int uSliceOutlineOnly;        // 1 = black background + only slice outlines
+uniform float uBeatIndex;             // floor(totalBeats) for beat-stepped outlines
 
 // Output Master (LED walls / projectors) & Photosensitive Safety
 uniform float uMasterBright;     // 0.10 .. 1.00 master output brightness
@@ -593,11 +602,14 @@ void main() {
     return;
   }
 
-  // 0.5 MULTI-SLICE STAGE ENGINE (TOTEMS, DJ BOOTH + TOTEMS, BANDS, LED MATRIX)
+  // 0.5 MULTI-SLICE STAGE ENGINE (TOTEMS, DJ BOOTH + TOTEMS, BANDS, LED MATRIX, CUSTOM RECTS)
   vec2 sliceBoxUv = canvasUv;
   vec2 sliceAspectScale = vec2(1.0, 1.0);
   bool insideSlice = true;
   bool sliceHasLogo = true;
+  float sliceIndex = 0.0;
+  float sliceTotal = 1.0;
+  vec2 sliceSizeNorm = vec2(1.0, 1.0);
   float sliceCountF = clamp(float(uSliceCount), 2.0, 6.0);
   float gap = clamp(uSliceGap, 0.0, 0.22);
 
@@ -613,33 +625,44 @@ void main() {
       float localX = (fX - halfGap) / max(0.05, 1.0 - 2.0 * halfGap);
       sliceBoxUv = vec2(localX, canvasUv.y);
       sliceAspectScale = vec2(1.0 / sliceCountF, 1.0);
+      sliceIndex = colIdx;
+      sliceTotal = sliceCountF;
+      sliceSizeNorm = vec2(max(0.05, 1.0 - 2.0 * halfGap) / sliceCountF, 1.0);
     }
   } else if (uSliceMode == 2) {
     // MODE 2: CLASSIC STAGE SETUP — 2 SIDE TOTEMS (LEFT/RIGHT) + 1 CENTER DJ BOOTH FRONT
     float totemW = 0.21;
     float boothLeft = totemW + max(0.02, gap * 0.8);
     float boothRight = 1.0 - boothLeft;
+    sliceTotal = 3.0;
     if (canvasUv.x >= 0.02 && canvasUv.x <= totemW && canvasUv.y >= 0.05 && canvasUv.y <= 0.95) {
       // Left Vertical Totem
       sliceBoxUv = vec2((canvasUv.x - 0.02) / (totemW - 0.02), (canvasUv.y - 0.05) / 0.90);
       sliceAspectScale = vec2(0.28, 1.0);
       sliceHasLogo = false;
+      sliceIndex = 0.0;
+      sliceSizeNorm = vec2(totemW - 0.02, 0.90);
     } else if (canvasUv.x >= (1.0 - totemW) && canvasUv.x <= 0.98 && canvasUv.y >= 0.05 && canvasUv.y <= 0.95) {
       // Right Vertical Totem
       sliceBoxUv = vec2((canvasUv.x - (1.0 - totemW)) / (totemW - 0.02), (canvasUv.y - 0.05) / 0.90);
       sliceAspectScale = vec2(0.28, 1.0);
       sliceHasLogo = false;
+      sliceIndex = 2.0;
+      sliceSizeNorm = vec2(totemW - 0.02, 0.90);
     } else if (canvasUv.x >= boothLeft && canvasUv.x <= boothRight && canvasUv.y >= 0.05 && canvasUv.y <= 0.56) {
       // Center DJ Booth Front Screen
       sliceBoxUv = vec2((canvasUv.x - boothLeft) / max(0.05, boothRight - boothLeft), (canvasUv.y - 0.05) / 0.51);
       sliceAspectScale = vec2(1.0, 0.65);
       sliceHasLogo = true;
+      sliceIndex = 1.0;
+      sliceSizeNorm = vec2(max(0.05, boothRight - boothLeft), 0.51);
     } else {
       insideSlice = false;
     }
   } else if (uSliceMode == 3) {
     // MODE 3: HORIZONTAL STAGE BANDS / STRIPS
     float cellY = canvasUv.y * sliceCountF;
+    float rowIdx = floor(cellY);
     float fY = fract(cellY);
     float halfGap = gap * sliceCountF * 0.35;
     if (fY < halfGap || fY > (1.0 - halfGap)) {
@@ -648,16 +671,46 @@ void main() {
       float localY = (fY - halfGap) / max(0.05, 1.0 - 2.0 * halfGap);
       sliceBoxUv = vec2(canvasUv.x, localY);
       sliceAspectScale = vec2(1.0, 1.0 / sliceCountF);
+      sliceIndex = rowIdx;
+      sliceTotal = sliceCountF;
+      sliceSizeNorm = vec2(1.0, max(0.05, 1.0 - 2.0 * halfGap) / sliceCountF);
     }
   } else if (uSliceMode == 4) {
     // MODE 4: LED PANEL MATRIX (N x N Independent Panels)
     vec2 cell = canvasUv * sliceCountF;
+    vec2 cellId = floor(cell);
     vec2 f = fract(cell);
     float halfGap = gap * sliceCountF * 0.35;
     if (f.x < halfGap || f.x > (1.0 - halfGap) || f.y < halfGap || f.y > (1.0 - halfGap)) {
       insideSlice = false;
     } else {
       sliceBoxUv = (f - halfGap) / max(0.05, 1.0 - 2.0 * halfGap);
+      sliceIndex = cellId.y * sliceCountF + cellId.x;
+      sliceTotal = sliceCountF * sliceCountF;
+      float pW = max(0.05, 1.0 - 2.0 * halfGap) / sliceCountF;
+      sliceSizeNorm = vec2(pW, pW);
+    }
+  } else if (uSliceMode == 5) {
+    // MODE 5: CUSTOM RECTANGULAR MODULES (up to 8 user-defined squares/rectangles)
+    vec2 canvasUi = vec2(canvasUv.x, 1.0 - canvasUv.y);
+    insideSlice = false;
+    sliceTotal = max(float(uCustomSliceCount), 1.0);
+    for (int si = 0; si < 8; si++) {
+      vec4 sr = uCustomSliceRect[si];
+      if (sr.z > 0.002 && sr.w > 0.002 &&
+          canvasUi.x >= sr.x && canvasUi.x <= (sr.x + sr.z) &&
+          canvasUi.y >= sr.y && canvasUi.y <= (sr.y + sr.w)) {
+        insideSlice = true;
+        float lx = (canvasUi.x - sr.x) / max(sr.z, 0.001);
+        float ly = 1.0 - (canvasUi.y - sr.y) / max(sr.w, 0.001);
+        sliceBoxUv = vec2(lx, ly);
+        sliceSizeNorm = vec2(sr.z, sr.w);
+        vec2 physRect = vec2(sr.z * aspect, sr.w);
+        sliceAspectScale = physRect / max(max(physRect.x, physRect.y), 0.001);
+        sliceIndex = float(si);
+        sliceHasLogo = (si == 0 || sr.z >= 0.32);
+        break;
+      }
     }
   }
 
@@ -874,6 +927,11 @@ void main() {
 
   // Apply LED Wall Matrix mask
   color *= ledMask;
+
+  // Optional "SOLO OUTLINES" mode: black background under logo/text + animated slice outlines
+  if (uSliceOutlineMode > 0 && uSliceOutlineOnly == 1) {
+    color = vec3(0.0);
+  }
 
   // 4.5 DYNAMIC DJ / BRAND PNG LOGO OVERLAY ENGINE (WITH REAL-TIME GPU EFFECTS)
   if (uLogoEnabled > 0.005 && uLogoOpacity > 0.005 && sliceHasLogo) {
@@ -1391,6 +1449,154 @@ void main() {
   // Invert Kill
   if (uInvert > 0.5) {
     color = 1.0 - color;
+  }
+
+  // 5.3 SLICE OUTLINE FX ENGINE (11 ANIMATED BORDER / CHASER / BEAT MODES)
+  if (uSliceOutlineMode > 0) {
+    vec2 physSize = max(sliceSizeNorm * vec2(aspect, 1.0), vec2(0.02));
+    float dLeft   = sliceBoxUv.x * physSize.x;
+    float dRight  = (1.0 - sliceBoxUv.x) * physSize.x;
+    float dTop    = (1.0 - sliceBoxUv.y) * physSize.y;
+    float dBottom = sliceBoxUv.y * physSize.y;
+
+    float edgeDist = min(min(dLeft, dRight), min(dTop, dBottom));
+    float perimLen = 2.0 * (physSize.x + physSize.y);
+
+    float perimPos = 0.0;
+    float edgeSideId = 0.0;
+    if (dTop <= dRight && dTop <= dBottom && dTop <= dLeft) {
+      perimPos = sliceBoxUv.x * physSize.x;
+      edgeSideId = 0.0;
+    } else if (dRight <= dTop && dRight <= dBottom && dRight <= dLeft) {
+      perimPos = physSize.x + (1.0 - sliceBoxUv.y) * physSize.y;
+      edgeSideId = 1.0;
+    } else if (dBottom <= dTop && dBottom <= dRight && dBottom <= dLeft) {
+      perimPos = physSize.x + physSize.y + (1.0 - sliceBoxUv.x) * physSize.x;
+      edgeSideId = 2.0;
+    } else {
+      perimPos = 2.0 * physSize.x + physSize.y + sliceBoxUv.y * physSize.y;
+      edgeSideId = 3.0;
+    }
+    float perimT = fract(perimPos / max(perimLen, 0.001));
+
+    float alongX = min(sliceBoxUv.x, 1.0 - sliceBoxUv.x) * physSize.x;
+    float alongY = min(sliceBoxUv.y, 1.0 - sliceBoxUv.y) * physSize.y;
+    float cornerDist = max(alongX, alongY);
+
+    float baseW = mix(0.004, 0.036, clamp(uSliceOutlineWidth, 0.0, 1.0));
+    float wCur = baseW;
+    float intensity = clamp(uSliceOutlineIntensity, 0.05, 1.0);
+    float sliceRatio = (sliceTotal > 1.5) ? (sliceIndex / max(sliceTotal - 1.0, 1.0)) : 0.0;
+
+    float effMask = 0.0;
+    float glowAmt = 0.0;
+
+    if (uSliceOutlineMode == 1) {
+      // 1. Neón Fijo
+      effMask = 0.85 + 0.15 * uBeatPulse;
+    } else if (uSliceOutlineMode == 2) {
+      // 2. Chaser Perímetro
+      float head = fract(uOutlinePhase * 0.45 + sliceIndex * 0.17);
+      float distBehind = fract(head - perimT);
+      float trail = smoothstep(0.42, 0.0, distBehind);
+      float tip = smoothstep(0.06, 0.0, min(distBehind, 1.0 - distBehind));
+      effMask = 0.10 + trail * 0.85 + tip * 0.35;
+    } else if (uSliceOutlineMode == 3) {
+      // 3. Doble Chaser Opuesto
+      float h1 = fract(uOutlinePhase * 0.48 + sliceIndex * 0.13);
+      float h2 = fract(-uOutlinePhase * 0.48 - sliceIndex * 0.13 + 0.5);
+      float d1 = min(abs(perimT - h1), 1.0 - abs(perimT - h1));
+      float d2 = min(abs(perimT - h2), 1.0 - abs(perimT - h2));
+      float b1 = smoothstep(0.18, 0.0, d1);
+      float b2 = smoothstep(0.18, 0.0, d2);
+      effMask = 0.08 + max(b1, b2) * 0.90 + (b1 * b2) * 0.45;
+    } else if (uSliceOutlineMode == 4) {
+      // 4. Secuencia al Beat
+      if (sliceTotal > 1.5) {
+        float activeIdx = mod(uBeatIndex, sliceTotal);
+        float isCurrent = step(abs(activeIdx - sliceIndex), 0.25);
+        float prevIdx = mod(uBeatIndex - 1.0 + sliceTotal, sliceTotal);
+        float isPrev = step(abs(prevIdx - sliceIndex), 0.25);
+        effMask = 0.10 + isCurrent * (0.75 + 0.35 * uBeatPulse) + isPrev * 0.28 * (1.0 - uBeatPhase);
+      } else {
+        float activeSide = mod(uBeatIndex, 4.0);
+        float isCurrentSide = step(abs(activeSide - edgeSideId), 0.25);
+        effMask = 0.12 + isCurrentSide * (0.75 + 0.35 * uBeatPulse);
+      }
+    } else if (uSliceOutlineMode == 5) {
+      // 5. Ping-Pong Slices
+      if (sliceTotal > 1.5) {
+        float ping = abs(fract(uOutlinePhase * 0.28) * 2.0 - 1.0) * (sliceTotal - 1.0);
+        float prox = smoothstep(1.15, 0.0, abs(ping - sliceIndex));
+        effMask = 0.08 + prox * 0.95;
+      } else {
+        float sidePing = abs(fract(uOutlinePhase * 0.35) * 2.0 - 1.0) * 3.0;
+        float proxS = smoothstep(1.1, 0.0, abs(sidePing - edgeSideId));
+        effMask = 0.10 + proxS * 0.92;
+      }
+    } else if (uSliceOutlineMode == 6) {
+      // 6. Latido de Graves
+      float k = max(uAudioFFT.x, uBeatPulse);
+      wCur = baseW * (0.75 + k * 1.15);
+      effMask = 0.72 + 0.35 * k;
+      float echoPos = baseW * (1.8 + fract(uOutlinePhase * 0.5) * 3.2);
+      float echoLine = smoothstep(baseW * 0.9, 0.0, abs(edgeDist - echoPos)) * (0.35 + 0.45 * k);
+      glowAmt += echoLine * 0.55;
+    } else if (uSliceOutlineMode == 7) {
+      // 7. Esquinas LED
+      float bracketLen = min(physSize.x, physSize.y) * (0.20 + 0.12 * uBeatPulse);
+      float inBracket = smoothstep(bracketLen + baseW, bracketLen * 0.78, cornerDist);
+      effMask = inBracket * (0.88 + 0.20 * uBeatPulse);
+    } else if (uSliceOutlineMode == 8) {
+      // 8. Segmentos Giratorios
+      float dashPhase = fract(perimT * 8.0 - uOutlinePhase * 0.85);
+      float dash = smoothstep(0.55, 0.45, dashPhase) * smoothstep(0.0, 0.08, dashPhase);
+      effMask = 0.08 + dash * 0.94;
+    } else if (uSliceOutlineMode == 9) {
+      // 9. Ola de Barrido
+      float waveCoord = canvasUv.x * 0.8 + canvasUv.y * 0.45 - uOutlinePhase * 0.75;
+      float wBand = 0.5 + 0.5 * cos(waveCoord * TAU);
+      effMask = 0.12 + pow(max(wBand, 0.0001), 2.5) * 0.95;
+    } else if (uSliceOutlineMode == 10) {
+      // 10. Chispas / Estrobo Borde
+      float segId = floor(perimT * 24.0);
+      float tRate = (uSafeStrobe == 1) ? 2.8 : 9.0;
+      float tick = floor(uTime * tRate + uOutlinePhase);
+      float rnd = fract(sin((segId * 17.31 + tick * 53.7 + sliceIndex * 11.1) * 12.9898) * 43758.5453);
+      float spark = smoothstep(0.45, 0.92, rnd);
+      effMask = 0.08 + spark * 0.96;
+    } else {
+      // 11. Doble Marco + Eco
+      effMask = 0.82 + 0.18 * uBeatPulse;
+      float innerOffset = baseW * (2.6 + 1.4 * sin(uOutlinePhase * 1.4));
+      float innerRing = smoothstep(baseW * 1.1, baseW * 0.25, abs(edgeDist - innerOffset));
+      glowAmt += innerRing * 0.80;
+    }
+
+    float borderLine = smoothstep(wCur * 1.15, wCur * 0.35, edgeDist);
+    float borderBloom = exp(-max(edgeDist - wCur * 0.35, 0.0) / max(wCur * 1.85, 0.004)) * 0.55;
+    float finalMask = clamp((borderLine * 0.92 + borderBloom) * effMask + glowAmt, 0.0, 1.35);
+
+    vec3 accentA = clamp(uLogoAccentCol, vec3(0.08), vec3(0.92));
+    vec3 accentB = clamp(0.5 + 0.5 * cos(TAU * (vec3(0.55, 0.72, 0.92) + vec3(0.12) + perimT * 0.08)), vec3(0.08), vec3(0.92));
+    vec3 outCol = accentA;
+    if (uSliceOutlineColor == 1) {
+      outCol = vec3(0.84, 0.87, 0.92);
+    } else if (uSliceOutlineColor == 2) {
+      float beatParity = mod(uBeatIndex + sliceIndex, 2.0);
+      outCol = mix(accentA, accentB, beatParity);
+    } else if (uSliceOutlineColor == 3) {
+      float hueT = fract(perimT + uOutlinePhase * 0.18 + sliceRatio * 0.35);
+      outCol = clamp(0.52 + 0.45 * cos(TAU * (hueT + vec3(0.0, 0.33, 0.67))), vec3(0.05), vec3(0.92));
+    } else if (uSliceOutlineColor == 4) {
+      float idHue = fract(sliceIndex * 0.27 + 0.12);
+      outCol = clamp(0.52 + 0.45 * cos(TAU * (idHue + vec3(0.0, 0.33, 0.67))), vec3(0.05), vec3(0.92));
+    }
+
+    vec3 neonOut = outCol * finalMask * intensity;
+    float oPeak = max(neonOut.r, max(neonOut.g, neonOut.b));
+    if (oPeak > 0.88) neonOut *= 0.88 / oPeak;
+    color = clamp(color + neonOut, 0.0, 0.96);
   }
 
   // 5.5 STAGE MAPPING & SLICE CALIBRATION TEST CARD OVERLAY

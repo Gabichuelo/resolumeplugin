@@ -82,6 +82,8 @@ export class WebGLRenderer {
     this._cornerCache1 = new Float64Array(8).fill(NaN);
     this._maskRects = new Float32Array(16);
     this._maskFeather = new Float32Array(4);
+    this._customSliceRects = new Float32Array(32);
+    this._outlinePhase = 0.0;
     this._genAspectFactor = 1.0;
 
     this.contextLost = false;
@@ -219,6 +221,9 @@ export class WebGLRenderer {
       'uLogoBackdrop', 'uLogoAspect', 'uLogoPos', 'uLogoTint', 'uLogoAccentCol',
       'uMapOffset', 'uMapScale', 'uMapKeystone', 'uSliceMode', 'uSliceCount',
       'uSliceGap', 'uSliceClone', 'uMapTestGrid',
+      'uCustomSliceCount', 'uCustomSliceRect',
+      'uSliceOutlineMode', 'uSliceOutlineWidth', 'uSliceOutlineIntensity',
+      'uOutlinePhase', 'uSliceOutlineColor', 'uSliceOutlineOnly', 'uBeatIndex',
       'uMasterBright', 'uColorTemp', 'uSafeStrobe',
       'uFlash', 'uInvert', 'uMonochrome', 'uBlackout', 'uStrobeBurst', 'uBgMode',
       'uCornerOn', 'uCornerH0', 'uCornerH1',
@@ -889,6 +894,36 @@ export class WebGLRenderer {
     gl.uniform1f(postU.uSliceGap, map.sliceGap ?? 0.04);
     gl.uniform1i(postU.uSliceClone, map.sliceClone !== false ? 1 : 0);
     gl.uniform1i(postU.uMapTestGrid, map.showTestGrid ? 1 : 0);
+
+    // Custom Rectangular Slices (up to 8 active modules packed contiguously) & Slice Outline FX
+    const cSlices = Array.isArray(map.customSlices) ? map.customSlices : [];
+    this._customSliceRects.fill(0.0);
+    let activeCustomCount = 0;
+    for (let i = 0; i < cSlices.length && activeCustomCount < 8; i++) {
+      const s = cSlices[i];
+      if (!s || !s.enabled) continue;
+      const w = Math.max(0.0, Number(s.w) || 0);
+      const h = Math.max(0.0, Number(s.h) || 0);
+      if (w <= 0.005 || h <= 0.005) continue;
+      this._customSliceRects[activeCustomCount * 4]     = Math.max(0.0, Math.min(0.98, Number(s.x) || 0));
+      this._customSliceRects[activeCustomCount * 4 + 1] = Math.max(0.0, Math.min(0.98, Number(s.y) || 0));
+      this._customSliceRects[activeCustomCount * 4 + 2] = Math.min(1.0, w);
+      this._customSliceRects[activeCustomCount * 4 + 3] = Math.min(1.0, h);
+      activeCustomCount++;
+    }
+    gl.uniform1i(postU.uCustomSliceCount, Math.max(1, activeCustomCount));
+    gl.uniform4fv(postU.uCustomSliceRect, this._customSliceRects);
+
+    const outlineSpd = map.sliceOutlineSpeed ?? 0.50;
+    this._outlinePhase = (this._outlinePhase + dtRender * (0.18 + outlineSpd * 1.35)) % 10000.0;
+    const activeOutlineMode = isSignage ? 0 : (map.sliceOutlineMode || 0);
+    gl.uniform1i(postU.uSliceOutlineMode, activeOutlineMode);
+    gl.uniform1f(postU.uSliceOutlineWidth, map.sliceOutlineWidth ?? 0.35);
+    gl.uniform1f(postU.uSliceOutlineIntensity, map.sliceOutlineIntensity ?? 0.90);
+    gl.uniform1f(postU.uOutlinePhase, this._outlinePhase);
+    gl.uniform1i(postU.uSliceOutlineColor, map.sliceOutlineColor || 0);
+    gl.uniform1i(postU.uSliceOutlineOnly, (!isSignage && map.sliceOutlineOnly) ? 1 : 0);
+    gl.uniform1f(postU.uBeatIndex, Math.floor(state.bpm.totalBeats || 0));
 
     // Output Master & Photosensitive Safety
     const out = fx.output || { brightness: 1.0, colorTemp: 0.0 };

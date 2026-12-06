@@ -1179,6 +1179,77 @@
             <input type="range" id="slice-gap-slider" class="fx-wet-slider" min="0" max="0.18" step="0.005" value="0.04" title="Hueco negro de separación entre tótems / slices" />
           </div>
 
+          <div id="custom-slices-panel" style="margin-top:6px;padding:6px;border:1px solid rgba(0,229,255,0.28);border-radius:6px;background:rgba(0,18,28,0.45)">
+            <div class="sub-label" style="margin-top:0;color:#00e5ff">📐 MÓDULOS A MEDIDA (CUADRADOS / RECTÁNGULOS 1–8)</div>
+            <div class="v2-four-grid" style="margin-bottom:4px">
+              <button type="button" class="btn-sweep-mode btn-custom-slice-preset" data-preset="booth-totems" title="Cabina DJ centro + 2 tótems laterales">🎧 CABINA+2</button>
+              <button type="button" class="btn-sweep-mode btn-custom-slice-preset" data-preset="booth-header" title="Cabina + 2 tótems + cabecera arriba">🏟 +CABECERA</button>
+              <button type="button" class="btn-sweep-mode btn-custom-slice-preset" data-preset="festival-v" title="5 tótems escalonados en V">⚡ 5 EN V</button>
+              <button type="button" class="btn-sweep-mode btn-custom-slice-preset" data-preset="grid-2x3" title="6 módulos rectangulares 2×3">⊞ 6 (2×3)</button>
+            </div>
+            <canvas id="custom-slices-canvas" style="width:100%;height:84px;display:block;border-radius:4px;border:1px solid rgba(255,255,255,0.16);background:#07090e;cursor:grab;margin-bottom:4px" title="Haz clic para elegir módulo y arrastra para moverlo en la pantalla"></canvas>
+            <div class="v2-four-grid" style="margin-bottom:4px">
+              <button type="button" class="btn-sweep-mode btn-cslice-select active" data-cslice="0">M1</button>
+              <button type="button" class="btn-sweep-mode btn-cslice-select" data-cslice="1">M2</button>
+              <button type="button" class="btn-sweep-mode btn-cslice-select" data-cslice="2">M3</button>
+              <button type="button" class="btn-sweep-mode btn-cslice-select" data-cslice="3">M4</button>
+              <button type="button" class="btn-sweep-mode btn-cslice-select" data-cslice="4">M5</button>
+              <button type="button" class="btn-sweep-mode btn-cslice-select" data-cslice="5">M6</button>
+              <button type="button" class="btn-sweep-mode btn-cslice-select" data-cslice="6">M7</button>
+              <button type="button" class="btn-sweep-mode btn-cslice-select" data-cslice="7">M8</button>
+            </div>
+            <button type="button" id="btn-cslice-enable" class="btn-console-pad logo-live" style="width:100%;margin-bottom:4px" title="Activa o desactiva este módulo rectangular y activa Módulos a Medida">
+              🟩 MÓDULO 1: ACTIVO
+            </button>
+            <div class="fx-row">
+              <span class="fft-band-name" style="width:76px">POS X</span>
+              <input type="range" id="cslice-x-slider" class="fx-wet-slider" min="0" max="0.96" step="0.005" value="0.03" />
+              <span id="cslice-x-val" class="module-tag" style="min-width:68px">3%</span>
+            </div>
+            <div class="fx-row" style="margin-top:2px">
+              <span class="fft-band-name" style="width:76px">POS Y</span>
+              <input type="range" id="cslice-y-slider" class="fx-wet-slider" min="0" max="0.96" step="0.005" value="0.08" />
+              <span id="cslice-y-val" class="module-tag" style="min-width:68px">8%</span>
+            </div>
+            <div class="fx-row" style="margin-top:2px">
+              <span class="fft-band-name" style="width:76px">ANCHO</span>
+              <input type="range" id="cslice-w-slider" class="fx-wet-slider" min="0.04" max="1" step="0.005" value="0.20" />
+              <span id="cslice-w-val" class="module-tag" style="min-width:68px">20%</span>
+            </div>
+            <div class="fx-row" style="margin-top:2px">
+              <span class="fft-band-name" style="width:76px">ALTO</span>
+              <input type="range" id="cslice-h-slider" class="fx-wet-slider" min="0.04" max="1" step="0.005" value="0.84" />
+              <span id="cslice-h-val" class="module-tag" style="min-width:68px">84%</span>
+            </div>
+          </div>
+
+          <div class="sub-label" style="margin-top:6px;color:#ffb300">✨ OUTLINES DE SLICES (BORDES ANIMADOS Y CHASERS)</div>
+          <div id="slice-outline-mode-grid" class="weight-selector-grid"></div>
+          <div class="mixer-quick-btns" style="margin-top:4px;margin-bottom:4px">
+            <button type="button" id="btn-slice-outline-only" class="btn-console-pad" title="Fondo negro puro dejando únicamente los bordes luminosos animados (brutal en subidas y parones)">
+              ⬛ SOLO OUTLINES
+            </button>
+            <button type="button" id="btn-slice-outline-auto" class="btn-console-pad" title="Rota automáticamente entre los 11 efectos de outline cada 8 compases">
+              🤖 AUTO VARIAR (8C)
+            </button>
+          </div>
+          <div id="slice-outline-color-grid" class="v2-four-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:4px"></div>
+          <div class="fx-row">
+            <span class="fft-band-name" style="width:78px">GROSOR</span>
+            <input type="range" id="slice-outline-width" class="fx-wet-slider" min="0.05" max="1" step="0.01" value="0.35" />
+            <span id="slice-outline-width-val" class="module-tag">35%</span>
+          </div>
+          <div class="fx-row" style="margin-top:2px">
+            <span class="fft-band-name" style="width:78px">BRILLO</span>
+            <input type="range" id="slice-outline-intensity" class="fx-wet-slider" min="0.10" max="1" step="0.01" value="0.90" />
+            <span id="slice-outline-intensity-val" class="module-tag">90%</span>
+          </div>
+          <div class="fx-row" style="margin-top:2px">
+            <span class="fft-band-name" style="width:78px">VELOCIDAD</span>
+            <input type="range" id="slice-outline-speed" class="fx-wet-slider" min="0.05" max="1" step="0.01" value="0.50" />
+            <span id="slice-outline-speed-val" class="module-tag">50%</span>
+          </div>
+
           <div class="sub-label">POSICIÓN Y TAMAÑO DE LA PANTALLA (DOBLE CLIC = CENTRAR)</div>
           <div class="fx-row">
             <span class="fft-band-name" style="width:82px">POSICIÓN X</span>
