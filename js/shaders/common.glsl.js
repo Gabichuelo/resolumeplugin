@@ -118,9 +118,17 @@ vec3 proPalette(float t) {
 vec3 proGrade(vec3 col) {
   vec3 c = max(col, vec3(0.0));
   float luma = dot(c, vec3(0.299, 0.587, 0.114));
-  c = mix(vec3(luma), c, 1.18);
-  c = (c / (c + vec3(0.22))) * 1.22;
-  return clamp(c, 0.0, 1.0);
+  c = max(mix(vec3(luma), c, 1.22), vec3(0.0));
+  float peak = max(c.r, max(c.g, c.b));
+  float targetPeak = (peak / (peak + 0.42)) * 0.94;
+  c *= targetPeak / max(peak, 0.0001);
+  // Soft rolloff on pure white / near-achromatic highlights to prevent club LED blinding glare
+  float minC = min(c.r, min(c.g, c.b));
+  float whiteness = smoothstep(0.50, 0.90, minC);
+  c *= mix(1.0, 0.74, whiteness);
+  float outLuma = dot(c, vec3(0.299, 0.587, 0.114));
+  if (outLuma > 0.84) c *= 0.84 / max(outLuma, 0.0001);
+  return clamp(c, 0.0, 0.92);
 }
 
 float proNoise2D(vec2 p) {
@@ -305,6 +313,35 @@ float sdShape(vec2 p, float r, int defaultShape) {
   return sdSquare(p, r);
 }
 
+float sdMorphSingle(vec2 p, float r, float idx) {
+  int k = int(mod(floor(idx), 5.0));
+  if (k == 0) return sdDiamond(p, r);
+  if (k == 1) return sdEquilateralTriangle(p, r * 1.12);
+  if (k == 2) return sdSquare(p, r);
+  if (k == 3) return sdHexagon(p, r * 0.96);
+  return sdCircle(p, r * 0.96);
+}
+
+/**
+ * Progressive multi-shape morph: Diamond -> Triangle -> Square -> Hexagon -> Circle
+ */
+float sdMorphProg(vec2 p, float r, float phase) {
+  if (uShapeMode > 0) return sdShape(p, r, uShapeMode);
+  float idxA = floor(phase);
+  float blend = smoothstep(0.58, 0.96, fract(phase));
+  return mix(sdMorphSingle(p, r, idxA), sdMorphSingle(p, r, idxA + 1.0), blend);
+}
+
+/**
+ * Glass Neon Tube renderer: chromatic tube glow without blinding white burnout
+ */
+vec3 renderNeonTube(float d, float w, vec3 col) {
+  float stroke = flatStroke(d, w);
+  float bloom = exp(-max(abs(d) - w, 0.0) * 18.0);
+  float filament = flatStroke(d, max(w * 0.36, 0.0018));
+  return col * (stroke * 0.88 + bloom * 0.42) + mix(col, vec3(0.95), 0.35) * filament * 0.45;
+}
+
 float bgMorphShapeSDF(vec2 p, vec2 aspectVec, float shapeIdx, float t) {
   int idx = int(mod(floor(shapeIdx), 6.0));
   float breath = 0.90 + 0.09 * sin(t * 0.42);
@@ -425,16 +462,16 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
 
   float fgLuma = clamp(max(fg.r, max(fg.g, fg.b)), 0.0, 1.0);
   float fgMask = smoothstep(0.02, 0.20, fgLuma);
-  float specPop = pow(max(fgLuma, 0.0001), 2.2) * (0.28 + 0.16 * uBeatPulse);
+  float specPop = pow(max(fgLuma, 0.0001), 2.2) * (0.14 + 0.08 * uBeatPulse);
   vec3 fgAccent = proPalette(0.76);
-  vec3 fgBoost = fg * (1.14 + 0.10 * uBeatPulse) + vec3(specPop) * (0.45 + 0.55 * fgAccent);
+  vec3 fgBoost = fg * (1.06 + 0.06 * uBeatPulse) + fgAccent * specPop * 0.28;
 
   // En modo Colores Reales, dar un contraste extra al primer plano respecto al fondo sólido
   if (bgMode == 1) {
-    fgBoost = mix(fgBoost, fgAccent * fgLuma * 1.35, 0.18);
+    fgBoost = mix(fgBoost, fgAccent * fgLuma * 1.25, 0.16);
   }
 
-  vec3 comp = mix(studioBg, fgBoost, fgMask) + fgBoost * 0.22;
+  vec3 comp = mix(studioBg * 0.85, fgBoost, fgMask);
   return proGrade(comp);
 }
 
@@ -469,8 +506,7 @@ vec3 applyGlobalSweep(vec3 color) {
   if (uSweepMode == 0) return color;
 
   float x = vUv.x;
-  float speed = 0.25 + uSpeed * 0.65;
-  float cycle = fract(uTime * 0.28 * speed);
+  float cycle = fract(uTime * 0.16);
   // Ciclo natural quita y pon (aparece con suavidad y se desvanece para no saturar nunca)
   float sweepDuty = smoothstep(0.28, 0.56, sin(uTime * 0.24 + uEntropy * 0.17));
   if (sweepDuty <= 0.005) return color;
@@ -485,7 +521,7 @@ vec3 applyGlobalSweep(vec3 color) {
     scanPos = 1.0 - cycle;
     wakeDist = fract(x - scanPos);
   } else if (uSweepMode == 3) {
-    float ping = 0.5 + 0.5 * sin(uTime * 0.55 * speed);
+    float ping = 0.5 + 0.5 * sin(uTime * 0.32);
     scanPos = ping;
     wakeDist = abs(x - scanPos) * 1.8;
   } else if (uSweepMode == 4) {
