@@ -6343,6 +6343,478 @@ void main() {
 }
 `;
 
+// ============================================================================
+// BANK O (112..119) [SPK]: FIGURAS 3D COLOR, LÍNEAS 3D, PUNTOS DISCO Y SPARKS
+// Inspirados en packs Pixabay: 369087, 1376, 31149, 6436, 220232 y 199583
+// ============================================================================
+
+/**
+ * 112. SPK-113: FIGURAS 3D MULTICOLOR CALEIDOSCOPIO (Pixabay 369087)
+ * Bloques 3D biselados, chevrones y prismas con bordes nítidos y colores vivos en simetría x4.
+ */
+const SHADER_SPK_COLOR_FACETS_3D = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.24;
+  float zoom = mix(1.0, 2.1, uScale);
+  vec2 kp = abs(p) * zoom;
+
+  float bass = uAudioFFT.x * 0.35 + uBeatPulse * 0.25;
+  float twist = 0.25 * sin(t * 0.7) * uChaos;
+  kp = kp * rot2D(twist);
+
+  // Nueve anillos/facetas simétricas radiando desde un núcleo diamante negro
+  vec3 col = vec3(0.0);
+  float coreDiam = (kp.x + kp.y) * 0.7071;
+  float insideCore = 1.0 - smoothstep(0.11, 0.16, coreDiam);
+
+  vec2 gridUv = vec2(coreDiam * (3.2 + uComplexity * 2.2) - t * 1.15, atan(kp.y, kp.x) / (PI * 0.5) * 3.0);
+  vec2 cellId = floor(gridUv);
+  vec2 f = fract(gridUv) - 0.5;
+
+  // Biselado 3D estilo cel-shading con bordes negros nítidos
+  float bevelX = 0.44 - abs(f.x);
+  float bevelY = 0.44 - abs(f.y);
+  float dFacet = min(bevelX, bevelY);
+  float celEdge = smoothstep(0.0, 0.055, dFacet);
+
+  float facetSeed = hash21(cellId + vec2(3.1, 7.7));
+  float shade = mix(0.45, 1.05, smoothstep(-0.35, 0.35, f.x * 0.65 + f.y * 0.55));
+  vec3 faceCol = proPalette(fract(facetSeed * 0.75 + cellId.x * 0.14 + t * 0.08));
+  // Remate especular en arista superior izquierda del prisma
+  float highlight = smoothstep(0.32, 0.44, f.x + f.y) * 0.22;
+
+  col = (faceCol * shade + faceCol * highlight) * celEdge * (1.0 - insideCore);
+
+  // Capa frontal de chevrones 3D encajados pulsando con el bombo
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    float z = fract(fi * 0.25 + t * 0.32);
+    float rad = 0.14 + z * (1.35 + 0.12 * bass);
+    vec2 bp = kp - vec2(rad * 0.55);
+    float dBlk = max(abs(bp.x) - 0.12 * (0.6 + z), abs(bp.y) - 0.22 * (0.6 + z));
+    float dRim = abs(dBlk) - 0.018;
+    float fillB = smoothstep(0.012, -0.008, dBlk);
+    float rimCut = 1.0 - smoothstep(0.0, 0.025, abs(dBlk));
+    vec3 bCol = proPalette(fract(fi * 0.27 + 0.52 + t * 0.10)) * mix(0.65, 1.05, smoothstep(-0.2, 0.2, bp.x - bp.y));
+    float fade = smoothstep(0.04, 0.18, z) * smoothstep(1.0, 0.80, z);
+    col = mix(col, bCol * (1.0 - rimCut * 0.85), fillB * fade * 0.90);
+    col += bCol * smoothstep(0.014, 0.0, dRim) * fade * 0.28;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 113. SPK-114: ARCOS Y LÍNEAS 3D ENTRELAZADAS (Pixabay 1376)
+ * Arcos concéntricos 3D partidos con sombras suaves sobre plano oscuro mate girando a contratiempo.
+ */
+const SHADER_SPK_INTERLOCK_ARCS_3D = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.32;
+  float zoom = mix(0.85, 1.55, uScale);
+  vec2 q = p * zoom;
+
+  // Fondo plano gris carbón mate con sutil foco cenital de estudio
+  float vign = exp(-dot(q, q) * 0.65);
+  vec3 col = vec3(0.042, 0.046, 0.054) * (0.65 + 0.45 * vign);
+
+  const int RINGS = 7;
+  for (int i = 0; i < RINGS; i++) {
+    float fi = float(i);
+    float radius = 0.14 + fi * 0.118;
+    float halfThick = mix(0.026, 0.048, uThickness) * (1.0 + 0.12 * sin(t + fi));
+
+    float dir = (mod(fi, 2.0) < 0.5) ? 1.0 : -1.0;
+    float speedMult = 0.55 + fi * 0.14;
+    float rotA = t * speedMult * dir + fi * 0.85;
+
+    // 2 arcos C opuestos por anillo (o 3 segmentos en anillos pares)
+    float segCount = (mod(fi, 2.0) < 0.5) ? 2.0 : 3.0;
+    float arcSpan = 0.34 - uComplexity * 0.06;
+
+    // Sombra proyectada 3D sobre el plano oscuro
+    vec2 sp = q - vec2(0.024, -0.032);
+    float sR = length(sp);
+    float sAng = fract((atan(sp.y, sp.x) + rotA) * segCount / TAU);
+    float sRadialD = abs(sR - radius) - halfThick;
+    float sArcMask = smoothstep(0.04, 0.0, abs(sAng - 0.5) - arcSpan);
+    float shadow = smoothstep(0.028, -0.008, sRadialD) * sArcMask * 0.52;
+    col *= (1.0 - shadow);
+
+    // Arco 3D principal con bisel direccional
+    float r = length(q);
+    float ang = fract((atan(q.y, q.x) + rotA) * segCount / TAU);
+    float dRad = abs(r - radius) - halfThick;
+    float radMask = smoothstep(0.008, -0.004, dRad);
+    float angMask = smoothstep(0.015, 0.0, abs(ang - 0.5) - arcSpan);
+    float segMask = radMask * angMask;
+
+    float bevel = 0.65 + 0.35 * dot(normalize(q + vec2(0.0001)), vec2(-0.55, 0.84));
+    float innerRim = smoothstep(0.012, 0.0, abs(dRad)) * angMask * 0.25;
+    vec3 arcCol = (i == 1)
+      ? vec3(0.78, 0.81, 0.86)
+      : proPalette(fract(fi * 0.16 + 0.05));
+
+    col = mix(col, arcCol * bevel + arcCol * innerRim, segMask * 0.94);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 114. SPK-115: TÚNEL DE PUNTOS DISCO 3D (Pixabay 31149)
+ * Anillos profundos de puntos LED brillantes volando hacia cámara con ciclo continuo de color.
+ */
+const SHADER_SPK_DISCO_DOT_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.28;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+
+  vec3 col = vec3(0.0);
+  const int RINGS = 14;
+  float dotsPerRing = floor(18.0 + uComplexity * 18.0);
+  float dotBaseSize = mix(0.006, 0.018, uThickness) * mix(0.85, 1.35, uScale);
+  float bass = uAudioFFT.x * 0.30 + uBeatPulse * 0.20;
+
+  for (int i = 0; i < RINGS; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(RINGS) + t * 0.22);
+    float ringR = 0.045 * exp(z * 3.35) * mix(0.85, 1.25, uScale);
+
+    // Leve rotación en espiral entre anillos pares/impares
+    float aOff = a + sin(t * 0.4 + z * 3.0) * (0.08 + uChaos * 0.14);
+    float sector = TAU / dotsPerRing;
+    float dotIdx = floor((aOff + PI) / sector + 0.5);
+    float centerA = dotIdx * sector - PI;
+    vec2 dotPos = vec2(cos(centerA), sin(centerA)) * ringR;
+
+    // Ajuste inverso rápido al ángulo sin rotación
+    vec2 rp = vec2(
+      cos(centerA - sin(t * 0.4 + z * 3.0) * (0.08 + uChaos * 0.14)),
+      sin(centerA - sin(t * 0.4 + z * 3.0) * (0.08 + uChaos * 0.14))
+    ) * ringR;
+
+    float dDot = length(p - rp);
+    float sz = dotBaseSize * (0.35 + 1.85 * z) * (1.0 + 0.18 * bass);
+    float core = smoothstep(sz * 1.15, sz * 0.32, dDot);
+    float halo = exp(-dDot / max(sz * 2.4, 0.003)) * 0.55;
+    float fade = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
+
+    vec3 dotCol = proPalette(fract(z * 0.35 + t * 0.12 + mod(fi, 2.0) * 0.08));
+    col += dotCol * (core + halo) * fade;
+  }
+
+  // Aura ambiental sutil en el borde exterior como foco disco
+  float outerWash = smoothstep(0.28, 1.05, r) * 0.14;
+  col += proPalette(fract(t * 0.12)) * outerWash;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 115. SPK-116: ENJAMBRE DE PARTÍCULAS DISCO & BOKEH 3D (Pixabay 6436)
+ * Olas diagonales de partículas festivasmulticolor con desenfoque bokeh de profundidad de campo.
+ */
+const SHADER_SPK_CONFETTI_BOKEH_3D = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.26;
+  vec3 col = vec3(0.0);
+
+  const int LAYERS = 6;
+  float density = mix(3.2, 6.8, uScale);
+
+  for (int l = 0; l < LAYERS; l++) {
+    float fl = float(l);
+    float depth = fl / float(LAYERS - 1); // 0 = cerca, 1 = fondo
+    float planeScale = mix(1.4, 4.2, depth) * (density / 4.5);
+    float angle = 0.28 * sin(t * 0.35 + fl * 0.8) + fl * 0.42;
+
+    vec2 drift = vec2(t * (0.42 - depth * 0.18), sin(t * 0.3 + fl) * 0.35);
+    vec2 lp = (p * rot2D(angle) + drift) * planeScale;
+
+    vec2 cid = floor(lp);
+    vec2 f = fract(lp) - 0.5;
+    float h1 = hash21(cid + vec2(fl * 13.7, 5.3));
+    float h2 = hash21(cid * 1.7 + vec2(9.1, fl * 21.3));
+
+    if (h1 > (0.28 - uComplexity * 0.18)) {
+      vec2 jitter = (vec2(h1, h2) - 0.5) * 0.58;
+      vec2 dp = f - jitter;
+      float dist = length(dp);
+
+      // Desenfoque Bokeh en planos cercanos/lejanos, chispa nítida en plano medio
+      float dofBlur = abs(depth - 0.42);
+      float rad = mix(0.06, 0.26, dofBlur * 1.6) * mix(0.75, 1.35, uThickness);
+      float orb = smoothstep(rad + 0.04 + dofBlur * 0.22, max(rad * 0.35, 0.005), dist);
+      float twinkle = 0.55 + 0.45 * sin(t * 3.2 + h2 * TAU);
+      float glint = exp(-dist * dist * (35.0 - 20.0 * dofBlur)) * twinkle * 0.7;
+
+      // Banda diagonal ondulante estilo ola de partículas
+      float waveGate = 0.45 + 0.55 * sin(p.x * 2.2 - p.y * 1.6 - t * 1.1 + fl);
+      vec3 pCol = proPalette(fract(h2 * 1.2 + fl * 0.14));
+      col += pCol * (orb * 0.55 + glint) * waveGate * mix(0.85, 0.40, depth);
+    }
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 116. SPK-117: VÓRTICE DE PARTÍCULAS EN ONDA ESPIRAL (Pixabay 220232)
+ * Anillo brillante alrededor de un centro negro expulsando miles de chispas en brazos espirales.
+ */
+const SHADER_SPK_SPIRAL_EMBER_RING = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.34;
+  float r = length(p) / mix(0.85, 1.35, uScale);
+  float a = atan(p.y, p.x);
+
+  float coreR = 0.17;
+  float maskOutsideCore = smoothstep(coreR * 0.85, coreR * 1.15, r);
+  float outerFade = smoothstep(1.38, 0.32, r);
+
+  // Dos crecientes incandescentes girando en el borde del anillo interior
+  float crescent = pow(max(0.5 + 0.5 * cos(a * 2.0 - t * 1.8), 0.0001), 3.0);
+  float ringBand = exp(-pow(max(abs(r - coreR), 0.0) * 16.0, 1.5));
+  vec3 hotGold = proPalette(0.14);
+  vec3 emberCol = proPalette(0.72);
+  vec3 col = mix(emberCol, hotGold, 0.65) * ringBand * (0.45 + 0.75 * crescent);
+
+  // Brazos logarítmicos en espiral llenos de partículas / chispas
+  float spiralTwist = 2.6 + uComplexity * 2.8;
+  float logR = log(max(r, 0.05));
+  float spiralAng = a - logR * spiralTwist - t * 1.35;
+
+  float arms = 3.0 + floor(uComplexity * 4.0);
+  float armEnvelope = pow(max(0.5 + 0.5 * cos(spiralAng * arms), 0.0001), 1.6);
+
+  // Doble escala polar de partículas discretas viajando hacia fuera
+  vec3 sparks = vec3(0.0);
+  for (int k = 0; k < 2; k++) {
+    float fk = float(k);
+    vec2 spCoord = vec2(logR * (10.0 + fk * 8.0) - t * (1.8 + fk * 0.6), (spiralAng / TAU) * (36.0 + fk * 28.0));
+    vec2 spId = floor(spCoord);
+    vec2 spF = fract(spCoord) - 0.5;
+    float h = hash21(spId + vec2(fk * 19.3, 4.7));
+    if (h > (0.34 - 0.18 * armEnvelope)) {
+      vec2 off = (vec2(h, hash21(spId + 3.1)) - 0.5) * 0.52;
+      float d = length(spF - off);
+      float dotSize = mix(0.08, 0.24, uThickness) * (1.1 - fk * 0.25);
+      float pt = smoothstep(dotSize * 1.4, dotSize * 0.2, d);
+      float glow = exp(-d * 10.0) * 0.45;
+      float radialHeat = smoothstep(1.1, coreR, r);
+      vec3 cPt = mix(emberCol, hotGold, radialHeat * 0.75 + h * 0.25);
+      sparks += cPt * (pt + glow) * (0.35 + 0.65 * armEnvelope);
+    }
+  }
+
+  col += sparks * maskOutsideCore * outerFade;
+  col *= (1.0 + 0.22 * uBeatPulse);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 117. SPK-118: ONDA DE METEORITOS & CHISPAS ESTELARES EN V (Pixabay 199583)
+ * Cielo azul profundo nocturno con dos ríos simétricos de partículas chocando en destello central.
+ */
+const SHADER_SPK_METEOR_V_WAVE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.34;
+  float bass = uAudioFFT.x * 0.30 + uBeatPulse * 0.25;
+
+  // Fondo cielo azul medianoche profundo con leve degradado
+  vec3 cSky = mix(vec3(0.008, 0.015, 0.042), vec3(0.018, 0.042, 0.11), smoothstep(1.2, 0.0, length(p)));
+  vec3 col = cSky;
+
+  // Estrellas de fondo parpadeando suavemente
+  vec2 starCell = floor(p * 18.0);
+  vec2 starF = fract(p * 18.0) - 0.5;
+  float sh = hash21(starCell);
+  if (sh > 0.76) {
+    float sd = length(starF - (vec2(sh, fract(sh * 13.7)) - 0.5) * 0.55);
+    float tw = 0.45 + 0.55 * sin(t * 2.6 + sh * TAU);
+    col += vec3(0.55, 0.78, 0.96) * exp(-sd * 18.0) * tw * 0.42;
+  }
+
+  // Dos estelas simétricas en V superior y eco inferior convergiendo en el centro (x=0, y=-0.04)
+  vec2 symP = vec2(abs(p.x), p.y + 0.04);
+  float slopeTop = mix(0.45, 0.68, uScale * 0.5 + 0.3);
+  float dTop = abs(symP.y - symP.x * slopeTop);
+  float dBot = abs(symP.y + symP.x * slopeTop * 0.85);
+
+  float bandWTop = mix(0.055, 0.115, uThickness) * (1.0 + symP.x * 0.35);
+  float bandWBot = bandWTop * 1.45;
+  float inTop = smoothstep(bandWTop, 0.0, dTop);
+  float inBot = smoothstep(bandWBot, 0.0, dBot) * 0.58;
+
+  // Polvo de partículas chispeantes viajando hacia el vértice central
+  vec2 dustUvTop = vec2(symP.x * 26.0 + t * 4.5, (symP.y - symP.x * slopeTop) * 32.0);
+  vec2 dId = floor(dustUvTop);
+  vec2 dF = fract(dustUvTop) - 0.5;
+  float dh = hash21(dId);
+  float dDot = smoothstep(0.32, 0.06, length(dF - (vec2(dh, fract(dh * 7.3)) - 0.5) * 0.5)) * step(0.28, dh);
+
+  vec2 dustUvBot = vec2(symP.x * 20.0 - t * 3.0, (symP.y + symP.x * slopeTop * 0.85) * 24.0);
+  vec2 bId = floor(dustUvBot);
+  float bh = hash21(bId + 41.2);
+  float bDot = smoothstep(0.36, 0.08, length(fract(dustUvBot) - 0.5)) * step(0.42, bh);
+
+  vec3 cCyan = proPalette(fract(0.35 + symP.x * 0.18));
+  vec3 cCobalt = proPalette(0.62);
+  col += mix(cCobalt, cCyan, 0.65) * (inTop * (0.28 + dDot * 0.95) + inBot * (0.18 + bDot * 0.72));
+
+  // Destello central controlado + rayos radiales suaves en el vértice de choque
+  float apexR = length(vec2(p.x, p.y + 0.04));
+  float apexA = atan(p.y + 0.04, p.x);
+  float rays = pow(max(0.5 + 0.5 * cos(apexA * 10.0 + t * 0.6), 0.0001), 4.0);
+  float coreFlare = exp(-apexR * (7.5 - 2.0 * bass)) * (0.55 + 0.35 * rays);
+  col += mix(cCyan, vec3(0.84, 0.90, 0.96), 0.45) * coreFlare;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 118. SPK-119: CINTAS Y LÍNEAS 3D TRENZADAS (Interweaving 3D Light Ribbons)
+ * 8 órbitas luminosas en 3D cruzándose por delante y por detrás con oclusión real de profundidad.
+ */
+const SHADER_SPK_INTERWEAVE_LINES_3D = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.36;
+  float zoom = mix(0.85, 1.45, uScale);
+  vec2 q = p * zoom;
+
+  vec3 col = vec3(0.0);
+  float bestZ = -99.0;
+  float lineW = mix(0.008, 0.028, uThickness);
+  float numRibbons = 5.0 + floor(uComplexity * 3.99);
+
+  for (int i = 0; i < 8; i++) {
+    float fi = float(i);
+    if (fi >= numRibbons) break;
+
+    float phase = fi * 0.785 + t * (0.55 + mod(fi, 2.0) * 0.25);
+    float tilt = fi * (PI / 8.0) + sin(t * 0.35 + fi) * (0.25 + uChaos * 0.35);
+    vec2 rp = q * rot2D(tilt);
+
+    float ampY = 0.24 + 0.28 * cos(t * 0.42 + fi * 1.1);
+    float curveY = ampY * sin(rp.x * (2.2 + mod(fi, 3.0) * 0.6) + phase);
+    float curveZ = cos(rp.x * (2.2 + mod(fi, 3.0) * 0.6) + phase); // profundidad 3D (+ delante, - detrás)
+
+    float d = abs(rp.y - curveY);
+    float mask = smoothstep(lineW * 1.35, lineW * 0.25, d);
+    float glow = exp(-d / max(lineW * 2.4, 0.004)) * 0.45;
+    float envX = smoothstep(1.35, 0.45, abs(rp.x));
+
+    float depthShade = mix(0.32, 1.05, curveZ * 0.5 + 0.5);
+    vec3 ribCol = proPalette(fract(fi * 0.14 + 0.08 + t * 0.04)) * depthShade;
+
+    // Oclusión por Z: si pasa por delante, oscurece levemente la cinta de atrás dando cruce 3D real
+    float occShadow = smoothstep(lineW * 3.8, lineW * 1.1, d) * envX;
+    if (curveZ >= bestZ && mask > 0.05) {
+      col *= (1.0 - occShadow * 0.68);
+      col = max(col, ribCol * (mask + glow) * envX);
+      bestZ = mix(bestZ, curveZ, mask);
+    } else {
+      col += ribCol * (mask * (1.0 - occShadow * 0.25) + glow * 0.6) * envX * 0.78;
+    }
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+/**
+ * 119. SPK-120: FUENTES DE FUEGO FRÍO & CHISPAS 3D (Stage Cold Sparks Fountain)
+ * Tres surtidores parabólicos de chispas doradas y multicolor subiendo con gravedad real al ritmo.
+ */
+const SHADER_SPK_SPARK_FOUNTAIN_3D = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float bass = uAudioFFT.x * 0.35 + uBeatPulse * 0.28;
+  vec3 col = vec3(0.0);
+
+  // 3 boquillas de fuego frío en la base del escenario
+  float spread = mix(0.65, 1.05, uScale);
+  const int JETS = 12;
+
+  for (int n = 0; n < 3; n++) {
+    float fn = float(n) - 1.0;
+    vec2 origin = vec2(fn * spread * 0.72, -0.92);
+
+    for (int j = 0; j < JETS; j++) {
+      float fj = float(j);
+      float seed = hash21(vec2(fn * 17.0 + 3.0, fj * 11.3));
+      float cycle = fract(t * (0.45 + seed * 0.25) + fj / float(JETS) + float(n) * 0.33);
+
+      float vx = (seed - 0.5) * (0.75 + uChaos * 0.55) - fn * 0.14;
+      float vy = (1.65 + 0.55 * fract(seed * 9.7) + 0.45 * bass) * mix(0.82, 1.15, uScale);
+      float grav = 1.15;
+
+      // Posición instantánea de la chispa principal y su estela inmediata
+      vec2 spPos = origin + vec2(vx * cycle * 1.45, vy * cycle - 0.5 * grav * cycle * cycle * 1.65);
+      float tailT = max(cycle - 0.085, 0.0);
+      vec2 spTail = origin + vec2(vx * tailT * 1.45, vy * tailT - 0.5 * grav * tailT * tailT * 1.65);
+
+      float dSeg = sdSegment(p, spTail, spPos);
+      float lifeAlpha = smoothstep(0.0, 0.08, cycle) * smoothstep(1.0, 0.55, cycle);
+      float w = mix(0.006, 0.022, uThickness) * (1.0 - cycle * 0.35);
+
+      float streak = exp(-dSeg / max(w * 1.6, 0.004)) * lifeAlpha;
+      float sparkHead = exp(-length(p - spPos) / max(w * 2.2, 0.005)) * lifeAlpha;
+
+      vec3 spCol = mix(proPalette(0.14 + float(n) * 0.08), proPalette(0.75 + seed * 0.2), cycle * 0.65);
+      col += spCol * (streak * 0.62 + sparkHead * 0.55);
+    }
+
+    // Resplandor cálido en la boquilla del escenario
+    float dNoz = length(p - origin);
+    col += proPalette(0.14) * exp(-dNoz * 5.2) * (0.32 + 0.35 * bass);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
 export const GENERATOR_SHADERS = [
   // BANK A (0..7) [GEO]: Orthographic 2D Geometry, Squares, Triangles & Polygons
   SHADER_KINETIC_SQUARES,
@@ -6482,5 +6954,15 @@ export const GENERATOR_SHADERS = [
   SHADER_RIG_MULTI_DIAMOND,
   SHADER_RIG_CEILING_TRUSS,
   SHADER_RIG_HEX_SHUTTER_WALL,
-  SHADER_RIG_CROSS_MONOLITH
+  SHADER_RIG_CROSS_MONOLITH,
+
+  // BANK O (112..119) [SPK]: 3D Color Shapes, Interlocking Lines, Disco Dots & Sparks (Pixabay)
+  SHADER_SPK_COLOR_FACETS_3D,
+  SHADER_SPK_INTERLOCK_ARCS_3D,
+  SHADER_SPK_DISCO_DOT_TUNNEL,
+  SHADER_SPK_CONFETTI_BOKEH_3D,
+  SHADER_SPK_SPIRAL_EMBER_RING,
+  SHADER_SPK_METEOR_V_WAVE,
+  SHADER_SPK_INTERWEAVE_LINES_3D,
+  SHADER_SPK_SPARK_FOUNTAIN_3D
 ];

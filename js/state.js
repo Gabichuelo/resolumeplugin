@@ -1311,6 +1311,80 @@ export const GENERATORS = [
     shortName: 'CRUZ MONOLITO LED',
     category: 'STAGE RIG / LED',
     description: 'Bastidor arquitectónico en X monumental sobre cascadas convergentes de barras LED de escenario.'
+  },
+
+  // ================= BANK O (112..119) [SPK]: 3D COLOR, PUNTOS DISCO, PARTÍCULAS Y SPARKS =================
+  {
+    id: 112,
+    bank: 'SPK',
+    code: 'SPK-113',
+    name: 'FIGURAS 3D COLOR CALEIDOSCOPIO',
+    shortName: 'FIGURAS 3D COLOR',
+    category: '3D COLOR / PRISMAS',
+    description: 'Bloques 3D biselados, chevrones y prismas con colores vivos y bordes definidos en simetría x4.'
+  },
+  {
+    id: 113,
+    bank: 'SPK',
+    code: 'SPK-114',
+    name: 'ARCOS Y LÍNEAS 3D ENTRELAZADAS',
+    shortName: 'ARCOS 3D COMBINADOS',
+    category: 'LÍNEAS 3D / ESTUDIO',
+    description: 'Arcos concéntricos 3D partidos con sombras suaves girando a contratiempo sobre plano oscuro.'
+  },
+  {
+    id: 114,
+    bank: 'SPK',
+    code: 'SPK-115',
+    name: 'TÚNEL DE PUNTOS DISCO 3D',
+    shortName: 'TÚNEL PUNTOS DISCO',
+    category: 'PUNTOS / CELEBRACIÓN',
+    description: 'Anillos profundos de puntos LED brillantes volando hacia cámara con cambio suave de color.'
+  },
+  {
+    id: 115,
+    bank: 'SPK',
+    code: 'SPK-116',
+    name: 'PARTÍCULAS DISCO & BOKEH 3D',
+    shortName: 'PARTÍCULAS DISCO 3D',
+    category: 'PARTÍCULAS / BOKEH',
+    description: 'Olas diagonales de partículas festivas multicolor y círculos bokeh en 6 planos de profundidad.'
+  },
+  {
+    id: 116,
+    bank: 'SPK',
+    code: 'SPK-117',
+    name: 'VÓRTICE ESPIRAL DE PARTÍCULAS',
+    shortName: 'ESPIRAL EMBER RING',
+    category: 'PARTÍCULAS / ESPIRAL',
+    description: 'Anillo luminoso con centro negro expulsando miles de chispas en brazos espirales.'
+  },
+  {
+    id: 117,
+    bank: 'SPK',
+    code: 'SPK-118',
+    name: 'ONDA DE METEORITOS & CHISPAS',
+    shortName: 'METEORITO V WAVE',
+    category: 'SPARKS / ESPACIO',
+    description: 'Dos ríos simétricos de polvo de estrellas convergiendo en un destello central sobre cielo nocturno.'
+  },
+  {
+    id: 118,
+    bank: 'SPK',
+    code: 'SPK-119',
+    name: 'LÍNEAS 3D TRENZADAS EN ÓRBITA',
+    shortName: 'LÍNEAS 3D TRENZADAS',
+    category: 'LÍNEAS 3D / ORBITAL',
+    description: 'Cintas luminosas en 3D cruzándose por delante y por detrás con oclusión real de profundidad.'
+  },
+  {
+    id: 119,
+    bank: 'SPK',
+    code: 'SPK-120',
+    name: 'FUENTES DE FUEGO FRÍO & SPARKS',
+    shortName: 'FUENTE SPARKS 3D',
+    category: 'SPARKS / FUEGO FRÍO',
+    description: 'Tres surtidores parabólicos de chispas de escenario con estelas brillantes al ritmo del bombo.'
   }
 ];
 
@@ -1457,7 +1531,17 @@ export const CURATED_ART_LOOKS = {
   108: { palettes: [28, 1, 29, 22], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
   109: { palettes: [28, 1, 29, 16], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
   110: { palettes: [28, 1, 29, 22], speed: [0.18, 0.36], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
-  111: { palettes: [28, 1, 29, 16], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] }
+  111: { palettes: [28, 1, 29, 16], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+
+  // BANK O (112..119) [SPK]: 3D COLOR, PUNTOS DISCO, PARTÍCULAS Y SPARKS
+  112: { palettes: [20, 21, 16, 26], speed: [0.22, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.66], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  113: { palettes: [18, 22, 24, 28], speed: [0.20, 0.36], scale: [0.24, 0.48], complexity: [0.32, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  114: { palettes: [27, 24, 22, 16], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.15] },
+  115: { palettes: [24, 25, 20, 22], speed: [0.18, 0.34], scale: [0.24, 0.50], complexity: [0.34, 0.66], thickness: [0.35, 0.60], chaos: [0.04, 0.14] },
+  116: { palettes: [14, 27, 24, 21], speed: [0.22, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  117: { palettes: [22, 17, 25, 28], speed: [0.20, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
+  118: { palettes: [16, 22, 20, 29], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.36, 0.68], thickness: [0.32, 0.56], chaos: [0.04, 0.15] },
+  119: { palettes: [27, 14, 24, 21], speed: [0.22, 0.40], scale: [0.26, 0.52], complexity: [0.34, 0.66], thickness: [0.34, 0.58], chaos: [0.05, 0.16] }
 };
 
 /**
@@ -1467,9 +1551,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (112 LOOPS PRO)',
+    title: 'TODO EN AUTO (120 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 112 loops (Stage LED Rig, Top Pixabay, Reflejos/Bokeh, Óptico Hipno, Túneles 3D, Pexels Art, Anyma/Prydz, Visual Lab y clásicos) casi 2 horas sin repetir.',
+    desc: 'Recorre los 120 loops (Sparks/3D Color, Stage LED Rig, Top Pixabay, Reflejos/Bokeh, Óptico, Túneles, Art, Hologramas y clásicos) más de 2 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1478,6 +1562,21 @@ export const WIZARD_PRESETS = [
     styleMode: 0,
     startGen: 48,
     palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  },
+  {
+    id: 'SPARKS_3D_PACK',
+    icon: '🎆',
+    title: '3D COLOR, PUNTOS & SPARKS (PIXABAY)',
+    badge: 'NUEVO 120',
+    desc: '8 visuales de prismas 3D multicolor, arcos combinados, túneles de puntos disco, partículas bokeh, espirales de fuego y chispas.',
+    pool: 'SPK',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 112,
+    palettes: [20, 22, 24, 27, 14, 16]
   },
   {
     id: 'STAGE_RIG_LED',
@@ -2182,8 +2281,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 112)
-      lapTotalLoops: 112,      // Total de loops en la vuelta actual (112 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 120)
+      lapTotalLoops: 120,      // Total de loops en la vuelta actual (120 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
