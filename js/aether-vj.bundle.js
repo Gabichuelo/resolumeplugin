@@ -3891,7 +3891,7 @@ void main() {
     vec2 qp = p * rot2D(sin(t * 0.4) * 0.15 * (1.0 - z));
     float dBox = sdBox2D(qp, vec2(r * 1.15, r * 0.85));
     float wall = smoothstep(0.03 * r, 0.0, abs(dBox));
-    float slit = renderNeonTube(dBox, mix(0.004, 0.016, uThickness), proPalette(fract(fi * 0.14 + t * 0.06)));
+    vec3 slit = renderNeonTube(dBox, mix(0.004, 0.016, uThickness), proPalette(fract(fi * 0.14 + t * 0.06)));
     float fade = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
     col += (vec3(0.09, 0.11, 0.14) * wall + slit * 0.88) * fade;
   }
@@ -5127,10 +5127,10 @@ void main() {
   float cx = p.x * cols * 0.5;
   float id = floor(cx + 0.5);
   float fx = abs(fract(cx + 0.5) - 0.5);
-  float active = exp(-abs(id - sin(t * 0.8) * cols * 0.45) * 0.55);
+  float beamGlow = exp(-abs(id - sin(t * 0.8) * cols * 0.45) * 0.55);
   float dCol = sdRoundedBox(vec2(fx, py - 0.15), vec2(mix(0.08, 0.26, uThickness), 0.58), 0.03);
   vec3 c = proPalette(fract(abs(id) * 0.14 + 0.1));
-  vec3 col = c * flatFill(dCol) * 0.35 + renderNeonTube(dCol, 0.016, c) * (0.35 + 0.65 * active);
+  vec3 col = c * flatFill(dCol) * 0.35 + renderNeonTube(dCol, 0.016, c) * (0.35 + 0.65 * beamGlow);
   if (isFloor) col *= exp(-(-0.35 - p.y) * 3.8) * 0.45;
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

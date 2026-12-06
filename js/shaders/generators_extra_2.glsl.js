@@ -625,10 +625,10 @@ void main() {
   float cx = p.x * cols * 0.5;
   float id = floor(cx + 0.5);
   float fx = abs(fract(cx + 0.5) - 0.5);
-  float active = exp(-abs(id - sin(t * 0.8) * cols * 0.45) * 0.55);
+  float beamGlow = exp(-abs(id - sin(t * 0.8) * cols * 0.45) * 0.55);
   float dCol = sdRoundedBox(vec2(fx, py - 0.15), vec2(mix(0.08, 0.26, uThickness), 0.58), 0.03);
   vec3 c = proPalette(fract(abs(id) * 0.14 + 0.1));
-  vec3 col = c * flatFill(dCol) * 0.35 + renderNeonTube(dCol, 0.016, c) * (0.35 + 0.65 * active);
+  vec3 col = c * flatFill(dCol) * 0.35 + renderNeonTube(dCol, 0.016, c) * (0.35 + 0.65 * beamGlow);
   if (isFloor) col *= exp(-(-0.35 - p.y) * 3.8) * 0.45;
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

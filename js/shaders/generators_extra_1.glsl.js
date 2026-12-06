@@ -465,7 +465,7 @@ void main() {
     vec2 qp = p * rot2D(sin(t * 0.4) * 0.15 * (1.0 - z));
     float dBox = sdBox2D(qp, vec2(r * 1.15, r * 0.85));
     float wall = smoothstep(0.03 * r, 0.0, abs(dBox));
-    float slit = renderNeonTube(dBox, mix(0.004, 0.016, uThickness), proPalette(fract(fi * 0.14 + t * 0.06)));
+    vec3 slit = renderNeonTube(dBox, mix(0.004, 0.016, uThickness), proPalette(fract(fi * 0.14 + t * 0.06)));
     float fade = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
     col += (vec3(0.09, 0.11, 0.14) * wall + slit * 0.88) * fade;
   }
