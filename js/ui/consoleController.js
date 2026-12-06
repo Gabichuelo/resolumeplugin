@@ -815,6 +815,26 @@ export class ConsoleController {
         titleEl.textContent = '💡 FAMILIA RIG: STAGE LED RIG — TUBOS LED, PERSIANAS METÁLICAS Y ARQUITECTURA 4K';
       } else if (activeBank === 'SPK') {
         titleEl.textContent = '🎆 FAMILIA SPK: FIGURAS 3D COLOR, ARCOS 3D, PUNTOS DISCO, PARTÍCULAS Y SPARKS';
+      } else if (activeBank === 'NEO') {
+        titleEl.textContent = '✨ FAMILIA NEO: NEÓN DE CRISTAL, ESPEJOS INFINITOS Y SUELO HÚMEDO';
+      } else if (activeBank === 'LAS') {
+        titleEl.textContent = '⚡ FAMILIA LAS: LÁSERES 3D VOLUMÉTRICOS Y ABANICOS DE ESCENARIO';
+      } else if (activeBank === 'CYB') {
+        titleEl.textContent = '🌀 FAMILIA CYB: TÚNELES CYBER, PORTALES STARGATE Y ANILLOS CROMO';
+      } else if (activeBank === 'PRZ') {
+        titleEl.textContent = '💎 FAMILIA PRZ: PRISMAS 3D MULTICOLOR, CUBOS Y FORMAS EN PROGRESIÓN';
+      } else if (activeBank === 'DOT') {
+        titleEl.textContent = '🔵 FAMILIA DOT: ESFERAS 3D DE PUNTOS, CONSTELACIONES Y MATRIZ LED';
+      } else if (activeBank === 'STR') {
+        titleEl.textContent = '☄️ FAMILIA STR: COMETAS, METEORITOS, GALAXIAS Y EXPLOSIONES SPARKS';
+      } else if (activeBank === 'WAV') {
+        titleEl.textContent = '🌊 FAMILIA WAV: ONDAS 3D, DOBLE HÉLICE TRENZADA Y SEDA LÍQUIDA';
+      } else if (activeBank === 'KLD') {
+        titleEl.textContent = '❄️ FAMILIA KLD: MANDALAS NEÓN, VITRALES Y CALEIDOSCOPIOS 3D';
+      } else if (activeBank === 'ARC') {
+        titleEl.textContent = '🏛 FAMILIA ARC: BÓVEDAS, COLUMNAS DE ESTADIO, TRUSS Y PANELES 3D';
+      } else if (activeBank === 'OPT2') {
+        titleEl.textContent = '👁 FAMILIA OPT2: MOIRÉ, PROGRESIONES MORPH, ESCHER Y FINALE 200';
       } else if (activeBank === 'FLT') {
         titleEl.textContent = 'FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)';
       } else if (activeBank === 'MIN') {
@@ -1133,7 +1153,7 @@ export class ConsoleController {
     d.apPoolBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         st.autopilotBankPool = btn.getAttribute('data-pool');
-        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'PIX', 'RIG', 'SPK', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
+        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'PIX', 'RIG', 'SPK', 'NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
           st.activeBankTab = st.autopilotBankPool;
           this._buildGeneratorBanks();
         }

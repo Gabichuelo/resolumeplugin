@@ -1340,10 +1340,13 @@
         <span id="m-wiz-active-badge" style="color:var(--amber);font-weight:900">TODO EN AUTO</span>
       </div>
       <div class="help-text" style="margin-bottom:8px">
-        Pulsa el estilo del evento y olvídate: deja los 120 loops mejorados en automático sin parpadeos raros.
+        Pulsa el estilo del evento y olvídate: deja los 200 loops en 25 familias en automático sin parpadeos raros.
       </div>
       <div class="grid-2" id="m-wizard-preset-grid" style="margin-bottom:8px">
-        <button type="button" class="btn-pad active" data-wiz-preset="AUTO_PRO_56">✨ AUTO 120 LOOPS PRO</button>
+        <button type="button" class="btn-pad active" data-wiz-preset="AUTO_PRO_56">✨ AUTO 200 LOOPS PRO</button>
+        <button type="button" class="btn-pad" data-wiz-preset="NEON_LASER_200" style="border-color: #34d399; color: #a7f3d0;">⚡ NEÓN, LÁSER &amp; CYBER</button>
+        <button type="button" class="btn-pad" data-wiz-preset="DOTS_SPARKS_200" style="border-color: #c084fc; color: #e9d5ff;">🔵 PUNTOS &amp; SPARKS</button>
+        <button type="button" class="btn-pad" data-wiz-preset="PRISMS_KALEIDO_200" style="border-color: #f472b6; color: #fbcfe8;">💎 PRISMAS &amp; MANDALAS</button>
         <button type="button" class="btn-pad" data-wiz-preset="SPARKS_3D_PACK" style="border-color: #fbbf24; color: #fde68a;">🎆 3D, PUNTOS &amp; SPARKS</button>
         <button type="button" class="btn-pad" data-wiz-preset="STAGE_RIG_LED" style="border-color: #e2e8f0; color: #f8fafc;">💡 STAGE LED RIG</button>
         <button type="button" class="btn-pad" data-wiz-preset="BEAT_LINES_DARK" style="border-color: #22d3ee; color: #a5f3fc;">⬛ LÍNEAS BEAT NEGRO</button>
@@ -1389,7 +1392,7 @@
     <div class="card" style="border-color: rgba(0, 240, 255, 0.45)">
       <div class="card-title">
         <span>🤖 PILOTO AUTO Y MUTACIÓN POR VUELTA</span>
-        <span id="m-lap-readout" style="color:var(--cyan);font-weight:900">VUELTA #1 · LOOP 1/120</span>
+        <span id="m-lap-readout" style="color:var(--cyan);font-weight:900">VUELTA #1 · LOOP 1/200</span>
       </div>
 
       <button type="button" id="btn-m-all-auto" class="btn-pad amber-active btn-big btn-full" style="margin-bottom:8px;font-size:12px">
@@ -1427,15 +1430,25 @@
         <button type="button" class="btn-pad" data-pool="PIX" style="border-color: #facc15; color: #fef08a;">🎬 Pixabay Top</button>
         <button type="button" class="btn-pad" data-pool="RIG" style="border-color: #e2e8f0; color: #f8fafc;">💡 Stage LED Rig</button>
         <button type="button" class="btn-pad" data-pool="SPK" style="border-color: #fbbf24; color: #fde68a;">🎆 3D &amp; Sparks (8)</button>
+        <button type="button" class="btn-pad" data-pool="NEO" style="border-color: #67e8f9; color: #a5f3fc;">✨ Neón Espejo (8)</button>
+        <button type="button" class="btn-pad" data-pool="LAS" style="border-color: #34d399; color: #a7f3d0;">⚡ Láseres 3D (8)</button>
+        <button type="button" class="btn-pad" data-pool="CYB" style="border-color: #60a5fa; color: #bfdbfe;">🌀 Cyber Portal (8)</button>
+        <button type="button" class="btn-pad" data-pool="PRZ" style="border-color: #f472b6; color: #fbcfe8;">💎 Prismas 3D (8)</button>
+        <button type="button" class="btn-pad" data-pool="DOT" style="border-color: #c084fc; color: #e9d5ff;">🔵 Puntos LED (8)</button>
+        <button type="button" class="btn-pad" data-pool="STR" style="border-color: #fb923c; color: #fed7aa;">☄️ Cometas (8)</button>
+        <button type="button" class="btn-pad" data-pool="WAV" style="border-color: #2dd4bf; color: #99f6e4;">🌊 Ondas 3D (8)</button>
+        <button type="button" class="btn-pad" data-pool="KLD" style="border-color: #e879f9; color: #f5d0fe;">❄️ Mandalas (8)</button>
+        <button type="button" class="btn-pad" data-pool="ARC" style="border-color: #cbd5e1; color: #f1f5f9;">🏛 Arq LED (8)</button>
+        <button type="button" class="btn-pad" data-pool="OPT2" style="border-color: #fda4af; color: #ffe4e6;">👁 Óptico 2 (8)</button>
         <button type="button" class="btn-pad" data-pool="FLT">1. Planos (8)</button>
         <button type="button" class="btn-pad" data-pool="MIN">2. Arcos (8)</button>
         <button type="button" class="btn-pad" data-pool="MOT">3. Escena (8)</button>
         <button type="button" class="btn-pad" data-pool="GEO">4. Formas (8)</button>
         <button type="button" class="btn-pad" data-pool="KIN">5. Barrido (8)</button>
         <button type="button" class="btn-pad" data-pool="SPC">6. 🧊 3D (8)</button>
-        <button type="button" class="btn-pad" data-pool="PRO_MIX" style="border-color: var(--cyan); color: var(--cyan);">🎨 Mix PRO+ART</button>
+        <button type="button" class="btn-pad" data-pool="PRO_MIX" style="border-color: var(--cyan); color: var(--cyan);">🎨 Mix PRO+4K</button>
         <button type="button" class="btn-pad" data-pool="FLAT_GEO_KIN">40 Planos/2D</button>
-        <button type="button" class="btn-pad active" data-pool="ALL" style="grid-column: span 2;">🌐 TODOS (120)</button>
+        <button type="button" class="btn-pad active" data-pool="ALL" style="grid-column: span 2;">🌐 TODOS (200)</button>
       </div>
 
       <div class="card-title" style="margin-top:10px;margin-bottom:6px">
@@ -1457,10 +1470,10 @@
       </div>
     </div>
 
-    <!-- TARJETA 2: 120 LOOPS MANUALES POR FAMILIA -->
+    <!-- TARJETA 2: 200 LOOPS MANUALES POR FAMILIA -->
     <div class="card">
       <div class="card-title">
-        <span>🌀 ELEGIR LOOP MANUALMENTE (120 GENERADORES)</span>
+        <span>🌀 ELEGIR LOOP MANUALMENTE (200 GENERADORES)</span>
       </div>
       <div class="grid-6" id="m-bank-tabs" style="margin-bottom:10px">
         <button type="button" class="btn-pad amber-active" data-bank="PRO" style="grid-column: span 3; border-color: var(--amber);">★ PRO LAB (8)</button>
@@ -1471,7 +1484,17 @@
         <button type="button" class="btn-pad" data-bank="FLX" style="grid-column: span 3; border-color: #fb923c; color: #fed7aa;">🪩 REFLEJOS 4K (8)</button>
         <button type="button" class="btn-pad" data-bank="PIX" style="grid-column: span 3; border-color: #facc15; color: #fef08a;">🎬 TOP PIXABAY (8)</button>
         <button type="button" class="btn-pad" data-bank="RIG" style="grid-column: span 3; border-color: #e2e8f0; color: #f8fafc;">💡 STAGE RIG (8)</button>
-        <button type="button" class="btn-pad" data-bank="SPK" style="grid-column: span 6; border-color: #fbbf24; color: #fde68a;">🎆 3D COLOR, PUNTOS DISCO &amp; SPARKS (8)</button>
+        <button type="button" class="btn-pad" data-bank="SPK" style="grid-column: span 3; border-color: #fbbf24; color: #fde68a;">🎆 3D &amp; SPARKS (8)</button>
+        <button type="button" class="btn-pad" data-bank="NEO" style="grid-column: span 3; border-color: #67e8f9; color: #a5f3fc;">✨ NEÓN ESPEJO (8)</button>
+        <button type="button" class="btn-pad" data-bank="LAS" style="grid-column: span 3; border-color: #34d399; color: #a7f3d0;">⚡ LÁSERES 3D (8)</button>
+        <button type="button" class="btn-pad" data-bank="CYB" style="grid-column: span 3; border-color: #60a5fa; color: #bfdbfe;">🌀 CYBER PORTAL (8)</button>
+        <button type="button" class="btn-pad" data-bank="PRZ" style="grid-column: span 3; border-color: #f472b6; color: #fbcfe8;">💎 PRISMAS 3D (8)</button>
+        <button type="button" class="btn-pad" data-bank="DOT" style="grid-column: span 3; border-color: #c084fc; color: #e9d5ff;">🔵 PUNTOS LED (8)</button>
+        <button type="button" class="btn-pad" data-bank="STR" style="grid-column: span 3; border-color: #fb923c; color: #fed7aa;">☄️ COMETAS (8)</button>
+        <button type="button" class="btn-pad" data-bank="WAV" style="grid-column: span 3; border-color: #2dd4bf; color: #99f6e4;">🌊 ONDAS 3D (8)</button>
+        <button type="button" class="btn-pad" data-bank="KLD" style="grid-column: span 3; border-color: #e879f9; color: #f5d0fe;">❄️ MANDALAS (8)</button>
+        <button type="button" class="btn-pad" data-bank="ARC" style="grid-column: span 3; border-color: #cbd5e1; color: #f1f5f9;">🏛 ARQ LED (8)</button>
+        <button type="button" class="btn-pad" data-bank="OPT2" style="grid-column: span 6; border-color: #fda4af; color: #ffe4e6;">👁 ÓPTICO PRO 2 &amp; FINALE 200 (8)</button>
         <button type="button" class="btn-pad" data-bank="FLT">1. PLANOS</button>
         <button type="button" class="btn-pad" data-bank="MIN">2. ARCOS</button>
         <button type="button" class="btn-pad" data-bank="MOT">3. ESCENA</button>
@@ -2249,6 +2272,106 @@
           { id: 117, code: 'SPK-118', name: 'METEORITO V WAVE' },
           { id: 118, code: 'SPK-119', name: 'LÍNEAS 3D TRENZADAS' },
           { id: 119, code: 'SPK-120', name: 'FUENTE SPARKS 3D' }
+        ],
+        NEO: [
+          { id: 120, code: 'NEO-121', name: 'ESPEJO NEÓN' },
+          { id: 121, code: 'NEO-122', name: 'ARCOS HÚMEDOS' },
+          { id: 122, code: 'NEO-123', name: 'TUBOS CRUZADOS' },
+          { id: 123, code: 'NEO-124', name: 'ESPEJO MORPH' },
+          { id: 124, code: 'NEO-125', name: 'ESCALERA NEÓN' },
+          { id: 125, code: 'NEO-126', name: 'CÚPULA NEÓN' },
+          { id: 126, code: 'NEO-127', name: 'DOBLE MARCO BEAT' },
+          { id: 127, code: 'NEO-128', name: 'CINTAS NEÓN' }
+        ],
+        LAS: [
+          { id: 128, code: 'LAS-129', name: 'ABANICO LÁSER X2' },
+          { id: 129, code: 'LAS-130', name: 'PIRÁMIDE LÁSER' },
+          { id: 130, code: 'LAS-131', name: 'CORTINA LÁSER' },
+          { id: 131, code: 'LAS-132', name: 'LIQUID SKY' },
+          { id: 132, code: 'LAS-133', name: 'QUAD LÁSER' },
+          { id: 133, code: 'LAS-134', name: 'ESTRELLA LÁSER' },
+          { id: 134, code: 'LAS-135', name: 'OCTÁGONO LÁSER' },
+          { id: 135, code: 'LAS-136', name: 'RED NODOS LÁSER' }
+        ],
+        CYB: [
+          { id: 136, code: 'CYB-137', name: 'PASILLO CYBER' },
+          { id: 137, code: 'CYB-138', name: 'BÓVEDA TRIÁNGULO' },
+          { id: 138, code: 'CYB-139', name: 'PANAL CYBER' },
+          { id: 139, code: 'CYB-140', name: 'ANILLOS CROMO' },
+          { id: 140, code: 'CYB-141', name: 'PORTAL DOBLE' },
+          { id: 141, code: 'CYB-142', name: 'TUBO LÍNEAS BEAT' },
+          { id: 142, code: 'CYB-143', name: 'VÓRTICE VENTANAS' },
+          { id: 143, code: 'CYB-144', name: 'STARGATE 3D' }
+        ],
+        PRZ: [
+          { id: 144, code: 'PRZ-145', name: 'CUBOS OLA 3D' },
+          { id: 145, code: 'PRZ-146', name: 'PIRÁMIDES 3D' },
+          { id: 146, code: 'PRZ-147', name: 'JOYAS CRISTAL' },
+          { id: 147, code: 'PRZ-148', name: 'PISTONES MORPH' },
+          { id: 148, code: 'PRZ-149', name: 'TÓTEMS COLOR' },
+          { id: 149, code: 'PRZ-150', name: 'CINTA ISO 3D' },
+          { id: 150, code: 'PRZ-151', name: 'DIAMANTE JOYA' },
+          { id: 151, code: 'PRZ-152', name: 'ORIGAMI 3D' }
+        ],
+        DOT: [
+          { id: 152, code: 'DOT-153', name: 'ESFERA PUNTOS 3D' },
+          { id: 153, code: 'DOT-154', name: 'OCÉANO PUNTOS' },
+          { id: 154, code: 'DOT-155', name: 'PUNTOS A LÍNEAS' },
+          { id: 155, code: 'DOT-156', name: 'CASCADA DISCO' },
+          { id: 156, code: 'DOT-157', name: 'ESPIRAL PUNTOS' },
+          { id: 157, code: 'DOT-158', name: 'ESFERAS CROMO' },
+          { id: 158, code: 'DOT-159', name: 'ÓRBITAS PUNTOS' },
+          { id: 159, code: 'DOT-160', name: 'MATRIZ EQ ESPEJO' }
+        ],
+        STR: [
+          { id: 160, code: 'STR-161', name: 'METEORITOS' },
+          { id: 161, code: 'STR-162', name: 'ESTALLIDO SPARKS' },
+          { id: 162, code: 'STR-163', name: 'BRASAS FLOTANTES' },
+          { id: 163, code: 'STR-164', name: 'DOBLE COMETA' },
+          { id: 164, code: 'STR-165', name: 'GALAXIA 3D' },
+          { id: 165, code: 'STR-166', name: 'CHOQUE SPARKS' },
+          { id: 166, code: 'STR-167', name: 'NEBULOSA GLITTER' },
+          { id: 167, code: 'STR-168', name: 'ARO DE CHISPAS' }
+        ],
+        WAV: [
+          { id: 168, code: 'WAV-169', name: 'SEDA WIREFRAME' },
+          { id: 169, code: 'WAV-170', name: 'DOBLE HÉLICE 3D' },
+          { id: 170, code: 'WAV-171', name: 'BANDAS LÍQUIDAS' },
+          { id: 171, code: 'WAV-172', name: 'AGUA NEGRA' },
+          { id: 172, code: 'WAV-173', name: 'ONDAS 3D BEAT' },
+          { id: 173, code: 'WAV-174', name: 'ESPECTRO 3D' },
+          { id: 174, code: 'WAV-175', name: 'TOROIDE LÍNEAS' },
+          { id: 175, code: 'WAV-176', name: 'HORIZONTE RETRO' }
+        ],
+        KLD: [
+          { id: 176, code: 'KLD-177', name: 'MANDALA NEÓN' },
+          { id: 177, code: 'KLD-178', name: 'PRISMA GLASS' },
+          { id: 178, code: 'KLD-179', name: 'LOTO DE LUZ' },
+          { id: 179, code: 'KLD-180', name: 'ESTRELLAS TÚNEL' },
+          { id: 180, code: 'KLD-181', name: 'ROSETÓN VITRAL' },
+          { id: 181, code: 'KLD-182', name: 'MOSAICO ROMBO' },
+          { id: 182, code: 'KLD-183', name: 'ESPIRAL X8' },
+          { id: 183, code: 'KLD-184', name: 'HEX CRISTAL' }
+        ],
+        ARC: [
+          { id: 184, code: 'ARC-185', name: 'BÓVEDA METAL' },
+          { id: 185, code: 'ARC-186', name: 'COLUMNAS LED' },
+          { id: 186, code: 'ARC-187', name: 'BLINDERS LED' },
+          { id: 187, code: 'ARC-188', name: 'VENTANALES 3D' },
+          { id: 188, code: 'ARC-189', name: 'LAMAS VIVAS' },
+          { id: 189, code: 'ARC-190', name: 'PUENTE TRUSS' },
+          { id: 190, code: 'ARC-191', name: 'AZULEJOS 3D' },
+          { id: 191, code: 'ARC-192', name: 'PASARELA ARCOS' }
+        ],
+        OPT2: [
+          { id: 192, code: 'OPT2-193', name: 'PROGRESIÓN 3D' },
+          { id: 193, code: 'OPT2-194', name: 'MOIRÉ ANILLOS' },
+          { id: 194, code: 'OPT2-195', name: 'ESPIRAL HIPNO' },
+          { id: 195, code: 'OPT2-196', name: 'AJEDREZ TÚNEL' },
+          { id: 196, code: 'OPT2-197', name: 'LABERINTO' },
+          { id: 197, code: 'OPT2-198', name: 'WARP LÍNEAS' },
+          { id: 198, code: 'OPT2-199', name: 'CUBOS ESCHER' },
+          { id: 199, code: 'OPT2-200', name: '★ FINALE 200' }
         ]
       };
 
@@ -5519,7 +5642,10 @@
           const wizBadge = document.getElementById('m-wiz-active-badge');
           if (wizBadge) {
             const labels = {
-              AUTO_PRO_56: 'AUTO 120 LOOPS',
+              AUTO_PRO_56: 'AUTO 200 LOOPS',
+              NEON_LASER_200: 'NEÓN, LÁSER & CYBER',
+              DOTS_SPARKS_200: 'PUNTOS & SPARKS',
+              PRISMS_KALEIDO_200: 'PRISMAS & MANDALAS',
               SPARKS_3D_PACK: '3D, PUNTOS & SPARKS',
               STAGE_RIG_LED: 'STAGE LED RIG',
               BEAT_LINES_DARK: 'LÍNEAS BEAT NEGRO',

@@ -27,6 +27,9 @@ class AetherVJApplication {
     this.renderer = new WebGLRenderer(this.canvas);
     // In an unattended kiosk box, reload automatically if the GPU driver crashes and doesn't recover
     this.renderer.autoReloadOnContextLoss = this.isKiosk;
+    if (typeof window !== 'undefined') {
+      window.__aetherVerifyAllShaders = () => this.renderer.compileAllGenerators();
+    }
     this.audioAnalyzer = new AudioAnalyzer(this.state);
     this.autopilot = new AutopilotBrain(this.state);
     this.syncBridge = new SyncBridge(this.state, 'master');

@@ -7,6 +7,8 @@
  *   - BANCO D (24..31) [SPC]: Profundidad 3D, Portales y Horizontes
  */
 
+import { EXTRA_GENERATORS_200, EXTRA_CURATED_LOOKS_200 } from './state_extra.js';
+
 export const SHAPE_MODES = [
   { id: 0, code: 'AUTO', name: 'Automática', icon: '◈' },
   { id: 1, code: 'SQUARE', name: 'Cuadrados □', icon: '□' },
@@ -1385,7 +1387,8 @@ export const GENERATORS = [
     shortName: 'FUENTE SPARKS 3D',
     category: 'SPARKS / FUEGO FRÍO',
     description: 'Tres surtidores parabólicos de chispas de escenario con estelas brillantes al ritmo del bombo.'
-  }
+  },
+  ...EXTRA_GENERATORS_200
 ];
 
 /**
@@ -1541,7 +1544,8 @@ export const CURATED_ART_LOOKS = {
   116: { palettes: [14, 27, 24, 21], speed: [0.22, 0.38], scale: [0.24, 0.50], complexity: [0.34, 0.64], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
   117: { palettes: [22, 17, 25, 28], speed: [0.20, 0.36], scale: [0.24, 0.50], complexity: [0.34, 0.62], thickness: [0.34, 0.58], chaos: [0.04, 0.14] },
   118: { palettes: [16, 22, 20, 29], speed: [0.20, 0.38], scale: [0.24, 0.50], complexity: [0.36, 0.68], thickness: [0.32, 0.56], chaos: [0.04, 0.15] },
-  119: { palettes: [27, 14, 24, 21], speed: [0.22, 0.40], scale: [0.26, 0.52], complexity: [0.34, 0.66], thickness: [0.34, 0.58], chaos: [0.05, 0.16] }
+  119: { palettes: [27, 14, 24, 21], speed: [0.22, 0.40], scale: [0.26, 0.52], complexity: [0.34, 0.66], thickness: [0.34, 0.58], chaos: [0.05, 0.16] },
+  ...EXTRA_CURATED_LOOKS_200
 };
 
 /**
@@ -1551,9 +1555,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (120 LOOPS PRO)',
+    title: 'TODO EN AUTO (200 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 120 loops (Sparks/3D Color, Stage LED Rig, Top Pixabay, Reflejos/Bokeh, Óptico, Túneles, Art, Hologramas y clásicos) más de 2 horas sin repetir.',
+    desc: 'Recorre los 200 loops en 25 familias (Neón/Espejos, Láseres, Túneles Cyber, Prismas 3D, Puntos, Sparks, Ondas, Mandalas, Stage Rig y más) más de 3 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1562,6 +1566,51 @@ export const WIZARD_PRESETS = [
     styleMode: 0,
     startGen: 48,
     palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  },
+  {
+    id: 'NEON_LASER_200',
+    icon: '⚡',
+    title: 'NEÓN, ESPEJOS, LÁSER & CYBER',
+    badge: 'NUEVO 200',
+    desc: '24 visuales de espejos neón infinitos, abanicos láser de escenario y túneles cyber 3D.',
+    pool: 'WIZ_NEON_LASER',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 128,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 120,
+    palettes: [16, 18, 20, 22, 28]
+  },
+  {
+    id: 'DOTS_SPARKS_200',
+    icon: '🎆',
+    title: 'PUNTOS DISCO, PARTÍCULAS & SPARKS',
+    badge: 'NUEVO 200',
+    desc: '24 visuales de esferas/túneles de puntos, constelaciones, cometas, galaxias 3D y fuentes de chispas.',
+    pool: 'WIZ_DOTS_SPARKS',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 152,
+    palettes: [14, 22, 24, 25, 27]
+  },
+  {
+    id: 'PRISMS_KALEIDO_200',
+    icon: '💎',
+    title: 'PRISMAS 3D, ONDAS & MANDALAS',
+    badge: 'NUEVO 200',
+    desc: '40 visuales de prismas 3D multicolor, ondas seda, caleidoscopios, arquitectura LED e ilusiones ópticas.',
+    pool: 'WIZ_PRISMS_KLD',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 124,
+    speed: 0.24,
+    styleMode: 0,
+    startGen: 144,
+    palettes: [20, 21, 23, 24, 26, 27]
   },
   {
     id: 'SPARKS_3D_PACK',
@@ -2281,8 +2330,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 120)
-      lapTotalLoops: 120,      // Total de loops en la vuelta actual (120 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 200)
+      lapTotalLoops: 200,      // Total de loops en la vuelta actual (200 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

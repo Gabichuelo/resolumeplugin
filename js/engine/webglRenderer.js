@@ -190,13 +190,15 @@ export class WebGLRenderer {
       'uPalA', 'uPalB', 'uPalC', 'uPalD'
     ];
 
-    this.generatorPrograms = GENERATOR_SHADERS.map((fragSrc, idx) => {
-      const prog = this._createProgram(VERTEX_SHADER_SRC, fragSrc, `Generator_${idx + 1}`);
-      return {
-        program: prog,
-        uniforms: this._cacheUniforms(prog, genUniformNames)
-      };
-    });
+    this.generatorPrograms = new Array(GENERATOR_SHADERS.length).fill(null);
+    this._genUniformNames = genUniformNames;
+    if (this._prewarmTimer) {
+      clearInterval(this._prewarmTimer);
+      this._prewarmTimer = null;
+    }
+    this._compileGenerator(0);
+    if (GENERATOR_SHADERS.length > 48) this._compileGenerator(48);
+    this._startShaderPrewarm();
 
     // 3. Compile Feedback Composite Program
     const fbUniformNames = [
@@ -568,9 +570,67 @@ export class WebGLRenderer {
     }
   }
 
+  _compileGenerator(idx) {
+    if (idx < 0 || idx >= GENERATOR_SHADERS.length) return null;
+    if (this.generatorPrograms[idx]) return this.generatorPrograms[idx];
+    try {
+      const prog = this._createProgram(VERTEX_SHADER_SRC, GENERATOR_SHADERS[idx], `Generator_${idx + 1}`);
+      const obj = {
+        program: prog,
+        uniforms: this._cacheUniforms(prog, this._genUniformNames)
+      };
+      this.generatorPrograms[idx] = obj;
+      return obj;
+    } catch (err) {
+      console.error(`[AETHER-VJ] Failed compiling Generator_${idx + 1}:`, err);
+      return null;
+    }
+  }
+
+  _getGeneratorProgram(idx) {
+    if (idx < 0 || idx >= GENERATOR_SHADERS.length) idx = 0;
+    return this.generatorPrograms[idx] || this._compileGenerator(idx) || this.generatorPrograms[0];
+  }
+
+  _startShaderPrewarm() {
+    if (this._prewarmTimer) {
+      clearInterval(this._prewarmTimer);
+      this._prewarmTimer = null;
+    }
+    let nextIdx = 0;
+    this._prewarmTimer = setInterval(() => {
+      if (this.contextLost) return;
+      while (nextIdx < GENERATOR_SHADERS.length && this.generatorPrograms[nextIdx]) {
+        nextIdx++;
+      }
+      if (nextIdx >= GENERATOR_SHADERS.length) {
+        clearInterval(this._prewarmTimer);
+        this._prewarmTimer = null;
+        return;
+      }
+      this._compileGenerator(nextIdx);
+      nextIdx++;
+    }, 150);
+  }
+
+  compileAllGenerators() {
+    if (this._prewarmTimer) {
+      clearInterval(this._prewarmTimer);
+      this._prewarmTimer = null;
+    }
+    let compiled = 0;
+    const failed = [];
+    for (let i = 0; i < GENERATOR_SHADERS.length; i++) {
+      const ok = this.generatorPrograms[i] || this._compileGenerator(i);
+      if (ok) compiled++;
+      else failed.push(i);
+    }
+    return { total: GENERATOR_SHADERS.length, compiled, failed };
+  }
+
   _renderGeneratorPass(genIndex, targetFbo, state) {
     const gl = this.gl;
-    const genObj = this.generatorPrograms[genIndex] || this.generatorPrograms[0];
+    const genObj = this._getGeneratorProgram(genIndex) || this.generatorPrograms[0];
     const u = genObj.uniforms;
     const m = state.macros;
 

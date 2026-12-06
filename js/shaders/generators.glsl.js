@@ -7,6 +7,8 @@
  */
 
 import { COMMON_GLSL_HEADER } from './common.glsl.js';
+import { EXTRA_SHADERS_P_TO_T } from './generators_extra_1.glsl.js';
+import { EXTRA_SHADERS_U_TO_Y } from './generators_extra_2.glsl.js';
 
 // ============================================================================
 // BANK A (0..7) [GEO]: ORTHOGRAPHIC 2D GEOMETRY, SQUARES & TRIANGLES
@@ -6964,5 +6966,9 @@ export const GENERATOR_SHADERS = [
   SHADER_SPK_SPIRAL_EMBER_RING,
   SHADER_SPK_METEOR_V_WAVE,
   SHADER_SPK_INTERWEAVE_LINES_3D,
-  SHADER_SPK_SPARK_FOUNTAIN_3D
+  SHADER_SPK_SPARK_FOUNTAIN_3D,
+
+  // BANKS P..Y (120..199) [NEO, LAS, CYB, PRZ, DOT, STR, WAV, KLD, ARC, OPT2]: +80 Loops
+  ...EXTRA_SHADERS_P_TO_T,
+  ...EXTRA_SHADERS_U_TO_Y
 ];
