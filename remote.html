@@ -3182,6 +3182,14 @@
         document.getElementById('m-map-kx').value = 0;
         document.getElementById('m-map-ky').value = 0;
         document.getElementById('m-slice-gap').value = 0.04;
+        outlineModeLocal = 0;
+        outlineColorLocal = 0;
+        outlineOnlyLocal = false;
+        outlineAutoLocal = false;
+        document.getElementById('m-outline-width').value = 0.35;
+        document.getElementById('m-outline-intensity').value = 0.90;
+        document.getElementById('m-outline-speed').value = 0.50;
+        renderOutlineUI();
         document.querySelectorAll('#m-slice-mode-grid .btn-pad').forEach((b, i) => b.classList.toggle('active', i === 0));
         sendCommand({ action: 'RESET_MAPPING' });
       });
@@ -3214,6 +3222,13 @@
       bindMapRange('m-map-h', 'scaleY');
       bindMapRange('m-map-kx', 'keystoneX');
       bindMapRange('m-map-ky', 'keystoneY');
+
+      // Escalador LED por Píxeles (X × Y) — declarado antes de renderCustomSlicesUI
+      let ledScalerOn = false;
+      let ledWLocal = 1024;
+      let ledHLocal = 512;
+      let ledAnchorLocal = 'top-left';
+      let ledAspectLocal = true;
 
       // ---- OUTLINES DE SLICES + MÓDULOS A MEDIDA ----
       let outlineModeLocal = 0;
@@ -3439,13 +3454,6 @@
       }
       renderOutlineUI();
       renderCustomSlicesUI();
-
-      // Escalador LED por Píxeles (X × Y)
-      let ledScalerOn = false;
-      let ledWLocal = 1024;
-      let ledHLocal = 512;
-      let ledAnchorLocal = 'top-left';
-      let ledAspectLocal = true;
       const btnLedScaler = document.getElementById('btn-m-led-scaler');
       const btnLedAnchor = document.getElementById('btn-m-led-anchor');
       const btnLedAspect = document.getElementById('btn-m-led-aspect');
@@ -4448,7 +4456,10 @@
         drawCpEditor();
       }
       function onMappingTabOpened() {
-        requestAnimationFrame(refreshCpEditor);
+        requestAnimationFrame(() => {
+          refreshCpEditor();
+          drawRemoteCustomSlices();
+        });
       }
       function selectCorner(i) {
         cpSelected = i;

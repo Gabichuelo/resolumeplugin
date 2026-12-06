@@ -18576,6 +18576,13 @@ class ConsoleController {
         sliceCount: 3,
         sliceGap: 0.04,
         sliceClone: true,
+        sliceOutlineMode: 0,
+        sliceOutlineWidth: 0.35,
+        sliceOutlineIntensity: 0.90,
+        sliceOutlineSpeed: 0.50,
+        sliceOutlineColor: 0,
+        sliceOutlineOnly: false,
+        sliceOutlineAuto: false,
         showTestGrid: false,
         ledScalerEnabled: false
       });
