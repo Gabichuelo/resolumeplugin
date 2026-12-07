@@ -648,6 +648,53 @@ let latestMasterStatus = {
   presets: [null, null, null, null, null, null, null, null]
 };
 
+let latestLightSync = {
+  updatedAt: 0,
+  bpm: 126.0,
+  currentBeat: 1,
+  beatPulse: 0,
+  audioBass: 0,
+  audioMid: 0,
+  audioHigh: 0,
+  paletteTarget: 0,
+  paletteRgbA: [0, 220, 255],
+  paletteRgbB: [255, 0, 140],
+  blackout: false,
+  flash: false,
+  strobeBurst: false,
+  safeStrobe: true
+};
+
+const LIGHT_SYNC_FIELDS = [
+  'bpm',
+  'currentBeat',
+  'beatPulse',
+  'audioBass',
+  'audioMid',
+  'audioHigh',
+  'paletteTarget',
+  'paletteRgbA',
+  'paletteRgbB',
+  'blackout',
+  'flash',
+  'strobeBurst',
+  'safeStrobe'
+];
+
+function updateLightSyncFromPayload(src) {
+  if (!src || typeof src !== 'object') return;
+  let touched = false;
+  for (const k of LIGHT_SYNC_FIELDS) {
+    if (src[k] !== undefined) {
+      latestLightSync[k] = src[k];
+      touched = true;
+    }
+  }
+  if (touched) {
+    latestLightSync.updatedAt = Date.now();
+  }
+}
+
 function applyLinuxKioskKeyringFix() {
   if (process.platform !== 'linux') return;
   try {
@@ -1279,12 +1326,35 @@ const requestHandler = async (req, res) => {
     try {
       const status = await readJsonBody(req, 256 * 1024);
       latestMasterStatus = { ...latestMasterStatus, ...status };
+      updateLightSyncFromPayload(status);
       writeSse(remoteClients, { type: 'MASTER_STATUS', status: latestMasterStatus });
       sendJson(res, 200, { ok: true });
     } catch (err) {
       sendJson(res, 400, { ok: false });
     }
     return;
+  }
+
+  // 6b. Canal rápido localhost para sincronización con GrandDas Luces (:3031)
+  if (pathname === '/api/light-sync') {
+    if (!local) {
+      sendJson(res, 403, { ok: false });
+      return;
+    }
+    if (req.method === 'GET') {
+      sendJson(res, 200, { ok: true, ...latestLightSync });
+      return;
+    }
+    if (req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req, 16 * 1024);
+        updateLightSyncFromPayload(body);
+        sendJson(res, 200, { ok: true });
+      } catch (err) {
+        sendJson(res, 400, { ok: false });
+      }
+      return;
+    }
   }
 
   // 7. Configuración persistente (Mapping, Presets, Logos...) — solo la propia máquina

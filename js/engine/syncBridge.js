@@ -5,9 +5,22 @@
  */
 
 import { MACRO_DEFS, TRANSITION_BARS, BAR_STEP_OPTIONS, BAR_STEP_SEQUENCES, defaultCorners, defaultMasks, defaultCustomSlices, CUSTOM_SLICE_PRESETS } from '../state.js';
+import { PALETTES } from '../palettes.js';
 import { capturePreset, applyPreset } from './presetManager.js';
 import { processLogoDataUrl } from './logoProcessor.js';
 import { detectMediaKind } from './mediaLayer.js';
+
+function evalPaletteRgb(paletteIndex, t) {
+  const pal = PALETTES[paletteIndex] || PALETTES[0];
+  if (!pal || !pal.a || !pal.b || !pal.c || !pal.d) return [0, 220, 255];
+  const TAU = Math.PI * 2;
+  const out = [0, 0, 0];
+  for (let i = 0; i < 3; i++) {
+    const val = pal.a[i] + pal.b[i] * Math.cos(TAU * (pal.c[i] * t + pal.d[i]));
+    out[i] = Math.max(0, Math.min(255, Math.round(Math.max(0, Math.min(1, val)) * 255)));
+  }
+  return out;
+}
 
 const TEXT_PROPS = new Set(['enabled', 'content', 'font', 'fxMode', 'reveal', 'pos', 'scale', 'opacity', 'colorMode', 'backdrop', 'scrollSpeed']);
 const MEDIA_PROPS = new Set(['enabled', 'opacity', 'blend', 'fx', 'fit', 'mirror', 'beatZoom', 'speed']);
@@ -265,7 +278,44 @@ export class SyncBridge {
           this._pushStatusToRemoteServer();
         }
       }, 800);
+
+      // Canal rápido 5Hz exclusivo para sincronización de Luces GrandDas (:3031)
+      setInterval(() => {
+        if (this.remoteConnected) {
+          this._pushLightSyncToServer();
+        }
+      }, 200);
     } catch (_) {}
+  }
+
+  _buildLightSyncPayload() {
+    const st = this.state;
+    const palIdx = Number(st.paletteTarget) || 0;
+    const pulse = Math.max(Number(st.bpm && st.bpm.syncPulse) || 0, Number(st.audio && st.audio.subKickPulse) || 0);
+    return {
+      bpm: Math.round(((st.bpm && st.bpm.value) || 126) * 10) / 10,
+      currentBeat: (st.bpm && st.bpm.currentBeatInBar) || 1,
+      beatPulse: Math.round(clampNum(pulse, 0, 1, 0) * 1000) / 1000,
+      audioBass: Math.round(clampNum(st.audio && st.audio.bass, 0, 1, 0) * 1000) / 1000,
+      audioMid: Math.round(clampNum(st.audio && st.audio.mid, 0, 1, 0) * 1000) / 1000,
+      audioHigh: Math.round(clampNum(st.audio && st.audio.high, 0, 1, 0) * 1000) / 1000,
+      paletteTarget: palIdx,
+      paletteRgbA: evalPaletteRgb(palIdx, 0.22),
+      paletteRgbB: evalPaletteRgb(palIdx, 0.72),
+      blackout: Boolean(st.fx && st.fx.blackout),
+      flash: Boolean(st.fx && st.fx.flashMomentary),
+      strobeBurst: Boolean(st.fx && st.fx.strobeBurst),
+      safeStrobe: !st.fx || st.fx.safeStrobe !== false
+    };
+  }
+
+  _pushLightSyncToServer() {
+    if (!this.remoteConnected) return;
+    fetch('/api/light-sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(this._buildLightSyncPayload())
+    }).catch(() => {});
   }
 
   _pushStatusToRemoteServer() {
@@ -371,7 +421,8 @@ export class SyncBridge {
       transition: st.transition,
       edgeBlend: st.fx.edgeBlend,
       cameras: st.cameras || [],
-      logoProcessing: this.logoProcessing
+      logoProcessing: this.logoProcessing,
+      ...this._buildLightSyncPayload()
     };
     fetch('/api/master-status', {
       method: 'POST',

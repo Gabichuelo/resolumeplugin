@@ -749,6 +749,7 @@
       <span id="role-title">AETHER // MÓVIL</span>
     </div>
     <div class="top-right-cluster">
+      <button type="button" id="btn-top-luces" class="btn-logout" style="border-color:rgba(255,171,0,0.6);color:var(--amber)" title="Cambiar al mando de luces GrandDas">💡 LUCES</button>
       <div id="live-scene-pill" class="status-pill">CONECTADO</div>
       <button type="button" id="btn-logout" class="btn-logout" title="Cerrar sesión o cambiar de clave">🔒 SALIR</button>
     </div>
@@ -3816,10 +3817,12 @@
         }
       }
 
-      document.getElementById('btn-open-luces-remote')?.addEventListener('click', () => {
+      function openLucesRemote() {
         const host = window.location.hostname || 'localhost';
-        window.open('http://' + host + ':5175/?remote=1&pin=1234', '_blank');
-      });
+        window.location.href = 'http://' + host + ':3031/?remote=1&pin=1234';
+      }
+      document.getElementById('btn-open-luces-remote')?.addEventListener('click', openLucesRemote);
+      document.getElementById('btn-top-luces')?.addEventListener('click', openLucesRemote);
 
       document.querySelectorAll('[data-term-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
