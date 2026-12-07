@@ -4176,13 +4176,28 @@ void main() {
 // ============================================================================
 
 const SHADER_PRZ_FLOATING_CUBES_WAVE = `${COMMON_GLSL_HEADER}
-float cubeFieldDist144(vec3 q, float t, float amp, out vec2 cid, out float h) {
-  cid = floor(q.xz);
-  vec2 f = fract(q.xz) - 0.5;
-  h = amp * (sin(cid.x * 0.65 + cid.y * 0.52 - t * 2.1) * 0.7 + cos(length(cid) * 0.55 - t * 1.4) * 0.3);
-  float dBox = sdRoundBox3D(vec3(f.x, q.y - h, f.y), vec3(0.32, 0.42, 0.32), 0.055);
-  float wall = 0.5 - max(abs(f.x), abs(f.y)) + 0.035;
-  return min(dBox, wall);
+float cubeFieldDist144(vec3 q, float t, float amp, out vec2 bestCid, out float bestH) {
+  vec2 c0 = floor(q.xz);
+  vec2 f0 = fract(q.xz) - 0.5;
+  float sx = (f0.x >= 0.0) ? 1.0 : -1.0;
+  float sz = (f0.y >= 0.0) ? 1.0 : -1.0;
+  float dMin = 1e5;
+  bestCid = c0;
+  bestH = 0.0;
+  for (int ix = 0; ix < 2; ix++) {
+    for (int iz = 0; iz < 2; iz++) {
+      vec2 cid = c0 + vec2(float(ix) * sx, float(iz) * sz);
+      vec2 lc = q.xz - (cid + 0.5);
+      float h = amp * (sin(cid.x * 0.62 + cid.y * 0.52 - t * 2.0) * 0.7 + cos(length(cid) * 0.52 - t * 1.4) * 0.3);
+      float dBox = sdRoundBox3D(vec3(lc.x, q.y - h, lc.y), vec3(0.34, 0.52, 0.34), 0.055);
+      if (dBox < dMin) {
+        dMin = dBox;
+        bestCid = cid;
+        bestH = h;
+      }
+    }
+  }
+  return dMin;
 }
 
 void main() {
@@ -4192,51 +4207,46 @@ void main() {
   float amp = 0.28 + 0.20 * uComplexity;
 
   vec2 camCenter = vec2(t * 0.65, -t * 0.42);
-  vec3 ro = vec3(camCenter.x, 3.1, camCenter.y) + vec3(-2.6, 0.0, -2.6);
+  vec3 ro = vec3(camCenter.x, 4.2, camCenter.y) + vec3(-2.8, 0.0, -2.8);
   vec3 ta = vec3(camCenter.x, -0.1, camCenter.y);
   vec3 ww = normalize(ta - ro);
   vec3 uu = normalize(cross(ww, vec3(0.0, 1.0, 0.0)));
   vec3 vv = cross(uu, ww);
-  // Ortografica-perspectiva suave estilo Cinema4D isometrico
   vec3 rayOrg = ro + (uu * p.x + vv * p.y) * sc;
-  vec3 rd = normalize(ww + (uu * p.x + vv * p.y) * 0.14);
+  vec3 rd = normalize(ww);
 
-  float marchT = 1.6;
+  float marchT = max(0.0, (0.85 - rayOrg.y) / min(rd.y, -0.05));
   bool hit = false;
   vec2 cid = vec2(0.0);
   float h = 0.0;
-  for (int i = 0; i < 34; i++) {
+  for (int i = 0; i < 36; i++) {
     vec3 q = rayOrg + rd * marchT;
     if (q.y < -0.95) break;
     float d = cubeFieldDist144(q, t, amp, cid, h);
-    if (d < 0.004) {
+    if (d < 0.0025) {
       hit = true;
       break;
     }
-    marchT += clamp(d * 0.82, 0.025, 0.26);
-    if (marchT > 7.8) break;
+    marchT += clamp(d * 0.92, 0.012, 0.25);
   }
 
-  vec3 col = proPalette(0.62) * 0.05 * exp(-dot(p, p) * 0.7);
+  vec3 col = proPalette(0.62) * 0.045 * exp(-dot(p, p) * 0.7);
   if (hit) {
     vec3 pos = rayOrg + rd * marchT;
-    vec2 f = fract(pos.xz) - 0.5;
-    vec2 dummyC;
-    float dummyH;
+    vec2 f = pos.xz - (cid + 0.5);
     vec3 lc = vec3(f.x, pos.y - h, f.y);
-    float eps = 0.008;
+    float eps = 0.005;
     vec3 n = normalize(vec3(
-      sdRoundBox3D(lc + vec3(eps, 0.0, 0.0), vec3(0.32, 0.42, 0.32), 0.055) - sdRoundBox3D(lc - vec3(eps, 0.0, 0.0), vec3(0.32, 0.42, 0.32), 0.055),
-      sdRoundBox3D(lc + vec3(0.0, eps, 0.0), vec3(0.32, 0.42, 0.32), 0.055) - sdRoundBox3D(lc - vec3(0.0, eps, 0.0), vec3(0.32, 0.42, 0.32), 0.055),
-      sdRoundBox3D(lc + vec3(0.0, 0.0, eps), vec3(0.32, 0.42, 0.32), 0.055) - sdRoundBox3D(lc - vec3(0.0, 0.0, eps), vec3(0.32, 0.42, 0.32), 0.055)
+      sdRoundBox3D(lc + vec3(eps, 0.0, 0.0), vec3(0.34, 0.52, 0.34), 0.055) - sdRoundBox3D(lc - vec3(eps, 0.0, 0.0), vec3(0.34, 0.52, 0.34), 0.055),
+      sdRoundBox3D(lc + vec3(0.0, eps, 0.0), vec3(0.34, 0.52, 0.34), 0.055) - sdRoundBox3D(lc - vec3(0.0, eps, 0.0), vec3(0.34, 0.52, 0.34), 0.055),
+      sdRoundBox3D(lc + vec3(0.0, 0.0, eps), vec3(0.34, 0.52, 0.34), 0.055) - sdRoundBox3D(lc - vec3(0.0, 0.0, eps), vec3(0.34, 0.52, 0.34), 0.055)
     ));
-    float ao = clamp(0.55 + 0.45 * smoothstep(-0.35, 0.35, pos.y - h), 0.35, 1.0);
+    float ao = clamp(0.55 + 0.45 * smoothstep(-0.42, 0.45, pos.y - h), 0.35, 1.0);
     float hashVal = hash21(cid);
     vec3 baseCol = proPalette(fract(hashVal * 0.65 + (sin(t * 0.4 + cid.x * 0.35) * 0.5 + 0.5) * 0.28));
     vec3 accCol = proPalette(fract(hashVal * 0.65 + 0.46));
     col = studioShade3D(n, rd, baseCol, accCol, ao);
-    // Glow sutil en aristas biseladas superiores
-    float topEdge = smoothstep(0.04, 0.0, abs(pos.y - h - 0.36));
+    float topEdge = smoothstep(0.04, 0.0, abs(pos.y - h - 0.46));
     col += accCol * topEdge * 0.16;
   }
 
@@ -12371,6 +12381,7 @@ void main() {
   vec3 col = vec3(0.042, 0.046, 0.054) * (0.65 + 0.45 * vign);
 
   // Fondo oscuro estudio mate + sombras de los 7 anillos proyectadas SOLO sobre el fondo
+  const int RINGS = 7;
   float r = length(q);
   vec2 sp = q - vec2(0.026, -0.036);
   float sR = length(sp);

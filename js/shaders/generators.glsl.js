@@ -6498,6 +6498,7 @@ void main() {
   vec3 col = vec3(0.042, 0.046, 0.054) * (0.65 + 0.45 * vign);
 
   // Fondo oscuro estudio mate + sombras de los 7 anillos proyectadas SOLO sobre el fondo
+  const int RINGS = 7;
   float r = length(q);
   vec2 sp = q - vec2(0.026, -0.036);
   float sR = length(sp);
