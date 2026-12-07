@@ -453,11 +453,14 @@ void main() {
   float sec = TAU / 6.0;
   float fa = abs(mod(a, sec) - sec * 0.5);
   vec2 kp = vec2(cos(fa), sin(fa)) * r * mix(1.8, 3.8, uScale);
-  vec2 cid = floor(kp + vec2(t * 0.6, 0.0));
-  vec2 f = fract(kp + vec2(t * 0.6, 0.0)) - 0.5;
-  float bevel = min(0.5 - abs(f.x), 0.5 - abs(f.y));
-  float edge = smoothstep(0.0, 0.05, bevel);
-  vec3 col = proPalette(fract(hash21(cid) + t * 0.08)) * mix(0.45, 1.0, smoothstep(-0.3, 0.3, f.x + f.y)) * edge;
+  vec2 gp = kp + vec2(t * 0.55, 0.0);
+  vec2 cid = floor(gp);
+  vec2 f = fract(gp) - 0.5;
+  float dTile = sdRoundedBox(f, vec2(0.41, 0.41), 0.05);
+  vec3 cBase = proPalette(fract(hash21(cid) + t * 0.08));
+  vec3 cAcc = proPalette(fract(hash21(cid) + 0.45 + t * 0.08));
+  vec3 col = shadeBevelShape(dTile, sign(f) * smoothstep(0.0, 0.18, abs(f)), 0.11, cBase, cAcc, 0.90);
+  col += cAcc * flatStroke(dTile, 0.008) * 0.35;
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -540,9 +543,11 @@ void main() {
   q += vec2(sin(t * 0.4), cos(t * 0.35)) * 0.8;
   vec2 cid = floor(q);
   vec2 f = fract(q) - 0.5;
-  float d = sdDiamond(f, 0.34);
+  float d = sdDiamond(f, 0.35);
   vec3 c = proPalette(fract(hash21(cid) * 0.75 + t * 0.06));
-  vec3 col = c * flatFill(d) * 0.42 + renderNeonTube(d, mix(0.01, 0.03, uThickness), c) * 0.78;
+  vec3 cAcc = proPalette(fract(hash21(cid) * 0.75 + 0.45 + t * 0.06));
+  vec3 col = shadeBevelShape(d, sign(f), 0.10, c * 0.85, cAcc, 0.88);
+  col += renderNeonTube(d, mix(0.008, 0.022, uThickness), cAcc) * 0.65;
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -624,11 +629,18 @@ void main() {
   float cols = floor(5.0 + uScale * 9.0);
   float cx = p.x * cols * 0.5;
   float id = floor(cx + 0.5);
-  float fx = abs(fract(cx + 0.5) - 0.5);
+  float fx = fract(cx + 0.5) - 0.5;
+  float halfW = mix(0.09, 0.28, uThickness);
   float beamGlow = exp(-abs(id - sin(t * 0.8) * cols * 0.45) * 0.55);
-  float dCol = sdRoundedBox(vec2(fx, py - 0.15), vec2(mix(0.08, 0.26, uThickness), 0.58), 0.03);
+  float dCol = sdRoundedBox(vec2(fx, py - 0.15), vec2(halfW, 0.58), 0.03);
+  float cylX = clamp(fx / max(halfW, 0.01), -1.0, 1.0);
+  float cylZ = sqrt(max(1.0 - cylX * cylX, 0.0001));
+  vec3 cylN = normalize(vec3(cylX, 0.15, cylZ));
+  float cylDiff = 0.25 + 0.75 * max(dot(cylN, normalize(vec3(-0.45, 0.65, 0.78))), 0.0);
+  float cylSpec = pow(max(dot(cylN, normalize(vec3(-0.22, 0.50, 0.90))), 0.0001), 22.0) * 0.55;
   vec3 c = proPalette(fract(abs(id) * 0.14 + 0.1));
-  vec3 col = c * flatFill(dCol) * 0.35 + renderNeonTube(dCol, 0.016, c) * (0.35 + 0.65 * beamGlow);
+  vec3 col = (c * cylDiff * (0.45 + 0.55 * beamGlow) + mix(c, vec3(1.0), 0.5) * cylSpec) * flatFill(dCol)
+           + renderNeonTube(dCol, 0.012, c) * (0.35 + 0.65 * beamGlow);
   if (isFloor) col *= exp(-(-0.35 - p.y) * 3.8) * 0.45;
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -727,14 +739,20 @@ const SHADER_ARC_TILTING_TILES_3D = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.32;
-  vec2 gp = p * mix(2.5, 6.0, uScale);
+  vec2 gp = p * mix(2.5, 5.8, uScale);
   vec2 cid = floor(gp);
   vec2 f = fract(gp) - 0.5;
-  float tilt = sin(cid.x * 0.7 + cid.y * 0.5 - t * 2.0);
-  vec2 tp = vec2(f.x / max(0.32, abs(tilt)), f.y);
-  float d = sdRoundedBox(tp, vec2(0.38, 0.38), 0.05);
+  float ang = cid.x * 0.68 + cid.y * 0.48 - t * 2.0;
+  float tilt = cos(ang);
+  vec2 tp = vec2(f.x / max(0.28, abs(tilt)), f.y);
+  float d = sdRoundedBox(tp, vec2(0.39, 0.39), 0.055);
+  vec3 n = normalize(vec3(sin(ang) * 0.72, f.y * 0.28, max(0.32, abs(tilt))));
+  vec3 kDir = normalize(vec3(-0.48, 0.68, 0.76));
+  float diff = 0.28 + 0.72 * max(dot(n, kDir), 0.0);
+  float spec = pow(max(dot(n, normalize(kDir + vec3(0.0, 0.0, 1.0))), 0.0001), 24.0) * 0.68;
   vec3 c = proPalette(fract(hash21(cid) * 0.5 + (tilt * 0.5 + 0.5) * 0.35));
-  vec3 col = c * flatFill(d) * (0.35 + 0.65 * abs(tilt)) + renderNeonTube(d, 0.015, c) * 0.75;
+  vec3 cAcc = proPalette(fract(hash21(cid) * 0.5 + 0.45));
+  vec3 col = (c * diff + mix(cAcc, vec3(1.0), 0.5) * spec) * flatFill(d) + renderNeonTube(d, 0.012, cAcc) * 0.62;
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -775,18 +793,27 @@ void main() {
   float t = uTime * 0.26;
   vec3 col = vec3(0.0);
   float prog = t * 0.75 + uComplexity * 2.5;
+  const float eps = 0.005;
   const int FRAMES = 9;
   for (int i = 0; i < FRAMES; i++) {
     float fi = float(i);
     float z = fract(fi / float(FRAMES) + t * 0.26);
     float r = 0.055 * exp(z * 2.95) * mix(0.85, 1.3, uScale);
+    float ph = prog + fi * 0.25;
     vec2 qp = p * rot2D(sin(t * 0.4 + fi * 0.2) * 0.22);
-    float dSh = sdMorphProg(qp - vec2(0.03, -0.04), r, prog + fi * 0.25);
-    float d = sdMorphProg(qp, r, prog + fi * 0.25);
+    float d = sdMorphProg(qp, r, ph);
+    float w = mix(0.012, 0.036, uThickness) * (0.45 + 0.65 * z);
+    float dBand = abs(d) - w;
+    vec2 grad = vec2(
+      abs(sdMorphProg(qp + vec2(eps, 0.0), r, ph)) - abs(d),
+      abs(sdMorphProg(qp + vec2(0.0, eps), r, ph)) - abs(d)
+    ) / eps;
     float fade = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.85, z);
-    col *= (1.0 - smoothstep(0.04, -0.01, abs(dSh)) * 0.45 * fade);
     vec3 c = proPalette(fract(z * 0.65 + fi * 0.11));
-    col += renderNeonTube(d, mix(0.005, 0.020, uThickness), c) * fade;
+    vec3 cAcc = proPalette(fract(z * 0.65 + fi * 0.11 + 0.45));
+    col *= (1.0 - smoothstep(0.06, -0.01, dBand) * 0.42 * fade);
+    col += shadeBevelShape(dBand, grad, min(w * 0.7, 0.02), c * 0.80, cAcc, 0.82) * fade;
+    col += renderNeonTube(d, mix(0.004, 0.014, uThickness), c) * fade * 0.72;
   }
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -895,14 +922,22 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.28;
   const mat2 iso = mat2(1.0, 0.0, 0.57735, 1.1547);
-  vec2 q = (iso * p) * mix(1.6, 4.0, uScale) + vec2(t * 0.4, -t * 0.3);
+  vec2 q = (iso * p) * mix(1.6, 3.8, uScale) + vec2(t * 0.4, -t * 0.3);
   vec2 cid = floor(q);
   vec2 f = fract(q) - 0.5;
   float side = (f.x + f.y > 0.0) ? ((f.x > f.y) ? 0.0 : 1.0) : 2.0;
+  vec3 n = (side < 0.5)
+    ? normalize(vec3(0.0, 0.26, 0.96))
+    : ((side < 1.5) ? normalize(vec3(-0.78, -0.34, 0.52)) : normalize(vec3(0.72, -0.46, 0.50)));
+  vec3 kDir = normalize(vec3(-0.48 + 0.22 * sin(t * 0.5), 0.74, 0.78));
+  float diff = 0.24 + 0.76 * max(dot(n, kDir), 0.0);
+  float spec = pow(max(dot(n, normalize(kDir + vec3(0.0, 0.0, 1.0))), 0.0001), 24.0) * 0.52;
   float dEdge = min(min(0.5 - abs(f.x), 0.5 - abs(f.y)), abs(f.x + f.y) * 0.7071);
+  float ao = smoothstep(0.0, 0.065, dEdge);
   vec3 c = proPalette(fract(hash21(cid) * 0.45 + side * 0.22 + t * 0.04));
-  float luma = (side == 0.0) ? 0.90 : ((side == 1.0) ? 0.52 : 0.22);
-  vec3 col = c * luma * smoothstep(0.0, 0.04, dEdge) + renderNeonTube(dEdge, 0.01, c) * 0.42;
+  vec3 cAcc = proPalette(fract(hash21(cid) * 0.45 + 0.48 + t * 0.04));
+  vec3 col = (c * diff * mix(0.45, 1.0, ao) + mix(c, vec3(1.0), 0.5) * spec * ao)
+           + renderNeonTube(dEdge, 0.008, cAcc) * 0.36 * ao;
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();

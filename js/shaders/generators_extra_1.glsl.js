@@ -119,19 +119,25 @@ void main() {
   float t = uTime * 0.25;
   vec3 col = vec3(0.0);
   float prog = t * 0.7 + uComplexity * 2.5;
+  const float eps = 0.004;
   const int N = 9;
   for (int i = 0; i < N; i++) {
     float fi = float(i);
     float z = fract(fi / float(N) + t * 0.28);
     float r = 0.06 * exp(z * 2.95) * mix(0.85, 1.35, uScale);
+    float ph = prog + fi * 0.2;
     vec2 qp = p * rot2D(sin(t * 0.45 + fi * 0.3) * 0.35);
-    float dSh = sdMorphProg(qp - vec2(0.025, -0.03), r, prog + fi * 0.2);
-    float d = sdMorphProg(qp, r, prog + fi * 0.2);
+    float d = sdMorphProg(qp, r, ph);
+    float dBand = abs(d) - mix(0.014, 0.038, uThickness) * (0.4 + 0.75 * z);
+    float dx = abs(sdMorphProg(qp + vec2(eps, 0.0), r, ph)) - abs(d);
+    float dy = abs(sdMorphProg(qp + vec2(0.0, eps), r, ph)) - abs(d);
     float fade = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.82, z);
-    float shadow = smoothstep(0.04, -0.01, abs(dSh)) * 0.45 * fade;
-    col *= (1.0 - shadow);
     vec3 c = proPalette(fract(z * 0.5 + fi * 0.11));
-    col += renderNeonTube(d, mix(0.005, 0.022, uThickness), c) * fade;
+    vec3 cAcc = proPalette(fract(z * 0.5 + fi * 0.11 + 0.42));
+    // Soft ambient occlusion halo strictly beneath this crystalline frame
+    col *= (1.0 - smoothstep(0.06, -0.01, dBand) * 0.40 * fade);
+    col += shadeBevelShape(dBand, vec2(dx, dy) / eps, 0.018, c * 0.75, cAcc, 0.8) * fade;
+    col += renderNeonTube(d, mix(0.004, 0.015, uThickness), c) * fade * 0.72;
   }
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -144,23 +150,32 @@ const SHADER_NEO_STAIRCASE_GLOW = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.26;
-  float count = 10.0;
-  vec2 gp = vec2(p.x, abs(p.y + 0.1));
-  float zStep = fract(gp.x * (1.2 + uScale * 1.4) + gp.y * 0.85 - t);
   vec3 col = vec3(0.0);
-  for (int i = 0; i < 8; i++) {
+  // Pintar de atras (z=1) hacia adelante (z=0) para oclusion 3D limpia
+  for (int i = 7; i >= 0; i--) {
     float fi = float(i);
     float z = fract(fi / 8.0 - t * 0.32);
     float yTop = mix(-0.75, 0.85, z);
     float wStep = mix(0.95, 0.22, z) * mix(0.85, 1.25, uScale);
-    float hStep = 0.055 * (1.1 - 0.4 * z);
-    float dStep = sdBox2D(p - vec2(sin(t + fi * 0.4) * 0.06 * uChaos, yTop), vec2(wStep, hStep));
-    float dLip = abs(p.y - (yTop + hStep)) + step(wStep, abs(p.x)) * 2.0;
+    float hStep = 0.060 * (1.12 - 0.38 * z);
+    float swayX = sin(t + fi * 0.4) * 0.06 * uChaos;
+    vec2 sp = p - vec2(swayX, yTop);
+    float dStep = sdRoundedBox(sp, vec2(wStep, hStep), 0.012);
+    float dLip = abs(sp.y - hStep * 0.85) + step(wStep, abs(sp.x)) * 2.0;
     vec3 cStep = proPalette(fract(fi * 0.14 + t * 0.05));
-    float shadow = smoothstep(0.06, -0.02, sdBox2D(p - vec2(0.02, yTop - 0.04), vec2(wStep, hStep))) * 0.55;
-    col *= (1.0 - shadow);
-    col = mix(col, cStep * 0.28, smoothstep(0.01, -0.01, dStep));
-    col += renderNeonTube(dLip, mix(0.005, 0.018, uThickness), cStep) * smoothstep(1.0, 0.05, z);
+    vec3 cAcc = proPalette(fract(fi * 0.14 + 0.48));
+
+    // Sombra bajo el escalon proyectada sobre el escalon inferior
+    float dUnder = sdBox2D(p - vec2(swayX, yTop - hStep * 1.45), vec2(wStep * 0.98, hStep * 0.65));
+    float underShadow = smoothstep(0.04, -0.02, dUnder) * 0.58;
+    col *= (1.0 - underShadow * (1.0 - flatFill(dStep)));
+
+    vec2 grad = vec2(sp.x, sp.y * 1.4);
+    float depthDim = mix(0.95, 0.32, z);
+    vec3 stepBody = shadeBevelShape(dStep, grad, 0.024, cStep * 0.46, cAcc, 0.65) * depthDim;
+    float fillMask = flatFill(dStep);
+    col = mix(col, stepBody, fillMask);
+    col += renderNeonTube(dLip, mix(0.004, 0.015, uThickness), cStep) * smoothstep(1.0, 0.05, z) * 0.95;
   }
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -637,22 +652,70 @@ void main() {
 // ============================================================================
 
 const SHADER_PRZ_FLOATING_CUBES_WAVE = `${COMMON_GLSL_HEADER}
+float cubeFieldDist144(vec3 q, float t, float amp, out vec2 cid, out float h) {
+  cid = floor(q.xz);
+  vec2 f = fract(q.xz) - 0.5;
+  h = amp * (sin(cid.x * 0.65 + cid.y * 0.52 - t * 2.1) * 0.7 + cos(length(cid) * 0.55 - t * 1.4) * 0.3);
+  float dBox = sdRoundBox3D(vec3(f.x, q.y - h, f.y), vec3(0.32, 0.42, 0.32), 0.055);
+  float wall = 0.5 - max(abs(f.x), abs(f.y)) + 0.035;
+  return min(dBox, wall);
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.32;
-  vec2 grid = p * mix(2.2, 5.2, uScale);
-  vec2 cid = floor(grid);
-  vec2 f = fract(grid) - 0.5;
-  float h = hash21(cid);
-  float lift = sin(cid.x * 0.65 + cid.y * 0.55 - t * 2.2) * 0.14;
-  vec2 qp = f - vec2(0.0, lift);
-  float dSh = sdBox2D(qp - vec2(0.06, -0.08 + lift * 0.4), vec2(0.30));
-  float dCube = sdBox2D(qp, vec2(0.30));
-  float shade = mix(0.45, 1.0, smoothstep(-0.3, 0.3, qp.x * 0.5 + qp.y * 0.85));
-  vec3 cFace = proPalette(fract(h * 0.65 + (sin(t * 0.4 + cid.x * 0.3) * 0.5 + 0.5) * 0.25));
-  float shMask = smoothstep(0.05, -0.02, dSh) * 0.55;
-  vec3 col = cFace * shade * flatFill(dCube) * (1.0 - shMask * (1.0 - flatFill(dCube)));
-  col += renderNeonTube(abs(dCube), 0.012, cFace) * 0.55;
+  float sc = mix(1.9, 3.8, uScale);
+  float amp = 0.28 + 0.20 * uComplexity;
+
+  vec2 camCenter = vec2(t * 0.65, -t * 0.42);
+  vec3 ro = vec3(camCenter.x, 3.1, camCenter.y) + vec3(-2.6, 0.0, -2.6);
+  vec3 ta = vec3(camCenter.x, -0.1, camCenter.y);
+  vec3 ww = normalize(ta - ro);
+  vec3 uu = normalize(cross(ww, vec3(0.0, 1.0, 0.0)));
+  vec3 vv = cross(uu, ww);
+  // Ortografica-perspectiva suave estilo Cinema4D isometrico
+  vec3 rayOrg = ro + (uu * p.x + vv * p.y) * sc;
+  vec3 rd = normalize(ww + (uu * p.x + vv * p.y) * 0.14);
+
+  float marchT = 1.6;
+  bool hit = false;
+  vec2 cid = vec2(0.0);
+  float h = 0.0;
+  for (int i = 0; i < 34; i++) {
+    vec3 q = rayOrg + rd * marchT;
+    if (q.y < -0.95) break;
+    float d = cubeFieldDist144(q, t, amp, cid, h);
+    if (d < 0.004) {
+      hit = true;
+      break;
+    }
+    marchT += clamp(d * 0.82, 0.025, 0.26);
+    if (marchT > 7.8) break;
+  }
+
+  vec3 col = proPalette(0.62) * 0.05 * exp(-dot(p, p) * 0.7);
+  if (hit) {
+    vec3 pos = rayOrg + rd * marchT;
+    vec2 f = fract(pos.xz) - 0.5;
+    vec2 dummyC;
+    float dummyH;
+    vec3 lc = vec3(f.x, pos.y - h, f.y);
+    float eps = 0.008;
+    vec3 n = normalize(vec3(
+      sdRoundBox3D(lc + vec3(eps, 0.0, 0.0), vec3(0.32, 0.42, 0.32), 0.055) - sdRoundBox3D(lc - vec3(eps, 0.0, 0.0), vec3(0.32, 0.42, 0.32), 0.055),
+      sdRoundBox3D(lc + vec3(0.0, eps, 0.0), vec3(0.32, 0.42, 0.32), 0.055) - sdRoundBox3D(lc - vec3(0.0, eps, 0.0), vec3(0.32, 0.42, 0.32), 0.055),
+      sdRoundBox3D(lc + vec3(0.0, 0.0, eps), vec3(0.32, 0.42, 0.32), 0.055) - sdRoundBox3D(lc - vec3(0.0, 0.0, eps), vec3(0.32, 0.42, 0.32), 0.055)
+    ));
+    float ao = clamp(0.55 + 0.45 * smoothstep(-0.35, 0.35, pos.y - h), 0.35, 1.0);
+    float hashVal = hash21(cid);
+    vec3 baseCol = proPalette(fract(hashVal * 0.65 + (sin(t * 0.4 + cid.x * 0.35) * 0.5 + 0.5) * 0.28));
+    vec3 accCol = proPalette(fract(hashVal * 0.65 + 0.46));
+    col = studioShade3D(n, rd, baseCol, accCol, ao);
+    // Glow sutil en aristas biseladas superiores
+    float topEdge = smoothstep(0.04, 0.0, abs(pos.y - h - 0.36));
+    col += accCol * topEdge * 0.16;
+  }
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -664,17 +727,36 @@ const SHADER_PRZ_TILED_PYRAMIDS_3D = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.30;
-  vec2 q = abs(p) * mix(1.8, 4.4, uScale);
+  vec2 q = abs(p) * mix(1.6, 3.8, uScale);
   vec2 cid = floor(q);
   vec2 f = fract(q) - 0.5;
-  float diag1 = f.x + f.y;
-  float diag2 = f.x - f.y;
-  float face = (diag1 > 0.0) ? ((diag2 > 0.0) ? 0.0 : 1.0) : ((diag2 > 0.0) ? 2.0 : 3.0);
-  float groove = min(abs(diag1), abs(diag2)) * 0.7071;
+  float h = hash21(cid);
+
+  // Piramide 3D autentica: 4 planos triangulares con normales 3D reales inclinadas
+  float d1 = f.x + f.y;
+  float d2 = f.x - f.y;
+  vec2 sx = (d1 > 0.0) ? ((d2 > 0.0) ? vec2(1.0, 0.0) : vec2(0.0, 1.0)) : ((d2 > 0.0) ? vec2(0.0, -1.0) : vec2(-1.0, 0.0));
+  float heightScale = 0.55 + 0.45 * sin(t * 1.3 + dot(cid, vec2(0.75, 0.95)) + h * TAU);
+  vec3 n = normalize(vec3(sx * (0.75 + 0.35 * heightScale), 0.72));
+
+  // Luz de estudio giratoria 3D + Fresnel en aristas
+  vec3 lightDir = normalize(vec3(cos(t * 0.65) * 0.75, sin(t * 0.52) * 0.68, 0.82));
+  vec3 halfV = normalize(lightDir + vec3(0.0, 0.0, 1.0));
+  float diff = 0.22 + 0.78 * max(dot(n, lightDir), 0.0);
+  float spec = pow(max(dot(n, halfV), 0.0001), 24.0);
+
+  float groove = min(abs(d1), abs(d2)) * 0.7071;
   float border = min(0.5 - abs(f.x), 0.5 - abs(f.y));
-  float cel = smoothstep(0.0, 0.035, min(groove, border));
-  float pulse = 0.5 + 0.5 * sin(t * 1.4 + dot(cid, vec2(0.8, 1.1)));
-  vec3 col = proPalette(fract(face * 0.22 + hash21(cid) * 0.35 + pulse * 0.15)) * mix(0.52, 1.0, face * 0.2 + 0.25) * cel;
+  float minCrease = min(groove, border);
+  float ao = smoothstep(0.0, 0.09, minCrease);
+  float peak = smoothstep(0.18, 0.0, length(f)) * 0.24;
+
+  vec3 baseCol = proPalette(fract(h * 0.55 + heightScale * 0.25 + (sx.x * 0.12 + sx.y * 0.08)));
+  vec3 ridgeCol = proPalette(fract(h * 0.55 + 0.52));
+  vec3 col = baseCol * diff * mix(0.45, 1.0, ao)
+           + mix(baseCol, vec3(1.0), 0.5) * spec * 0.58 * ao
+           + ridgeCol * (smoothstep(0.025, 0.004, minCrease) * 0.32 + peak);
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -683,22 +765,69 @@ void main() {
 `;
 
 const SHADER_PRZ_JEWEL_FACETS = `${COMMON_GLSL_HEADER}
-void main() {
-  vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.26;
-  vec3 col = vec3(0.0);
-  float count = 6.0;
+float jewelScene146(vec3 pos, float t, float sc, out int hitId) {
+  float dMin = 1e5;
+  hitId = 0;
   for (int i = 0; i < 6; i++) {
     float fi = float(i);
-    vec2 shift = vec2(sin(t * 0.55 + fi * 1.2), cos(t * 0.45 + fi * 1.6)) * 0.32;
-    vec2 qp = (p - shift) * rot2D(t * 0.22 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) + fi * 0.5);
-    float r = (0.36 + 0.08 * sin(t + fi)) * mix(0.8, 1.35, uScale);
-    float d = sdHexagon(qp, r);
-    float mask = flatFill(d);
-    float bevel = mix(0.42, 0.96, smoothstep(-r, r, qp.x * 0.7 + qp.y * 0.7));
-    vec3 c = proPalette(fract(fi / count + t * 0.05));
-    col += c * bevel * mask * 0.42 + renderNeonTube(d, 0.010, c) * 0.65;
+    vec3 center = vec3(
+      sin(t * 0.58 + fi * 1.25) * 0.62,
+      cos(t * 0.46 + fi * 1.65) * 0.42,
+      sin(t * 0.38 + fi * 2.1) * 0.35
+    ) * sc;
+    vec3 lp = pos - center;
+    lp = rot3Y(lp, t * (0.55 + fi * 0.08) * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0));
+    lp = rot3X(lp, t * 0.42 + fi * 0.7);
+    float rad = (0.20 + 0.05 * sin(t + fi)) * sc;
+    float dObj = (mod(fi, 2.0) < 0.5)
+      ? sdCrystalOcta3D(lp, rad * 1.35)
+      : sdHexPrism3D(lp, vec2(rad * 0.85, rad * 0.52));
+    if (dObj < dMin) {
+      dMin = dObj;
+      hitId = i;
+    }
   }
+  return dMin;
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.32;
+  float sc = mix(0.85, 1.28, uScale);
+
+  vec3 ro = vec3(0.0, 0.0, -2.15);
+  vec3 rd = normalize(vec3(p, 1.65));
+
+  float marchT = 0.7;
+  bool hit = false;
+  int hitId = 0;
+  for (int i = 0; i < 34; i++) {
+    vec3 pos = ro + rd * marchT;
+    float d = jewelScene146(pos, t, sc, hitId);
+    if (d < 0.0025) {
+      hit = true;
+      break;
+    }
+    marchT += clamp(d, 0.015, 0.18);
+    if (marchT > 3.8) break;
+  }
+
+  vec3 col = proPalette(0.65) * 0.045 * exp(-dot(p, p) * 0.9);
+  if (hit) {
+    vec3 pos = ro + rd * marchT;
+    int dummy;
+    float eps = 0.003;
+    vec3 n = normalize(vec3(
+      jewelScene146(pos + vec3(eps, 0.0, 0.0), t, sc, dummy) - jewelScene146(pos - vec3(eps, 0.0, 0.0), t, sc, dummy),
+      jewelScene146(pos + vec3(0.0, eps, 0.0), t, sc, dummy) - jewelScene146(pos - vec3(0.0, eps, 0.0), t, sc, dummy),
+      jewelScene146(pos + vec3(0.0, 0.0, eps), t, sc, dummy) - jewelScene146(pos - vec3(0.0, 0.0, eps), t, sc, dummy)
+    ));
+    vec3 cMain = proPalette(fract(float(hitId) / 6.0 + t * 0.06));
+    vec3 cAcc = proPalette(fract(float(hitId) / 6.0 + 0.45 + t * 0.06));
+    float ao = clamp(0.6 + 0.4 * (1.0 - (marchT - 1.2) * 0.3), 0.4, 1.0);
+    col = studioShade3D(n, rd, cMain, cAcc, ao);
+  }
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -715,13 +844,25 @@ void main() {
   vec2 f = fract(grid) - 0.5;
   float h = hash21(cid);
   float prog = t * 0.8 + cid.x * 0.45 + cid.y * 0.65;
-  float rad = 0.22 + 0.14 * sin(t * 1.6 + h * TAU);
-  float dSh = sdMorphProg(f - vec2(0.045, -0.055), rad, prog);
+  float rad = 0.22 + 0.12 * sin(t * 1.6 + h * TAU);
+
+  // Alojamiento empotrado oscuro debajo de cada piston 3D
+  float dSocket = sdMorphProg(f, min(0.41, rad + 0.09), prog);
+  float socketRim = flatStroke(dSocket, 0.008);
+  float socketShade = mix(1.0, 0.28, flatFill(dSocket));
+
+  float eps = 0.005;
   float d = sdMorphProg(f, rad, prog);
-  float sh = smoothstep(0.06, -0.02, dSh) * 0.58;
-  vec3 c = proPalette(fract(h * 0.85 + floor(prog) * 0.12));
-  vec3 col = c * flatFill(d) * mix(0.50, 0.98, f.y + 0.5) * (1.0 - sh * (1.0 - flatFill(d)));
-  col += renderNeonTube(d, 0.015, c) * 0.78;
+  float dx = sdMorphProg(f + vec2(eps, 0.0), rad, prog) - d;
+  float dy = sdMorphProg(f + vec2(0.0, eps), rad, prog) - d;
+
+  vec3 cMain = proPalette(fract(h * 0.85 + floor(prog) * 0.12));
+  vec3 cAcc = proPalette(fract(h * 0.85 + floor(prog) * 0.12 + 0.45));
+  vec3 col = cAcc * (socketRim * 0.25 + (1.0 - socketShade) * 0.08);
+  vec3 piston = shadeBevelShape(d, vec2(dx, dy) / eps, 0.075, cMain, cAcc, 0.85);
+  col = mix(col, piston, flatFill(d));
+  col += renderNeonTube(d, 0.009, cAcc) * 0.55;
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -730,23 +871,61 @@ void main() {
 `;
 
 const SHADER_PRZ_ROTATING_TOTEMS = `${COMMON_GLSL_HEADER}
+float totemField148(vec3 q, float t, out float outId, out float outSpin) {
+  outId = floor(q.x + 0.5);
+  float fx = fract(q.x + 0.5) - 0.5;
+  outSpin = t * 1.2 + outId * 0.65;
+  vec3 lp = vec3(fx, q.y, q.z);
+  lp = rot3Y(lp, outSpin);
+  float halfH = 0.92 + 0.14 * sin(outId * 0.9 + t);
+  float dCol = sdRoundBox3D(lp, vec3(0.24, halfH, 0.12), 0.04);
+  float wall = 0.5 - abs(fx) + 0.03;
+  return min(dCol, wall);
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.32;
-  float cols = floor(3.0 + uScale * 6.0);
-  float cx = p.x * cols * 0.5;
-  float id = floor(cx + 0.5);
-  float fx = fract(cx + 0.5) - 0.5;
-  float spin = sin(t * 1.4 + id * 0.65);
-  float halfW = max(0.08, abs(spin) * 0.36);
-  float halfH = 0.72 + 0.12 * sin(id + t);
-  float dCol = sdRoundedBox(vec2(fx, p.y), vec2(halfW, halfH), 0.04);
-  float dSh = sdRoundedBox(vec2(fx - 0.06, p.y + 0.05), vec2(halfW, halfH), 0.04);
-  float sh = smoothstep(0.06, -0.02, dSh) * 0.55;
-  vec3 c = proPalette(fract(abs(id) * 0.14 + (spin > 0.0 ? 0.0 : 0.45)));
-  float shade = mix(0.40, 0.95, clamp((fx + halfW) / max(halfW * 2.0, 0.01), 0.0, 1.0));
-  vec3 col = c * flatFill(dCol) * shade * (1.0 - sh * (1.0 - flatFill(dCol)));
-  col += renderNeonTube(dCol, 0.014, c) * 0.75;
+  float cols = mix(2.2, 4.6, uScale);
+  vec3 ro = vec3(0.0, 0.0, -2.55);
+  vec3 rayOrg = vec3(p.x * cols * 0.5, p.y, -2.55);
+  vec3 rd = normalize(vec3(p.x * 0.14, p.y * 0.10, 1.0));
+
+  float marchT = 1.65;
+  bool hit = false;
+  float hitId = 0.0;
+  float hitSpin = 0.0;
+  for (int i = 0; i < 32; i++) {
+    vec3 q = rayOrg + rd * marchT;
+    float d = totemField148(q, t, hitId, hitSpin);
+    if (d < 0.003) {
+      hit = true;
+      break;
+    }
+    marchT += clamp(d * 0.85, 0.02, 0.22);
+    if (marchT > 4.2) break;
+  }
+
+  vec3 col = proPalette(0.6) * 0.04 * exp(-abs(p.y) * 1.4);
+  if (hit) {
+    vec3 pos = rayOrg + rd * marchT;
+    float fx = fract(pos.x + 0.5) - 0.5;
+    float halfH = 0.92 + 0.14 * sin(hitId * 0.9 + t);
+    vec3 lp = rot3Y(vec3(fx, pos.y, pos.z), hitSpin);
+    float eps = 0.006;
+    vec3 localN = normalize(vec3(
+      sdRoundBox3D(lp + vec3(eps, 0.0, 0.0), vec3(0.24, halfH, 0.12), 0.04) - sdRoundBox3D(lp - vec3(eps, 0.0, 0.0), vec3(0.24, halfH, 0.12), 0.04),
+      sdRoundBox3D(lp + vec3(0.0, eps, 0.0), vec3(0.24, halfH, 0.12), 0.04) - sdRoundBox3D(lp - vec3(0.0, eps, 0.0), vec3(0.24, halfH, 0.12), 0.04),
+      sdRoundBox3D(lp + vec3(0.0, 0.0, eps), vec3(0.24, halfH, 0.12), 0.04) - sdRoundBox3D(lp - vec3(0.0, 0.0, eps), vec3(0.24, halfH, 0.12), 0.04)
+    ));
+    vec3 n = rot3Y(localN, -hitSpin);
+    vec3 baseCol = proPalette(fract(abs(hitId) * 0.15 + 0.10));
+    vec3 accCol = proPalette(fract(abs(hitId) * 0.15 + 0.55));
+    col = studioShade3D(n, rd, baseCol, accCol, 0.92);
+    float edgeStrip = smoothstep(0.035, 0.0, abs(abs(lp.x) - 0.22));
+    col += accCol * edgeStrip * 0.22;
+  }
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -759,17 +938,30 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.36;
   const mat2 iso = mat2(1.0, 0.0, 0.57735, 1.1547);
-  vec2 q = (iso * p) * mix(1.8, 4.0, uScale);
+  vec2 q = (iso * p) * mix(1.8, 3.8, uScale);
   float band = floor(q.y);
   float dir = (mod(band, 2.0) < 0.5) ? 1.0 : -1.0;
-  q.x += t * dir * 1.25;
+  q.x += t * dir * 1.15;
   vec2 cid = floor(q);
   vec2 f = fract(q) - 0.5;
   float h = hash21(cid);
-  float dBox = sdRoundedBox(f, vec2(0.36, 0.36), 0.06);
-  float shade = (f.x + f.y > 0.0) ? 0.92 : 0.45;
-  vec3 c = proPalette(fract(h * 0.7 + band * 0.16));
-  vec3 col = c * shade * flatFill(dBox) + renderNeonTube(dBox, 0.016, c) * 0.7;
+
+  // Bloques 3D biselados en banda transportadora con sombreado de normales reales
+  float dBox = sdRoundedBox(f, vec2(0.37, 0.37), 0.055);
+  float bevelW = 0.09;
+  vec2 grad = sign(f) * smoothstep(0.0, 0.18, abs(f));
+  vec3 cBase = proPalette(fract(h * 0.72 + band * 0.16));
+  vec3 cAcc = proPalette(fract(h * 0.72 + band * 0.16 + 0.44));
+
+  // Canal de carril oscuro debajo de cada bloque
+  float trackRail = smoothstep(0.45, 0.36, abs(f.y)) * 0.06;
+  vec3 col = cAcc * trackRail;
+  vec3 blockLit = shadeBevelShape(dBox, grad, bevelW, cBase, cAcc, 0.80);
+  col = mix(col, blockLit, flatFill(dBox));
+  // Arista superior iluminada para acentuar el volumen del bloque
+  float chamferHighlight = flatStroke(dBox + 0.025, 0.008) * smoothstep(-0.2, 0.35, f.y - f.x);
+  col += mix(cAcc, vec3(1.0), 0.45) * chamferHighlight * 0.42;
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -778,21 +970,57 @@ void main() {
 `;
 
 const SHADER_PRZ_CENTER_DIAMOND_3D = `${COMMON_GLSL_HEADER}
+float jewelCutSdf150(vec3 q, float t) {
+  q = rot3Y(q, t * 0.65);
+  q = rot3X(q, 0.34 + 0.20 * sin(t * 0.42));
+  vec3 qCut = rot3Y(q, 0.785398);
+  float dOctA = sdCrystalOcta3D(q * vec3(1.0, 0.78, 1.0), 0.74);
+  float dOctB = sdCrystalOcta3D(qCut * vec3(1.0, 0.85, 1.0), 0.76);
+  float dTable = abs(q.y) - 0.56; // Corona plana estilo diamante tallado
+  return max(max(dOctA, dOctB), dTable);
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.30;
-  vec2 qp = p * rot2D(sin(t * 0.55) * 0.25) / mix(0.75, 1.35, uScale);
-  vec3 col = vec3(0.0);
-  float facets = 6.0 + floor(uComplexity * 6.0);
-  float a = atan(qp.y, qp.x) + t * 0.35;
-  float r = length(qp);
-  float dGem = sdDiamond(qp * vec2(1.15, 0.85), 0.65 + 0.06 * sin(t * 1.8));
-  float sec = floor(a * facets / TAU);
-  float shade = 0.45 + 0.55 * cos(a * facets + t);
-  vec3 cGem = proPalette(fract(sec * 0.18 + r * 0.35 + t * 0.06));
-  col += cGem * shade * flatFill(dGem);
-  col += renderNeonTube(dGem, mix(0.008, 0.025, uThickness), proPalette(0.55));
-  col += proPalette(0.22) * exp(-abs(dGem) * 10.0) * 0.25;
+  float sc = mix(0.85, 1.32, uScale);
+  vec3 ro = vec3(0.0, 0.0, -2.05);
+  vec3 rd = normalize(vec3(p / sc, 1.65));
+
+  float marchT = 0.6;
+  bool hit = false;
+  for (int i = 0; i < 36; i++) {
+    vec3 pos = ro + rd * marchT;
+    float d = jewelCutSdf150(pos, t);
+    if (d < 0.002) {
+      hit = true;
+      break;
+    }
+    marchT += clamp(d, 0.01, 0.16);
+    if (marchT > 3.6) break;
+  }
+
+  float aura = exp(-length(p / sc) * 2.4) * (0.18 + 0.10 * uBeatPulse);
+  vec3 col = proPalette(0.22) * aura;
+  if (hit) {
+    vec3 pos = ro + rd * marchT;
+    float eps = 0.0025;
+    vec3 n = normalize(vec3(
+      jewelCutSdf150(pos + vec3(eps, 0.0, 0.0), t) - jewelCutSdf150(pos - vec3(eps, 0.0, 0.0), t),
+      jewelCutSdf150(pos + vec3(0.0, eps, 0.0), t) - jewelCutSdf150(pos - vec3(0.0, eps, 0.0), t),
+      jewelCutSdf150(pos + vec3(0.0, 0.0, eps), t) - jewelCutSdf150(pos - vec3(0.0, 0.0, eps), t)
+    ));
+    float facetHue = fract(atan(n.z, n.x) / TAU + n.y * 0.35 + t * 0.06);
+    vec3 baseCol = proPalette(facetHue);
+    vec3 accCol = proPalette(fract(facetHue + 0.42));
+    // Dispersion cromatica interna en las facetas de cristal
+    vec3 refr = refract(rd, n, 0.72);
+    float disp = 0.5 + 0.5 * sin(dot(refr, vec3(7.0, 5.0, 6.0)) + t);
+    vec3 gemCol = mix(baseCol, accCol, disp * 0.45);
+    col = studioShade3D(n, rd, gemCol, accCol, 0.96);
+    col += mix(accCol, vec3(1.0), 0.55) * pow(max(1.0 - max(dot(n, -rd), 0.0), 0.0001), 3.0) * 0.45;
+  }
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -804,18 +1032,36 @@ const SHADER_PRZ_ORIGAMI_WALL = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.28;
-  vec2 g = p * mix(2.2, 5.2, uScale);
-  g.x += 0.35 * sin(g.y * 1.5 + t);
+  vec2 g = p * mix(2.0, 4.6, uScale);
+  g.x += 0.28 * sin(g.y * 1.4 + t);
   vec2 cid = floor(g);
   vec2 f = fract(g);
   float upper = step(f.y, f.x);
   vec2 tid = cid * 2.0 + vec2(upper, 0.0);
   float h = hash21(tid);
+
+  // Normales 3D analiticas para cada cara triangular plegada
+  float foldWave = sin(t * 1.3 + dot(cid, vec2(0.75, 0.55)) + upper * 1.9);
+  vec3 n = normalize(vec3(
+    (upper > 0.5 ? 0.58 : -0.58) * (0.65 + 0.35 * foldWave),
+    (upper > 0.5 ? -0.42 : 0.42) * (0.65 + 0.35 * foldWave),
+    0.78
+  ));
+  vec3 lightDir = normalize(vec3(cos(t * 0.52) * 0.65, 0.62, 0.78));
+  vec3 halfV = normalize(lightDir + vec3(0.0, 0.0, 1.0));
+  float diff = 0.24 + 0.76 * max(dot(n, lightDir), 0.0);
+  float spec = pow(max(dot(n, halfV), 0.0001), 22.0);
+
   float fold = abs(f.x - f.y) * 0.7071;
   float edge = min(fold, min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y)));
-  float light = 0.4 + 0.6 * (0.5 + 0.5 * sin(t * 1.4 + dot(cid, vec2(0.8, 0.5)) + upper * 1.5));
-  vec3 c = proPalette(fract(h * 0.75 + upper * 0.25 + t * 0.05));
-  vec3 col = c * light * smoothstep(0.0, 0.028, edge);
+  float ao = smoothstep(0.0, 0.065, edge);
+
+  vec3 c = proPalette(fract(h * 0.75 + upper * 0.28 + t * 0.05));
+  vec3 cAcc = proPalette(fract(h * 0.75 + 0.52));
+  vec3 col = c * diff * mix(0.42, 1.0, ao)
+           + mix(c, vec3(1.0), 0.48) * spec * 0.52 * ao
+           + cAcc * smoothstep(0.022, 0.003, edge) * 0.26;
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();

@@ -342,6 +342,101 @@ vec3 renderNeonTube(float d, float w, vec3 col) {
   return col * (stroke * 0.88 + bloom * 0.42) + mix(col, vec3(0.95), 0.35) * filament * 0.45;
 }
 
+// ============================================================================
+// CINEMA 3D STUDIO SHADING HELPERS (BEVEL + RAYMARCH 3-POINT LIGHTING)
+// ============================================================================
+
+vec3 rot3X(vec3 v, float a) {
+  float s = sin(a), c = cos(a);
+  return vec3(v.x, c * v.y - s * v.z, s * v.y + c * v.z);
+}
+
+vec3 rot3Y(vec3 v, float a) {
+  float s = sin(a), c = cos(a);
+  return vec3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z);
+}
+
+float sdRoundBox3D(vec3 p, vec3 b, float r) {
+  vec3 q = abs(p) - b + r;
+  return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r;
+}
+
+float sdCrystalOcta3D(vec3 p, float s) {
+  p = abs(p);
+  float m = p.x + p.y + p.z - s;
+  vec3 q;
+  if (3.0 * p.x < m) q = p.xyz;
+  else if (3.0 * p.y < m) q = p.yzx;
+  else if (3.0 * p.z < m) q = p.zxy;
+  else return m * 0.57735027;
+  float k = clamp(0.5 * (q.z - q.y + s), 0.0, s);
+  return length(vec3(q.x, q.y - s + k, q.z - k));
+}
+
+float sdHexPrism3D(vec3 p, vec2 h) {
+  const vec3 k = vec3(-0.8660254, 0.5, 0.57735027);
+  p = abs(p);
+  p.xy -= 2.0 * min(dot(k.xy, p.xy), 0.0) * k.xy;
+  vec2 d = vec2(
+    length(p.xy - vec2(clamp(p.x, -k.z * h.x, k.z * h.x), h.x)) * sign(p.y - h.x),
+    p.z - h.y
+  );
+  return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
+}
+
+/**
+ * 3-Point Cinema Studio Shading for Raymarched 3D Geometry
+ */
+vec3 studioShade3D(vec3 n, vec3 rd, vec3 baseCol, vec3 accentCol, float ao) {
+  vec3 keyDir = normalize(vec3(-0.55, 0.72, 0.78));
+  vec3 fillDir = normalize(vec3(0.68, -0.45, 0.52));
+  vec3 viewDir = normalize(-rd);
+
+  float diff = 0.20 + 0.80 * max(dot(n, keyDir), 0.0);
+  float fillDiff = max(dot(n, fillDir), 0.0) * 0.28;
+  vec3 halfVec = normalize(keyDir + viewDir);
+  float spec = pow(max(dot(n, halfVec), 0.0001), 28.0);
+  float fresnel = pow(max(1.0 - max(dot(n, viewDir), 0.0), 0.0001), 2.4);
+
+  vec3 specTint = mix(baseCol, vec3(1.0), 0.52);
+  vec3 col = baseCol * (diff * 0.92 + fillDiff) * ao
+           + accentCol * fillDiff * 0.35 * ao
+           + specTint * spec * 0.68 * ao
+           + accentCol * fresnel * 0.52;
+  return col;
+}
+
+/**
+ * Cinema4D-style 3D Bevel & Dome Shader for 2D SDF Figures
+ * Eliminates flat "MS Paint" fills by computing true bevel normals, key+fill light,
+ * specular edge glint, and Fresnel rim from the SDF gradient.
+ */
+vec3 shadeBevelShape(float d, vec2 grad, float bevelW, vec3 baseCol, vec3 accentCol, float sheen) {
+  float mask = flatFill(d);
+  if (mask <= 0.001) return vec3(0.0);
+  float bw = max(bevelW, 0.006);
+  float edgeT = clamp(-d / bw, 0.0, 1.0);
+  float slope = smoothstep(1.0, 0.0, edgeT);
+  vec2 gn = grad / max(length(grad), 0.0001);
+  vec3 n = normalize(vec3(gn * (0.16 + slope * 1.18), max(0.32, 1.0 - slope * 0.56)));
+
+  vec3 keyDir = normalize(vec3(-0.54, 0.72, 0.84));
+  vec3 fillDir = normalize(vec3(0.65, -0.52, 0.45));
+  float diff = 0.30 + 0.70 * max(dot(n, keyDir), 0.0);
+  float bounce = max(dot(n, fillDir), 0.0) * 0.24;
+  vec3 h = normalize(keyDir + vec3(0.0, 0.0, 1.0));
+  float spec = pow(max(dot(n, h), 0.0001), 24.0) * (0.42 + 0.48 * sheen);
+  float fresnel = pow(max(1.0 - max(n.z, 0.0), 0.0001), 2.2) * (0.30 + 0.32 * sheen);
+  float chamferRim = flatStroke(d + bw * 0.14, max(bw * 0.12, 0.002)) * 0.32;
+  float aoEdge = mix(0.76, 1.0, smoothstep(0.0, 0.35, edgeT));
+
+  vec3 specCol = mix(baseCol, vec3(1.0), 0.48);
+  vec3 lit = baseCol * (diff + bounce * 0.4) * aoEdge
+           + accentCol * (bounce * 0.35 + fresnel)
+           + specCol * (spec + chamferRim);
+  return lit * mask;
+}
+
 float bgMorphShapeSDF(vec2 p, vec2 aspectVec, float shapeIdx, float t) {
   int idx = int(mod(floor(shapeIdx), 6.0));
   float breath = 0.90 + 0.09 * sin(t * 0.42);
@@ -385,8 +480,8 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
   vec3 studioBg = vec3(0.0);
 
   if (bgMode == 1) {
-    // 1. COLORES REALES (Figura dentro/fuera morfeando automáticamente cada ~10s)
-    vec3 outerCol = proPalette(0.10) * (0.42 + 0.08 * sin(uTime * 0.22));
+    // 1. STUDIO COLOR SURFACE (Degradado arquitectónico con bisel sutil, cero Paint plano)
+    vec3 outerCol = proPalette(0.10) * (0.20 + 0.05 * sin(uTime * 0.22)) * exp(-dot(pCentered, pCentered) * 0.35);
     float morphClock = uTime * 0.10 + uEntropy * 0.19;
     float idxA = floor(morphClock);
     float blend = smoothstep(0.70, 0.98, fract(morphClock));
@@ -396,12 +491,13 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
       blend
     );
     float insidePanel = flatFill(dInner);
-    float panelRim = flatStroke(dInner, 0.012);
-    float innerRing = flatStroke(dInner + 0.18, 0.007);
-    vec3 innerCol = proPalette(0.52) * (0.56 + 0.10 * uBeatPulse);
-    vec3 rimCol = proPalette(0.84) * 0.92;
+    float innerBevel = smoothstep(-0.22, 0.0, dInner) * insidePanel;
+    float panelRim = flatStroke(dInner, 0.009);
+    float innerRing = flatStroke(dInner + 0.16, 0.005);
+    vec3 innerCol = proPalette(0.52) * (0.28 + 0.10 * innerBevel + 0.06 * uBeatPulse);
+    vec3 rimCol = proPalette(0.84) * 0.72;
     studioBg = mix(outerCol, innerCol, insidePanel)
-             + rimCol * (panelRim * 0.55 + innerRing * 0.35);
+             + rimCol * (panelRim * 0.38 + innerRing * 0.22);
   } else if (bgMode == 2) {
     // 2. LÍNEAS ARQUITECTÓNICAS + DEGRADADO VIRTUAL + RIELES TRIPLET (SÓLIDO + GUIONES + PUNTOS)
     float tiltA = floor(mod(uEntropy * 0.37, 3.0)) * 0.52 + 0.22 * sin(uTime * 0.14);
@@ -414,17 +510,17 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
     float alongCoord = lp.y * 0.85 - uTime * 0.14 * ((mod(lineId, 2.0) < 0.5) ? 1.0 : -1.0);
     float tripletMask = renderTripletStroke(distLine - 0.06, alongCoord, 0.025, 0.14, 3.0, 9.0);
     vec3 colLine = proPalette(0.16 + mod(abs(lineId), 3.0) * 0.24);
-    vec3 colDeep = proPalette(0.62) * 0.22;
-    float breathGain = 0.90 + 0.12 * uBeatPulse + 0.08 * sin(uTime * 0.45);
+    vec3 colDeep = proPalette(0.62) * 0.18;
+    float breathGain = 0.82 + 0.12 * uBeatPulse + 0.06 * sin(uTime * 0.45);
     if (resolveLineBeatMode(false) == 2) {
       vec3 bandAlt = beatAltColor(lineId);
       vec3 oppAlt = mix(vec3(1.0), beatAltColor(lineId + 1.0), 0.30);
-      studioBg = (mix(bandAlt * 0.58, bandAlt * 0.85, gradFromLine) + oppAlt * tripletMask * 0.34) * breathGain;
+      studioBg = (mix(bandAlt * 0.42, bandAlt * 0.68, gradFromLine) + oppAlt * tripletMask * 0.30) * breathGain;
     } else {
-      studioBg = (mix(colDeep, colLine * 0.72, gradFromLine) + colLine * tripletMask * 0.28) * breathGain;
+      studioBg = (mix(colDeep, colLine * 0.56, gradFromLine) + colLine * tripletMask * 0.26) * breathGain;
     }
   } else if (bgMode == 3) {
-    // 3. CUADROS Y FIGURAS SÓLIDAS ALTERNAS CON COLORES REALES
+    // 3. PANELES ARQUITECTÓNICOS BISELADOS (Relieve 3D limpio en vez de mosaico Paint plano)
     float gridN = floor(2.0 + uScale * 3.0);
     vec2 gUv = (uv - 0.5) * gridN;
     vec2 cid = floor(gUv + 0.5);
@@ -433,15 +529,17 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
     float ch = hash21(cid);
     float toneStep = floor(ch * 3.0) / 3.0;
     vec3 cellCol = proPalette(0.12 + toneStep * 0.78);
-    float cellGrad = mix(0.38, 0.74, f.y * 0.7 + f.x * 0.3);
+    float cellGrad = mix(0.22, 0.46, smoothstep(-0.35, 0.35, fc.x * 0.5 + fc.y * 0.85));
     float tileType = mod(abs(cid.x + cid.y) + floor(uTime * 0.12), 3.0);
     float dTile = (tileType < 0.5)
-      ? sdBox2D(fc, vec2(0.42))
-      : ((tileType < 1.5) ? sdDiamond(fc, 0.38) : sdCircle(fc, 0.39));
+      ? sdBox2D(fc, vec2(0.41))
+      : ((tileType < 1.5) ? sdDiamond(fc, 0.37) : sdCircle(fc, 0.38));
     float tileFill = flatFill(dTile);
-    float border = flatStroke(dTile, 0.016);
-    vec3 tileBack = proPalette(0.08 + toneStep * 0.4) * 0.22;
-    studioBg = mix(tileBack, cellCol * cellGrad, tileFill) + proPalette(0.88) * border * 0.34;
+    float border = flatStroke(dTile, 0.012);
+    float bevelRim = smoothstep(-0.12, 0.0, dTile) * tileFill * 0.16;
+    vec3 tileBack = proPalette(0.08 + toneStep * 0.4) * 0.11;
+    studioBg = mix(tileBack, cellCol * cellGrad + proPalette(0.88) * bevelRim, tileFill)
+             + proPalette(0.88) * border * 0.24;
   } else if (bgMode == 4) {
     // 4. ACUARELA / SEDA FLUIDA
     vec2 p = uv - 0.5;
@@ -461,17 +559,17 @@ vec3 proStageFinish(vec3 fg, vec2 uv) {
   }
 
   float fgLuma = clamp(max(fg.r, max(fg.g, fg.b)), 0.0, 1.0);
-  float fgMask = smoothstep(0.02, 0.20, fgLuma);
+  float fgMask = smoothstep(0.012, 0.11, fgLuma);
   float specPop = pow(max(fgLuma, 0.0001), 2.2) * (0.14 + 0.08 * uBeatPulse);
   vec3 fgAccent = proPalette(0.76);
-  vec3 fgBoost = fg * (1.06 + 0.06 * uBeatPulse) + fgAccent * specPop * 0.28;
+  vec3 fgBoost = fg * (1.08 + 0.06 * uBeatPulse) + fgAccent * specPop * 0.26;
 
-  // En modo Colores Reales, dar un contraste extra al primer plano respecto al fondo sólido
+  // En modo Colores Reales, mantener contraste limpio del primer plano sobre el fondo oscuro biselado
   if (bgMode == 1) {
-    fgBoost = mix(fgBoost, fgAccent * fgLuma * 1.25, 0.16);
+    fgBoost = mix(fgBoost, fgAccent * fgLuma * 1.20, 0.12);
   }
 
-  vec3 comp = mix(studioBg * 0.85, fgBoost, fgMask);
+  vec3 comp = mix(studioBg * 0.72, fgBoost, fgMask);
   return proGrade(comp);
 }
 
