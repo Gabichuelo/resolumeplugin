@@ -6961,47 +6961,71 @@ void main() {
 `;
 
 /**
- * 22. FLT-22: CÁPSULAS Y BARRAS REDONDEADAS (Calm Kinetic Capsules)
- * De 2 a 5 filas espaciadas de cápsulas planas que se estiran y deslizan con calma.
+ * 22. FLT-22: CÁPSULAS Y ORBES SATINADOS (Isotropic Kinetic Pills & Orbs)
+ * Carriles 1:1 sin deformación con cápsulas de extremos circulares exactos y orbes luminosos,
+ * sin sombras oscuras ni recortes en los bordes de celda.
  */
 const SHADER_FLAT_CAPSULES = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
 
-  float rows = floor(2.0 + uScale * 4.0);
-  float cols = floor(1.0 + uComplexity * 2.0);
-  vec2 grid = vec2(p.x * cols * 0.5, p.y * rows * 0.5);
+  float rows = floor(3.0 + uScale * 4.0); // 3 a 7 carriles limpios
+  float rowH = 1.72 / rows;
+  float gy = p.y / rowH + rows * 0.5;
+  float rowId = floor(gy);
+  float ly = (fract(gy) - 0.5) * rowH;
+  float inStage = step(0.0, rowId) * step(rowId, rows - 0.5);
 
-  vec2 cellId = floor(grid);
-  vec2 localP = fract(grid) - 0.5;
-  float cellHash = hash21(cellId);
+  float cellW = rowH * mix(2.55, 1.70, uComplexity);
+  float rowDir = (mod(abs(rowId), 2.0) < 0.5) ? 1.0 : -1.0;
+  float laneSpeed = (0.32 + hash21(vec2(rowId, 3.7)) * 0.28) * rowH;
+  float gx = (p.x - uTime * laneSpeed * rowDir) / cellW;
+  float cellId = floor(gx);
+  float lx = (fract(gx) - 0.5) * cellW;
 
-  float slideX = sin(uTime * (0.42 + cellHash * 0.25) + cellId.y * 0.9) * (0.12 + uChaos * 0.16);
-  // Progresión continua: Puntos (esfera corta) <-> Cápsulas <-> Líneas de Neón Continuas
-  float flowMorph = 0.5 + 0.5 * sin(uTime * 0.34 + cellHash * TAU);
-  float capHalfLen = mix(0.03, 0.44, flowMorph);
-  float capRadius = computeDynamicWeight(p, cellId.y + cellId.x * 2.0, 0.022, 0.15) * mix(1.25, 0.45, smoothstep(0.65, 1.0, flowMorph));
+  float cellHash = hash21(vec2(cellId, rowId));
+  float phase = uTime * 0.55 + cellHash * TAU + rowId * 0.85;
+  float morph = 0.5 + 0.5 * sin(phase);
 
-  vec2 qp = localP - vec2(slideX, 0.0);
-  float capR = min(capHalfLen, capRadius);
-  float dCapsule = sdRoundedBox(qp, vec2(capHalfLen, capRadius), capR);
+  float rad = rowH * mix(0.15, 0.30, clamp(uThickness * 0.78 + 0.22 * uBeatPulse, 0.05, 1.0));
+  float maxHalfLen = max(0.01, cellW * 0.34 - rad);
+  float isOrbCell = step(0.5, mod(abs(cellId + rowId), 2.0));
+  float halfLen = mix(mix(rad * 0.25, maxHalfLen, morph), 0.0, isOrbCell);
 
-  // Cilindro/capsula 3D brillante con normal curva real (cero sombra rota)
-  float cylY = clamp(qp.y / max(capRadius, 0.01), -1.0, 1.0);
-  float cylZ = sqrt(max(1.0 - cylY * cylY, 0.0001));
-  float endX = clamp((abs(qp.x) - max(capHalfLen - capR, 0.0)) / max(capR, 0.01), 0.0, 1.0) * sign(qp.x);
-  vec3 cylN = normalize(vec3(endX * 0.55, cylY * 0.85, cylZ));
-  float cylDiff = 0.30 + 0.70 * max(dot(cylN, normalize(vec3(-0.35, 0.78, 0.72))), 0.0);
-  float cylSpec = pow(max(dot(cylN, normalize(vec3(-0.2, 0.6, 0.9))), 0.0001), 24.0);
+  float swayX = sin(uTime * 0.72 + cellHash * TAU) * (cellW * 0.06) * (0.2 + 0.8 * uChaos);
+  vec2 qp = vec2(lx - swayX, ly);
 
-  float isHollow = mod(abs(cellId.y + cellId.x), 2.0);
-  vec3 col = proPalette(cellId.y * 0.18 + cellHash * 0.25);
-  vec3 rimCol = proPalette(cellId.y * 0.18 + 0.52);
+  // SDF isotrópico exacto (cápsula perfectamente redonda en los extremos o esfera pura)
+  float dCap = sdSegment(qp, vec2(-halfLen, 0.0), vec2(halfLen, 0.0)) - rad;
+  float fillMask = flatFill(dCap) * inStage;
 
-  vec3 rodBody = (col * cylDiff + mix(col, vec3(1.0), 0.55) * cylSpec * 0.65) * flatFill(dCapsule) * mix(0.88, 0.24, isHollow);
-  vec3 color = rodBody + renderNeonTube(dCapsule, 0.016, mix(col, rimCol, isHollow)) * 0.78;
+  // Acabado satinado luminoso (gradiente suave + brillo superior limpio, cero sombras negras)
+  float horizT = clamp((qp.x / max(halfLen + rad, 0.01)) * 0.5 + 0.5, 0.0, 1.0);
+  vec3 colA = proPalette(fract(rowId * 0.16 + cellHash * 0.22));
+  vec3 colB = proPalette(fract(rowId * 0.16 + cellHash * 0.22 + 0.36));
+  vec3 pillGrad = mix(colA, colB, horizT);
 
-  color = proStageFinish(color, vUv);
+  float topCurve = clamp((qp.y / max(rad, 0.005)) * 0.5 + 0.5, 0.0, 1.0);
+  float satinSheen = mix(0.74, 1.06, smoothstep(0.08, 0.92, topCurve));
+  float specLine = smoothstep(0.58, 0.94, topCurve) * smoothstep(-rad * 0.08, -rad * 0.42, dCap) * 0.28;
+
+  vec3 solidCol = pillGrad * satinSheen + mix(colB, vec3(1.0), 0.52) * specLine;
+  float borderW = mix(0.0035, 0.012, uThickness);
+  float strokeMask = flatStroke(dCap, borderW) * inStage;
+
+  vec3 color = vec3(0.0);
+  if (uStyleMode == 1 || uStyleMode == 2) {
+    // Modo plano / wireframe limpio sin halos
+    color = mix(pillGrad * strokeMask * 0.95, solidCol * fillMask, (uStyleMode == 1) ? 0.82 : 0.0);
+    color += colB * strokeMask * 0.45;
+  } else {
+    float aura = exp(-max(dCap, 0.0) / max(rowH * 0.24, 0.02)) * 0.30 * inStage;
+    float isOutlineOnly = mod(abs(cellId * 2.0 + rowId), 3.0) < 0.5 ? 1.0 : 0.0;
+    vec3 fillPart = solidCol * fillMask * mix(0.92, 0.36, isOutlineOnly);
+    color = fillPart + pillGrad * aura + renderNeonTube(dCap, borderW * 0.72, mix(colB, colA, isOrbCell)) * 0.72 * inStage;
+  }
+
+  color = proGrade(color);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
