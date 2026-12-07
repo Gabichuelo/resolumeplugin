@@ -238,6 +238,19 @@ export function App() {
   const [buildUpProgress, setBuildUpProgress] = useState<number>(0);
   const [dropImpactActive, setDropImpactActive] = useState<boolean>(false);
   const [strobeOverrideMode, setStrobeOverrideMode] = useState<StrobeOverrideMode>('off');
+  const [safeStrobe, setSafeStrobe] = useState<boolean>(true);
+  const [aetherSyncEnabled, setAetherSyncEnabled] = useState<boolean>(false);
+  const [aetherSyncBlackout, setAetherSyncBlackout] = useState<boolean>(true);
+  const [aetherSyncInfo, setAetherSyncInfo] = useState<{
+    connected: boolean;
+    serverUp?: boolean;
+    bpm?: number;
+    paletteRgbA?: [number, number, number];
+    paletteRgbB?: [number, number, number];
+    blackout?: boolean;
+    flash?: boolean;
+    strobeBurst?: boolean;
+  } | null>(null);
   const [hahanSplitterMode, setHahanSplitterMode] = useState<boolean>(true);
   const [lastAutoSaveTime, setLastAutoSaveTime] = useState<string | null>(null);
   const [mainWorkspaceView, setMainWorkspaceView] = useState<
@@ -460,13 +473,14 @@ export function App() {
               setArtnetPackets(data.artnet.packetsSent);
             }
             if (Array.isArray(data.lanIps)) setLanIps(data.lanIps);
+            if (data.aetherSync) setAetherSyncInfo(data.aetherSync);
           }
         })
         .catch(() => setArtnetConnected(false));
     check();
-    const id = window.setInterval(check, 2500);
+    const id = window.setInterval(check, aetherSyncEnabled && windowMode === 'console' ? 300 : 2500);
     return () => window.clearInterval(id);
-  }, [windowMode]);
+  }, [windowMode, aetherSyncEnabled]);
 
   const handleExecuteRemoteCommand = (cmd: RemoteCommandPayload) => {
     switch (cmd.type) {
@@ -530,6 +544,18 @@ export function App() {
       }
       case 'strobe_mode': {
         setStrobeOverrideMode((cmd.value as StrobeOverrideMode) || 'off');
+        break;
+      }
+      case 'safe_strobe': {
+        setSafeStrobe(Boolean(cmd.value));
+        break;
+      }
+      case 'aether_sync': {
+        setAetherSyncEnabled(Boolean(cmd.value));
+        break;
+      }
+      case 'aether_sync_blackout': {
+        setAetherSyncBlackout(Boolean(cmd.value));
         break;
       }
       case 'freeze': {
@@ -1346,15 +1372,35 @@ export function App() {
 
         const riserMultiplier = buildUpActive ? 1 + (buildUpProgress / 100) * 3.5 : 1;
         const selectedTheme = GLOBAL_COLOR_THEMES.find((t) => t.id === activeColorThemeId);
+        const aetherConnected = Boolean(aetherSyncEnabled && aetherSyncInfo?.connected);
+        const effBlackout = Boolean(
+          globalBlackout || (aetherConnected && aetherSyncBlackout && aetherSyncInfo?.blackout)
+        );
+        const effBlinder = Boolean(
+          dropImpactActive || (aetherConnected && aetherSyncBlackout && aetherSyncInfo?.flash)
+        );
+        const effBpm =
+          aetherConnected && typeof aetherSyncInfo?.bpm === 'number' && aetherSyncInfo.bpm >= 40
+            ? aetherSyncInfo.bpm
+            : bpm;
+        const aetherPalettePair =
+          aetherConnected &&
+          Array.isArray(aetherSyncInfo?.paletteRgbA) &&
+          Array.isArray(aetherSyncInfo?.paletteRgbB)
+            ? {
+                rgbA: aetherSyncInfo!.paletteRgbA!,
+                rgbB: aetherSyncInfo!.paletteRgbB!,
+              }
+            : null;
 
         const evaluated = evaluateDmxEngine({
           fixtures,
           profiles,
           groupCalibrations,
           activeScenes: activeSceneObjects,
-          bpm,
+          bpm: effBpm,
           timeSec: elapsedSec,
-          globalMaster: dropImpactActive ? 1 : globalMaster,
+          globalMaster: effBlinder ? 1 : globalMaster,
           globalFxSize,
           globalFxSpeed: moveFxSpeed * riserMultiplier,
           moveFxSpeed: moveFxSpeed * riserMultiplier,
@@ -1362,15 +1408,15 @@ export function App() {
           globalFanSpread,
           tempColorBump: worklightActive
             ? 'warm_white'
-            : dropImpactActive
+            : effBlinder
               ? 'white'
               : tempColorBump,
           stompMovement: worklightActive ? true : stompMovement,
-          globalBlackout,
+          globalBlackout: effBlackout,
           highlightFixtureId,
           manualXYOverride: manualXY,
           groupProgrammers,
-          crossfadeSec: dropImpactActive ? 0 : crossfadeSec,
+          crossfadeSec: effBlinder ? 0 : crossfadeSec,
           prevFrames: prevFramesRef.current,
           dtSec,
           globalPositionOverride: worklightActive
@@ -1390,7 +1436,12 @@ export function App() {
           globalOpticsOverride: globalOptics,
           worklightActive,
           isolateManualDmxUniverse: isolateDmxUniverse,
-          strobeOverrideMode,
+          strobeOverrideMode:
+            aetherConnected && aetherSyncBlackout && aetherSyncInfo?.strobeBurst
+              ? 'slow'
+              : strobeOverrideMode,
+          safeStrobe,
+          aetherPalettePair,
         });
 
         // Evaluate Special FX & Pyro (Sparkular, CO2, Flame, Confetti) Sine & PWM Waveforms + Manual Triggers
@@ -1580,6 +1631,9 @@ export function App() {
                 worklightActive,
                 blinderOverride: dropImpactActive,
                 strobeOverrideMode,
+                safeStrobe,
+                aetherSyncEnabled,
+                aetherSyncBlackout,
                 freezeOverride: freezeDmx,
                 hazeBlastActive,
                 autoShowRunning,
@@ -1648,6 +1702,10 @@ export function App() {
     buildUpProgress,
     dropImpactActive,
     strobeOverrideMode,
+    safeStrobe,
+    aetherSyncEnabled,
+    aetherSyncBlackout,
+    aetherSyncInfo,
     activeColorThemeId,
     followspotWhiteActive,
     hahanSplitterMode,
@@ -2162,6 +2220,10 @@ export function App() {
         worklightActive={worklightActive}
         blinderOverride={dropImpactActive}
         strobeOverrideMode={strobeOverrideMode}
+        safeStrobe={safeStrobe}
+        aetherSyncEnabled={aetherSyncEnabled}
+        aetherSyncBlackout={aetherSyncBlackout}
+        aetherSyncInfo={aetherSyncInfo}
         freezeOverride={freezeDmx}
         hazeBlastActive={hazeBlastActive}
         autoShowRunning={autoShowRunning}
@@ -3142,6 +3204,30 @@ export function App() {
           >
             <Smartphone className="w-3.5 h-3.5" />
             Mando QR
+          </button>
+
+          {/* 1-Click AETHER-VJ Sync Toggle + Pantallas Switch */}
+          <button
+            onClick={() => setAetherSyncEnabled((v) => !v)}
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-black transition cursor-pointer ${
+              aetherSyncEnabled
+                ? 'bg-cyan-400 text-slate-950 border-white shadow-lg shadow-cyan-400/30'
+                : 'bg-slate-950 border-cyan-500/40 text-cyan-300 hover:bg-slate-800'
+            }`}
+            title="Sincronizar colores y BPM en tiempo real con AETHER-VJ (:8080)"
+          >
+            🔗 {aetherSyncEnabled ? 'Sync AETHER ON' : 'Sync Pantallas'}
+          </button>
+
+          <button
+            onClick={() => {
+              const host = window.location.hostname || 'localhost';
+              window.open(`http://${host}:8080/remote.html`, '_blank');
+            }}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-cyan-500/40 text-cyan-200 font-black text-xs transition cursor-pointer"
+            title="Abrir Mando de Pantallas AETHER-VJ (:8080)"
+          >
+            🖥 Pantallas
           </button>
 
           {/* Mobile-only 1-Click shortcut directly to touch-optimized Remote UI (?remote=1) */}
@@ -4474,6 +4560,10 @@ export function App() {
           worklightActive={worklightActive}
           blinderOverride={dropImpactActive}
           strobeOverrideMode={strobeOverrideMode}
+          safeStrobe={safeStrobe}
+          aetherSyncEnabled={aetherSyncEnabled}
+          aetherSyncBlackout={aetherSyncBlackout}
+          aetherSyncInfo={aetherSyncInfo}
           freezeOverride={freezeDmx}
           hazeBlastActive={hazeBlastActive}
           autoShowRunning={autoShowRunning}

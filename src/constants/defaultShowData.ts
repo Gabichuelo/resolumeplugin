@@ -1631,6 +1631,27 @@ export const DEFAULT_SNAPSHOT_CUES: ShowSnapshotCue[] = [
     colorHex: '#fde047',
     sceneIds: ['sc_beams_washes', 'col_warm', 'pos_downstage', 'fx_pan_sweep_blocks', 'fx_sine_blocks2'],
   },
+  {
+    id: 'cue_fan_wave',
+    name: '8. OLA ABANICO',
+    hotkey: 'F8',
+    colorHex: '#22d3ee',
+    sceneIds: ['sc_all_on', 'pos_sky_fan', 'fx_tilt_wave', 'fx_rainbow_wave'],
+  },
+  {
+    id: 'cue_beam_cross',
+    name: '9. CRUCE BEAMS X',
+    hotkey: 'F9',
+    colorHex: '#f472b6',
+    sceneIds: ['sc_beams_washes', 'col_cyan_magenta', 'pos_x_cross', 'fx_sym_circle'],
+  },
+  {
+    id: 'cue_club_pulse',
+    name: '10. CLUB PULSO BPM',
+    hotkey: 'F10',
+    colorHex: '#fb7185',
+    sceneIds: ['sc_all_on', 'col_red_amber', 'pos_downstage', 'fx_ping_pong', 'fx_oddeven_pulse'],
+  },
 ];
 
 export const DEFAULT_AUTO_SHOW_STEPS: AutoShowStep[] = [

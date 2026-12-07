@@ -34,13 +34,39 @@ let latestConsoleState = {
   globalBlackout: false,
   worklightActive: false,
   blinderOverride: false,
+  strobeOverrideMode: 'off',
+  safeStrobe: true,
+  aetherSyncEnabled: false,
+  aetherSyncBlackout: true,
   freezeOverride: false,
   hazeBlastActive: false,
+  autoShowRunning: false,
   highlightedFixtureId: null,
   groupCalibrations: {},
   fixtures: [],
 };
 let remoteCommandQueue = [];
+
+// Live telemetry received from local AETHER-VJ (:8080/api/light-sync)
+let aetherSyncLive = {
+  connected: false,
+  serverUp: false,
+  updatedAt: 0,
+  lastPollAt: 0,
+  bpm: 126,
+  currentBeat: 1,
+  beatPulse: 0,
+  audioBass: 0,
+  audioMid: 0,
+  audioHigh: 0,
+  paletteTarget: 0,
+  paletteRgbA: [0, 220, 255],
+  paletteRgbB: [255, 0, 140],
+  blackout: false,
+  flash: false,
+  strobeBurst: false,
+  safeStrobe: true,
+};
 
 // ---------------------------------------------------------------------------
 // REMOTE PIN SECURITY: phones/tablets on the Wi-Fi need a 4-digit PIN.
@@ -131,14 +157,109 @@ function getSystemStatsSnapshot() {
 }
 
 if (process.platform === 'linux') {
+  let lastSl04FixAttemptAt = 0;
+  const hasSl04Ip2x = () => {
+    try {
+      const nets = os.networkInterfaces();
+      for (const addrs of Object.values(nets)) {
+        if (!Array.isArray(addrs)) continue;
+        for (const a of addrs) {
+          if (a.family === 'IPv4' && !a.internal && a.address.startsWith('2.')) {
+            return true;
+          }
+        }
+      }
+    } catch {}
+    return false;
+  };
   const ensureSl04UsbIp = () => {
-    exec('sudo -n /usr/local/bin/sl04-usb-net.sh 2>/dev/null || sudo -n /usr/local/bin/granddas-hahan-ip.sh 2>/dev/null || true', () => {
+    // Only invoke sudo helper when no 2.x.x.x USB interface is up (prevents PAM/sudo journal spam every 10s)
+    if (hasSl04Ip2x()) {
       refreshNetworkInterfaceSockets();
-    });
+      return;
+    }
+    const now = Date.now();
+    if (now - lastSl04FixAttemptAt < 30000) {
+      refreshNetworkInterfaceSockets();
+      return;
+    }
+    lastSl04FixAttemptAt = now;
+    exec(
+      'sudo -n /usr/local/bin/sl04-usb-net.sh 2>/dev/null || sudo -n /usr/local/bin/granddas-hahan-ip.sh 2>/dev/null || true',
+      () => {
+        refreshNetworkInterfaceSockets();
+      }
+    );
   };
   ensureSl04UsbIp();
   setInterval(ensureSl04UsbIp, 10000);
 }
+
+// Localhost 5Hz poller for AETHER-VJ (:8080/api/light-sync)
+(function startAetherLightSyncPoller() {
+  let inFlight = false;
+  let lastPollAttempt = 0;
+
+  const pollOnce = () => {
+    const now = Date.now();
+    const fast = Boolean(latestConsoleState.aetherSyncEnabled);
+    if (inFlight || (!fast && now - lastPollAttempt < 1400)) return;
+    inFlight = true;
+    lastPollAttempt = now;
+
+    const req = http.get('http://127.0.0.1:8080/api/light-sync', { timeout: 180 }, (res) => {
+      let body = '';
+      res.on('data', (c) => (body += c));
+      res.on('end', () => {
+        inFlight = false;
+        if (res.statusCode !== 200) {
+          aetherSyncLive.serverUp = false;
+          aetherSyncLive.connected = false;
+          return;
+        }
+        try {
+          const data = JSON.parse(body);
+          if (data && data.ok) {
+            const stale = !data.updatedAt || Date.now() - Number(data.updatedAt) > 6000;
+            aetherSyncLive = {
+              connected: !stale,
+              serverUp: true,
+              updatedAt: Number(data.updatedAt) || 0,
+              lastPollAt: Date.now(),
+              bpm: Number(data.bpm) || 126,
+              currentBeat: Number(data.currentBeat) || 1,
+              beatPulse: Number(data.beatPulse) || 0,
+              audioBass: Number(data.audioBass) || 0,
+              audioMid: Number(data.audioMid) || 0,
+              audioHigh: Number(data.audioHigh) || 0,
+              paletteTarget: Number(data.paletteTarget) || 0,
+              paletteRgbA: Array.isArray(data.paletteRgbA) && data.paletteRgbA.length === 3 ? data.paletteRgbA : aetherSyncLive.paletteRgbA,
+              paletteRgbB: Array.isArray(data.paletteRgbB) && data.paletteRgbB.length === 3 ? data.paletteRgbB : aetherSyncLive.paletteRgbB,
+              blackout: Boolean(data.blackout),
+              flash: Boolean(data.flash),
+              strobeBurst: Boolean(data.strobeBurst),
+              safeStrobe: data.safeStrobe !== false,
+            };
+          }
+        } catch {
+          aetherSyncLive.serverUp = false;
+          aetherSyncLive.connected = false;
+        }
+      });
+    });
+    req.on('timeout', () => {
+      req.destroy();
+      inFlight = false;
+    });
+    req.on('error', () => {
+      inFlight = false;
+      aetherSyncLive.serverUp = false;
+      aetherSyncLive.connected = false;
+    });
+  };
+
+  setInterval(pollOnce, 200);
+})();
 
 function isLocalRequest(req) {
   const a = (req.socket && req.socket.remoteAddress) || '';
@@ -412,27 +533,28 @@ function sendUniversesToArtnet(universes) {
 
     if (hahanSockets.length > 0) {
       hahanSockets.forEach((entry) => {
-        // Send broadcast on the dedicated Hahan USB wire (works even when Windows gives it 169.254.x.x!)
-        entry.socket.send(packet, 0, packet.length, artnetConfig.port, '255.255.255.255', onSent);
-        if (entry.localIp.startsWith('169.254.')) {
-          entry.socket.send(packet, 0, packet.length, artnetConfig.port, '169.254.255.255');
-        }
+        const targets = new Set();
         if (entry.localIp.startsWith('2.')) {
-          entry.socket.send(packet, 0, packet.length, artnetConfig.port, '2.255.255.255');
-          entry.socket.send(packet, 0, packet.length, artnetConfig.port, artnetConfig.targetIp);
-        }
-        for (const node of discoveredNodes.values()) {
-          if (node && node.ip) {
-            entry.socket.send(packet, 0, packet.length, artnetConfig.port, node.ip);
+          if (!artnetConfig.useBroadcast) {
+            for (const node of discoveredNodes.values()) {
+              if (node && node.ip && node.ip.startsWith('2.')) targets.add(node.ip);
+            }
           }
+          if (targets.size === 0) targets.add('2.255.255.255');
+        } else if (entry.localIp.startsWith('169.254.')) {
+          targets.add('169.254.255.255');
+        } else {
+          targets.add('255.255.255.255');
+        }
+        let first = true;
+        for (const ip of targets) {
+          entry.socket.send(packet, 0, packet.length, artnetConfig.port, ip, first ? onSent : undefined);
+          first = false;
         }
       });
     } else {
       udpSocket.send(packet, 0, packet.length, artnetConfig.port, destIp, onSent);
     }
-    try {
-      udpSocket.send(packet, 0, packet.length, artnetConfig.port, artnetConfig.targetIp);
-    } catch {}
   });
 }
 
@@ -466,6 +588,35 @@ function getCachedShowData() {
   }
 }
 
+const HEADLESS_COLOR_RGB = {
+  white: [255, 255, 255, 255],
+  warm_white: [255, 200, 125, 255],
+  red: [255, 0, 0, 0],
+  amber: [255, 130, 0, 20],
+  green: [0, 255, 65, 0],
+  cyan: [0, 235, 255, 0],
+  blue: [15, 70, 255, 0],
+  magenta: [255, 0, 170, 0],
+  uv: [110, 0, 255, 0],
+};
+
+const HEADLESS_AUTO_LOOKS = [
+  'cue_intro',
+  'cue_verse',
+  'cue_buildup',
+  'cue_drop',
+  'cue_techno',
+  'cue_rainbow',
+  'cue_warm_break',
+  'cue_fan_wave',
+  'cue_beam_cross',
+  'cue_club_pulse',
+];
+
+let headlessClockSec = 0;
+let headlessLastTickMs = Date.now();
+const headlessFixtureSmooth = new Map();
+
 function evaluateAutonomousHeadlessDmx() {
   const show = getCachedShowData();
   if (!show || !Array.isArray(show.fixtures) || !Array.isArray(show.profiles)) {
@@ -479,20 +630,52 @@ function evaluateAutonomousHeadlessDmx() {
     4: new Array(512).fill(0),
   };
   const hasFixInUni = { 1: false, 2: false, 3: false, 4: false };
-  const t = Date.now() / 1000;
-  const master = latestConsoleState.globalBlackout
+
+  const nowMs = Date.now();
+  const rawDt = Math.max(0.005, Math.min(0.25, (nowMs - headlessLastTickMs) / 1000));
+  headlessLastTickMs = nowMs;
+
+  const syncActive = Boolean(latestConsoleState.aetherSyncEnabled && aetherSyncLive.connected);
+  const tempoScale = syncActive ? Math.max(0.55, Math.min(1.9, (aetherSyncLive.bpm || 126) / 126)) : 1;
+  if (!latestConsoleState.freezeOverride) {
+    headlessClockSec += rawDt * tempoScale;
+  }
+  const t = headlessClockSec;
+
+  const syncedBlackout = syncActive && latestConsoleState.aetherSyncBlackout && aetherSyncLive.blackout;
+  const syncedFlash = syncActive && latestConsoleState.aetherSyncBlackout && aetherSyncLive.flash;
+  const syncedStrobeBurst = syncActive && latestConsoleState.aetherSyncBlackout && aetherSyncLive.strobeBurst;
+
+  const isBlackout = Boolean(latestConsoleState.globalBlackout || syncedBlackout);
+  const isBlinder = Boolean(latestConsoleState.blinderOverride || syncedFlash);
+  const strobeMode = syncedStrobeBurst
+    ? 'slow'
+    : latestConsoleState.strobeOverrideMode || 'off';
+  const safeStrobeOn = latestConsoleState.safeStrobe !== false;
+
+  const master = isBlackout
     ? 0
-    : latestConsoleState.blinderOverride
+    : isBlinder
       ? 1
       : typeof latestConsoleState.globalMaster === 'number'
         ? latestConsoleState.globalMaster
         : 1;
 
-  // If Auto-Show is active in headless mode, cycle look every 24 seconds
-  const autoLooks = ['cue_rainbow', 'cue_drop', 'cue_warm_break'];
+  // Cycle across all 10 scenes in Auto-Show every 20s
   const lookId = latestConsoleState.autoShowRunning
-    ? autoLooks[Math.floor(t / 24) % autoLooks.length]
+    ? HEADLESS_AUTO_LOOKS[Math.floor(t / 20) % HEADLESS_AUTO_LOOKS.length]
     : latestConsoleState.activeMacroLookId || 'cue_rainbow';
+
+  const posId = latestConsoleState.activePosId || 'transparent';
+  const colorOverrideId = latestConsoleState.activeColorId || null;
+  const cals =
+    latestConsoleState.groupCalibrations && Object.keys(latestConsoleState.groupCalibrations).length > 0
+      ? latestConsoleState.groupCalibrations
+      : show.groupCalibrations || {};
+
+  const instantSnap = isBlackout || isBlinder || strobeMode !== 'off' || Boolean(latestConsoleState.freezeOverride);
+  const tau = instantSnap ? 0.03 : 0.45;
+  const alpha = 1 - Math.exp(-rawDt / tau);
 
   const totalFix = Math.max(1, show.fixtures.length);
   show.fixtures.forEach((fix, idx) => {
@@ -502,70 +685,224 @@ function evaluateAutonomousHeadlessDmx() {
     hasFixInUni[uNum] = true;
     const targetUni = uniMap[uNum];
     const baseAddr = Math.max(1, Math.min(512, fix.address || 1)) - 1;
-    const symIdx = Math.abs(idx - (totalFix - 1) / 2);
+    const half = (totalFix - 1) / 2;
+    const signedOffset = half > 0 ? (idx - half) / half : 0; // -1 .. +1
+    const symIdx = Math.abs(idx - half);
     const phase = symIdx * 0.85;
+    const mirrorSign = idx % 2 === 0 ? 1 : -1;
 
-    // Base position pointing forward toward audience (Pan 128, Tilt 172)
     let pan = 128;
-    let tilt = 172;
+    let tilt = 168;
     let r = 0,
       g = 220,
       b = 255,
       w = 0,
       dim = 255;
+    let shutterStrobe = 0;
 
     if (latestConsoleState.worklightActive) {
-      // Button 4A: Steady Warm White Worklight (85%, no movement)
       r = 255;
       g = 210;
       b = 145;
       w = 255;
       dim = 218;
-    } else if (lookId === 'cue_drop') {
-      // Button 2: Modo Caña / Drop (Fast Ballyhoo + Rythmic Chase)
-      pan = 128 + Math.sin(t * 2.1 + phase) * 48 * (idx % 2 === 0 ? 1 : -1);
-      tilt = 165 + Math.cos(t * 4.2 + phase) * 38;
-      const pulse = (Math.sin(t * 8 + idx * 1.4) + 1) / 2;
-      dim = Math.round(140 + pulse * 115);
-      if (idx % 2 === 0) {
-        r = 255;
-        g = 90;
-        b = 0;
-        w = 40;
-      } else {
-        r = 255;
-        g = 0;
-        b = 110;
-        w = 80;
-      }
-    } else if (lookId === 'cue_warm_break') {
-      // Button 3: Calma / Ambiente Cálido (Slow smooth sweep + Warm 3200K)
-      pan = 128 + Math.sin(t * 0.45 + phase) * 32 * (idx % 2 === 0 ? 1 : -1);
-      tilt = 172 + Math.cos(t * 0.45 + phase) * 14;
-      r = 255;
-      g = 195;
-      b = 110;
-      w = 210;
-      dim = 215;
+      pan = 128;
+      tilt = 152;
     } else {
-      // Button 1 (Default): Fiesta / Círculo Simétrico + Rainbow/Party colors
-      pan = 128 + Math.sin(t * 0.95 + phase) * 42 * (idx % 2 === 0 ? 1 : -1);
-      tilt = 168 + Math.cos(t * 0.95 + phase) * 30;
-      const hue = (t * 35 + idx * 45) % 360;
-      const hRad = (hue * Math.PI) / 180;
-      r = Math.round(((Math.sin(hRad) + 1) / 2) * 255);
-      g = Math.round(((Math.sin(hRad + 2.094) + 1) / 2) * 255);
-      b = Math.round(((Math.sin(hRad + 4.188) + 1) / 2) * 255);
-      w = 30;
-      dim = 255;
+      switch (lookId) {
+        case 'cue_intro': {
+          pan = 128 + Math.sin(t * 0.32 + phase) * 26 * mirrorSign;
+          tilt = 186 + Math.cos(t * 0.25 + phase) * 14;
+          r = 20;
+          g = 150;
+          b = 255;
+          w = 35;
+          dim = Math.round(145 + 55 * ((Math.sin(t * 1.1 + phase) + 1) / 2));
+          break;
+        }
+        case 'cue_verse': {
+          pan = 128 + signedOffset * 24 + Math.sin(t * 0.55 + idx * 0.4) * 18;
+          tilt = 172 + Math.cos(t * 0.55 + phase) * 16;
+          if (idx % 2 === 0) {
+            r = 0; g = 220; b = 255; w = 20;
+          } else {
+            r = 255; g = 185; b = 100; w = 140;
+          }
+          dim = 205;
+          break;
+        }
+        case 'cue_buildup': {
+          const rise = ((t * 0.35) % 1);
+          pan = 128 + Math.sin(t * 1.4 + phase) * 34 * mirrorSign;
+          tilt = Math.round(148 + rise * 48);
+          r = 165;
+          g = 40;
+          b = 255;
+          w = Math.round(rise * 160);
+          dim = Math.round(130 + rise * 125);
+          break;
+        }
+        case 'cue_drop': {
+          pan = 128 + Math.sin(t * 2.1 + phase) * 48 * mirrorSign;
+          tilt = 165 + Math.cos(t * 4.2 + phase) * 38;
+          const pulse = (Math.sin(t * 7.5 + idx * 1.4) + 1) / 2;
+          dim = Math.round(150 + pulse * 105);
+          if (idx % 2 === 0) {
+            r = 255; g = 90; b = 0; w = 40;
+          } else {
+            r = 255; g = 0; b = 110; w = 80;
+          }
+          break;
+        }
+        case 'cue_techno': {
+          pan = 128 + Math.sin(t * 1.7 + phase * 1.3) * 44 * mirrorSign;
+          tilt = 158 + Math.cos(t * 1.7 + phase) * 32;
+          const gate = ((t * 2.4 + idx * 0.25) % 1) < 0.62 ? 1 : 0.32;
+          if (idx % 3 === 0) {
+            r = 0; g = 255; b = 125; w = 0;
+          } else {
+            r = 130; g = 0; b = 255; w = 0;
+          }
+          dim = Math.round(255 * gate);
+          break;
+        }
+        case 'cue_warm_break': {
+          pan = 128 + Math.sin(t * 0.42 + phase) * 32 * mirrorSign;
+          tilt = 172 + Math.cos(t * 0.42 + phase) * 14;
+          r = 255; g = 195; b = 110; w = 210;
+          dim = 215;
+          break;
+        }
+        case 'cue_fan_wave': {
+          pan = 128 + signedOffset * 48 + Math.sin(t * 0.8 + signedOffset * 1.6) * 20;
+          tilt = 166 + Math.sin(t * 1.4 - signedOffset * 2.2) * 34;
+          const hue = (t * 28 + idx * 24) % 360;
+          const hr = (hue * Math.PI) / 180;
+          r = Math.round(((Math.sin(hr) + 1) / 2) * 255);
+          g = Math.round(((Math.sin(hr + 2.094) + 1) / 2) * 255);
+          b = Math.round(((Math.sin(hr + 4.188) + 1) / 2) * 255);
+          w = 25;
+          dim = 240;
+          break;
+        }
+        case 'cue_beam_cross': {
+          pan = 128 - signedOffset * 46 + Math.sin(t * 1.1) * 16 * mirrorSign;
+          tilt = 164 + Math.cos(t * 1.1 + symIdx * 0.5) * 26;
+          if (idx % 2 === 0) {
+            r = 0; g = 240; b = 255; w = 80;
+          } else {
+            r = 255; g = 0; b = 170; w = 80;
+          }
+          dim = 245;
+          break;
+        }
+        case 'cue_club_pulse': {
+          pan = 128 + Math.sin(t * 1.2 + phase) * 36 * mirrorSign;
+          tilt = 168 + Math.cos(t * 1.8 + phase) * 28;
+          const beatEnv = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2)), 2);
+          dim = Math.round(125 + beatEnv * 130);
+          r = 255; g = 45; b = 140; w = Math.round(beatEnv * 110);
+          break;
+        }
+        default: {
+          // cue_rainbow
+          pan = 128 + Math.sin(t * 0.95 + phase) * 42 * mirrorSign;
+          tilt = 168 + Math.cos(t * 0.95 + phase) * 30;
+          const hue = (t * 35 + idx * 45) % 360;
+          const hRad = (hue * Math.PI) / 180;
+          r = Math.round(((Math.sin(hRad) + 1) / 2) * 255);
+          g = Math.round(((Math.sin(hRad + 2.094) + 1) / 2) * 255);
+          b = Math.round(((Math.sin(hRad + 4.188) + 1) / 2) * 255);
+          w = 30;
+          dim = 255;
+          break;
+        }
+      }
+
+      // Position Palette override (MA2 stage aim)
+      if (posId && posId !== 'transparent') {
+        const sway = Math.sin(t * 0.45 + phase) * 8;
+        if (posId === 'downstage') {
+          pan = 128 + signedOffset * 28 + sway;
+          tilt = 172;
+        } else if (posId === 'sky_fan') {
+          pan = 128 + signedOffset * 50 + sway;
+          tilt = 205;
+        } else if (posId === 'dj_booth') {
+          pan = 128 - signedOffset * 22;
+          tilt = 158;
+        } else if (posId === 'x_cross') {
+          pan = 128 - signedOffset * 52 + sway * 0.5;
+          tilt = 166;
+        } else if (posId === 'wide_roof') {
+          pan = 128 + signedOffset * 62;
+          tilt = 188;
+        } else if (posId === 'floor_wash') {
+          pan = 128 + signedOffset * 32;
+          tilt = 138;
+        }
+      }
+
+      // Live AETHER-VJ Sync (palette + BPM/bass punch) when enabled & no manual color lock
+      if (syncActive) {
+        const bassBoost = Math.max(aetherSyncLive.audioBass || 0, aetherSyncLive.beatPulse || 0);
+        dim = Math.min(255, Math.round(dim * (0.78 + bassBoost * 0.32)));
+        if (!colorOverrideId) {
+          const palCol = idx % 2 === 0 ? aetherSyncLive.paletteRgbA : aetherSyncLive.paletteRgbB;
+          if (Array.isArray(palCol) && palCol.length === 3) {
+            r = Number(palCol[0]) || 0;
+            g = Number(palCol[1]) || 0;
+            b = Number(palCol[2]) || 0;
+            w = 0;
+          }
+        }
+      }
+
+      // Manual Color Bump Override
+      if (colorOverrideId && HEADLESS_COLOR_RGB[colorOverrideId]) {
+        [r, g, b, w] = HEADLESS_COLOR_RGB[colorOverrideId];
+      }
+
+      // 6-Mode Strobe Override (honors Safe Strobe <= 3 Hz)
+      if (strobeMode && strobeMode !== 'off') {
+        const rawHz = strobeMode === 'slow' ? 3 : strobeMode === 'medium' ? 8 : 14;
+        const hz = safeStrobeOn ? Math.min(3, rawHz) : rawHz;
+        const gateOpen = ((nowMs / 1000) * hz) % 1 < 0.45;
+        if (strobeMode === 'alternate') {
+          const slot = Math.floor((nowMs / 1000) * hz * 2) % 2;
+          dim = idx % 2 === slot ? 255 : 0;
+        } else if (strobeMode === 'random_sparkle') {
+          const slice = Math.floor((nowMs / 1000) * (safeStrobeOn ? 3 : 12) + idx * 1.73);
+          const hash = Math.sin(slice * 12.9898 + idx * 78.233) * 43758.5453;
+          const on = hash - Math.floor(hash) < 0.35;
+          dim = on ? 255 : 0;
+          if (on) { r = 255; g = 255; b = 255; w = 255; }
+        } else if (strobeMode === 'uv_rave') {
+          const slot = Math.floor((nowMs / 1000) * hz * 2 + idx) % 2;
+          dim = gateOpen ? 255 : 0;
+          if (slot === 0) { r = 160; g = 0; b = 255; w = 0; }
+          else { r = 0; g = 240; b = 255; w = 0; }
+        } else {
+          if (strobeMode === 'fast') { r = 255; g = 255; b = 255; w = 255; }
+          dim = gateOpen ? 255 : 0;
+          shutterStrobe = safeStrobeOn ? 45 : strobeMode === 'slow' ? 50 : strobeMode === 'medium' ? 120 : 210;
+        }
+      }
     }
 
-    if (latestConsoleState.blinderOverride) {
-      r = 255;
-      g = 255;
-      b = 255;
-      w = 255;
-      dim = 255;
+    if (isBlinder && !isBlackout) {
+      r = 255; g = 255; b = 255; w = 255; dim = 255;
+    }
+
+    // Clamp Pan/Tilt inside calibrated group safe bounds before offsets
+    const grpCal = cals[fix.groupId];
+    if (grpCal) {
+      const pMin = Math.min(grpCal.panLeftDmx ?? 0, grpCal.panRightDmx ?? 255);
+      const pMax = Math.max(grpCal.panLeftDmx ?? 0, grpCal.panRightDmx ?? 255);
+      const tMin = Math.min(grpCal.tiltSkyDmx ?? 0, grpCal.tiltFloorDmx ?? 255);
+      const tMax = Math.max(grpCal.tiltSkyDmx ?? 0, grpCal.tiltFloorDmx ?? 255);
+      pan = Math.max(pMin, Math.min(pMax, pan));
+      tilt = Math.max(tMin, Math.min(tMax, tilt));
     }
 
     // Apply physical mounting offsets & inversions
@@ -573,30 +910,56 @@ function evaluateAutonomousHeadlessDmx() {
     tilt += ((fix.tiltOffsetDegrees || 0) / 270) * 255;
     if (fix.panInvert) pan = 255 - pan;
     if (fix.tiltInvert) tilt = 255 - tilt;
-    pan = Math.max(0, Math.min(255, Math.round(pan)));
-    tilt = Math.max(0, Math.min(255, Math.round(tilt)));
-    const finalDim = Math.max(0, Math.min(255, Math.round(dim * master)));
+    pan = Math.max(0, Math.min(255, pan));
+    tilt = Math.max(0, Math.min(255, tilt));
+
+    // Smooth crossfade / exponential interpolation across looks (~1.5s-2s glide)
+    const smoothKey = fix.id || `fix_${idx}`;
+    const prevS = headlessFixtureSmooth.get(smoothKey);
+    const targetDim = dim * master;
+    const sm = prevS
+      ? {
+          pan: prevS.pan + (pan - prevS.pan) * alpha,
+          tilt: prevS.tilt + (tilt - prevS.tilt) * alpha,
+          r: prevS.r + (r - prevS.r) * alpha,
+          g: prevS.g + (g - prevS.g) * alpha,
+          b: prevS.b + (b - prevS.b) * alpha,
+          w: prevS.w + (w - prevS.w) * alpha,
+          dim: prevS.dim + (targetDim - prevS.dim) * alpha,
+        }
+      : { pan, tilt, r, g, b, w, dim: targetDim };
+    headlessFixtureSmooth.set(smoothKey, sm);
+
+    const outPan = Math.max(0, Math.min(255, Math.round(sm.pan)));
+    const outTilt = Math.max(0, Math.min(255, Math.round(sm.tilt)));
+    const outDim = Math.max(0, Math.min(255, Math.round(sm.dim)));
+    const outR = isBlackout ? 0 : Math.max(0, Math.min(255, Math.round(sm.r)));
+    const outG = isBlackout ? 0 : Math.max(0, Math.min(255, Math.round(sm.g)));
+    const outB = isBlackout ? 0 : Math.max(0, Math.min(255, Math.round(sm.b)));
+    const outW = isBlackout ? 0 : Math.max(0, Math.min(255, Math.round(sm.w)));
 
     prof.channels.forEach((ch) => {
       const chIdx = baseAddr + (ch.index || 0);
       if (chIdx < 0 || chIdx >= 512) return;
       const role = ch.role || '';
-      if (role === 'pan') targetUni[chIdx] = pan;
-      else if (role === 'tilt') targetUni[chIdx] = tilt;
-      else if (role === 'dimmer') targetUni[chIdx] = finalDim;
+      if (role === 'pan') targetUni[chIdx] = outPan;
+      else if (role === 'tilt') targetUni[chIdx] = outTilt;
+      else if (role === 'dimmer') targetUni[chIdx] = outDim;
       else if (role === 'shutter')
-        targetUni[chIdx] = latestConsoleState.globalBlackout
+        targetUni[chIdx] = isBlackout
           ? 0
-          : latestConsoleState.blinderOverride
+          : isBlinder
             ? 240
-            : ch.defaultValue || 255;
-      else if (role === 'red') targetUni[chIdx] = latestConsoleState.globalBlackout ? 0 : r;
-      else if (role === 'green') targetUni[chIdx] = latestConsoleState.globalBlackout ? 0 : g;
-      else if (role === 'blue') targetUni[chIdx] = latestConsoleState.globalBlackout ? 0 : b;
-      else if (role === 'white') targetUni[chIdx] = latestConsoleState.globalBlackout ? 0 : w;
-      else if (role === 'color_wheel' && !latestConsoleState.globalBlackout) {
+            : shutterStrobe > 0
+              ? shutterStrobe
+              : ch.defaultValue || 255;
+      else if (role === 'red') targetUni[chIdx] = outR;
+      else if (role === 'green') targetUni[chIdx] = outG;
+      else if (role === 'blue') targetUni[chIdx] = outB;
+      else if (role === 'white') targetUni[chIdx] = outW;
+      else if (role === 'color_wheel' && !isBlackout) {
         targetUni[chIdx] =
-          latestConsoleState.worklightActive || latestConsoleState.blinderOverride
+          latestConsoleState.worklightActive || isBlinder
             ? 0
             : lookId === 'cue_warm_break'
               ? 25
@@ -733,6 +1096,7 @@ const requestHandler = (req, res) => {
         remotePin: isLocalRequest(req) ? REMOTE_PIN : undefined,
         daslightInstalled: fs.existsSync(SCAN_LIBRARY_PATH),
         scanLibraryBrandCount: brandCount,
+        aetherSync: aetherSyncLive,
         system: getSystemStatsSnapshot(),
       })
     );
@@ -831,6 +1195,7 @@ const requestHandler = (req, res) => {
           lastError: artnetConfig.lastError,
         },
         nodes: Array.from(discoveredNodes.values()),
+        aetherSync: aetherSyncLive,
         system: getSystemStatsSnapshot(),
       })
     );
@@ -1005,6 +1370,12 @@ const requestHandler = (req, res) => {
             latestConsoleState.freezeOverride = Boolean(cmd.value);
           } else if (cmd.type === 'haze') {
             latestConsoleState.hazeBlastActive = Boolean(cmd.value);
+          } else if (cmd.type === 'aether_sync') {
+            latestConsoleState.aetherSyncEnabled = Boolean(cmd.value);
+          } else if (cmd.type === 'aether_sync_blackout') {
+            latestConsoleState.aetherSyncBlackout = Boolean(cmd.value);
+          } else if (cmd.type === 'safe_strobe') {
+            latestConsoleState.safeStrobe = Boolean(cmd.value);
           } else if (cmd.type === 'color') {
             latestConsoleState.activeColorId = cmd.value ?? null;
           } else if (cmd.type === 'position') {

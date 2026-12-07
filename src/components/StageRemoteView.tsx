@@ -52,6 +52,9 @@ export interface RemoteCommandPayload {
     | 'grand_master'
     | 'blinder'
     | 'strobe_mode'
+    | 'safe_strobe'
+    | 'aether_sync'
+    | 'aether_sync_blackout'
     | 'freeze'
     | 'haze'
     | 'auto_show'
@@ -92,6 +95,16 @@ interface StageRemoteViewProps {
   worklightActive: boolean;
   blinderOverride: boolean;
   strobeOverrideMode?: StrobeOverrideMode;
+  safeStrobe?: boolean;
+  aetherSyncEnabled?: boolean;
+  aetherSyncBlackout?: boolean;
+  aetherSyncInfo?: {
+    connected: boolean;
+    serverUp?: boolean;
+    bpm?: number;
+    paletteRgbA?: [number, number, number];
+    paletteRgbB?: [number, number, number];
+  } | null;
   freezeOverride: boolean;
   hazeBlastActive: boolean;
   autoShowRunning?: boolean;
@@ -116,6 +129,9 @@ const MACRO_LOOKS = [
   { id: 'cue_techno', label: '⚡ 5. Techno / Rave UV', color: '#22c55e' },
   { id: 'cue_rainbow', label: '🌈 6. Fiesta / Arcoíris', color: '#ec4899' },
   { id: 'cue_warm_break', label: '🕯️ 7. Break Cálido 3200K', color: '#fde047' },
+  { id: 'cue_fan_wave', label: '🌊 8. Ola Abanico', color: '#22d3ee' },
+  { id: 'cue_beam_cross', label: '⚔️ 9. Cruce Beams X', color: '#f472b6' },
+  { id: 'cue_club_pulse', label: '💓 10. Club Pulso BPM', color: '#fb7185' },
 ];
 
 const QUICK_COLORS: { id: Exclude<ColorPaletteId, 'transparent'>; label: string; hex: string }[] = [
@@ -227,6 +243,10 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
   worklightActive: propWorklight,
   blinderOverride: propBlinder,
   strobeOverrideMode: propStrobeOverrideMode,
+  safeStrobe: propSafeStrobe,
+  aetherSyncEnabled: propAetherSyncEnabled,
+  aetherSyncBlackout: propAetherSyncBlackout,
+  aetherSyncInfo: propAetherSyncInfo,
   freezeOverride: propFreeze,
   hazeBlastActive: propHaze,
   autoShowRunning: propAutoShowRunning,
@@ -270,6 +290,7 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
   const [sysInfo, setSysInfo] = useState<any>(null);
   const [artnetInfo, setArtnetInfo] = useState<any>(null);
   const [artnetNodes, setArtnetNodes] = useState<any[]>([]);
+  const [remoteAetherSync, setRemoteAetherSync] = useState<any>(null);
   const [updateMsg, setUpdateMsg] = useState<string>('');
   const [updatingNow, setUpdatingNow] = useState<boolean>(false);
   const [pinRequired, setPinRequired] = useState<boolean>(false);
@@ -319,6 +340,7 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
           setRemoteState(data.state);
           if (data.system) setSysInfo(data.system);
           if (data.artnet) setArtnetInfo(data.artnet);
+          if (data.aetherSync) setRemoteAetherSync(data.aetherSync);
           if (Array.isArray(data.nodes)) setArtnetNodes(data.nodes);
         }
       } catch {}
@@ -340,6 +362,14 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
       const next = { ...prev };
       if (cmd.type === 'strobe_mode') {
         next.strobeOverrideMode = cmd.value || 'off';
+      } else if (cmd.type === 'aether_sync') {
+        next.aetherSyncEnabled = Boolean(cmd.value);
+      } else if (cmd.type === 'aether_sync_blackout') {
+        next.aetherSyncBlackout = Boolean(cmd.value);
+      } else if (cmd.type === 'safe_strobe') {
+        next.safeStrobe = Boolean(cmd.value);
+      } else if (cmd.type === 'position') {
+        next.activePosId = cmd.value;
       } else if (cmd.type === 'update_fixture_patch' && cmd.fixtureId && cmd.patch && Array.isArray(next.fixtures)) {
         next.fixtures = next.fixtures.map((f: PatchedFixture) =>
           f.id === cmd.fixtureId ? { ...f, ...cmd.patch } : f
@@ -381,6 +411,12 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
   const blinderOverride = remoteState?.blinderOverride ?? propBlinder;
   const strobeOverrideMode: StrobeOverrideMode =
     remoteState?.strobeOverrideMode ?? propStrobeOverrideMode ?? 'off';
+  const safeStrobe = Boolean(remoteState?.safeStrobe ?? propSafeStrobe ?? true);
+  const aetherSyncEnabled = Boolean(remoteState?.aetherSyncEnabled ?? propAetherSyncEnabled);
+  const aetherSyncBlackout = Boolean(
+    remoteState?.aetherSyncBlackout ?? propAetherSyncBlackout ?? true
+  );
+  const aetherSync = remoteAetherSync ?? propAetherSyncInfo ?? null;
   const freezeOverride = remoteState?.freezeOverride ?? propFreeze;
   const hazeBlastActive = remoteState?.hazeBlastActive ?? propHaze;
   const autoShowRunning = Boolean(remoteState?.autoShowRunning ?? propAutoShowRunning);
@@ -446,22 +482,21 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
           return (
             <button
               key={st.id}
-              onMouseDown={() => handleStrobePressStart(st.id)}
-              onMouseUp={() => handleStrobePressEnd(st.id)}
-              onMouseLeave={() => {
-                if (strobePressRef.current?.id === st.id) {
-                  handleStrobePressEnd(st.id);
-                }
-              }}
-              onTouchStart={(e) => {
+              onPointerDown={(e) => {
                 e.preventDefault();
                 handleStrobePressStart(st.id);
               }}
-              onTouchEnd={(e) => {
+              onPointerUp={(e) => {
                 e.preventDefault();
                 handleStrobePressEnd(st.id);
               }}
-              className={`p-3 rounded-2xl border-2 text-left flex flex-col justify-between gap-1.5 transition active:scale-95 cursor-pointer select-none ${
+              onPointerCancel={() => {
+                if (strobePressRef.current?.id === st.id) handleStrobePressEnd(st.id);
+              }}
+              onPointerLeave={() => {
+                if (strobePressRef.current?.id === st.id) handleStrobePressEnd(st.id);
+              }}
+              className={`p-3 rounded-2xl border-2 text-left flex flex-col justify-between gap-1.5 transition active:scale-95 cursor-pointer select-none touch-none ${
                 isActive ? st.activeClass : st.idleClass
               }`}
             >
@@ -542,17 +577,31 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
           </div>
         </div>
 
-        {mode === 'fullscreen' && !onClose && (
-          <button
-            onClick={() => {
-              window.location.href = '/';
-            }}
-            className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 text-xs font-black flex items-center gap-1 cursor-pointer shrink-0"
-            title="Abrir consola completa GrandDas"
-          >
-            🖥️ Consola
-          </button>
-        )}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {mode === 'fullscreen' && (
+            <button
+              onClick={() => {
+                const host = window.location.hostname || 'localhost';
+                window.location.href = `http://${host}:8080/remote.html`;
+              }}
+              className="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 text-xs font-black flex items-center gap-1 cursor-pointer"
+              title="Cambiar al mando de Pantallas AETHER-VJ (:8080)"
+            >
+              🖥 PANTALLAS
+            </button>
+          )}
+          {mode === 'fullscreen' && !onClose && (
+            <button
+              onClick={() => {
+                window.location.href = '/';
+              }}
+              className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 text-xs font-black flex items-center gap-1 cursor-pointer"
+              title="Abrir consola completa GrandDas"
+            >
+              🖥️ Consola
+            </button>
+          )}
+        </div>
 
         {onClose && (
           <button
@@ -1029,17 +1078,104 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
               </div>
             </div>
 
+            {/* AETHER-VJ Sync & Safety + Quick Positions */}
+            <div className="bg-slate-900 border border-cyan-500/35 rounded-2xl p-3 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  onClick={() => sendCommand({ type: 'aether_sync', value: !aetherSyncEnabled })}
+                  className={`px-3.5 py-2 rounded-xl border text-xs font-black uppercase flex items-center gap-2 transition cursor-pointer ${
+                    aetherSyncEnabled
+                      ? 'bg-cyan-400 text-slate-950 border-white shadow-lg shadow-cyan-400/30'
+                      : 'bg-slate-950 border-cyan-500/40 text-cyan-200 hover:bg-slate-800'
+                  }`}
+                >
+                  <span>🔗 SYNC PANTALLAS: {aetherSyncEnabled ? 'ON' : 'OFF'}</span>
+                  {aetherSync?.connected && (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-950/85 text-[10px] font-mono text-cyan-300">
+                      <span
+                        className="w-2.5 h-2.5 rounded-full border border-white/40"
+                        style={{
+                          backgroundColor: `rgb(${(aetherSync.paletteRgbA || [0, 220, 255]).join(',')})`,
+                        }}
+                      />
+                      <span
+                        className="w-2.5 h-2.5 rounded-full border border-white/40"
+                        style={{
+                          backgroundColor: `rgb(${(aetherSync.paletteRgbB || [255, 0, 140]).join(',')})`,
+                        }}
+                      />
+                      {Math.round(aetherSync.bpm || 126)} BPM
+                    </span>
+                  )}
+                </button>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    onClick={() =>
+                      sendCommand({ type: 'aether_sync_blackout', value: !aetherSyncBlackout })
+                    }
+                    className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-black transition cursor-pointer ${
+                      aetherSyncBlackout
+                        ? 'bg-amber-500/20 border-amber-400/60 text-amber-200'
+                        : 'bg-slate-950 border-slate-700 text-slate-400'
+                    }`}
+                    title="Seguir Blackout y Flash desde AETHER-VJ cuando Sync esté ON"
+                  >
+                    {aetherSyncBlackout ? '🌑 Sync BO/Flash ON' : '🌑 Sync BO/Flash OFF'}
+                  </button>
+                  <button
+                    onClick={() => sendCommand({ type: 'safe_strobe', value: !safeStrobe })}
+                    className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-black transition cursor-pointer ${
+                      safeStrobe
+                        ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
+                        : 'bg-rose-500/20 border-rose-400/60 text-rose-200'
+                    }`}
+                    title="Limita todos los estrobos a máx. 3 Hz"
+                  >
+                    {safeStrobe ? '🛡 Estrobo ≤3Hz ON' : '⚠️ Estrobo Libre'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[10px] font-black uppercase text-slate-400 mr-1">
+                  🎯 Cabezas:
+                </span>
+                {QUICK_POSITIONS.map((p) => (
+                  <button
+                    key={p.id}
+                    onClick={() => sendCommand({ type: 'position', value: p.id })}
+                    className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition cursor-pointer ${
+                      activePosId === p.id
+                        ? 'bg-sky-500 text-slate-950 border-white font-black'
+                        : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600'
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* 6-MODE STROBE DECK IN SIMPLE 4-BUTTON VIEW */}
             {renderStrobeDeckCard()}
 
             {/* Bottom Instant Flash + Grand Master Dimmer Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
               <button
-                onMouseDown={() => sendCommand({ type: 'blinder', value: true })}
-                onMouseUp={() => sendCommand({ type: 'blinder', value: false })}
-                onTouchStart={() => sendCommand({ type: 'blinder', value: true })}
-                onTouchEnd={() => sendCommand({ type: 'blinder', value: false })}
-                className={`py-3.5 px-4 rounded-xl border-2 font-black text-xs uppercase flex items-center justify-center gap-2 transition cursor-pointer ${
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  sendCommand({ type: 'blinder', value: true });
+                }}
+                onPointerUp={(e) => {
+                  e.preventDefault();
+                  sendCommand({ type: 'blinder', value: false });
+                }}
+                onPointerCancel={() => sendCommand({ type: 'blinder', value: false })}
+                onPointerLeave={() => {
+                  if (blinderOverride) sendCommand({ type: 'blinder', value: false });
+                }}
+                className={`py-3.5 px-4 rounded-xl border-2 font-black text-xs uppercase flex items-center justify-center gap-2 transition cursor-pointer select-none touch-none ${
                   blinderOverride
                     ? 'bg-yellow-300 text-slate-950 border-white shadow-lg shadow-yellow-300/40 scale-[0.98]'
                     : 'bg-slate-950 border-yellow-500/50 text-yellow-300'
@@ -1124,11 +1260,19 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
               </button>
 
               <button
-                onMouseDown={() => sendCommand({ type: 'blinder', value: true })}
-                onMouseUp={() => sendCommand({ type: 'blinder', value: false })}
-                onTouchStart={() => sendCommand({ type: 'blinder', value: true })}
-                onTouchEnd={() => sendCommand({ type: 'blinder', value: false })}
-                className={`p-3.5 rounded-2xl border font-black text-xs uppercase flex flex-col items-center justify-center gap-1.5 transition cursor-pointer ${
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  sendCommand({ type: 'blinder', value: true });
+                }}
+                onPointerUp={(e) => {
+                  e.preventDefault();
+                  sendCommand({ type: 'blinder', value: false });
+                }}
+                onPointerCancel={() => sendCommand({ type: 'blinder', value: false })}
+                onPointerLeave={() => {
+                  if (blinderOverride) sendCommand({ type: 'blinder', value: false });
+                }}
+                className={`p-3.5 rounded-2xl border font-black text-xs uppercase flex flex-col items-center justify-center gap-1.5 transition cursor-pointer select-none touch-none ${
                   blinderOverride
                     ? 'bg-yellow-400 text-slate-950 border-white'
                     : 'bg-slate-900 border-yellow-500/40 text-yellow-300'
@@ -1151,11 +1295,19 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
               </button>
 
               <button
-                onMouseDown={() => sendCommand({ type: 'haze', value: true })}
-                onMouseUp={() => sendCommand({ type: 'haze', value: false })}
-                onTouchStart={() => sendCommand({ type: 'haze', value: true })}
-                onTouchEnd={() => sendCommand({ type: 'haze', value: false })}
-                className={`p-3.5 rounded-2xl border font-black text-xs uppercase flex flex-col items-center justify-center gap-1.5 transition cursor-pointer ${
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  sendCommand({ type: 'haze', value: true });
+                }}
+                onPointerUp={(e) => {
+                  e.preventDefault();
+                  sendCommand({ type: 'haze', value: false });
+                }}
+                onPointerCancel={() => sendCommand({ type: 'haze', value: false })}
+                onPointerLeave={() => {
+                  if (hazeBlastActive) sendCommand({ type: 'haze', value: false });
+                }}
+                className={`p-3.5 rounded-2xl border font-black text-xs uppercase flex flex-col items-center justify-center gap-1.5 transition cursor-pointer select-none touch-none ${
                   hazeBlastActive
                     ? 'bg-teal-400 text-slate-950 border-white'
                     : 'bg-slate-900 border-teal-500/40 text-teal-300'

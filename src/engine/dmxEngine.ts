@@ -62,6 +62,11 @@ export interface EngineEvaluationInput {
   worklightActive?: boolean;
   isolateManualDmxUniverse?: number | null;
   strobeOverrideMode?: StrobeOverrideMode;
+  safeStrobe?: boolean;
+  aetherPalettePair?: {
+    rgbA: [number, number, number];
+    rgbB: [number, number, number];
+  } | null;
 }
 
 export interface EngineEvaluationResult {
@@ -297,6 +302,8 @@ export function evaluateDmxEngine(input: EngineEvaluationInput): EngineEvaluatio
     worklightActive = false,
     isolateManualDmxUniverse = null,
     strobeOverrideMode = 'off',
+    safeStrobe = true,
+    aetherPalettePair = null,
   } = input;
 
   const hasStrobeOverride = Boolean(strobeOverrideMode && strobeOverrideMode !== 'off');
@@ -766,6 +773,15 @@ export function evaluateDmxEngine(input: EngineEvaluationInput): EngineEvaluatio
       w = themeRgb.w;
     }
 
+    // Live AETHER-VJ Palette Sync Override (when enabled and no manual tempColorBump / Custom RGBW locks it)
+    if (aetherPalettePair && !tempColorBump && !customRgbwOverride?.enabled && !worklightActive) {
+      const col = fix.orderInGroup % 2 === 0 ? aetherPalettePair.rgbA : aetherPalettePair.rgbB;
+      r = col[0];
+      g = col[1];
+      b = col[2];
+      w = 0;
+    }
+
     // Live Custom RGBW Color Wheel & White Kelvin Temperature Override (#3)
     if (customRgbwOverride?.enabled) {
       r = customRgbwOverride.r;
@@ -824,19 +840,21 @@ export function evaluateDmxEngine(input: EngineEvaluationInput): EngineEvaluatio
           colorPalette = 'white';
           break;
         case 'alternate': {
-          const altSlot = Math.floor(timeSec * 6.5) % 2;
+          const hz = safeStrobe ? 3 : 6.5;
+          const altSlot = Math.floor(timeSec * hz) % 2;
           const isMyTurn = fix.orderInGroup % 2 === altSlot;
           dimmer = isMyTurn ? 1 : 0;
-          strobeMode = isMyTurn ? 'fast' : 'off';
+          strobeMode = isMyTurn ? (safeStrobe ? 'slow' : 'fast') : 'off';
           break;
         }
         case 'random_sparkle': {
-          const slice = Math.floor(timeSec * 16 + fix.orderInGroup * 1.73);
+          const rate = safeStrobe ? 3 : 16;
+          const slice = Math.floor(timeSec * rate + fix.orderInGroup * 1.73);
           const hash = Math.sin(slice * 12.9898 + fix.orderInGroup * 78.233) * 43758.5453;
           const frac = hash - Math.floor(hash);
           const isBurst = frac < 0.32;
           dimmer = isBurst ? 1 : 0;
-          strobeMode = isBurst ? 'fast' : 'off';
+          strobeMode = isBurst ? (safeStrobe ? 'slow' : 'fast') : 'off';
           if (isBurst) {
             r = 255;
             g = 255;
@@ -847,9 +865,10 @@ export function evaluateDmxEngine(input: EngineEvaluationInput): EngineEvaluatio
           break;
         }
         case 'uv_rave': {
-          const raveSlot = Math.floor(timeSec * 8 + fix.orderInGroup) % 2;
+          const hz = safeStrobe ? 3 : 8;
+          const raveSlot = Math.floor(timeSec * hz + fix.orderInGroup) % 2;
           dimmer = 1;
-          strobeMode = 'fast';
+          strobeMode = safeStrobe ? 'slow' : 'fast';
           if (raveSlot === 0) {
             r = 160;
             g = 0;
@@ -1022,13 +1041,13 @@ export function evaluateDmxEngine(input: EngineEvaluationInput): EngineEvaluatio
       if (chMap.shutter) setCh(chMap.shutter, rules.shutterOpen);
       if (strobeMode === 'slow') {
         setCh(chMap.strobe, rules.strobeSlow);
-        strobeHz = 4;
+        strobeHz = safeStrobe ? 3 : 4;
       } else if (strobeMode === 'medium') {
-        setCh(chMap.strobe, rules.strobeMed);
-        strobeHz = 9;
+        setCh(chMap.strobe, safeStrobe ? rules.strobeSlow : rules.strobeMed);
+        strobeHz = safeStrobe ? 3 : 9;
       } else if (strobeMode === 'fast') {
-        setCh(chMap.strobe, rules.strobeFast);
-        strobeHz = 16;
+        setCh(chMap.strobe, safeStrobe ? rules.strobeSlow : rules.strobeFast);
+        strobeHz = safeStrobe ? 3 : 16;
       } else if (strobeMode === 'blinder') {
         setCh(chMap.strobe, rules.shutterOpen);
         strobeHz = 0;
