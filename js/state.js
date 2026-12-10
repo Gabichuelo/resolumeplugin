@@ -1555,9 +1555,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (200 LOOPS PRO)',
+    title: 'TODO EN AUTO (248 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 200 loops en 25 familias (Neón/Espejos, Láseres, Túneles Cyber, Prismas 3D, Puntos, Sparks, Ondas, Mandalas, Stage Rig y más) más de 3 horas sin repetir.',
+    desc: 'Recorre los 248 loops en 31 familias (Relieve 3D, Túneles, Cuerdas/Plexus, Láseres, Disco LED, Plasma/Gobos, Neón, Hologramas y más) casi 4 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1566,6 +1566,21 @@ export const WIZARD_PRESETS = [
     styleMode: 0,
     startGen: 48,
     palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  },
+  {
+    id: 'PACK_48_LOOPS_248',
+    icon: '🔥',
+    title: 'NUEVOS 48 ESTILOS VJ PACK (201-248)',
+    badge: 'NUEVO 48',
+    desc: 'Los 48 nuevos visuales extraídos de tu colección VJ: Relieve 3D real, Túneles Mecha/Tuberías, Plexus/Ferrofluido, Láseres Club, Bola Disco LED y Gobos/Pyro.',
+    pool: 'WIZ_PACK48',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 200,
+    palettes: [16, 20, 22, 24, 25, 27, 28]
   },
   {
     id: 'NEON_LASER_200',
@@ -2330,8 +2345,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 200)
-      lapTotalLoops: 200,      // Total de loops en la vuelta actual (200 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 248)
+      lapTotalLoops: 248,      // Total de loops en la vuelta actual (248 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

@@ -280,9 +280,10 @@ export class AutopilotBrain {
       WIZ_LINES_BEAT: [2, 8, 9, 10, 13, 14, 15, 19, 104, 105, 106, 107, 108, 109, 110, 111, 122, 126, 130, 141, 172],
       WIZ_NEON_LASER: [120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143],
       WIZ_DOTS_SPARKS: [112, 113, 114, 115, 116, 117, 118, 119, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167],
-      WIZ_PRISMS_KLD: [144, 145, 146, 147, 148, 149, 150, 151, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199]
+      WIZ_PRISMS_KLD: [144, 145, 146, 147, 148, 149, 150, 151, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199],
+      WIZ_PACK48: Array.from({ length: 48 }, (_, i) => 200 + i)
     };
-    const EXTRA_STUDIO_BANKS = new Set(['NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2']);
+    const EXTRA_STUDIO_BANKS = new Set(['NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2', 'REL', 'TNL', 'FLW', 'STG', 'DSC', 'VTX']);
     return GENERATORS.filter((g) => {
       if (WIZ_POOLS[bankPool]) return WIZ_POOLS[bankPool].includes(g.id);
       if (EXTRA_STUDIO_BANKS.has(bankPool)) return g.bank === bankPool;

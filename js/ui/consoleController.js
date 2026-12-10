@@ -835,6 +835,18 @@ export class ConsoleController {
         titleEl.textContent = '🏛 FAMILIA ARC: BÓVEDAS, COLUMNAS DE ESTADIO, TRUSS Y PANELES 3D';
       } else if (activeBank === 'OPT2') {
         titleEl.textContent = '👁 FAMILIA OPT2: MOIRÉ, PROGRESIONES MORPH, ESCHER Y FINALE 200';
+      } else if (activeBank === 'REL') {
+        titleEl.textContent = '🧊 FAMILIA REL: RELIEVE 3D REAL, BISELES METÁLICOS, VOXEL & CARDÁN';
+      } else if (activeBank === 'TNL') {
+        titleEl.textContent = '🌀 FAMILIA TNL: TÚNELES 3D ARQUITECTÓNICOS, TUBERÍAS NEÓN & MECHA';
+      } else if (activeBank === 'FLW') {
+        titleEl.textContent = '🕸️ FAMILIA FLW: CUERDAS LISSAJOUS, PLEXUS LÁSER, FERROFLUIDO & ONDAS';
+      } else if (activeBank === 'STG') {
+        titleEl.textContent = '⚡ FAMILIA STG: LÁSERES SKYWARD, MOVING HEADS, PCB & SKYLINE 3D';
+      } else if (activeBank === 'DSC') {
+        titleEl.textContent = '🪩 FAMILIA DSC: BOLA DISCO LED 3D, PUNTOS HORIZONTE & BOKEH PROFUNDO';
+      } else if (activeBank === 'VTX') {
+        titleEl.textContent = '🔥 FAMILIA VTX: PLASMA, JETS PYRO, FLOR DE LA VIDA & GOBO ESCENARIO';
       } else if (activeBank === 'FLT') {
         titleEl.textContent = 'FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)';
       } else if (activeBank === 'MIN') {
@@ -1153,7 +1165,7 @@ export class ConsoleController {
     d.apPoolBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         st.autopilotBankPool = btn.getAttribute('data-pool');
-        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'PIX', 'RIG', 'SPK', 'NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
+        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'PIX', 'RIG', 'SPK', 'NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2', 'REL', 'TNL', 'FLW', 'STG', 'DSC', 'VTX', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
           st.activeBankTab = st.autopilotBankPool;
           this._buildGeneratorBanks();
         }

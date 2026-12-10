@@ -102,11 +102,71 @@ export const EXTRA_GENERATORS_200 = [
   { id: 196, bank: 'OPT2', code: 'OPT2-197', name: 'LABERINTO PULSANTE', shortName: 'LABERINTO', category: 'ÓPTICO / CUADROS', description: 'Anillos partidos de laberinto en rotación alterna.' },
   { id: 197, bank: 'OPT2', code: 'OPT2-198', name: 'LÍNEAS HIPERESPACIO', shortName: 'WARP LÍNEAS', category: 'ÓPTICO / VELOCIDAD', description: 'Trazos radiales veloces alrededor de un centro limpio.' },
   { id: 198, bank: 'OPT2', code: 'OPT2-199', name: 'CUBOS ESCHER COLOR', shortName: 'CUBOS ESCHER', category: 'ÓPTICO / 3D', description: 'Teselación imposible de cubos isométricos sombreados.' },
-  { id: 199, bank: 'OPT2', code: 'OPT2-200', name: 'FINALE 200 (ESPEJO+SPARK)', shortName: '★ FINALE 200', category: 'FINALE / PRO', description: 'Portal morphing 3D, reflejo húmedo y chispas orbitales.' }
+  { id: 199, bank: 'OPT2', code: 'OPT2-200', name: 'FINALE 200 (ESPEJO+SPARK)', shortName: '★ FINALE 200', category: 'FINALE / PRO', description: 'Portal morphing 3D, reflejo húmedo y chispas orbitales.' },
+
+  // BANK Z (200..207) [REL]: RELIEVE 3D REAL, BISELES & ESCULTURA
+  { id: 200, bank: 'REL', code: 'REL-201', name: 'CUBOS METÁLICOS BISELADOS 3D', shortName: 'CUBOS BISEL 3D', category: 'RELIEVE 3D / METAL', description: 'Matriz 3D inclinada de cubos cromados biselados con destellos en aristas.' },
+  { id: 201, bank: 'REL', code: 'REL-202', name: 'RELIEVE HEXAGONAL MAPPING 3D', shortName: 'HEX MAPPING 3D', category: 'RELIEVE 3D / MAP', description: 'Superficie arquitectónica videomapping de hexágonos 3D con sombras reales.' },
+  { id: 202, bank: 'REL', code: 'REL-203', name: 'MURO VOXEL BRUTALISTA 3D', shortName: 'MURO VOXEL 3D', category: 'RELIEVE 3D / VOXEL', description: 'Bloques voxel 3D extruidos hacia cámara con iluminación rasante de estudio.' },
+  { id: 203, bank: 'REL', code: 'REL-204', name: 'PIRÁMIDES GIMBAL 3D', shortName: 'GIMBAL PIRÁMIDES', category: 'RELIEVE 3D / BITONO', description: 'Rejilla 3D de pirámides biseladas rotando en cardán con aristas neón.' },
+  { id: 204, bank: 'REL', code: 'REL-205', name: 'REACTOR CRISTAL & CARDÁN 3D', shortName: 'REACTOR CARDÁN', category: 'RELIEVE 3D / NÚCLEO', description: 'Poliedro cristalino dentro de anillos cromados entrelazados con compuerta HUD.' },
+  { id: 205, bank: 'REL', code: 'REL-206', name: 'MONTAÑAS ECUALIZADOR 3D', shortName: 'MONTAÑAS EQ 3D', category: 'RELIEVE 3D / ONDA', description: 'Relieve topográfico 3D de columnas prismáticas elevándose en olas rítmicas.' },
+  { id: 206, bank: 'REL', code: 'REL-207', name: 'BLOQUES CRUZ 3D FLOTANTES', shortName: 'CRUCES 3D LED', category: 'RELIEVE 3D / CRUZ', description: 'Cruces volumétricas biseladas con núcleo LED flotando en profundidad.' },
+  { id: 207, bank: 'REL', code: 'REL-208', name: 'MONOLITO X CROMADO 3D', shortName: 'MONOLITO X 3D', category: 'RELIEVE 3D / CROMO', description: 'Escultura simétrica 3D en X metálica biselada con costillas ornamentales.' },
+
+  // BANK AA (208..215) [TNL]: TÚNELES 3D, TUBERÍAS & MECHA
+  { id: 208, bank: 'TNL', code: 'TNL-209', name: 'TÚNEL HEXAGONAL & RADIOS LED', shortName: 'HEX RADIOS 3D', category: 'TÚNEL 3D / HEX', description: 'Conducto hexagonal metálico con paneles LED perforados y radios giratorios.' },
+  { id: 209, bank: 'TNL', code: 'TNL-210', name: 'TÚNEL DE TUBERÍAS NEÓN 3D', shortName: 'TUBERÍAS NEÓN', category: 'TÚNEL 3D / TUBOS', description: 'Marcos cilíndricos 3D con bridas metálicas y pulsos eléctricos internos.' },
+  { id: 210, bank: 'TNL', code: 'TNL-211', name: 'TÚNEL TURBINA HUD & IRIS', shortName: 'TURBINA HUD', category: 'TÚNEL 3D / SCI-FI', description: 'Anillos HUD segmentados contrarrotantes convergiendo en diafragma turbina.' },
+  { id: 211, bank: 'TNL', code: 'TNL-212', name: 'CAÑÓN CUBOS BRUTALISTA 3D', shortName: 'CAÑÓN CUBOS 3D', category: 'TÚNEL 3D / CUBOS', description: 'Túnel raymarched de grandes bloques cúbicos escalonados con luz metálica.' },
+  { id: 212, bank: 'TNL', code: 'TNL-213', name: 'TÚNEL REJILLA NEÓN LÍQUIDA', shortName: 'REJILLA LÍQUIDA', category: 'TÚNEL 3D / TRON', description: 'Malla hiperbólica sinuosa deformada en wormhole neón fluido.' },
+  { id: 213, bank: 'TNL', code: 'TNL-214', name: 'PORTALES ROTATORIOS & POLVO', shortName: 'PORTALES + POLVO', category: 'TÚNEL 3D / NEÓN', description: 'Marcos neón dobles girando en profundidad sobre cielo estelar negro.' },
+  { id: 214, bank: 'TNL', code: 'TNL-215', name: 'CORREDOR PANELES MECHA 3D', shortName: 'PANELES MECHA', category: 'TÚNEL 3D / MECHA', description: 'Pasillo 3D de placas armadura biseladas convergiendo hacia foco central.' },
+  { id: 215, bank: 'TNL', code: 'TNL-216', name: 'TÚNEL REJILLA CÚBICA LÁSER', shortName: 'REJILLA CÚBICA', category: 'TÚNEL 3D / LÁSER', description: 'Pasillo wireframe cúbico 3D con persecuciones láser en aristas.' },
+
+  // BANK AB (216..223) [FLW]: CUERDAS 3D, PLEXUS & FERROFLUIDO
+  { id: 216, bank: 'FLW', code: 'FLW-217', name: 'TEORÍA DE CUERDAS LISSAJOUS', shortName: 'CUERDAS ARMÓNICAS', category: 'LÍNEAS 3D / ARTE', description: 'Entramado simétrico de curvas armónicas luminosas entrelazadas.' },
+  { id: 217, bank: 'FLW', code: 'FLW-218', name: 'CINTAS CRISTAL 3D TRENZADAS', shortName: 'CINTAS CRISTAL', category: 'LÍNEAS 3D / VIDRIO', description: 'Bandas gruesas de vidrio translúcido entrelazándose con reflejos especulares.' },
+  { id: 218, bank: 'FLW', code: 'FLW-219', name: 'RED PLEXUS LÁSER 3D', shortName: 'RED PLEXUS 3D', category: 'LÍNEAS 3D / PLEXUS', description: 'Red viva de nodos orbitales unidos por segmentos láser nítidos.' },
+  { id: 219, bank: 'FLW', code: 'FLW-220', name: 'FERROFLUIDO MERCURIO 3D', shortName: 'FERROFLUIDO 3D', category: 'FLUIDO 3D / CROMO', description: 'Escultura de mercurio líquido con crestas orgánicas y reflejos metálicos.' },
+  { id: 220, bank: 'FLW', code: 'FLW-221', name: 'TELARAÑA POLAR 3D', shortName: 'TELARAÑA POLAR', category: 'MALLA 3D / POLAR', description: 'Terreno wireframe polar concéntrico ondulando suavemente en 3D.' },
+  { id: 221, bank: 'FLW', code: 'FLW-222', name: 'ONDAS CEBRA 3D EN FUGA', shortName: 'ONDAS CEBRA 3D', category: 'ONDAS 3D / ÓPTICO', description: 'Superficie en perspectiva de bandas satinadas paralelas ondulando.' },
+  { id: 222, bank: 'FLW', code: 'FLW-223', name: 'CINTAS FOTONES EN ESPIRAL', shortName: 'FOTONES ESPIRAL', category: 'FLUJO / ESPIRAL', description: 'Vórtice veloz de haces luminosos curvados girando hacia el centro.' },
+  { id: 223, bank: 'FLW', code: 'FLW-224', name: 'MARIPOSA MOLECULAR 3D', shortName: 'MOLECULAR 3D', category: 'PARTÍCULAS / SIMETRÍA', description: 'Superficie orgánica simétrica construida con anillos de puntos luminosos.' },
+
+  // BANK AC (224..231) [STG]: LÁSERES CLUB, MOVING HEADS & SKYLINE
+  { id: 224, bank: 'STG', code: 'STG-225', name: 'LÁSERES SKYWARD DE CLUB', shortName: 'LÁSERES SKYWARD', category: 'LÁSER / CLUB', description: 'Cuatro cañones inferiores cruzando abanicos láser en neblina sobre negro.' },
+  { id: 225, bank: 'STG', code: 'STG-226', name: 'PARRILLA CABEZAS MÓVILES 3D', shortName: 'MOVING HEADS 3D', category: 'ESCENARIO / FOCOS', description: 'Matriz 3D de cabezas móviles disparando haces volumétricos al beat.' },
+  { id: 226, bank: 'STG', code: 'STG-227', name: 'DOBLE ASPA LÁSER EN X', shortName: 'ASPA LÁSER X', category: 'LÁSER / MINIMAL', description: 'Hojas láser afiladas formando una X monumental con ecos paralelos.' },
+  { id: 227, bank: 'STG', code: 'STG-228', name: 'CRUZ ECUALIZADOR & GOD RAYS', shortName: 'CRUZ EQ + RAYS', category: 'ESCENARIO / RAYOS', description: 'Matriz central de bloques 3D en cruz con rayos volumétricos radiales.' },
+  { id: 228, bank: 'STG', code: 'STG-229', name: 'MURO MEGAPIXEL LED EN X', shortName: 'MEGAPIXEL LED X', category: 'PANTALLA LED / X', description: 'Pared LED de alta densidad con barridos diagonales y destello simétrico.' },
+  { id: 229, bank: 'STG', code: 'STG-230', name: 'PLACA CIRCUITOS CYBER PCB', shortName: 'CIRCUITOS PCB', category: 'TECH / PCB', description: 'Pistas electrónicas ortogonales, nodos SMD biselados y pulsos de datos.' },
+  { id: 230, bank: 'STG', code: 'STG-231', name: 'COSTILLAS NEÓN CURVAS', shortName: 'COSTILLAS CURVAS', category: 'ESCENARIO / NEÓN', description: 'Columnas neón curvas en perspectiva cilíndrica limpia sobre negro.' },
+  { id: 231, bank: 'STG', code: 'STG-232', name: 'CIUDAD WIREFRAME SKYLINE 3D', shortName: 'SKYLINE WIRE 3D', category: 'CIUDAD 3D / WIRE', description: 'Vuelo por avenida de rascacielos wireframe con aristas neón brillantes.' },
+
+  // BANK AD (232..239) [DSC]: BOLA DISCO LED, PUNTOS 3D & BOKEH
+  { id: 232, bank: 'DSC', code: 'DSC-233', name: 'BOLA DISCO LED 3D & LÁSERES', shortName: 'BOLA DISCO LED', category: 'DISCO / 3D', description: 'Esfera 3D cubierta de puntos LED en bandas diagonales con rayos láser.' },
+  { id: 233, bank: 'DSC', code: 'DSC-234', name: 'CINTAS SINUSOIDALES PUNTOS 3D', shortName: 'ONDAS PUNTOS 3D', category: 'PUNTOS / ONDA', description: 'Dos ondas fluidas superpuestas hechas de matrices de puntos luminosos.' },
+  { id: 234, bank: 'DSC', code: 'DSC-235', name: 'HORIZONTE PERLAS LED 3D', shortName: 'PERLAS HORIZONTE', category: 'PUNTOS / 3D', description: 'Olas en perspectiva 3D formadas por columnas de perlas LED flotantes.' },
+  { id: 235, bank: 'DSC', code: 'DSC-236', name: 'PLANOS CYBER DE ANILLOS PIXEL', shortName: 'PLANOS ANILLOS', category: 'PUNTOS / PERSPECTIVA', description: 'Suelo y techo infinitos de anillos pixelados convergiendo al horizonte.' },
+  { id: 236, bank: 'DSC', code: 'DSC-237', name: 'MURO CILÍNDRICO BARRAS LED', shortName: 'MURO BARRAS LED', category: 'LED / CILINDRO', description: 'Superficie curva 3D de tiras LED horizontales en cascada rítmica.' },
+  { id: 237, bank: 'DSC', code: 'DSC-238', name: 'ESFERA NUCLEAR & HEXÁGONO', shortName: 'NÚCLEO ANILLOS', category: 'ÓRBITA / HEX', description: 'Esfera central de micro-anillos giratorios dentro de hexágonos neón.' },
+  { id: 238, bank: 'DSC', code: 'DSC-239', name: 'NUBE BOKEH PROFUNDA 3D', shortName: 'BOKEH PROFUNDO', category: 'PARTÍCULAS / BOKEH', description: 'Capas 3D de discos bokeh suaves sin cortes de halo y destellos lentos.' },
+  { id: 239, bank: 'DSC', code: 'DSC-240', name: 'EXPLOSIÓN VARILLAS HIPERWARP', shortName: 'VARILLAS WARP', category: 'SPARKS / WARP', description: 'Estallido radial continuo de varillas luminosas a hipervelocidad.' },
+
+  // BANK AE (240..247) [VTX]: PLASMA, PYRO, GEOMETRÍA SAGRADA & GOBOS
+  { id: 240, bank: 'VTX', code: 'VTX-241', name: 'RELÁMPAGOS PLASMA SIMÉTRICOS', shortName: 'PLASMA RAYOS', category: 'ENERGÍA / PLASMA', description: 'Filamentos eléctricos simétricos descargando pulsos hacia el centro.' },
+  { id: 241, bank: 'VTX', code: 'VTX-242', name: 'SURTIDORES PYRO DE FUEGO', shortName: 'JETS PYRO 3D', category: 'FUEGO / ESCENARIO', description: 'Chorros simétricos de plasma ígneo turbulento de escenario.' },
+  { id: 242, bank: 'VTX', code: 'VTX-243', name: 'ESTRELLAS & LENS FLARE ANAMÓRFICO', shortName: 'FLARE ANAMÓRFICO', category: 'ESPACIO / FLARE', description: 'Campo estelar 3D con destellos horizontales cinematográficos.' },
+  { id: 243, bank: 'VTX', code: 'VTX-244', name: 'GEOMETRÍA SAGRADA FLOR VIDA', shortName: 'FLOR DE LA VIDA', category: 'SAGRADO / MANDALA', description: 'Círculos y triángulos Merkaba translúcidos en rotación armónica.' },
+  { id: 244, bank: 'VTX', code: 'VTX-245', name: 'MOSAICO HEXAGONAL ISLÁMICO', shortName: 'MOSAICO HEX PRO', category: 'TESELACIÓN / NEÓN', description: 'Celosía de estrellas y hexágonos luminosos con pulsos por celda.' },
+  { id: 245, bank: 'VTX', code: 'VTX-246', name: 'GOBO ENCAJE DE ESCENARIO', shortName: 'GOBO ESCENARIO', category: 'GOBO / DISCOTECA', description: 'Rosetón geométrico de alto contraste estilo proyector gobo de club.' },
+  { id: 246, bank: 'VTX', code: 'VTX-247', name: 'PENTÁGONOS ESPECTRO RADIAL', shortName: 'PENTÁGONOS EQ', category: 'ESPECTRO / BEAT', description: 'Pentágonos concéntricos nítidos rodeados de barras reactivas al beat.' },
+  { id: 247, bank: 'VTX', code: 'VTX-248', name: 'VÓRTICE TURBINA HIPNÓTICO', shortName: 'TURBINA HIPNO', category: 'ÓPTICO / ESPIRAL', description: 'Espiral óptica 3D de aspas bicolores con profundidad suave.' }
 ];
 
 export const EXTRA_CURATED_LOOKS_200 = {};
-for (let id = 120; id < 200; id++) {
+for (let id = 120; id < 248; id++) {
   const bankIdx = Math.floor((id - 120) / 8);
   const presetPalettes = [
     [16, 20, 22, 14], // NEO
@@ -118,7 +178,13 @@ for (let id = 120; id < 200; id++) {
     [21, 17, 24, 13], // WAV
     [20, 23, 27, 19], // KLD
     [28, 16, 29, 22], // ARC
-    [24, 20, 27, 22]  // OPT2
+    [24, 20, 27, 22], // OPT2
+    [16, 20, 28, 22], // REL
+    [22, 18, 24, 21], // TNL
+    [21, 20, 17, 27], // FLW
+    [22, 16, 28, 14], // STG
+    [27, 24, 20, 25], // DSC
+    [25, 23, 27, 19]  // VTX
   ];
   EXTRA_CURATED_LOOKS_200[id] = {
     palettes: presetPalettes[bankIdx] || [20, 22, 24, 27],

@@ -9,6 +9,8 @@
 import { COMMON_GLSL_HEADER } from './common.glsl.js';
 import { EXTRA_SHADERS_P_TO_T } from './generators_extra_1.glsl.js';
 import { EXTRA_SHADERS_U_TO_Y } from './generators_extra_2.glsl.js';
+import { EXTRA_SHADERS_Z_TO_AB } from './generators_extra_3.glsl.js';
+import { EXTRA_SHADERS_AC_TO_AE } from './generators_extra_4.glsl.js';
 
 // ============================================================================
 // BANK A (0..7) [GEO]: ORTHOGRAPHIC 2D GEOMETRY, SQUARES & TRIANGLES
@@ -7080,5 +7082,8 @@ export const GENERATOR_SHADERS = [
 
   // BANKS P..Y (120..199) [NEO, LAS, CYB, PRZ, DOT, STR, WAV, KLD, ARC, OPT2]: +80 Loops
   ...EXTRA_SHADERS_P_TO_T,
-  ...EXTRA_SHADERS_U_TO_Y
+  ...EXTRA_SHADERS_U_TO_Y,
+  // BANKS Z..AE (200..247) [REL, TNL, FLW, STG, DSC, VTX]: +48 Loops (Total 248)
+  ...EXTRA_SHADERS_Z_TO_AB,
+  ...EXTRA_SHADERS_AC_TO_AE
 ];
