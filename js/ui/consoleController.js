@@ -2909,10 +2909,117 @@ export class ConsoleController {
       });
     });
 
+    const deskPhoneSsid = document.getElementById('desk-phone-wifi-ssid');
+    const deskPhonePass = document.getElementById('desk-phone-wifi-pass');
+    const deskPhoneLuces = document.getElementById('desk-phone-wifi-luces');
+    const deskPhoneMsg = document.getElementById('desk-phone-wifi-msg');
+    let deskPhoneCountdown = null;
+
+    const loadDeskPhoneWifiConfig = async () => {
+      if (!this._isHttp) return;
+      try {
+        const res = await fetch('/api/wifi-phone-config');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.ok) return;
+        if (deskPhoneSsid && data.ssid && document.activeElement !== deskPhoneSsid) {
+          deskPhoneSsid.value = data.ssid;
+        }
+        if (deskPhonePass && document.activeElement !== deskPhonePass) {
+          deskPhonePass.placeholder = data.hasPass
+            ? '•••••••• (guardada; deja vacío para mantener)'
+            : 'Contraseña Wi-Fi móvil';
+        }
+        if (deskPhoneLuces && typeof data.updateLuces === 'boolean') {
+          deskPhoneLuces.checked = data.updateLuces;
+        }
+        const st = data.status;
+        if (st && st.message && deskPhoneMsg) {
+          if (st.state !== 'running' && deskPhoneCountdown) {
+            clearInterval(deskPhoneCountdown);
+            deskPhoneCountdown = null;
+          }
+          if (!deskPhoneCountdown) {
+            deskPhoneMsg.style.color = st.state === 'running' ? '#00e5ff' : (st.ok ? '#00e676' : '#ff5252');
+            deskPhoneMsg.textContent = st.message;
+          }
+        }
+      } catch (_) {}
+    };
+
+    const sendDeskPhoneWifiRequest = async (saveOnly) => {
+      if (!this._isHttp || !deskPhoneMsg) return;
+      const ssid = deskPhoneSsid ? deskPhoneSsid.value.trim() : '';
+      const pass = deskPhonePass ? deskPhonePass.value : '';
+      const updateLuces = deskPhoneLuces ? deskPhoneLuces.checked : true;
+      if (!ssid) {
+        deskPhoneMsg.style.color = '#ff5252';
+        deskPhoneMsg.textContent = '❌ Escribe primero el nombre del Punto Wi-Fi de tu móvil.';
+        deskPhoneSsid?.focus();
+        return;
+      }
+      if (!saveOnly) {
+        const okConfirm = window.confirm(
+          `📶 Se apagará AETHER-VJ unos 30-60s mientras el Mini-PC se conecta a "${ssid}", descarga la actualización y VUELVE automáticamente a AETHER-VJ.\n\n⚠️ Activa ahora "Compartir Internet / Punto Wi-Fi" en tu móvil.\n\n¿Continuar?`
+        );
+        if (!okConfirm) return;
+      }
+      deskPhoneMsg.style.color = '#00e5ff';
+      deskPhoneMsg.textContent = saveOnly
+        ? '⏳ Guardando datos del Punto Wi-Fi en el Mini-PC...'
+        : `⏳ Lanzando actualización vía "${ssid}"...`;
+      try {
+        const res = await fetch('/api/wifi-phone-update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ssid, pass, updateLuces, saveOnly })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          deskPhoneMsg.style.color = '#ff5252';
+          deskPhoneMsg.textContent = '❌ ' + (data.error || 'No se pudo iniciar');
+          return;
+        }
+        if (saveOnly) {
+          deskPhoneMsg.style.color = '#00e676';
+          deskPhoneMsg.textContent = `✅ Datos guardados para "${data.ssid}".`;
+          if (deskPhonePass && pass) {
+            deskPhonePass.value = '';
+            deskPhonePass.placeholder = '•••••••• (guardada; deja vacío para mantener)';
+          }
+          return;
+        }
+        let rem = data.waitSec || 55;
+        if (deskPhoneCountdown) clearInterval(deskPhoneCountdown);
+        const renderWait = () => {
+          deskPhoneMsg.style.color = '#00e5ff';
+          deskPhoneMsg.textContent = `⏳ Buscando "${data.ssid}" y actualizando (${rem}s máx.)... Volverá solo a AETHER-VJ.`;
+        };
+        renderWait();
+        deskPhoneCountdown = setInterval(() => {
+          rem -= 1;
+          if (rem <= 0) {
+            clearInterval(deskPhoneCountdown);
+            deskPhoneCountdown = null;
+            loadDeskPhoneWifiConfig();
+            return;
+          }
+          renderWait();
+        }, 1000);
+      } catch (err) {
+        deskPhoneMsg.style.color = '#ff5252';
+        deskPhoneMsg.textContent = '❌ Error de red: ' + err.message;
+      }
+    };
+
+    document.getElementById('btn-desk-phone-wifi-save')?.addEventListener('click', () => sendDeskPhoneWifiRequest(true));
+    document.getElementById('btn-desk-phone-wifi-run')?.addEventListener('click', () => sendDeskPhoneWifiRequest(false));
+
     d.btnOpenRemoteModal?.addEventListener('click', () => {
       d.remoteModalBackdrop?.classList.remove('hidden');
       refreshNetworkAndStats();
       loadDeskSharedNotes();
+      loadDeskPhoneWifiConfig();
     });
     d.btnCloseRemoteModal?.addEventListener('click', () => {
       d.remoteModalBackdrop?.classList.add('hidden');

@@ -108,34 +108,32 @@ for eth_pci in eno1 eno0 enp1s0 enp2s0 enp3s0 eth0; do
 done
 rm -f /etc/udev/rules.d/99-hahan-sl04-usb.rules /etc/NetworkManager/dispatcher.d/99-sl04-usb-dmx /etc/NetworkManager/dispatcher.d/99-hahan-sl04 2>/dev/null || true
 
-# Evitar que NetworkManager quite o pise la IP 2.0.0.10/8 de la interfaz USB SL04
+# Evitar que NetworkManager quite o pise la IP 2.0.0.10/8 SOLO en la interfaz USB SL04 (nunca en USB tethering del móvil)
 mkdir -p /etc/NetworkManager/conf.d
 cat > /etc/NetworkManager/conf.d/99-hahan-sl04-unmanaged.conf << 'EOF'
 [keyfile]
-unmanaged-device=interface-name:usb*;interface-name:enx001326*;interface-name:enx00152a*
+unmanaged-device=interface-name:enx001326*;interface-name:enx00152a*
+
+[device-hahan-sl04]
+match-device=driver:hahan_sl04_rndis
+managed=0
 EOF
 
 # Script oficial USB-ONLY para la caja Hahan SL04 (2.0.0.10/8 -> 2.0.0.44, broadcast 2.255.255.255)
+# NUNCA toca eno1 ni adaptadores USB tethering del móvil (rndis_host, cdc_ether, ipheth, etc.)
 cat > /usr/local/bin/sl04-usb-net.sh << 'EOF'
 #!/usr/bin/env bash
-# Asigna 2.0.0.10/8 SOLO a interfaces de red USB (Hahan SL04 MAC 00:13:26* / 00:15:2a*, enx*, usb*)
-# NUNCA toca eno1 / adaptadores PCI de Internet
 ip addr del 2.0.0.10/8 dev eno1 2>/dev/null || true
 for devpath in /sys/class/net/*; do
   iface="$(basename "$devpath")"
   case "$iface" in
-    lo|wl*|wlan*|docker*|veth*|br*) continue ;;
+    lo|wl*|wlan*|docker*|veth*|br*|eno*) continue ;;
   esac
-  mac="$(cat "$devpath/address" 2>/dev/null | tr '[:upper:]' '[:lower:]')"
-  bus_path="$(readlink -f "$devpath/device" 2>/dev/null || true)"
-  case "$iface" in
-    eno*|enp*|eth*)
-      if [[ "$mac" != 00:13:26* ]] && [[ "$mac" != 00:15:2a* ]] && [[ "$bus_path" != *"/usb"* ]]; then
-        continue
-      fi
-      ;;
-  esac
-  if [[ "$mac" == 00:13:26* ]] || [[ "$mac" == 00:15:2a* ]] || [[ "$iface" == usb* ]] || [[ "$iface" == enx* ]] || [[ "$bus_path" == *"/usb"* ]]; then
+  mac="$(cat "$devpath/address" 2>/dev/null | tr '[:upper:]' '[:lower:]' || true)"
+  drv="$(basename "$(readlink -f "$devpath/device/driver" 2>/dev/null || true)" 2>/dev/null || true)"
+  vid="$(cat "$devpath/device/../idVendor" 2>/dev/null | tr '[:upper:]' '[:lower:]' || true)"
+  pid="$(cat "$devpath/device/../idProduct" 2>/dev/null | tr '[:upper:]' '[:lower:]' || true)"
+  if [[ "$mac" == 00:13:26* ]] || [[ "$mac" == 00:15:2a* ]] || [[ "$drv" == "hahan_sl04_rndis" ]] || { [[ "$vid" == "2024" ]] && [[ "$pid" == "1029" ]]; }; then
     nmcli device set "$iface" managed no 2>/dev/null || true
     ip link set "$iface" up 2>/dev/null || true
     ip addr del 2.0.0.1/24 dev "$iface" 2>/dev/null || true
@@ -148,13 +146,26 @@ EOF
 chmod +x /usr/local/bin/sl04-usb-net.sh
 cp -f /usr/local/bin/sl04-usb-net.sh /usr/local/bin/granddas-hahan-ip.sh 2>/dev/null || true
 
-# Regla udev EXCLUSIVA para dispositivos USB (ENV{ID_BUS}=="usb", MAC Hahan, o VID:PID 2024:1029)
+if [ -f "$SCRIPT_DIR/scripts/aether-usb-tether.sh" ]; then
+  cp -f "$SCRIPT_DIR/scripts/aether-usb-tether.sh" /usr/local/bin/aether-usb-tether.sh
+  chmod +x /usr/local/bin/aether-usb-tether.sh
+fi
+
+# Regla udev EXCLUSIVA para la caja Hahan SL04 (driver hahan_sl04_rndis, VID:PID 2024:1029 o MAC 00:13:26 / 00:15:2a)
 cat > /etc/udev/rules.d/99-granddas-hahan.rules << 'EOF'
 ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="2024", ATTR{idProduct}=="1029", RUN+="/sbin/modprobe hahan_sl04_rndis"
-ACTION=="add", SUBSYSTEM=="net", ENV{ID_BUS}=="usb", RUN+="/usr/local/bin/sl04-usb-net.sh"
+ACTION=="add", SUBSYSTEM=="net", DRIVERS=="hahan_sl04_rndis", RUN+="/usr/local/bin/sl04-usb-net.sh"
+ACTION=="add", SUBSYSTEM=="net", ATTRS{idVendor}=="2024", ATTRS{idProduct}=="1029", RUN+="/usr/local/bin/sl04-usb-net.sh"
 ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="00:13:26:*", RUN+="/usr/local/bin/sl04-usb-net.sh"
 ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="00:15:2a:*", RUN+="/usr/local/bin/sl04-usb-net.sh"
 EOF
+
+# Regla udev para activar DHCP en USB tethering del móvil (Android / iPhone) sin cortar AETHER-HOTSPOT
+cat > /etc/udev/rules.d/99-aether-usb-tether.rules << 'EOF'
+ACTION=="add", SUBSYSTEM=="net", ENV{ID_BUS}=="usb", DRIVERS=="rndis_host|cdc_ether|cdc_ncm|ipheth|cdc_mbim|qmi_wwan", RUN+="/usr/local/bin/aether-usb-tether.sh --up %k"
+EOF
+
+nmcli general reload 2>/dev/null || true
 udevadm control --reload-rules 2>/dev/null || true
 udevadm trigger --attr-match=idVendor=2024 --attr-match=idProduct=1029 2>/dev/null || true
 sleep 1

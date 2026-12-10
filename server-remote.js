@@ -30,7 +30,7 @@ import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
-import { exec, execFile } from 'child_process';
+import { exec, execFile, spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -203,6 +203,32 @@ function getLocalWiFiAddresses() {
     }
   }
   return list.length ? list : ['10.42.0.1', 'localhost'];
+}
+
+const PHONE_WIFI_STATUS_FILE = '/tmp/aether-phone-wifi-update.json';
+const PHONE_WIFI_LOCK_FILE = '/tmp/aether-phone-wifi-update.lock';
+
+function readPhoneWifiUpdateStatus() {
+  try {
+    if (!fs.existsSync(PHONE_WIFI_STATUS_FILE)) return null;
+    const raw = fs.readFileSync(PHONE_WIFI_STATUS_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function isPhoneWifiUpdateRunning() {
+  try {
+    if (!fs.existsSync(PHONE_WIFI_LOCK_FILE)) return false;
+    const pid = parseInt(fs.readFileSync(PHONE_WIFI_LOCK_FILE, 'utf8').trim(), 10);
+    if (!Number.isFinite(pid) || pid <= 0) return false;
+    process.kill(pid, 0);
+    return true;
+  } catch (_) {
+    return false;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -736,7 +762,7 @@ function applyLinuxKioskKeyringFix() {
         } catch (_) {}
       }
     }
-    exec('chmod +x quitar-claves.sh instalar-luces-sl04.sh instalar-todo.sh clonar-m2.sh 2>/dev/null || true', { cwd: __dirname }, () => {});
+    exec('chmod +x quitar-claves.sh instalar-luces-sl04.sh instalar-todo.sh clonar-m2.sh scripts/aether-usb-tether.sh scripts/update-via-phone-wifi.sh 2>/dev/null || true', { cwd: __dirname }, () => {});
   } catch (_) {}
 }
 applyLinuxKioskKeyringFix();
@@ -1055,6 +1081,8 @@ const requestHandler = async (req, res) => {
           : 'sudo -S bash instalar-wifi-aic8800.sh';
       } else if (preset === 'hotspot-off') {
         rawCmd = 'sudo -S bash setup-hotspot-linux.sh --off';
+      } else if (preset === 'usb-tether-check') {
+        rawCmd = 'sudo -S bash scripts/aether-usb-tether.sh --status';
       } else if (preset === 'hotspot-status') {
         rawCmd = [
           'echo "=== ADAPTADORES WI-FI DETECTADOS (NMCLI) ==="',
@@ -1102,6 +1130,113 @@ const requestHandler = async (req, res) => {
           child.stdin.end();
         } catch (_) {}
       }
+    } catch (err) {
+      sendJson(res, 400, { ok: false, error: err.message });
+    }
+    return;
+  }
+
+  // 2a-sexies. Configuración y actualización puntual vía Punto Wi-Fi del móvil (con auto-retorno a AETHER-VJ)
+  if (req.method === 'GET' && pathname === '/api/wifi-phone-config') {
+    const role = local ? 'admin' : verifyPinRole(req.headers['x-aether-pin']);
+    if (role !== 'admin') {
+      sendJson(res, 403, { ok: false, error: 'PIN de técnico requerido' });
+      return;
+    }
+    sendJson(res, 200, {
+      ok: true,
+      ssid: persistedConfig.phoneWifiSsid || '',
+      hasPass: Boolean(persistedConfig.phoneWifiPass),
+      updateLuces: persistedConfig.phoneWifiUpdateLuces !== false,
+      running: isPhoneWifiUpdateRunning(),
+      status: readPhoneWifiUpdateStatus()
+    });
+    return;
+  }
+
+  if (req.method === 'POST' && pathname === '/api/wifi-phone-update') {
+    try {
+      const body = await readJsonBody(req, 8192);
+      const authorized = local || verifyPinRole(body.pin) === 'admin';
+      if (!authorized) {
+        sendJson(res, 403, { ok: false, error: 'Solo el técnico o la consola local pueden lanzar esta actualización' });
+        return;
+      }
+
+      const ssid = String(body.ssid !== undefined ? body.ssid : (persistedConfig.phoneWifiSsid || '')).trim();
+      if (!ssid || ssid.length > 32 || /[\r\n\0]/.test(ssid)) {
+        sendJson(res, 400, { ok: false, error: 'Escribe un nombre válido (1-32 caracteres) para el Punto Wi-Fi del móvil.' });
+        return;
+      }
+
+      const rawPass = typeof body.pass === 'string' ? body.pass : '';
+      if (/[\r\n\0]/.test(rawPass)) {
+        sendJson(res, 400, { ok: false, error: 'La contraseña contiene caracteres no válidos.' });
+        return;
+      }
+
+      let effectivePass = persistedConfig.phoneWifiPass || '';
+      if (rawPass.length > 0) {
+        effectivePass = rawPass;
+      } else if (body.clearPass === true) {
+        effectivePass = '';
+      }
+
+      const updateLuces = body.updateLuces !== false;
+      const saveOnly = body.saveOnly === true;
+
+      persistedConfig.phoneWifiSsid = ssid;
+      persistedConfig.phoneWifiPass = effectivePass;
+      persistedConfig.phoneWifiUpdateLuces = updateLuces;
+      scheduleConfigSave();
+
+      if (saveOnly) {
+        sendJson(res, 200, {
+          ok: true,
+          saved: true,
+          ssid,
+          hasPass: Boolean(effectivePass),
+          updateLuces
+        });
+        return;
+      }
+
+      if (process.platform !== 'linux') {
+        sendJson(res, 400, { ok: false, error: 'Esta función solo aplica al Mini-PC Linux.' });
+        return;
+      }
+
+      if (isPhoneWifiUpdateRunning()) {
+        sendJson(res, 409, { ok: false, error: 'Ya hay una actualización por Wi-Fi del móvil en curso.' });
+        return;
+      }
+
+      const waitSec = 55;
+      const scriptPath = path.join(__dirname, 'scripts', 'update-via-phone-wifi.sh');
+      const repoUrl = persistedConfig.updateRepoUrl || 'https://github.com/Gabichuelo/resolumeplugin.git';
+      const q = (v) => "'" + String(v || '').replace(/'/g, "'\\''") + "'";
+      const credFile = `/tmp/aether-phone-wifi-cred-${Date.now()}.env`;
+      const credContent = [
+        `PHONE_SSID=${q(ssid)}`,
+        `PHONE_PASS=${q(effectivePass)}`,
+        `REPO_DIR=${q(__dirname)}`,
+        `REPO_URL=${q(repoUrl)}`,
+        `UPDATE_LUCES=${q(updateLuces ? '1' : '0')}`,
+        `WAIT_SEC=${q(String(waitSec))}`
+      ].join('\n') + '\n';
+
+      fs.writeFileSync(credFile, credContent, { encoding: 'utf8', mode: 0o600 });
+
+      const unitName = `aether-wifi-update-${Date.now()}`;
+      const child = spawn(
+        'sudo',
+        ['-n', 'systemd-run', `--unit=${unitName}`, '--collect', '/bin/bash', scriptPath, credFile],
+        { cwd: __dirname, stdio: 'ignore', detached: true }
+      );
+      child.on('error', () => {});
+      child.unref();
+
+      sendJson(res, 200, { ok: true, started: true, waitSec, ssid });
     } catch (err) {
       sendJson(res, 400, { ok: false, error: err.message });
     }
@@ -1526,6 +1661,17 @@ if (process.platform === 'linux') {
       '  fi;',
       '  if [ "$(cat "$eth_path/carrier" 2>/dev/null)" = "1" ] && ! ip -4 addr show dev "$eth_if" 2>/dev/null | grep -qE "inet (192|10|172)\\."; then',
       '    sudo -n nmcli connection up "Ethernet-Auto" ifname "$eth_if" 2>/dev/null || sudo -n nmcli device connect "$eth_if" 2>/dev/null || true;',
+      '  fi;',
+      'done;',
+      'for usb_path in /sys/class/net/*; do',
+      '  [ -d "$usb_path" ] || continue;',
+      '  usb_if="$(basename "$usb_path")";',
+      '  usb_drv="$(basename "$(readlink -f "$usb_path/device/driver" 2>/dev/null || true)" 2>/dev/null || true)";',
+      '  case "$usb_drv" in rndis_host|cdc_ether|cdc_ncm|ipheth) ;; *) continue ;; esac;',
+      '  usb_mac="$(cat "$usb_path/address" 2>/dev/null || true)";',
+      '  case "$usb_mac" in 00:13:26:*|00:15:2a:*) continue ;; esac;',
+      '  if ! ip -4 -o addr show dev "$usb_if" 2>/dev/null | grep -q "inet "; then',
+      '    sudo -n /usr/local/bin/aether-usb-tether.sh --up "$usb_if" >/dev/null 2>&1 || true;',
       '  fi;',
       'done'
     ].join(' ');

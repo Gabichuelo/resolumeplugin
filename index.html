@@ -339,6 +339,35 @@
         </div>
 
         <div class="help-step-box">
+          <div class="help-step-num">📱</div>
+          <div style="flex:1">
+            <h3>INTERNET CON TU MÓVIL (SIN RJ45: USB O WI-FI CON AUTO-RETORNO)</h3>
+            <p><strong>Opción 1 (Cable USB, sin cortes):</strong> conecta el móvil por USB y activa "Anclaje a red por USB" (Android) o "Compartir Internet" (iPhone). <code>AETHER-VJ</code> sigue activo sin desconectarse.</p>
+            <button type="button" class="btn-console-action primary" data-desk-preset="usb-tether-check" style="width:100%;margin-top:6px;margin-bottom:10px">
+              🔌 13. Activar / Probar Internet USB Móvil
+            </button>
+            <p style="border-top:1px solid #1e293b;padding-top:8px"><strong>Opción 2 (Sin cable):</strong> el Mini-PC apaga 30-60s <code>AETHER-VJ</code>, se conecta al Punto Wi-Fi de tu móvil, actualiza desde GitHub y <strong>siempre vuelve solo a AETHER-VJ</strong>.</p>
+            <div style="display:flex;gap:6px;margin-top:6px">
+              <input type="text" id="desk-phone-wifi-ssid" class="v2-text-input" style="flex:1" maxlength="32" placeholder="Nombre Punto Wi-Fi del móvil" autocomplete="off" spellcheck="false" />
+              <input type="password" id="desk-phone-wifi-pass" class="v2-text-input" style="flex:1" maxlength="64" placeholder="Contraseña Wi-Fi móvil" autocomplete="off" spellcheck="false" />
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;margin:6px 0">
+              <input type="checkbox" id="desk-phone-wifi-luces" checked />
+              <span>Actualizar también GrandDas Luces (SL04)</span>
+            </label>
+            <div style="display:flex;gap:6px">
+              <button type="button" id="btn-desk-phone-wifi-save" class="btn-console-action" style="flex:1">
+                💾 Guardar datos
+              </button>
+              <button type="button" id="btn-desk-phone-wifi-run" class="btn-console-action primary" style="flex:2">
+                📶 Actualizar vía Wi-Fi Móvil (Auto-Retorno)
+              </button>
+            </div>
+            <div id="desk-phone-wifi-msg" style="margin-top:6px;font-size:12px;color:#98a4b8"></div>
+          </div>
+        </div>
+
+        <div class="help-step-box">
           <div class="help-step-num">🛠️</div>
           <div style="flex:1">
             <h3>REPARAR CLAVES / ETHERNET (eno1) Y PASAR ERRORES AL MÓVIL</h3>

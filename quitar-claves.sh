@@ -11,6 +11,7 @@
 
 set -e
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REAL_USER="${SUDO_USER:-$(logname 2>/dev/null || echo "")}"
 if [ -z "$REAL_USER" ] || [ "$REAL_USER" = "root" ]; then
   REAL_USER="$(ls -1 /home 2>/dev/null | head -n 1)"
@@ -265,11 +266,15 @@ echo "[5/6] Reparando auto-conexión Ethernet (eno1) sin duplicados y preparando
 # (eso hacía que NetworkManager creara perfiles 'eno1' fantasma y no pidiera IP de Internet por DHCP al router)
 rm -f /etc/udev/rules.d/99-hahan-sl04-usb.rules /etc/NetworkManager/dispatcher.d/99-sl04-usb-dmx 2>/dev/null || true
 
-# Reemplazar sl04-usb-net.sh y granddas-hahan-ip.sh para que SOLO toquen adaptadores USB (enx* / usb* / MAC 00:13:26:*) y JAMÁS toquen eno1
+# Reemplazar sl04-usb-net.sh y granddas-hahan-ip.sh para que SOLO toquen Hahan SL04 (driver hahan_sl04_rndis / VID:PID 2024:1029 / MAC 00:13:26* / 00:15:2a*) y JAMÁS toquen eno1 ni el móvil USB
 mkdir -p /etc/NetworkManager/conf.d
 cat > /etc/NetworkManager/conf.d/99-hahan-sl04-unmanaged.conf <<'EOF'
 [keyfile]
-unmanaged-device=interface-name:usb*;interface-name:enx001326*;interface-name:enx00152a*
+unmanaged-device=interface-name:enx001326*;interface-name:enx00152a*
+
+[device-hahan-sl04]
+match-device=driver:hahan_sl04_rndis
+managed=0
 EOF
 
 cat > /usr/local/bin/sl04-usb-net.sh <<'EOF'
@@ -279,18 +284,13 @@ ip addr del 2.0.0.10/8 dev eno1 2>/dev/null || true
 for devpath in /sys/class/net/*; do
   iface="$(basename "$devpath")"
   case "$iface" in
-    lo|wl*|wlan*|docker*|veth*|br*) continue ;;
+    lo|wl*|wlan*|docker*|veth*|br*|eno*) continue ;;
   esac
-  mac="$(cat "$devpath/address" 2>/dev/null | tr '[:upper:]' '[:lower:]')"
-  bus_path="$(readlink -f "$devpath/device" 2>/dev/null || true)"
-  case "$iface" in
-    eno*|enp*|eth*)
-      if [[ "$mac" != 00:13:26* ]] && [[ "$mac" != 00:15:2a* ]] && [[ "$bus_path" != *"/usb"* ]]; then
-        continue
-      fi
-      ;;
-  esac
-  if [[ "$mac" == 00:13:26* ]] || [[ "$mac" == 00:15:2a* ]] || [[ "$iface" == usb* ]] || [[ "$iface" == enx* ]] || [[ "$bus_path" == *"/usb"* ]]; then
+  mac="$(cat "$devpath/address" 2>/dev/null | tr '[:upper:]' '[:lower:]' || true)"
+  drv="$(basename "$(readlink -f "$devpath/device/driver" 2>/dev/null || true)" 2>/dev/null || true)"
+  vid="$(cat "$devpath/device/../idVendor" 2>/dev/null | tr '[:upper:]' '[:lower:]' || true)"
+  pid="$(cat "$devpath/device/../idProduct" 2>/dev/null | tr '[:upper:]' '[:lower:]' || true)"
+  if [[ "$mac" == 00:13:26* ]] || [[ "$mac" == 00:15:2a* ]] || [[ "$drv" == "hahan_sl04_rndis" ]] || { [[ "$vid" == "2024" ]] && [[ "$pid" == "1029" ]]; }; then
     nmcli device set "$iface" managed no 2>/dev/null || true
     ip link set "$iface" up 2>/dev/null || true
     ip addr del 2.0.0.1/24 dev "$iface" 2>/dev/null || true
@@ -302,6 +302,20 @@ done
 EOF
 chmod +x /usr/local/bin/sl04-usb-net.sh
 cp -f /usr/local/bin/sl04-usb-net.sh /usr/local/bin/granddas-hahan-ip.sh 2>/dev/null || true
+
+if [ -f "$SCRIPT_DIR/scripts/aether-usb-tether.sh" ]; then
+  cp -f "$SCRIPT_DIR/scripts/aether-usb-tether.sh" /usr/local/bin/aether-usb-tether.sh
+  chmod +x /usr/local/bin/aether-usb-tether.sh
+elif [ -f "$USER_HOME/resolumeplugin/scripts/aether-usb-tether.sh" ]; then
+  cp -f "$USER_HOME/resolumeplugin/scripts/aether-usb-tether.sh" /usr/local/bin/aether-usb-tether.sh
+  chmod +x /usr/local/bin/aether-usb-tether.sh
+fi
+
+cat > /etc/udev/rules.d/99-aether-usb-tether.rules <<'EOF'
+ACTION=="add", SUBSYSTEM=="net", ENV{ID_BUS}=="usb", DRIVERS=="rndis_host|cdc_ether|cdc_ncm|ipheth|cdc_mbim|qmi_wwan", RUN+="/usr/local/bin/aether-usb-tether.sh --up %k"
+EOF
+
+nmcli general reload 2>/dev/null || true
 udevadm control --reload-rules 2>/dev/null || true
 
 mkdir -p /etc/NetworkManager/conf.d

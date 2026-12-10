@@ -2031,6 +2031,37 @@
       </button>
       <div id="m-update-msg" class="msg-line"></div>
 
+      <div style="margin-top:12px;padding:10px;border:1px solid var(--border);border-radius:10px;background:rgba(0,229,255,0.04)">
+        <div class="card-title" style="margin-bottom:6px;color:var(--cyan)">
+          <span>📱 INTERNET CON TU MÓVIL (EN BOLOS SIN RJ45)</span>
+        </div>
+        <button type="button" class="btn-pad green-live btn-full" data-term-preset="usb-tether-check" style="padding:12px 10px;font-size:12px">
+          🔌 13. Activar / Probar Internet por Cable USB
+        </button>
+        <div class="help-text" style="margin:5px 0 10px">
+          Conecta el móvil por USB y activa <strong>"Anclaje a red por USB"</strong> (Android) o <strong>"Compartir Internet"</strong> (iPhone). <strong>AETHER-VJ sigue activo sin cortes.</strong>
+        </div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:6px;border-top:1px solid var(--border);padding-top:8px">
+          📶 SIN CABLE: ACTUALIZAR VÍA PUNTO WI-FI DEL MÓVIL (AUTO-RETORNO)
+        </div>
+        <input type="text" id="m-phone-wifi-ssid" class="text-input" maxlength="32" placeholder="Nombre del Punto Wi-Fi de tu móvil (ej: iPhone de Carlos)" autocomplete="off" autocapitalize="none" spellcheck="false" style="margin-bottom:6px" />
+        <input type="password" id="m-phone-wifi-pass" class="text-input" maxlength="64" placeholder="Contraseña del Punto Wi-Fi (se guarda en el Mini-PC)" autocomplete="off" autocapitalize="none" spellcheck="false" style="margin-bottom:6px" />
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;margin:4px 0 8px;cursor:pointer">
+          <input type="checkbox" id="m-phone-wifi-luces" checked />
+          <span>Actualizar también GrandDas Luces (SL04)</span>
+        </label>
+        <div class="grid-2" style="gap:6px">
+          <button type="button" id="btn-m-phone-wifi-save" class="btn-pad active" style="padding:11px 8px;font-size:11px">
+            💾 Guardar datos
+          </button>
+          <button type="button" id="btn-m-phone-wifi-run" class="btn-pad amber-active" style="padding:11px 8px;font-size:11px">
+            📶 Actualizar vía Wi-Fi Móvil (Auto-Retorno)
+          </button>
+        </div>
+        <div id="m-phone-wifi-msg" class="msg-line"></div>
+      </div>
+
       <hr style="border:none;border-top:1px solid var(--border);margin:14px 0" />
 
       <div class="card-title" style="margin-bottom:6px;color:var(--cyan)">
@@ -2558,6 +2589,9 @@
           activateTab('tab-visuals');
         }
         loginOverlay.classList.add('hidden');
+        if (role === 'admin' && typeof window._loadPhoneWifiConfig === 'function') {
+          window._loadPhoneWifiConfig();
+        }
       }
 
       async function verifyPinWithServer(pinValue) {
@@ -3894,6 +3928,131 @@
           }, 5000);
         }
       });
+
+      // ==================== INTERNET POR WI-FI DEL MÓVIL (AUTO-RETORNO) ====================
+      const inpPhoneWifiSsid = document.getElementById('m-phone-wifi-ssid');
+      const inpPhoneWifiPass = document.getElementById('m-phone-wifi-pass');
+      const chkPhoneWifiLuces = document.getElementById('m-phone-wifi-luces');
+      const msgPhoneWifi = document.getElementById('m-phone-wifi-msg');
+      let phoneWifiCountdownTimer = null;
+      let lastShownPhoneWifiTs = '';
+
+      async function loadPhoneWifiConfig() {
+        if (!window.location.protocol.startsWith('http') || !sessionPin) return;
+        try {
+          const res = await fetch('/api/wifi-phone-config', {
+            headers: { 'X-Aether-Pin': sessionPin }
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || !data.ok) return;
+          if (inpPhoneWifiSsid && data.ssid && document.activeElement !== inpPhoneWifiSsid) {
+            inpPhoneWifiSsid.value = data.ssid;
+          }
+          if (inpPhoneWifiPass && document.activeElement !== inpPhoneWifiPass) {
+            inpPhoneWifiPass.placeholder = data.hasPass
+              ? '•••••••• (guardada en el Mini-PC; deja vacío para mantenerla)'
+              : 'Contraseña del Punto Wi-Fi (se guarda en el Mini-PC)';
+          }
+          if (chkPhoneWifiLuces && typeof data.updateLuces === 'boolean') {
+            chkPhoneWifiLuces.checked = data.updateLuces;
+          }
+          const st = data.status;
+          if (st && st.message && msgPhoneWifi) {
+            if (st.state !== 'running' && phoneWifiCountdownTimer) {
+              clearInterval(phoneWifiCountdownTimer);
+              phoneWifiCountdownTimer = null;
+            }
+            if (!phoneWifiCountdownTimer) {
+              msgPhoneWifi.style.color = st.state === 'running' ? 'var(--cyan)' : (st.ok ? 'var(--green)' : 'var(--red)');
+              msgPhoneWifi.textContent = st.message;
+            }
+            const ts = st.finishedAt || st.startedAt || '';
+            if (st.log && ts && ts !== lastShownPhoneWifiTs && termOutput && document.activeElement !== termOutput) {
+              lastShownPhoneWifiTs = ts;
+              termOutput.style.color = st.ok ? '#b8ffe3' : '#ff99bb';
+              termOutput.value = '=== ACTUALIZACIÓN VÍA WI-FI MÓVIL ===\n' + st.message + '\n\n' + st.log;
+            }
+          }
+        } catch (_) {}
+      }
+      window._loadPhoneWifiConfig = loadPhoneWifiConfig;
+      setTimeout(loadPhoneWifiConfig, 900);
+
+      async function sendPhoneWifiRequest(saveOnly) {
+        if (!msgPhoneWifi) return;
+        const ssid = inpPhoneWifiSsid ? inpPhoneWifiSsid.value.trim() : '';
+        const pass = inpPhoneWifiPass ? inpPhoneWifiPass.value : '';
+        const updateLuces = chkPhoneWifiLuces ? chkPhoneWifiLuces.checked : true;
+        if (!ssid) {
+          msgPhoneWifi.style.color = 'var(--red)';
+          msgPhoneWifi.textContent = '❌ Escribe primero el nombre del Punto Wi-Fi de tu móvil.';
+          inpPhoneWifiSsid?.focus();
+          return;
+        }
+        if (!saveOnly) {
+          const okConfirm = window.confirm(
+            '📶 Se apagará el Wi-Fi AETHER-VJ unos 30-60s mientras el Mini-PC se conecta a "' + ssid + '", descarga la actualización y VUELVE automáticamente a AETHER-VJ.\n\n' +
+            '⚠️ Activa ahora "Compartir Internet / Punto Wi-Fi" en tu móvil.\n\n¿Continuar?'
+          );
+          if (!okConfirm) return;
+        }
+        msgPhoneWifi.style.color = 'var(--cyan)';
+        msgPhoneWifi.textContent = saveOnly
+          ? '⏳ Guardando datos del Punto Wi-Fi en el Mini-PC...'
+          : '⏳ Lanzando actualización vía "' + ssid + '"...';
+        try {
+          const res = await fetch('/api/wifi-phone-update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              pin: sessionPin || '1234',
+              ssid,
+              pass,
+              updateLuces,
+              saveOnly
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            msgPhoneWifi.style.color = 'var(--red)';
+            msgPhoneWifi.textContent = '❌ ' + (data.error || 'No se pudo iniciar');
+            return;
+          }
+          if (saveOnly) {
+            msgPhoneWifi.style.color = 'var(--green)';
+            msgPhoneWifi.textContent = '✅ Datos guardados en el Mini-PC para "' + data.ssid + '".';
+            if (inpPhoneWifiPass && pass) {
+              inpPhoneWifiPass.value = '';
+              inpPhoneWifiPass.placeholder = '•••••••• (guardada en el Mini-PC; deja vacío para mantenerla)';
+            }
+            return;
+          }
+          let rem = data.waitSec || 55;
+          if (phoneWifiCountdownTimer) clearInterval(phoneWifiCountdownTimer);
+          const renderWait = () => {
+            msgPhoneWifi.style.color = 'var(--cyan)';
+            msgPhoneWifi.textContent = '⏳ Buscando "' + data.ssid + '" y actualizando (' + rem + 's máx.)... Cuando el móvil vuelva a AETHER-VJ verás el resultado aquí.';
+          };
+          renderWait();
+          phoneWifiCountdownTimer = setInterval(() => {
+            rem -= 1;
+            if (rem <= 0) {
+              clearInterval(phoneWifiCountdownTimer);
+              phoneWifiCountdownTimer = null;
+              loadPhoneWifiConfig();
+              return;
+            }
+            renderWait();
+          }, 1000);
+        } catch (err) {
+          msgPhoneWifi.style.color = 'var(--red)';
+          msgPhoneWifi.textContent = '❌ Error de red: ' + err.message;
+        }
+      }
+
+      document.getElementById('btn-m-phone-wifi-save')?.addEventListener('click', () => sendPhoneWifiRequest(true));
+      document.getElementById('btn-m-phone-wifi-run')?.addEventListener('click', () => sendPhoneWifiRequest(false));
 
       // ==================== TERMINAL Y DIAGNÓSTICO REMOTO + BUZÓN COMPARTIDO ====================
       const inpSudoPass = document.getElementById('m-term-sudo-pass');
@@ -5906,6 +6065,9 @@
         es.onopen = () => {
           connLed.classList.add('online');
           livePill.textContent = 'EN LÍNEA';
+          if (typeof window._loadPhoneWifiConfig === 'function') {
+            window._loadPhoneWifiConfig();
+          }
         };
         es.onmessage = (ev) => {
           try {
