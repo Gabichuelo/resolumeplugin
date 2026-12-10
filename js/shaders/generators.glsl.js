@@ -544,33 +544,54 @@ void main() {
 const SHADER_ACCORDION_SHUTTERS = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
 
-  float baseFreq = mix(2.2, 6.2, uScale);
-  float modWave = sin(p.x * 1.4 - uTime * 0.55);
-
-  float warpedX = p.x * baseFreq + modWave * (1.2 + uComplexity * 1.8);
+  float baseFreq = mix(3.0, 8.0, uScale);
+  float modWave = sin(p.x * 1.45 - t * 1.25) + 0.35 * sin(p.y * 1.15 + t * 0.85) * uComplexity;
+  float warpedX = p.x * baseFreq + modWave * (1.1 + uComplexity * 1.3);
   float lineId = floor(warpedX);
-  float f = abs(fract(warpedX) - 0.5);
+  float fx = fract(warpedX) - 0.5;
 
-  float compression = 0.5 + 0.5 * cos(p.x * 1.4 - uTime * 0.55);
-  float strokeW = computeDynamicWeight(p, lineId, 0.006, 0.075) * (0.28 + 0.85 * compression);
-  strokeW = clamp(strokeW, 0.005, 0.085);
+  // Inclinación física 3D de cada lama tipo persiana veneciana metálica/neón
+  float tilt = sin(p.x * 1.65 - t * 1.35 + lineId * 0.42) * (0.95 + 0.30 * uChaos);
+  float projHalfW = clamp(mix(0.28, 0.46, uThickness) * (0.45 + 0.55 * abs(cos(tilt))), 0.08, 0.46);
+  float slatMask = smoothstep(projHalfW + 0.025, projHalfW - 0.012, abs(fx));
+  float gapShadow = smoothstep(0.0, 0.10, projHalfW - abs(fx));
 
-  float alongY = p.y * 0.90 - uTime * 0.35 * ((mod(lineId, 2.0) < 0.5) ? 1.0 : -1.0);
-  float bar = renderTripletStroke(f - strokeW * 0.45, alongY, strokeW * 0.55, strokeW * 0.75 + 0.035, 4.0, 12.0);
-  float verticalMargin = flatFill(abs(p.y) - 0.84);
+  float curvature = clamp(fx / max(projHalfW, 0.01), -1.0, 1.0);
+  vec3 slatN = normalize(vec3(sin(tilt) * 0.82 + curvature * 0.28, 0.14, max(cos(tilt), 0.25)));
+  vec3 keyDir = normalize(vec3(-0.52, 0.68, 0.85));
+  vec3 fillDir = normalize(vec3(0.65, -0.35, 0.45));
+  vec3 halfVec = normalize(keyDir + vec3(0.0, 0.0, 1.0));
 
+  float diff = 0.22 + 0.78 * max(dot(slatN, keyDir), 0.0);
+  float fill = max(dot(slatN, fillDir), 0.0) * 0.28;
+  float spec = pow(max(dot(slatN, halfVec), 0.0001), 28.0) * 0.72;
+  float crestGlow = smoothstep(0.055, 0.0, abs(abs(fx) - projHalfW * 0.86));
+  float sweepPulse = 0.72 + 0.28 * sin(p.y * 3.2 - t * 1.8 * ((mod(lineId, 2.0) < 0.5) ? 1.0 : -1.0) + lineId);
+
+  float verticalMargin = flatFill(abs(p.y) - 0.90);
   int lbm = resolveLineBeatMode(false);
   vec3 color = vec3(0.0);
   if (lbm == 1) {
-    color = beatAltColor(lineId) * bar * verticalMargin * 1.02;
+    vec3 cBeat = beatAltColor(lineId);
+    color = cBeat * (diff * 0.65 + fill) * slatMask * mix(0.45, 1.0, gapShadow)
+          + mix(cBeat, vec3(1.0), 0.40) * (spec * slatMask + crestGlow * 0.55) * sweepPulse;
+    color *= verticalMargin;
   } else if (lbm == 2) {
-    vec3 bandCol = beatAltColor(lineId) * 0.56;
-    vec3 sepCol = mix(vec3(1.0), beatAltColor(lineId + 1.0), 0.25);
-    color = mix(bandCol, sepCol, clamp(bar, 0.0, 1.0)) * verticalMargin;
+    vec3 cMain = beatAltColor(lineId);
+    vec3 cEdge = beatAltColor(lineId + 1.0);
+    color = mix(cMain * 0.35, cMain * (diff * 0.9 + fill) + cEdge * spec * 0.65, slatMask);
+    color += mix(vec3(1.0), cEdge, 0.35) * crestGlow * 0.65;
+    color *= verticalMargin;
   } else {
-    vec3 col = mix(tripletHueColor(compression * 0.16 + lineId * 0.03), iqPalette(compression * 0.45 + lineId * 0.08), 0.35);
-    color = col * bar * verticalMargin * 0.90;
+    float palPhase = fract(lineId * 0.09 + 0.15 * sin(tilt) + t * 0.06);
+    vec3 cMain = proPalette(palPhase);
+    vec3 cAcc = proPalette(fract(palPhase + 0.46));
+    color = cMain * (diff * 0.85 + fill) * slatMask * mix(0.32, 1.0, gapShadow) * sweepPulse
+          + cAcc * (spec * 0.75 * slatMask + crestGlow * 0.52)
+          + renderNeonTube(abs(fx) - projHalfW, mix(0.004, 0.013, uThickness), cAcc) * 0.58;
+    color *= verticalMargin;
   }
 
   color = proStageFinish(color, vUv);
@@ -680,36 +701,58 @@ void main() {
 const SHADER_CHEVRON_LANES = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
 
-  float numLanes = floor(1.0 + uComplexity * 2.5); // 1 a 3 carriles limpios
+  float numLanes = floor(2.0 + uComplexity * 2.5); // 2 a 4 carriles esculturales
   float laneCoord = p.y * numLanes * 0.5;
   float laneId = floor(laneCoord);
   float localY = fract(laneCoord) - 0.5;
 
   float dir = (mod(laneId, 2.0) < 0.5) ? 1.0 : -1.0;
-  float foldAngle = 0.65 + uChaos * 0.35;
-  float chevFreq = floor(2.0 + uScale * 4.0); // 2 a 6 chevrons grandes y claros
-  float chevX = (p.x * dir + abs(localY) * foldAngle) * chevFreq * 0.5 - uTime * 0.45;
+  float foldAngle = 0.68 + uChaos * 0.32;
+  float chevFreq = floor(2.0 + uScale * 4.0);
+  float chevPhase = (p.x * dir + abs(localY) * foldAngle) * chevFreq * 0.5 - t * 0.92;
 
-  float chevId = floor(chevX);
-  float f = abs(fract(chevX) - 0.5);
+  float chevId = floor(chevPhase);
+  float fx = fract(chevPhase) - 0.5;
+  float ridgeHalf = clamp(mix(0.14, 0.34, uThickness), 0.10, 0.38);
+  float ridgeDist = abs(fx) - ridgeHalf;
 
-  float w = computeDynamicWeight(p, chevId + laneId * 4.0, 0.006, 0.070);
-  float alongC = abs(localY) * 2.5 - uTime * 0.55;
-  float chevron = renderTripletStroke(f - w * 0.42, alongC, w * 0.52, w * 0.75 + 0.04, 4.0, 12.0);
-  float laneMask = flatFill(abs(localY) - 0.42);
+  // Bisel 3D esculpido del chevrón: cara frontal iluminada, cara trasera sombreada + estela neón
+  float slopeX = sign(fx) * smoothstep(0.0, 0.08, abs(fx));
+  float slopeY = sign(localY) * foldAngle * 0.65;
+  vec3 bevelN = normalize(vec3(slopeX * 0.85 * dir, slopeY * 0.35, 0.62));
+  vec3 keyDir = normalize(vec3(-0.55, 0.65, 0.82));
+  vec3 halfVec = normalize(keyDir + vec3(0.0, 0.0, 1.0));
+  float diff = 0.26 + 0.74 * max(dot(bevelN, keyDir), 0.0);
+  float spec = pow(max(dot(bevelN, halfVec), 0.0001), 24.0) * 0.68;
+
+  float chevFill = smoothstep(0.03, -0.01, ridgeDist);
+  float crestLine = smoothstep(0.06, 0.0, abs(fx));
+  float echoTrail = exp(-max(-fx * dir, 0.0) * 7.5) * 0.32;
+  float laneMask = smoothstep(0.47, 0.42, abs(localY));
+  float railSlot = smoothstep(0.41, 0.46, abs(localY)) * 0.16;
 
   int lbm = resolveLineBeatMode(false);
   vec3 color = vec3(0.0);
   if (lbm == 1) {
-    color = beatAltColor(chevId + laneId) * chevron * laneMask * 1.02;
+    vec3 cBeat = beatAltColor(chevId + laneId);
+    color = cBeat * (diff * chevFill + echoTrail * 0.65) + mix(cBeat, vec3(1.0), 0.45) * (spec * chevFill + crestLine * 0.55);
+    color *= laneMask;
   } else if (lbm == 2) {
-    vec3 bandCol = beatAltColor(chevId + laneId) * 0.56;
-    vec3 sepCol = mix(vec3(1.0), beatAltColor(chevId + laneId + 1.0), 0.25);
-    color = mix(bandCol, sepCol, clamp(chevron, 0.0, 1.0)) * laneMask;
+    vec3 cBand = beatAltColor(chevId + laneId);
+    vec3 cAcc = beatAltColor(chevId + laneId + 1.0);
+    color = mix(cBand * 0.42, cBand * diff + cAcc * spec * 0.7, chevFill);
+    color += mix(vec3(1.0), cAcc, 0.30) * crestLine * 0.62;
+    color *= laneMask;
   } else {
-    vec3 col = mix(tripletHueColor(chevId * 0.05 + laneId * 0.08), iqPalette(chevId * 0.14 + laneId * 0.25), 0.35);
-    color = col * chevron * laneMask * 0.90;
+    float palT = fract(chevId * 0.13 + laneId * 0.24 + t * 0.06);
+    vec3 cMain = proPalette(palT);
+    vec3 cAcc = proPalette(fract(palT + 0.48));
+    color = cMain * (diff * 0.88 * chevFill + echoTrail) * laneMask
+          + cAcc * (spec * 0.72 * chevFill + crestLine * 0.48) * laneMask
+          + renderNeonTube(ridgeDist, mix(0.005, 0.014, uThickness), cAcc) * laneMask * 0.55
+          + cAcc * railSlot;
   }
 
   color = proStageFinish(color, vUv);
@@ -722,42 +765,62 @@ void main() {
 const SHADER_METRIC_SCANNER = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
   vec3 color = vec3(0.0);
 
-  float scanX1 = sin(uTime * 0.38) * 1.15;
-  float scanY1 = cos(uTime * 0.31) * 0.78;
+  // Escáner táctico primario + armónico secundario con estelas de barrido
+  float scanX1 = sin(t * 0.85) * 1.12;
+  float scanY1 = cos(t * 0.68) * 0.74;
+  float scanX2 = -sin(t * 0.54 + 1.2) * 0.92;
+  float scanY2 = cos(t * 0.48 + 2.1) * 0.62;
 
-  float w = computeDynamicWeight(p, 1.0, 0.004, 0.022);
+  float beamW = mix(0.004, 0.018, uThickness);
+  float beamX1 = exp(-abs(p.x - scanX1) / beamW);
+  float beamY1 = exp(-abs(p.y - scanY1) / beamW);
+  float beamX2 = exp(-abs(p.x - scanX2) / (beamW * 1.4)) * 0.42;
+  float beamY2 = exp(-abs(p.y - scanY2) / (beamW * 1.4)) * 0.42;
 
-  float beamX1 = renderTripletStroke(p.x - scanX1, p.y - uTime * 0.40, w, w * 2.6 + 0.015, 5.0, 15.0);
-  float beamY1 = renderTripletStroke(p.y - scanY1, p.x + uTime * 0.40, w, w * 2.6 + 0.015, 5.0, 15.0);
-
-  float gridScale = floor(2.0 + uScale * 3.0);
+  // Cuadrícula táctica iluminada al paso del escáner
+  float gridScale = floor(3.0 + uScale * 4.0);
   vec2 grid = p * gridScale * 0.5;
   vec2 cellId = floor(grid);
   vec2 cellUv = fract(grid) - 0.5;
   float cellHash = hash21(cellId);
 
-  int polyType = 1 + int(mod(abs(cellId.x + cellId.y), 3.0));
-  float dPoly = sdShape(cellUv, 0.28, polyType);
-  float polyStroke = renderTripletStroke(dPoly, atan(cellUv.y, cellUv.x) / TAU, w * 0.85, w * 2.0 + 0.025, 16.0, 48.0);
+  vec2 cellCenter = (cellId + 0.5) / (gridScale * 0.5);
+  float prox1 = exp(-min(abs(cellCenter.x - scanX1), abs(cellCenter.y - scanY1)) * 3.4);
+  float proxPixel = exp(-min(abs(p.x - scanX1), abs(p.y - scanY1)) * 3.2);
 
-  float prox = exp(-min(abs(p.x - scanX1), abs(p.y - scanY1)) * 2.8);
-  float baseVis = 0.18 + 0.82 * prox;
+  // Esquinas HUD tácticas y núcleo geométrico en cada celda barrida
+  float dCellFrame = max(abs(cellUv.x), abs(cellUv.y)) - 0.42;
+  float cornerCut = step(0.18, min(abs(cellUv.x), abs(cellUv.y)));
+  float cornerTick = flatStroke(dCellFrame, 0.012) * cornerCut;
+  float dSub = sdShape(cellUv, 0.22 + 0.06 * prox1, 1 + int(mod(abs(cellId.x + cellId.y), 4.0)));
+  float subGlow = renderNeonTube(dSub, beamW * 0.85, vec3(1.0)).r;
+  float cellFill = smoothstep(0.01, -0.01, dSub) * prox1 * 0.16;
+
+  // Retícula radar concéntrica giratoria en la intersección (scanX1, scanY1)
+  vec2 retP = p - vec2(scanX1, scanY1);
+  float retR = length(retP);
+  float retA = atan(retP.y, retP.x);
+  float ring1 = flatStroke(retR - 0.16, 0.008) * (0.45 + 0.55 * step(0.0, sin(retA * 4.0 + t * 2.2)));
+  float ring2 = flatStroke(retR - 0.28, 0.006) * (0.35 + 0.65 * step(0.2, cos(retA * 8.0 - t * 1.6)));
+  float radarSweep = exp(-abs(fract((retA - t * 1.8) / TAU) - 0.5) * 6.0) * smoothstep(0.32, 0.04, retR) * 0.45;
+  float lockFlare = exp(-retR * 12.0) * 0.85;
 
   int lbm = resolveLineBeatMode(false);
-  vec3 colGrid = (lbm > 0)
-    ? beatAltColor(cellId.x + cellId.y)
-    : mix(tripletHueColor(prox * 0.14), iqPalette(cellHash * 0.4 + prox * 0.25), 0.35);
-  vec3 colLaser = (lbm > 0) ? beatAltColor(cellId.x + cellId.y + 1.0) : tripletHueColor(0.22);
+  vec3 cGrid = (lbm > 0) ? beatAltColor(cellId.x + cellId.y) : proPalette(fract(cellHash * 0.35 + prox1 * 0.25 + t * 0.04));
+  vec3 cLaser = (lbm > 0) ? beatAltColor(cellId.x + cellId.y + 1.0) : proPalette(fract(0.58 + t * 0.05));
 
   if (lbm == 2) {
-    vec3 bandCol = beatAltColor(cellId.x + cellId.y) * 0.50;
-    vec3 sepCol = mix(vec3(1.0), colLaser, 0.28);
-    color = mix(bandCol, sepCol, clamp(polyStroke * baseVis * 0.8 + (beamX1 + beamY1) * 0.7, 0.0, 1.0));
+    vec3 bandCol = beatAltColor(cellId.x + cellId.y) * 0.42 * (0.35 + 0.65 * prox1);
+    vec3 sepCol = mix(vec3(1.0), cLaser, 0.30);
+    float sig = clamp((cornerTick * 0.65 + subGlow * 0.75) * (0.2 + 0.8 * proxPixel) + beamX1 + beamY1 + ring1 + ring2 + lockFlare, 0.0, 1.0);
+    color = mix(bandCol, sepCol, sig);
   } else {
-    color = colGrid * polyStroke * baseVis * 0.82
-          + colLaser * (beamX1 + beamY1) * 0.72;
+    color = cGrid * (cellFill + (cornerTick * 0.55 + subGlow * 0.78) * (0.16 + 0.84 * proxPixel))
+          + cLaser * ((beamX1 + beamY1) * 0.72 + (beamX2 + beamY2) * 0.45 + ring1 + ring2 + radarSweep)
+          + mix(cLaser, vec3(1.0), 0.45) * lockFlare;
   }
 
   color = proStageFinish(color, vUv);
@@ -1988,33 +2051,44 @@ void main() {
 const SHADER_MIN_DOT_WAVE = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.45;
 
-  float cols = floor(3.0 + uScale * 6.0);
+  float cols = floor(5.0 + uScale * 7.0);
   vec2 grid = p * cols * 0.5;
   vec2 cellId = floor(grid + 0.5);
   vec2 f = fract(grid + 0.5) - 0.5;
 
-  float wave = 0.5 + 0.5 * sin(length(cellId) * (0.55 + uComplexity * 0.4) - uTime * 0.72);
-  float morphState = 0.5 + 0.5 * sin(uTime * 0.28 + dot(cellId, vec2(0.25, 0.35)));
-  float rad = mix(0.05, 0.30, clamp(uThickness * (0.25 + 0.90 * wave) + uAudioFFT.x * 0.18, 0.02, 0.36));
+  float radial = length(cellId);
+  float wave = 0.5 + 0.5 * sin(radial * (0.62 + uComplexity * 0.45) - t * 1.9);
+  float ringMorph = 0.5 + 0.5 * sin(t * 0.75 + radial * 0.42 + dot(cellId, vec2(0.18, 0.22)));
+  float rad = clamp(mix(0.14, 0.36, uThickness * (0.45 + 0.55 * wave) + uAudioFFT.x * 0.14), 0.10, 0.39);
 
-  // Esferas/capsulas 3D brillantes conectadas (sin sombra rota)
-  float prog = uTime * 0.18 + length(cellId) * 0.3;
-  float dDot = sdMorphProg(f, rad, prog);
-  float lineReach = mix(0.04, 0.50, smoothstep(0.35, 0.90, morphState));
-  float dBar = sdRoundedBox(f, vec2(lineReach, rad * 0.34), rad * 0.32);
-  float dShape = min(dDot, dBar);
+  float dCenter = length(f);
+  float pearlMask = smoothstep(rad + 0.015, rad - 0.015, dCenter);
 
-  const float eps = 0.005;
-  float dx = min(sdMorphProg(f + vec2(eps, 0.0), rad, prog), sdRoundedBox(f + vec2(eps, 0.0), vec2(lineReach, rad * 0.34), rad * 0.32)) - dShape;
-  float dy = min(sdMorphProg(f + vec2(0.0, eps), rad, prog), sdRoundedBox(f + vec2(0.0, eps), vec2(lineReach, rad * 0.34), rad * 0.32)) - dShape;
+  // Normal analítica esférica 1:1 para perlas 3D brillantes sin facetas ni esmeraldas
+  vec2 uvNorm = f / max(rad, 0.001);
+  float r2 = dot(uvNorm, uvNorm);
+  float sphereZ = sqrt(max(1.0 - r2, 0.0001));
+  vec3 sphN = normalize(vec3(uvNorm.x, uvNorm.y, sphereZ));
+  vec3 keyDir = normalize(vec3(-0.48, 0.66, 0.86));
+  vec3 halfVec = normalize(keyDir + vec3(0.0, 0.0, 1.0));
+  float diff = 0.24 + 0.76 * max(dot(sphN, keyDir), 0.0);
+  float spec = pow(max(dot(sphN, halfVec), 0.0001), 36.0) * 0.92;
+  float fresnel = pow(max(1.0 - sphN.z, 0.0001), 2.4) * 0.45;
 
-  float isRing = mod(abs(cellId.x + cellId.y), 2.0);
-  vec3 col = proPalette(fract(wave * 0.45 + length(cellId) * 0.06));
-  vec3 rimCol = proPalette(fract(wave * 0.45 + 0.52));
+  // Aro neón concéntrico alternante alrededor de cada perla
+  float ringRad = rad * (1.02 + 0.16 * wave);
+  float dRing = abs(dCenter - ringRad);
+  float neonRing = exp(-dRing * mix(46.0, 26.0, uThickness)) * (0.45 + 0.55 * ringMorph);
+  float pearlWeight = mix(0.28, 1.0, smoothstep(0.25, 0.85, 1.0 - ringMorph * 0.65));
 
-  vec3 nodeLit = shadeBevelShape(dShape, vec2(dx, dy) / eps, max(rad * 0.55, 0.03), col * mix(0.90, 0.45, isRing), rimCol, 0.88);
-  vec3 color = nodeLit + renderNeonTube(dShape, 0.014, mix(col, rimCol, isRing)) * 0.72;
+  vec3 colPearl = proPalette(fract(wave * 0.38 + radial * 0.05 + t * 0.04));
+  vec3 colRim = proPalette(fract(wave * 0.38 + 0.50 + t * 0.04));
+
+  vec3 sphereCol = (colPearl * diff + mix(colPearl, vec3(1.0), 0.60) * spec + colRim * fresnel) * pearlMask * pearlWeight;
+  vec3 ringCol = colRim * neonRing * 0.88 + colPearl * exp(-dCenter * 5.2) * 0.18 * wave;
+  vec3 color = sphereCol + ringCol;
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -2556,137 +2630,123 @@ void main() {
  * Ciudad 3D isometrica a pantalla completa de cubos y cilindros llenos de color con luces y sombras.
  */
 const SHADER_PRO_CUBE_CITY = `${COMMON_GLSL_HEADER}
-float cityHeight(vec2 cell, float t) {
-  float r = hash21(cell);
-  float w1 = sin(cell.x * 0.42 + t * 0.85) * cos(cell.y * 0.38 - t * 0.72);
-  float w2 = sin((cell.x + cell.y) * 0.28 - t * 1.10);
-  float baseH = mix(0.28, 1.45, r);
+float cityHeight50(vec2 cid, float t) {
+  float r = hash21(cid);
+  float w1 = sin(cid.x * 0.44 + t * 0.88) * cos(cid.y * 0.38 - t * 0.74);
+  float w2 = sin((cid.x - cid.y) * 0.32 - t * 1.05);
+  float baseH = mix(0.32, 1.55, r);
   float dyn = (0.5 + 0.5 * (w1 * 0.65 + w2 * 0.35)) * (0.45 + 0.55 * uComplexity);
-  return clamp(baseH * (0.55 + 0.65 * dyn) + uBeatPulse * 0.16 * r, 0.15, 1.85);
+  return clamp(baseH * (0.52 + 0.68 * dyn) + uBeatPulse * 0.18 * r, 0.18, 1.92);
 }
 
-float cityColSdf49(vec2 f, float rnd, int shapeType) {
-  if (shapeType == 1) return length(f) - 0.37; // Cilindro
-  if (shapeType == 2) return sdHexagon(f, 0.38); // Columna hexagonal
-  if (shapeType == 3) return sdDiamond(f, 0.36); // Prisma rombo / octaedro
-  float halfW = mix(0.32, 0.42, fract(rnd * 7.3));
-  return sdRoundedBox(f, vec2(halfW), 0.05); // Cubo biselado
-}
+float cubeCityDist50(vec3 q, float t, out vec2 bestCid, out float bestH, out float bestRnd) {
+  vec2 c0 = floor(q.xz);
+  vec2 f0 = fract(q.xz) - 0.5;
+  float sx = (f0.x >= 0.0) ? 1.0 : -1.0;
+  float sz = (f0.y >= 0.0) ? 1.0 : -1.0;
 
-bool insideCityColumn(vec3 pos, float t, out vec2 outCell, out float outH, out float outRnd, out int outShape) {
-  outCell = floor(pos.xy);
-  outH = cityHeight(outCell, t);
-  outRnd = hash21(outCell + vec2(3.1, 7.7));
-  outShape = int(mod(floor(outRnd * 4.0) + floor(t * 0.06 + (outCell.x + outCell.y) * 0.5), 4.0));
-  if (pos.z > outH) return false;
-  vec2 f = fract(pos.xy) - 0.5;
-  return cityColSdf49(f, outRnd, outShape) <= 0.0;
+  float dMin = max(q.y, 0.0); // Plano suelo arquitectónico y = 0
+  bestCid = c0;
+  bestH = 0.0;
+  bestRnd = 0.0;
+  if (q.y <= 0.0025) return q.y;
+
+  dMin = q.y;
+  for (int ix = 0; ix < 2; ix++) {
+    for (int iz = 0; iz < 2; iz++) {
+      vec2 cid = c0 + vec2(float(ix) * sx, float(iz) * sz);
+      vec2 lc = q.xz - (cid + 0.5);
+      float h = cityHeight50(cid, t);
+      float r = hash21(cid + vec2(3.1, 7.7));
+      float halfW = mix(0.28, 0.39, fract(r * 5.7));
+      float dTower = sdRoundBox3D(vec3(lc.x, q.y - h * 0.5, lc.y), vec3(halfW, h * 0.5, halfW), 0.045);
+      if (dTower < dMin) {
+        dMin = dTower;
+        bestCid = cid;
+        bestH = h;
+        bestRnd = r;
+      }
+    }
+  }
+  return dMin;
 }
 
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.68;
-  float gridScale = mix(2.8, 5.2, uScale);
+  float t = uTime * 0.42;
+  float gridScale = mix(2.2, 4.2, uScale);
 
-  // Proyeccion isometrica ortografica sobre una cuadricula 2D extruida
-  vec2 isoBase = vec2(p.x * 0.7071 + p.y * 1.25, -p.x * 0.7071 + p.y * 1.25) * gridScale;
-  isoBase += vec2(t * 0.28, -t * 0.16);
+  // Cámara perspectiva elegante sobrevolando metrópoli monolito de obsidiana y neón
+  vec2 camTrack = vec2(t * 0.55, t * 0.38);
+  vec3 ro = vec3(camTrack.x - 3.2, 3.65, camTrack.y - 3.4);
+  vec3 ta = vec3(camTrack.x + 1.4, 0.45, camTrack.y + 1.4);
+  vec3 ww = normalize(ta - ro);
+  vec3 uu = normalize(cross(ww, vec3(0.0, 1.0, 0.0)));
+  vec3 vv = cross(uu, ww);
+  vec3 rd = normalize(uu * p.x * (0.45 * gridScale) + vv * p.y * (0.45 * gridScale) + ww * 1.45);
 
-  vec3 rd = normalize(vec3(0.54, 0.54, -0.78));
-  vec3 ro = vec3(isoBase, 0.0) - rd * 3.1;
-
+  float marchT = max(0.0, (2.05 - ro.y) / min(rd.y, -0.08));
   bool hit = false;
-  float hitT = 0.0;
-  vec2 hitCell = vec2(0.0);
-  float hitH = 0.0;
-  float hitRnd = 0.0;
-  int hitShape = 0;
+  vec2 cid = vec2(0.0);
+  float h = 0.0;
+  float rnd = 0.0;
 
-  float prevT = 0.0;
-  for (int i = 0; i < 34; i++) {
-    float marchT = 0.15 + float(i) * 0.125;
-    vec3 pos = ro + rd * marchT;
-    if (pos.z <= 0.0) {
-      break;
-    }
-    vec2 c;
-    float h, rnd;
-    int shp;
-    if (insideCityColumn(pos, t, c, h, rnd, shp)) {
+  for (int i = 0; i < 38; i++) {
+    vec3 q = ro + rd * marchT;
+    if (q.y < -0.02 || marchT > 18.0) break;
+    float d = cubeCityDist50(q, t, cid, h, rnd);
+    if (d < 0.003) {
       hit = true;
-      hitT = marchT;
-      hitCell = c;
-      hitH = h;
-      hitRnd = rnd;
-      hitShape = shp;
       break;
     }
-    prevT = marchT;
+    marchT += clamp(d * 0.90, 0.015, 0.32);
   }
 
-  vec3 color;
+  vec3 fogCol = proPalette(0.64) * 0.055;
+  vec3 col = fogCol;
+
   if (hit) {
-    // Refinado binario para bordes nitidos sin ruido de pasos
-    float lo = prevT;
-    float hi = hitT;
-    for (int j = 0; j < 4; j++) {
-      float mid = 0.5 * (lo + hi);
-      vec2 c;
-      float h, rnd;
-      int shp;
-      if (insideCityColumn(ro + rd * mid, t, c, h, rnd, shp)) {
-        hi = mid;
-        hitCell = c;
-        hitH = h;
-        hitRnd = rnd;
-        hitShape = shp;
-      } else {
-        lo = mid;
-      }
-    }
-
-    vec3 hp = ro + rd * hi;
-    vec2 cf = fract(hp.xy) - 0.5;
-    float topDist = abs(hp.z - hitH);
-    vec3 baseCol = proPalette(hitRnd * 1.15 + hitH * 0.22 + float(hitShape) * 0.14);
-    float edgeHighlight = 0.0;
-    float shade = 0.72;
-
-    if (topDist < 0.055) {
-      // Cara superior brillante + bisel luminoso
-      shade = 1.15;
-      float edgeMetric = abs(cityColSdf49(cf, hitRnd, hitShape));
-      edgeHighlight = smoothstep(0.07, 0.0, edgeMetric) * 0.35;
-    } else if (hitShape == 0) {
-      // Caras laterales izquierda vs derecha del cubo isometrico
-      bool xFace = abs(cf.x) > abs(cf.y);
-      shade = xFace ? 0.84 : 0.48;
-      edgeHighlight = smoothstep(0.08, 0.0, abs(abs(cf.x) - abs(cf.y))) * 0.16;
+    vec3 pos = ro + rd * marchT;
+    vec2 dCid;
+    float dH, dR;
+    if (pos.y <= 0.015 && h <= 0.015) {
+      // Suelo reflectante con rejilla neón entre manzanas
+      vec2 gf = abs(fract(pos.xz) - 0.5);
+      float laneGlow = exp(-min(0.5 - gf.x, 0.5 - gf.y) * 28.0);
+      vec3 cLane = proPalette(fract(0.22 + floor(pos.x) * 0.06 + t * 0.05));
+      col = fogCol * 0.8 + cLane * laneGlow * 0.52;
     } else {
-      // Gradiente normal 2D analítico para cilindros, hexágonos y rombos
-      vec2 e = vec2(0.015, 0.0);
-      vec2 grad2D = normalize(vec2(
-        cityColSdf49(cf + e.xy, hitRnd, hitShape) - cityColSdf49(cf - e.xy, hitRnd, hitShape),
-        cityColSdf49(cf + e.yx, hitRnd, hitShape) - cityColSdf49(cf - e.yx, hitRnd, hitShape)
-      ) + vec2(0.0001));
-      float sideLight = clamp(dot(grad2D, normalize(vec2(-0.75, -0.35))), -1.0, 1.0);
-      shade = 0.62 + 0.42 * sideLight;
+      float eps = 0.004;
+      vec3 n = normalize(vec3(
+        cubeCityDist50(pos + vec3(eps, 0.0, 0.0), t, dCid, dH, dR) - cubeCityDist50(pos - vec3(eps, 0.0, 0.0), t, dCid, dH, dR),
+        cubeCityDist50(pos + vec3(0.0, eps, 0.0), t, dCid, dH, dR) - cubeCityDist50(pos - vec3(0.0, eps, 0.0), t, dCid, dH, dR),
+        cubeCityDist50(pos + vec3(0.0, 0.0, eps), t, dCid, dH, dR) - cubeCityDist50(pos - vec3(0.0, 0.0, eps), t, dCid, dH, dR)
+      ));
+
+      vec2 lf = pos.xz - (cid + 0.5);
+      vec3 cTower = proPalette(fract(rnd * 0.8 + h * 0.18 + t * 0.04));
+      vec3 cTrim = proPalette(fract(rnd * 0.8 + 0.48 + t * 0.04));
+      float ao = clamp(0.45 + 0.55 * smoothstep(0.0, 0.75, pos.y), 0.38, 1.0);
+
+      // Cuerpo oscuro metalizado de monolito + ribete neón en azotea + rendijas de ventana
+      vec3 darkBase = mix(vec3(0.04, 0.05, 0.08), cTower * 0.42, 0.55);
+      col = studioShade3D(n, rd, darkBase, cTrim, ao);
+
+      float roofRim = smoothstep(0.055, 0.0, abs(pos.y - h)) * smoothstep(0.06, 0.0, min(abs(abs(lf.x) - 0.32), abs(abs(lf.y) - 0.32)));
+      float topCapRim = exp(-abs(pos.y - h) * 34.0) * (1.0 - smoothstep(0.35, 0.85, n.y));
+      float sideAxis = (abs(n.x) > abs(n.z)) ? lf.y : lf.x;
+      float windowSlits = exp(-abs(fract(sideAxis * 4.0) - 0.5) * 16.0) * smoothstep(0.25, 0.0, abs(n.y)) * step(0.18, pos.y) * step(pos.y, h - 0.08);
+      float slitLevel = 0.35 + 0.65 * sin(pos.y * 10.0 - t * 2.4 + rnd * TAU);
+
+      col += cTrim * (topCapRim * 0.85 + roofRim * 0.45);
+      col += mix(cTower, cTrim, 0.5) * windowSlits * max(slitLevel, 0.1) * 0.42;
     }
 
-    float heightAO = smoothstep(0.0, 0.6, hp.z) * 0.30 + 0.70;
-    color = baseCol * shade * heightAO + vec3(edgeHighlight);
-  } else {
-    // Suelo arquitectonico de la ciudad (color intenso de escena)
-    float planeT = -ro.z / rd.z;
-    vec3 gp = ro + rd * max(planeT, 0.0);
-    vec2 gCell = floor(gp.xy);
-    vec2 gf = abs(fract(gp.xy) - 0.5);
-    float seam = smoothstep(0.45, 0.50, max(gf.x, gf.y));
-    vec3 floorCol = proPalette(hash21(gCell) * 0.5 + 0.2) * 0.42;
-    color = mix(floorCol, floorCol * 0.55, seam);
+    float fogAmt = smoothstep(4.5, 15.5, marchT);
+    col = mix(col, fogCol, fogAmt);
   }
 
-  color = proGrade(color);
+  vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -3398,46 +3458,90 @@ void main() {
 const SHADER_HOLO_STADIUM_LASERS = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.57;
+  float t = uTime * 0.55;
 
   vec3 cPrimary = proPalette(0.18);
-  vec3 cAccent = mix(proPalette(0.65), vec3(0.95, 0.98, 1.0), 0.45);
-  vec3 cDeep = proPalette(0.90);
+  vec3 cAccent = mix(proPalette(0.64), vec3(0.95, 0.98, 1.0), 0.38);
+  vec3 cDeep = proPalette(0.88);
 
-  // Niebla iluminada realista de recinto
-  float smoke = proFbm(vec2(p.x * 1.8 - t * 0.14, p.y * 2.2 + t * 0.10));
-  float haze = smoothstep(0.15, 0.90, smoke);
-  vec3 color = cDeep * 0.08 * (0.5 + haze);
+  // Reflejo en suelo húmedo de estadio por debajo de y = -0.34
+  bool isFloor = (p.y < -0.34);
+  vec2 sp = p;
+  if (isFloor) {
+    float ripple = sin(p.x * 16.0 + t * 2.2) * 0.012 + cos(p.y * 28.0 - t * 3.0) * 0.008;
+    sp = vec2(p.x * (1.0 + (-0.34 - p.y) * 0.45) + ripple, -0.34 + (-0.34 - p.y) * 1.15);
+  }
 
+  // Niebla atmosférica realista de recinto + polvo flotante iluminado
+  float smoke = proFbm(vec2(sp.x * 1.7 - t * 0.16, sp.y * 2.1 + t * 0.12));
+  float haze = smoothstep(0.18, 0.88, smoke);
+  vec3 color = cDeep * 0.10 * (0.45 + 0.65 * haze);
+
+  // Escenario central: monolito rombo/portal holográfico flotante sobre la cabina
+  vec2 monP = vec2(sp.x, sp.y + 0.04);
+  float dPortal = sdDiamond(monP, 0.30 + 0.04 * uBeatPulse);
+  float dInner = sdHexagon(monP * rot2D(t * 0.25), 0.16);
+  float scanLines = 0.55 + 0.45 * sin(monP.y * 55.0 - t * 6.0);
+  float monFill = smoothstep(0.01, -0.01, dPortal);
+  vec3 portalCol = mix(cDeep * 0.45, cAccent * 0.55, haze) * monFill * scanLines;
+  portalCol += renderNeonTube(dPortal, 0.010, cPrimary) * 0.90;
+  portalCol += renderNeonTube(dInner, 0.007, cAccent) * 0.72;
+  color = mix(color, color + portalCol, 0.92);
+
+  // Láseres volumétricos desde truss superior + puente de truss oscuro
   int origins = 2 + int(uComplexity * 2.5);
-  float raysPerFan = floor(4.0 + uScale * 6.0);
-  float beamW = mix(0.004, 0.022, uThickness);
+  float raysPerFan = floor(5.0 + uScale * 6.0);
+  float beamW = mix(0.0035, 0.018, uThickness);
+  float beamEnergy = 0.0;
 
   for (int i = 0; i < 4; i++) {
     if (i >= origins) break;
     float fi = float(i);
-    float xOrg = mix(-0.95, 0.95, (fi + 0.5) / float(origins));
-    vec2 org = vec2(xOrg, 0.92 + 0.05 * sin(t + fi));
-    vec2 rel = p - org;
+    float xOrg = mix(-0.92, 0.92, (fi + 0.5) / float(origins));
+    vec2 org = vec2(xOrg, 0.86 + 0.03 * sin(t + fi));
+    vec2 rel = sp - org;
     float rDist = length(rel);
-    float ang = atan(rel.x, -rel.y) + sin(t * (0.55 + fi * 0.18) + fi * 1.4) * (0.42 + uChaos * 0.35);
+    float ang = atan(rel.x, -rel.y) + sin(t * (0.58 + fi * 0.16) + fi * 1.4) * (0.45 + uChaos * 0.35);
 
     float sector = ang * raysPerFan / PI;
     float rayId = floor(sector + 0.5);
     float rayDist = abs(fract(sector + 0.5) - 0.5) * rDist * (PI / raysPerFan);
 
-    float inFan = smoothstep(0.75, 0.45, abs(ang));
+    float inFan = smoothstep(0.82, 0.48, abs(ang)) * step(sp.y, org.y + 0.03);
     float core = exp(-rayDist / beamW);
-    float volHaze = exp(-rayDist / (beamW * 6.0)) * (0.28 + 0.72 * haze);
+    float volHaze = exp(-rayDist / (beamW * 6.5)) * (0.28 + 0.72 * haze);
+    beamEnergy += (core * 0.65 + volHaze * 0.45) * inFan;
 
-    vec3 beamCol = mix(cPrimary, cAccent, fract(fi * 0.37 + rayId * 0.11));
-    color += beamCol * (core * 0.65 + volHaze * 0.48) * inFan * exp(-rDist * 0.35);
-    // Foco emisor superior
-    color += cAccent * exp(-rDist * 18.0) * 0.65;
+    vec3 beamCol = mix(cPrimary, cAccent, fract(fi * 0.37 + rayId * 0.13));
+    color += beamCol * (core * 0.62 + volHaze * 0.46) * inFan * exp(-rDist * 0.32);
+    // Cabezal LED emisor colgado del truss
+    color += cAccent * exp(-rDist * 22.0) * 0.75;
   }
 
-  // Horizonte inferior con reflejo láser
-  color += cPrimary * exp(-abs(p.y + 0.72) * 18.0) * (0.30 + 0.25 * haze + 0.15 * uBeatPulse);
+  // Cercha/Truss arquitectónico superior en perspectiva
+  if (!isFloor) {
+    float trussMask = smoothstep(0.82, 0.85, sp.y) * smoothstep(0.96, 0.93, sp.y);
+    float trussBars = abs(fract((sp.x * 12.0 + sign(sin(sp.y * 38.0)) * 0.25)) - 0.5);
+    float trussWeb = smoothstep(0.14, 0.06, trussBars);
+    color = mix(color, vec3(0.03, 0.04, 0.06) + cPrimary * 0.16, trussMask * (0.55 + 0.45 * trussWeb));
+  }
+
+  // Motas de polvo flotante iluminadas dentro de los conos de luz
+  vec2 dustUv = sp * 14.0 + vec2(t * 0.25, -t * 0.18);
+  vec2 dCid = floor(dustUv);
+  float dh = hash21(dCid);
+  if (dh > 0.72) {
+    float dPt = length(fract(dustUv) - 0.5 - (vec2(dh, fract(dh * 11.7)) - 0.5) * 0.5);
+    color += cAccent * exp(-dPt * 24.0) * clamp(beamEnergy, 0.1, 1.0) * 0.45;
+  }
+
+  // Perspectiva del suelo de arena + atenuación natural de reflejo
+  if (isFloor) {
+    float floorZ = 1.0 / max(-0.33 - p.y, 0.04);
+    float gridRib = exp(-abs(fract(p.x * floorZ * 0.35) - 0.5) * 28.0) + exp(-abs(fract(floorZ * 0.5 - t) - 0.5) * 24.0);
+    color = color * exp(-(-0.34 - p.y) * 2.6) * 0.58 + cPrimary * gridRib * 0.14 * exp(-(-0.34 - p.y) * 2.0);
+  }
+  color += mix(cPrimary, cAccent, 0.4) * exp(-abs(p.y + 0.34) * 32.0) * (0.42 + 0.25 * uBeatPulse);
 
   color = proGrade(color);
   color = applyGlobalSweep(color);
@@ -6592,47 +6696,45 @@ void main() {
 const SHADER_SPK_DISCO_DOT_TUNNEL = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.28;
+  float t = uTime * 0.34;
   float r = length(p);
   float a = atan(p.y, p.x);
 
-  vec3 col = vec3(0.0);
-  const int RINGS = 14;
-  float dotsPerRing = floor(18.0 + uComplexity * 18.0);
-  float dotBaseSize = mix(0.006, 0.018, uThickness) * mix(0.85, 1.35, uScale);
-  float bass = uAudioFFT.x * 0.30 + uBeatPulse * 0.20;
+  // Haces de luz disco suaves irradiando desde el fondo
+  float shafts = pow(max(0.5 + 0.5 * cos(a * 6.0 - t * 0.7), 0.0001), 4.0) * exp(-r * 1.2) * 0.26;
+  vec3 col = proPalette(fract(t * 0.08 + 0.35)) * shafts;
+
+  const int RINGS = 18;
+  float dotsPerRing = floor(20.0 + uComplexity * 20.0);
+  float dotBaseSize = mix(0.006, 0.017, uThickness) * mix(0.85, 1.32, uScale);
+  float bass = uAudioFFT.x * 0.28 + uBeatPulse * 0.22;
 
   for (int i = 0; i < RINGS; i++) {
     float fi = float(i);
-    float z = fract(fi / float(RINGS) + t * 0.22);
-    float ringR = 0.045 * exp(z * 3.35) * mix(0.85, 1.25, uScale);
+    float z = fract(fi / float(RINGS) + t * 0.26);
+    float ringR = 0.040 * exp(z * 3.45) * mix(0.85, 1.25, uScale);
 
-    // Leve rotación en espiral entre anillos pares/impares
-    float aOff = a + sin(t * 0.4 + z * 3.0) * (0.08 + uChaos * 0.14);
+    float twist = sin(t * 0.45 + z * 3.2) * (0.12 + uChaos * 0.20) + mod(fi, 2.0) * (PI / dotsPerRing);
+    float aOff = a + twist;
     float sector = TAU / dotsPerRing;
     float dotIdx = floor((aOff + PI) / sector + 0.5);
-    float centerA = dotIdx * sector - PI;
+    float centerA = dotIdx * sector - PI - twist;
     vec2 dotPos = vec2(cos(centerA), sin(centerA)) * ringR;
 
-    // Ajuste inverso rápido al ángulo sin rotación
-    vec2 rp = vec2(
-      cos(centerA - sin(t * 0.4 + z * 3.0) * (0.08 + uChaos * 0.14)),
-      sin(centerA - sin(t * 0.4 + z * 3.0) * (0.08 + uChaos * 0.14))
-    ) * ringR;
+    vec2 dp = p - dotPos;
+    float dDot = length(dp);
+    float sz = dotBaseSize * (0.32 + 1.95 * z) * (1.0 + 0.18 * bass);
+    float pearl = smoothstep(sz * 1.10, sz * 0.25, dDot);
+    float specSpot = smoothstep(sz * 0.45, 0.0, length(dp - vec2(-sz * 0.24, sz * 0.24))) * 0.55;
+    float halo = exp(-dDot / max(sz * 2.4, 0.003)) * 0.48;
+    float fade = smoothstep(0.03, 0.22, z) * smoothstep(1.0, 0.85, z);
 
-    float dDot = length(p - rp);
-    float sz = dotBaseSize * (0.35 + 1.85 * z) * (1.0 + 0.18 * bass);
-    float core = smoothstep(sz * 1.15, sz * 0.32, dDot);
-    float halo = exp(-dDot / max(sz * 2.4, 0.003)) * 0.55;
-    float fade = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
-
-    vec3 dotCol = proPalette(fract(z * 0.35 + t * 0.12 + mod(fi, 2.0) * 0.08));
-    col += dotCol * (core + halo) * fade;
+    vec3 dotCol = proPalette(fract(z * 0.42 + t * 0.10 + dotIdx * 0.03));
+    col += (dotCol * (pearl + halo) + mix(dotCol, vec3(1.0), 0.6) * specSpot) * fade;
   }
 
-  // Aura ambiental sutil en el borde exterior como foco disco
-  float outerWash = smoothstep(0.28, 1.05, r) * 0.14;
-  col += proPalette(fract(t * 0.12)) * outerWash;
+  float outerWash = smoothstep(0.32, 1.12, r) * 0.14;
+  col += proPalette(fract(t * 0.10)) * outerWash;
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -6641,49 +6743,54 @@ void main() {
 }
 `;
 
-/**
- * 115. SPK-116: ENJAMBRE DE PARTÍCULAS DISCO & BOKEH 3D (Pixabay 6436)
- * Olas diagonales de partículas festivasmulticolor con desenfoque bokeh de profundidad de campo.
- */
 const SHADER_SPK_CONFETTI_BOKEH_3D = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.26;
-  vec3 col = vec3(0.0);
+  float t = uTime * 0.30;
 
-  const int LAYERS = 6;
-  float density = mix(3.2, 6.8, uScale);
+  // Fondo cálido de luz escénica diagonal sin cortes de celda
+  float stageGlow = 0.5 + 0.5 * sin(p.x * 1.6 - p.y * 1.2 - t * 0.85);
+  vec3 col = mix(proPalette(0.62), proPalette(0.18), stageGlow) * 0.09 * exp(-dot(p, p) * 0.38);
+
+  const int LAYERS = 4;
+  float density = mix(2.2, 4.6, uScale);
 
   for (int l = 0; l < LAYERS; l++) {
     float fl = float(l);
-    float depth = fl / float(LAYERS - 1); // 0 = cerca, 1 = fondo
-    float planeScale = mix(1.4, 4.2, depth) * (density / 4.5);
-    float angle = 0.28 * sin(t * 0.35 + fl * 0.8) + fl * 0.42;
-
-    vec2 drift = vec2(t * (0.42 - depth * 0.18), sin(t * 0.3 + fl) * 0.35);
+    float depth = fl / float(LAYERS - 1);
+    float planeScale = mix(1.5, 3.6, depth) * (density / 3.2);
+    float angle = 0.24 * sin(t * 0.32 + fl * 0.9) + fl * 0.48;
+    vec2 drift = vec2(t * (0.38 - depth * 0.14), sin(t * 0.28 + fl * 1.4) * 0.32 - t * 0.12);
     vec2 lp = (p * rot2D(angle) + drift) * planeScale;
 
-    vec2 cid = floor(lp);
+    vec2 baseCid = floor(lp);
     vec2 f = fract(lp) - 0.5;
-    float h1 = hash21(cid + vec2(fl * 13.7, 5.3));
-    float h2 = hash21(cid * 1.7 + vec2(9.1, fl * 21.3));
+    float dofBlur = abs(depth - 0.40);
+    float rad = mix(0.14, 0.42, dofBlur * 1.35) * mix(0.75, 1.25, uThickness);
 
-    if (h1 > (0.28 - uComplexity * 0.18)) {
-      vec2 jitter = (vec2(h1, h2) - 0.5) * 0.58;
-      vec2 dp = f - jitter;
-      float dist = length(dp);
+    // Bucle 3x3 completo de vecinos: elimina al 100% las líneas rectas negras entre celdas
+    for (int dy = -1; dy <= 1; dy++) {
+      for (int dx = -1; dx <= 1; dx++) {
+        vec2 cellOffset = vec2(float(dx), float(dy));
+        vec2 cid = baseCid + cellOffset;
+        float h1 = hash21(cid + vec2(fl * 13.7, 5.3));
+        if (h1 > (0.42 - uComplexity * 0.20)) {
+          float h2 = hash21(cid * 1.7 + vec2(9.1, fl * 21.3));
+          vec2 jitter = (vec2(h1, h2) - 0.5) * 0.72;
+          vec2 dp = (f - cellOffset) - jitter;
+          float dist = length(dp);
+          if (dist < rad + 0.22) {
+            float softOrb = smoothstep(rad + 0.10 * dofBlur, max(rad * 0.25, 0.01), dist);
+            float bokehRim = exp(-abs(dist - rad * 0.72) * (24.0 - 10.0 * dofBlur)) * 0.28;
+            float twinkle = 0.50 + 0.50 * sin(t * 2.8 + h2 * TAU);
+            float pinGlint = exp(-dist * dist * (55.0 - 25.0 * dofBlur)) * twinkle * 0.75;
 
-      // Desenfoque Bokeh en planos cercanos/lejanos, chispa nítida en plano medio
-      float dofBlur = abs(depth - 0.42);
-      float rad = mix(0.06, 0.26, dofBlur * 1.6) * mix(0.75, 1.35, uThickness);
-      float orb = smoothstep(rad + 0.04 + dofBlur * 0.22, max(rad * 0.35, 0.005), dist);
-      float twinkle = 0.55 + 0.45 * sin(t * 3.2 + h2 * TAU);
-      float glint = exp(-dist * dist * (35.0 - 20.0 * dofBlur)) * twinkle * 0.7;
-
-      // Banda diagonal ondulante estilo ola de partículas
-      float waveGate = 0.45 + 0.55 * sin(p.x * 2.2 - p.y * 1.6 - t * 1.1 + fl);
-      vec3 pCol = proPalette(fract(h2 * 1.2 + fl * 0.14));
-      col += pCol * (orb * 0.55 + glint) * waveGate * mix(0.85, 0.40, depth);
+            float waveGate = 0.48 + 0.52 * sin(p.x * 1.8 - p.y * 1.3 - t + fl);
+            vec3 pCol = proPalette(fract(h2 * 1.15 + fl * 0.16 + t * 0.04));
+            col += pCol * (softOrb * 0.42 + bokehRim + pinGlint) * waveGate * mix(0.88, 0.48, depth);
+          }
+        }
+      }
     }
   }
 
@@ -6694,57 +6801,54 @@ void main() {
 }
 `;
 
-/**
- * 116. SPK-117: VÓRTICE DE PARTÍCULAS EN ONDA ESPIRAL (Pixabay 220232)
- * Anillo brillante alrededor de un centro negro expulsando miles de chispas en brazos espirales.
- */
 const SHADER_SPK_SPIRAL_EMBER_RING = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.34;
-  float r = length(p) / mix(0.85, 1.35, uScale);
+  float t = uTime * 0.38;
+  float r = length(p) / mix(0.85, 1.32, uScale);
   float a = atan(p.y, p.x);
 
-  float coreR = 0.17;
-  float maskOutsideCore = smoothstep(coreR * 0.85, coreR * 1.15, r);
-  float outerFade = smoothstep(1.38, 0.32, r);
+  float coreR = 0.18;
+  float outsideCore = smoothstep(coreR * 0.85, coreR * 1.18, r);
+  float outerFade = smoothstep(1.38, 0.34, r);
 
-  // Dos crecientes incandescentes girando en el borde del anillo interior
-  float crescent = pow(max(0.5 + 0.5 * cos(a * 2.0 - t * 1.8), 0.0001), 3.0);
-  float ringBand = exp(-pow(max(abs(r - coreR), 0.0) * 16.0, 1.5));
-  vec3 hotGold = proPalette(0.14);
-  vec3 emberCol = proPalette(0.72);
-  vec3 col = mix(emberCol, hotGold, 0.65) * ringBand * (0.45 + 0.75 * crescent);
+  // Corona luminosa central con crecientes incandescentes
+  float crescent = pow(max(0.5 + 0.5 * cos(a * 2.0 - t * 1.9), 0.0001), 3.0);
+  float ringBand = exp(-pow(max(abs(r - coreR), 0.0) * 16.0, 1.4));
+  vec3 cHot = proPalette(0.14);
+  vec3 cEmber = proPalette(0.70);
+  vec3 col = mix(cEmber, cHot, 0.65) * ringBand * (0.48 + 0.75 * crescent);
 
-  // Brazos logarítmicos en espiral llenos de partículas / chispas
-  float spiralTwist = 2.6 + uComplexity * 2.8;
+  // Brazos espirales de plasma modulados con FBM
+  float spiralTwist = 2.5 + uComplexity * 2.6;
   float logR = log(max(r, 0.05));
-  float spiralAng = a - logR * spiralTwist - t * 1.35;
-
+  float spiralAng = a - logR * spiralTwist - t * 1.45;
   float arms = 3.0 + floor(uComplexity * 4.0);
-  float armEnvelope = pow(max(0.5 + 0.5 * cos(spiralAng * arms), 0.0001), 1.6);
+  float armEnv = pow(max(0.5 + 0.5 * cos(spiralAng * arms), 0.0001), 1.8);
+  float plasmaStream = proFbm(vec2(logR * 5.2 - t * 1.8, spiralAng * 3.0)) * armEnv;
+  col += mix(cEmber, cHot, 0.45) * plasmaStream * outsideCore * outerFade * 0.75;
 
-  // Doble escala polar de partículas discretas viajando hacia fuera
+  // Micro-chispas acotadas dentro de cada celda sin recortes en bordes
   vec3 sparks = vec3(0.0);
   for (int k = 0; k < 2; k++) {
     float fk = float(k);
-    vec2 spCoord = vec2(logR * (10.0 + fk * 8.0) - t * (1.8 + fk * 0.6), (spiralAng / TAU) * (36.0 + fk * 28.0));
+    vec2 spCoord = vec2(logR * (14.0 + fk * 10.0) - t * (2.1 + fk * 0.7), (spiralAng / TAU) * (48.0 + fk * 32.0));
     vec2 spId = floor(spCoord);
     vec2 spF = fract(spCoord) - 0.5;
     float h = hash21(spId + vec2(fk * 19.3, 4.7));
-    if (h > (0.34 - 0.18 * armEnvelope)) {
-      vec2 off = (vec2(h, hash21(spId + 3.1)) - 0.5) * 0.52;
+    if (h > (0.42 - 0.20 * armEnv)) {
+      vec2 off = (vec2(h, hash21(spId + 3.1)) - 0.5) * 0.36;
       float d = length(spF - off);
-      float dotSize = mix(0.08, 0.24, uThickness) * (1.1 - fk * 0.25);
-      float pt = smoothstep(dotSize * 1.4, dotSize * 0.2, d);
-      float glow = exp(-d * 10.0) * 0.45;
-      float radialHeat = smoothstep(1.1, coreR, r);
-      vec3 cPt = mix(emberCol, hotGold, radialHeat * 0.75 + h * 0.25);
-      sparks += cPt * (pt + glow) * (0.35 + 0.65 * armEnvelope);
+      float ptSz = mix(0.05, 0.14, uThickness) * (1.0 - fk * 0.25);
+      float pt = smoothstep(ptSz, 0.01, d);
+      float glow = exp(-d * 14.0) * smoothstep(0.45, 0.18, d) * 0.45;
+      float radialHeat = smoothstep(1.05, coreR, r);
+      vec3 cPt = mix(cEmber, cHot, radialHeat * 0.75 + h * 0.25);
+      sparks += cPt * (pt + glow) * (0.28 + 0.72 * armEnv);
     }
   }
 
-  col += sparks * maskOutsideCore * outerFade;
+  col += sparks * outsideCore * outerFade;
   col *= (1.0 + 0.22 * uBeatPulse);
 
   vec3 color = proGrade(col);
@@ -6754,63 +6858,54 @@ void main() {
 }
 `;
 
-/**
- * 117. SPK-118: ONDA DE METEORITOS & CHISPAS ESTELARES EN V (Pixabay 199583)
- * Cielo azul profundo nocturno con dos ríos simétricos de partículas chocando en destello central.
- */
 const SHADER_SPK_METEOR_V_WAVE = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.34;
-  float bass = uAudioFFT.x * 0.30 + uBeatPulse * 0.25;
+  float t = uTime * 0.38;
+  float bass = uAudioFFT.x * 0.28 + uBeatPulse * 0.24;
 
-  // Fondo cielo azul medianoche profundo con leve degradado
-  vec3 cSky = mix(vec3(0.008, 0.015, 0.042), vec3(0.018, 0.042, 0.11), smoothstep(1.2, 0.0, length(p)));
+  // Cielo profundo estelar con gradiente cósmico
+  vec3 cSky = mix(vec3(0.008, 0.015, 0.042), proPalette(0.64) * 0.16, smoothstep(1.25, 0.0, length(p)));
   vec3 col = cSky;
 
-  // Estrellas de fondo parpadeando suavemente
-  vec2 starCell = floor(p * 18.0);
-  vec2 starF = fract(p * 18.0) - 0.5;
+  vec2 starCell = floor(p * 20.0);
+  vec2 starF = fract(p * 20.0) - 0.5;
   float sh = hash21(starCell);
-  if (sh > 0.76) {
-    float sd = length(starF - (vec2(sh, fract(sh * 13.7)) - 0.5) * 0.55);
-    float tw = 0.45 + 0.55 * sin(t * 2.6 + sh * TAU);
-    col += vec3(0.55, 0.78, 0.96) * exp(-sd * 18.0) * tw * 0.42;
+  if (sh > 0.72) {
+    float sd = length(starF - (vec2(sh, fract(sh * 13.7)) - 0.5) * 0.48);
+    float tw = 0.45 + 0.55 * sin(t * 2.8 + sh * TAU);
+    col += vec3(0.75, 0.86, 1.0) * exp(-sd * 22.0) * tw * 0.48;
   }
 
-  // Dos estelas simétricas en V superior y eco inferior convergiendo en el centro (x=0, y=-0.04)
-  vec2 symP = vec2(abs(p.x), p.y + 0.04);
-  float slopeTop = mix(0.45, 0.68, uScale * 0.5 + 0.3);
-  float dTop = abs(symP.y - symP.x * slopeTop);
-  float dBot = abs(symP.y + symP.x * slopeTop * 0.85);
+  // Ríos de cometas curvos simétricos convergiendo al centro
+  vec2 symP = vec2(abs(p.x), p.y + 0.03);
+  float curveA = symP.x * mix(0.42, 0.65, uScale * 0.5 + 0.25) + 0.06 * sin(symP.x * 4.5 - t * 2.4);
+  float curveB = -symP.x * mix(0.36, 0.56, uScale * 0.5 + 0.25) - 0.05 * cos(symP.x * 4.0 - t * 2.0);
+  float dTop = abs(symP.y - curveA);
+  float dBot = abs(symP.y - curveB);
 
-  float bandWTop = mix(0.055, 0.115, uThickness) * (1.0 + symP.x * 0.35);
-  float bandWBot = bandWTop * 1.45;
-  float inTop = smoothstep(bandWTop, 0.0, dTop);
-  float inBot = smoothstep(bandWBot, 0.0, dBot) * 0.58;
+  float bandW = mix(0.05, 0.11, uThickness) * (1.0 + symP.x * 0.3);
+  float inTop = exp(-dTop / max(bandW * 0.55, 0.005));
+  float inBot = exp(-dBot / max(bandW * 0.72, 0.005)) * 0.62;
+  float wakeNoise = proFbm(vec2(symP.x * 6.0 + t * 2.6, symP.y * 8.0));
 
-  // Polvo de partículas chispeantes viajando hacia el vértice central
-  vec2 dustUvTop = vec2(symP.x * 26.0 + t * 4.5, (symP.y - symP.x * slopeTop) * 32.0);
-  vec2 dId = floor(dustUvTop);
-  vec2 dF = fract(dustUvTop) - 0.5;
+  // Micro-estelas de partículas rápidas sobre las corrientes
+  vec2 dustUv = vec2(symP.x * 28.0 + t * 5.2, (symP.y - curveA) * 34.0);
+  vec2 dId = floor(dustUv);
+  vec2 dF = fract(dustUv) - 0.5;
   float dh = hash21(dId);
-  float dDot = smoothstep(0.32, 0.06, length(dF - (vec2(dh, fract(dh * 7.3)) - 0.5) * 0.5)) * step(0.28, dh);
+  float streak = smoothstep(0.18, 0.02, abs(dF.y)) * smoothstep(0.42, 0.05, abs(dF.x)) * step(0.45, dh);
 
-  vec2 dustUvBot = vec2(symP.x * 20.0 - t * 3.0, (symP.y + symP.x * slopeTop * 0.85) * 24.0);
-  vec2 bId = floor(dustUvBot);
-  float bh = hash21(bId + 41.2);
-  float bDot = smoothstep(0.36, 0.08, length(fract(dustUvBot) - 0.5)) * step(0.42, bh);
+  vec3 cStreamA = proPalette(fract(0.28 + symP.x * 0.22 + t * 0.05));
+  vec3 cStreamB = proPalette(0.64);
+  col += mix(cStreamB, cStreamA, 0.68) * (inTop * (0.35 + 0.65 * wakeNoise + streak * 0.85) + inBot * (0.28 + 0.55 * wakeNoise));
 
-  vec3 cCyan = proPalette(fract(0.35 + symP.x * 0.18));
-  vec3 cCobalt = proPalette(0.62);
-  col += mix(cCobalt, cCyan, 0.65) * (inTop * (0.28 + dDot * 0.95) + inBot * (0.18 + bDot * 0.72));
-
-  // Destello central controlado + rayos radiales suaves en el vértice de choque
-  float apexR = length(vec2(p.x, p.y + 0.04));
-  float apexA = atan(p.y + 0.04, p.x);
-  float rays = pow(max(0.5 + 0.5 * cos(apexA * 10.0 + t * 0.6), 0.0001), 4.0);
-  float coreFlare = exp(-apexR * (7.5 - 2.0 * bass)) * (0.55 + 0.35 * rays);
-  col += mix(cCyan, vec3(0.84, 0.90, 0.96), 0.45) * coreFlare;
+  // Destello anamórfico + estrella en el punto de colisión
+  vec2 apexP = p + vec2(0.0, 0.03);
+  float apexR = length(apexP);
+  float flareH = exp(-abs(apexP.y) * 52.0) * exp(-abs(apexP.x) * 2.2) * 0.65;
+  float coreGlow = exp(-apexR * (6.8 - 1.8 * bass)) * 0.85;
+  col += mix(cStreamA, vec3(0.90, 0.94, 1.0), 0.45) * (coreGlow + flareH);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -6819,50 +6914,49 @@ void main() {
 }
 `;
 
-/**
- * 118. SPK-119: CINTAS Y LÍNEAS 3D TRENZADAS (Interweaving 3D Light Ribbons)
- * 8 órbitas luminosas en 3D cruzándose por delante y por detrás con oclusión real de profundidad.
- */
 const SHADER_SPK_INTERWEAVE_LINES_3D = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.36;
-  float zoom = mix(0.85, 1.45, uScale);
+  float t = uTime * 0.40;
+  float zoom = mix(0.85, 1.42, uScale);
   vec2 q = p * zoom;
 
-  vec3 col = vec3(0.0);
+  vec3 col = proPalette(0.65) * 0.035 * exp(-dot(q, q) * 0.7);
   float bestZ = -99.0;
-  float lineW = mix(0.008, 0.028, uThickness);
+  float lineW = mix(0.010, 0.032, uThickness);
   float numRibbons = 5.0 + floor(uComplexity * 3.99);
 
   for (int i = 0; i < 8; i++) {
     float fi = float(i);
     if (fi >= numRibbons) break;
 
-    float phase = fi * 0.785 + t * (0.55 + mod(fi, 2.0) * 0.25);
-    float tilt = fi * (PI / 8.0) + sin(t * 0.35 + fi) * (0.25 + uChaos * 0.35);
+    float phase = fi * 0.785 + t * (0.62 + mod(fi, 2.0) * 0.26);
+    float tilt = fi * (PI / 8.0) + sin(t * 0.36 + fi) * (0.26 + uChaos * 0.34);
     vec2 rp = q * rot2D(tilt);
 
-    float ampY = 0.24 + 0.28 * cos(t * 0.42 + fi * 1.1);
-    float curveY = ampY * sin(rp.x * (2.2 + mod(fi, 3.0) * 0.6) + phase);
-    float curveZ = cos(rp.x * (2.2 + mod(fi, 3.0) * 0.6) + phase); // profundidad 3D (+ delante, - detrás)
+    float ampY = 0.24 + 0.26 * cos(t * 0.44 + fi * 1.1);
+    float freq = 2.2 + mod(fi, 3.0) * 0.6;
+    float curveY = ampY * sin(rp.x * freq + phase);
+    float curveZ = cos(rp.x * freq + phase);
 
     float d = abs(rp.y - curveY);
-    float mask = smoothstep(lineW * 1.35, lineW * 0.25, d);
-    float glow = exp(-d / max(lineW * 2.4, 0.004)) * 0.45;
-    float envX = smoothstep(1.35, 0.45, abs(rp.x));
+    float tubeFill = smoothstep(lineW * 1.15, lineW * 0.15, d);
+    float specSheen = smoothstep(lineW * 0.42, 0.0, abs(rp.y - curveY - lineW * 0.24)) * 0.55;
+    float glow = exp(-d / max(lineW * 2.5, 0.004)) * 0.46;
+    float envX = smoothstep(1.38, 0.42, abs(rp.x));
+    float pulse = 0.65 + 0.35 * sin(rp.x * 6.0 - t * 3.6 + fi * 1.7);
 
-    float depthShade = mix(0.32, 1.05, curveZ * 0.5 + 0.5);
-    vec3 ribCol = proPalette(fract(fi * 0.14 + 0.08 + t * 0.04)) * depthShade;
+    float depthShade = mix(0.36, 1.05, curveZ * 0.5 + 0.5);
+    vec3 baseRib = proPalette(fract(fi * 0.14 + 0.08 + t * 0.04));
+    vec3 ribCol = (baseRib * (tubeFill + glow) + mix(baseRib, vec3(1.0), 0.55) * specSheen) * depthShade * pulse * envX;
 
-    // Oclusión por Z: si pasa por delante, oscurece levemente la cinta de atrás dando cruce 3D real
     float occShadow = smoothstep(lineW * 3.8, lineW * 1.1, d) * envX;
-    if (curveZ >= bestZ && mask > 0.05) {
+    if (curveZ >= bestZ && tubeFill > 0.05) {
       col *= (1.0 - occShadow * 0.68);
-      col = max(col, ribCol * (mask + glow) * envX);
-      bestZ = mix(bestZ, curveZ, mask);
+      col = max(col, ribCol);
+      bestZ = mix(bestZ, curveZ, tubeFill);
     } else {
-      col += ribCol * (mask * (1.0 - occShadow * 0.25) + glow * 0.6) * envX * 0.78;
+      col += ribCol * (1.0 - occShadow * 0.25) * 0.78;
     }
   }
 
@@ -6873,53 +6967,57 @@ void main() {
 }
 `;
 
-/**
- * 119. SPK-120: FUENTES DE FUEGO FRÍO & CHISPAS 3D (Stage Cold Sparks Fountain)
- * Tres surtidores parabólicos de chispas doradas y multicolor subiendo con gravedad real al ritmo.
- */
 const SHADER_SPK_SPARK_FOUNTAIN_3D = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.48;
-  float bass = uAudioFFT.x * 0.35 + uBeatPulse * 0.28;
+  float t = uTime * 0.52;
+  float bass = uAudioFFT.x * 0.30 + uBeatPulse * 0.25;
   vec3 col = vec3(0.0);
 
-  // 3 boquillas de fuego frío en la base del escenario
-  float spread = mix(0.65, 1.05, uScale);
-  const int JETS = 12;
+  // Suelo oscuro de escenario reflejando las 3 fuentes de fuego frío
+  float floorMask = smoothstep(-0.80, -0.96, p.y);
+  float spread = mix(0.62, 1.02, uScale);
 
   for (int n = 0; n < 3; n++) {
     float fn = float(n) - 1.0;
-    vec2 origin = vec2(fn * spread * 0.72, -0.92);
+    vec2 origin = vec2(fn * spread * 0.72, -0.88);
+    vec2 rel = p - origin;
 
-    for (int j = 0; j < JETS; j++) {
+    // 1) Penacho parabólico continuo en coordenadas locales del chorro (sin gotas gruesas)
+    float localY = max(rel.y, 0.001);
+    float jetSpread = 0.03 + 0.22 * pow(localY, 0.85) * mix(0.8, 1.3, uChaos * 0.6 + 0.3);
+    float corePlume = exp(-abs(rel.x) / jetSpread) * exp(-localY * (1.15 - 0.25 * bass)) * step(0.0, rel.y);
+    float sparksNoise = proFbm(vec2(rel.x * 26.0 / max(jetSpread * 4.5, 0.12), rel.y * 14.0 - t * 6.5 + fn * 5.0));
+    vec3 cCore = mix(proPalette(0.14), vec3(1.0, 0.92, 0.72), 0.45);
+    vec3 cTail = proPalette(0.72 + fn * 0.08);
+    col += mix(cCore, cTail, clamp(localY * 0.85, 0.0, 1.0)) * corePlume * (0.45 + 0.85 * sparksNoise);
+
+    // 2) Chispas balísticas ultrafinas tipo aguja (sin cabezas redondas tipo renacuajo)
+    const int STREAKS = 18;
+    float streakW = mix(0.0018, 0.0042, uThickness);
+    for (int j = 0; j < STREAKS; j++) {
       float fj = float(j);
-      float seed = hash21(vec2(fn * 17.0 + 3.0, fj * 11.3));
-      float cycle = fract(t * (0.45 + seed * 0.25) + fj / float(JETS) + float(n) * 0.33);
+      float seed = hash21(vec2(fn * 23.0 + 5.0, fj * 13.7));
+      float cycle = fract(t * (0.58 + seed * 0.32) + fj / float(STREAKS) + float(n) * 0.31);
+      float vx = (seed - 0.5) * (0.72 + uChaos * 0.55) - fn * 0.08;
+      float vy = (1.68 + 0.58 * fract(seed * 9.3) + 0.40 * bass) * mix(0.85, 1.15, uScale);
+      float grav = 1.25;
 
-      float vx = (seed - 0.5) * (0.75 + uChaos * 0.55) - fn * 0.14;
-      float vy = (1.65 + 0.55 * fract(seed * 9.7) + 0.45 * bass) * mix(0.82, 1.15, uScale);
-      float grav = 1.15;
+      vec2 tip = origin + vec2(vx * cycle * 1.35, vy * cycle - 0.5 * grav * cycle * cycle * 1.70);
+      float tailT = max(cycle - 0.095, 0.0);
+      vec2 tail = origin + vec2(vx * tailT * 1.35, vy * tailT - 0.5 * grav * tailT * tailT * 1.70);
 
-      // Posición instantánea de la chispa principal y su estela inmediata
-      vec2 spPos = origin + vec2(vx * cycle * 1.45, vy * cycle - 0.5 * grav * cycle * cycle * 1.65);
-      float tailT = max(cycle - 0.085, 0.0);
-      vec2 spTail = origin + vec2(vx * tailT * 1.45, vy * tailT - 0.5 * grav * tailT * tailT * 1.65);
+      float dSeg = sdSegment(p, tail, tip);
+      float life = smoothstep(0.0, 0.06, cycle) * smoothstep(1.0, 0.42, cycle);
+      float needle = exp(-dSeg / streakW) * life;
 
-      float dSeg = sdSegment(p, spTail, spPos);
-      float lifeAlpha = smoothstep(0.0, 0.08, cycle) * smoothstep(1.0, 0.55, cycle);
-      float w = mix(0.006, 0.022, uThickness) * (1.0 - cycle * 0.35);
-
-      float streak = exp(-dSeg / max(w * 1.6, 0.004)) * lifeAlpha;
-      float sparkHead = exp(-length(p - spPos) / max(w * 2.2, 0.005)) * lifeAlpha;
-
-      vec3 spCol = mix(proPalette(0.14 + float(n) * 0.08), proPalette(0.75 + seed * 0.2), cycle * 0.65);
-      col += spCol * (streak * 0.62 + sparkHead * 0.55);
+      vec3 spCol = mix(cCore, cTail, cycle * 0.72);
+      col += spCol * needle * 0.65;
     }
 
-    // Resplandor cálido en la boquilla del escenario
-    float dNoz = length(p - origin);
-    col += proPalette(0.14) * exp(-dNoz * 5.2) * (0.32 + 0.35 * bass);
+    // Foco cálido de la boquilla + reflejo en el suelo del escenario
+    col += cCore * exp(-length(rel) * 6.5) * (0.35 + 0.35 * bass);
+    col += mix(cCore, cTail, 0.4) * exp(-abs(rel.x) * 4.5) * floorMask * 0.28;
   }
 
   vec3 color = proGrade(col);

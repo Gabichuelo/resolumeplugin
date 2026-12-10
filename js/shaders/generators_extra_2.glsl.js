@@ -343,21 +343,49 @@ void main() {
 const SHADER_WAV_STACKED_SPECTRUM = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.32;
-  vec3 col = vec3(0.0);
-  const int RIDGES = 9;
+  float t = uTime * 0.45;
+  float sc = mix(0.85, 1.45, uScale);
+
+  // Cielo aurora sutil + estrellas lejanas llenando la parte superior sin dejar vacío muerto
+  float skyAurora = proFbm(vec2(p.x * 1.4 + t * 0.16, p.y * 2.2 - t * 0.12));
+  vec3 col = mix(proPalette(0.66), proPalette(0.18), skyAurora) * smoothstep(-0.15, 0.95, p.y) * 0.24;
+  vec2 stCell = floor(p * 18.0);
+  float stH = hash21(stCell);
+  if (stH > 0.82 && p.y > 0.15) {
+    float dSt = length(fract(p * 18.0) - 0.5);
+    col += vec3(0.75, 0.88, 1.0) * exp(-dSt * 18.0) * 0.42;
+  }
+
+  // 16 crestas de espectro 3D viajando hacia cámara cubriendo de +0.86 hasta -0.96
+  const int RIDGES = 16;
+  float lineW = mix(0.005, 0.015, uThickness);
+  float travel = fract(t * 0.34);
+
   for (int i = 0; i < RIDGES; i++) {
     float fi = float(i);
-    float z = fi / float(RIDGES - 1);
-    float baseY = mix(0.55, -0.68, z);
-    float amp = (0.14 + 0.12 * uBeatPulse) * (0.4 + 0.6 * z);
-    float h = baseY + amp * (0.5 + 0.5 * sin(p.x * (4.0 + fi) - t * 1.8) * cos(p.x * 7.0 + fi * 2.1));
-    float below = step(p.y, h);
+    float zLin = (fi + travel) / float(RIDGES); // 0 = horizonte lejos, 1 = primer plano abajo
+    float depthCurve = pow(max(zLin, 0.001), 1.38);
+    float baseY = mix(0.72, -0.96, depthCurve);
+
+    float rowPhase = floor(t * 0.34) * 1.0 - fi;
+    float amp = (0.14 + 0.14 * uBeatPulse + 0.08 * uAudioFFT.x) * (0.45 + 0.75 * zLin);
+    float wave1 = sin(p.x * (2.6 + 1.8 * sc) - rowPhase * 0.85 + t * 0.5);
+    float wave2 = cos(p.x * (5.8 + 2.4 * uComplexity) + rowPhase * 1.35 - t * 0.9);
+    float ridgeNoise = proFbm(vec2(p.x * 2.2 * sc, rowPhase * 0.52));
+    float h = baseY + amp * (0.42 + 0.34 * wave1 + 0.24 * wave2 + 0.55 * ridgeNoise);
+
+    float below = smoothstep(0.018, -0.018, p.y - h);
     float dLine = abs(p.y - h);
-    vec3 c = proPalette(fract(z * 0.6 + t * 0.06));
-    col *= (1.0 - below * 0.92); // Oculta montañas traseras limpiamente
-    col += renderNeonTube(dLine, mix(0.005, 0.016, uThickness), c);
+    float depthFade = smoothstep(0.0, 0.18, zLin);
+
+    vec3 cRidge = proPalette(fract(rowPhase * 0.07 + zLin * 0.45 + t * 0.04));
+    vec3 curtainCol = cRidge * exp(-max(h - p.y, 0.0) * 5.2) * (0.28 + 0.22 * uBeatPulse);
+
+    // Oculta limpiamente crestas traseras con relleno profundo oscuro + cortina luminosa
+    col = mix(col, vec3(0.015, 0.02, 0.035) + curtainCol, below * 0.94 * depthFade);
+    col += renderNeonTube(dLine, lineW * (0.65 + 0.55 * zLin), cRidge) * depthFade * 0.88;
   }
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -652,16 +680,46 @@ void main() {
 const SHADER_ARC_BLINDER_GRID = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.36;
+  float t = uTime * 0.44;
   vec2 gp = p * vec2(mix(3.0, 6.0, uScale), mix(2.0, 4.0, uScale));
   vec2 cid = floor(gp);
   vec2 f = fract(gp) - 0.5;
-  float d = length(f);
   float h = hash21(cid);
-  float chase = 0.25 + 0.75 * smoothstep(0.3, 0.9, sin(cid.x * 0.9 - t * 2.5 + cid.y * 0.6));
-  float lamp = exp(-d * mix(8.5, 4.5, uThickness)) * chase;
-  vec3 c = proPalette(fract(h * 0.35 + 0.12));
-  vec3 col = c * lamp + c * smoothstep(0.18, 0.06, d) * chase * 0.45;
+
+  // Carcasa metálica de cada módulo blinder + marco truss arquitectónico
+  float dHousing = sdRoundedBox(f, vec2(0.42, 0.42), 0.04);
+  float housingEdge = smoothstep(0.025, 0.004, abs(dHousing));
+  float innerCavity = smoothstep(0.02, -0.02, dHousing);
+
+  // Múltiples patrones de persecución: ondas diagonales, cruces y pulso al beat
+  float pat = floor(mod(t * 0.35, 3.0));
+  float waveA = 0.5 + 0.5 * sin(cid.x * 0.85 - t * 3.2 + cid.y * 0.65);
+  float waveB = 0.5 + 0.5 * cos((abs(cid.x) + abs(cid.y)) * 1.15 - t * 3.6);
+  float waveC = step(0.45, fract(h + floor(t * 2.4) * 0.37));
+  float chase = mix(waveA, waveB, step(0.5, pat)) * (1.0 - step(1.5, pat)) + waveC * step(1.5, pat);
+  chase = clamp(0.14 + 0.86 * smoothstep(0.28, 0.92, chase) + uBeatPulse * 0.28 * step(0.4, h), 0.08, 1.2);
+
+  // Clúster Molefay 2x2 de focos parabólicos dentro de cada módulo
+  vec2 subF = fract((f + 0.36) * (2.0 / 0.72)) - 0.5;
+  float subMask = step(abs(f.x), 0.36) * step(abs(f.y), 0.36);
+  float dPod = length(subF);
+  float dishRim = smoothstep(0.045, 0.008, abs(dPod - 0.36)) * subMask;
+  float reflectorBowl = smoothstep(0.38, 0.14, dPod) * subMask * 0.32;
+  float bulbCore = exp(-dPod * mix(7.5, 4.2, uThickness)) * subMask;
+
+  // Destello anamórfico horizontal + cruz de difracción en picos de intensidad
+  float peakGain = smoothstep(0.55, 1.10, chase);
+  float anamorphicStreak = exp(-abs(f.y) * 26.0) * exp(-abs(f.x) * 3.4) * peakGain;
+  float starCross = exp(-min(abs(f.x), abs(f.y)) * 22.0) * exp(-length(f) * 3.8) * peakGain * 0.55;
+
+  vec3 cLamp = proPalette(fract(h * 0.28 + 0.12 + t * 0.04));
+  vec3 cWarmCore = mix(cLamp, vec3(1.0, 0.90, 0.72), 0.55 * peakGain);
+  vec3 cTruss = vec3(0.05, 0.06, 0.08) + cLamp * 0.08 * chase;
+
+  vec3 col = cTruss * (0.4 + 0.6 * innerCavity) + cLamp * (housingEdge * 0.22 + dishRim * 0.25 * (0.3 + 0.7 * chase));
+  col += cLamp * reflectorBowl * chase;
+  col += cWarmCore * (bulbCore * chase * 0.95 + anamorphicStreak * 0.62 + starCross);
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
