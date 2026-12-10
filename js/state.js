@@ -1555,9 +1555,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (248 LOOPS PRO)',
+    title: 'TODO EN AUTO (312 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 248 loops en 31 familias (Relieve 3D, Túneles, Cuerdas/Plexus, Láseres, Disco LED, Plasma/Gobos, Neón, Hologramas y más) casi 4 horas sin repetir.',
+    desc: 'Recorre los 312 loops en 20 súper-familias (Relieve 3D, Mega-Bancos x16 HEX/WLP/TLK/HYP, Túneles, Láseres, Disco LED, Hologramas y más) casi 5 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1566,6 +1566,21 @@ export const WIZARD_PRESETS = [
     styleMode: 0,
     startGen: 48,
     palettes: [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  },
+  {
+    id: 'MEGA_PACK_64_312',
+    icon: '🚀',
+    title: 'MEGA-OLEADA 64 ESTILOS (249-312)',
+    badge: 'NUEVO 64',
+    desc: 'Los 64 nuevos visuales agrupados de 16 en 16 (HEX16 Relieve/Cristales, WLP16 Túneles/Wormholes, TLK16 Láseres/Radares y HYP16 Op-Art/Cromo).',
+    pool: 'WIZ_MEGA64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.26,
+    styleMode: 0,
+    startGen: 248,
+    palettes: [16, 18, 20, 22, 24, 27, 28]
   },
   {
     id: 'PACK_48_LOOPS_248',
@@ -2047,7 +2062,11 @@ export const SUPER_BANKS = [
   { id: 'G_PIX', label: '🎬 PIXABAY & 3D', title: '🎬 PIXABAY & OBJETOS 3D (16): SYNTHWAVE, MANDELBULB, CUBO Y GIROSCOPIO', color: '#facc15', banks: ['PIX', 'SPC'] },
   { id: 'G_FLT', label: '⏹ PLANOS & MINIMAL', title: '⏹ PLANOS & MINIMAL (16): GEOMETRÍA PLANA, CÁPSULAS, ARCOS Y ECLIPSES', color: '#94a3b8', banks: ['FLT', 'MIN'] },
   { id: 'G_GEO', label: '□ FORMAS & BARRIDOS', title: '□ FORMAS 2D & BARRIDOS (16): POLÍGONOS, BAUHAUS, PERSIANAS Y FLECHAS 3D', color: '#94a3b8', banks: ['GEO', 'KIN'] },
-  { id: 'G_MOT', label: '◫ ESCENARIO', title: '◫ ESCENARIO (8+): CORTINAS, MARCO 4 ESQUINAS, CASCADA Y TÓTEM LED', color: '#94a3b8', banks: ['MOT'] }
+  { id: 'G_MOT', label: '◫ ESCENARIO', title: '◫ ESCENARIO (8+): CORTINAS, MARCO 4 ESQUINAS, CASCADA Y TÓTEM LED', color: '#94a3b8', banks: ['MOT'] },
+  { id: 'G_HEX16', label: '⬢ HEX16 RELIEVE', title: '⬢ HEX16 RELIEVE 3D (16): PISTONES HEX, TEMPLO DORADO, ORIGAMI & CRISTALES', color: '#38bdf8', banks: ['HEX16'] },
+  { id: 'G_WLP16', label: '🌀 WLP16 TÚNELES', title: '🌀 WLP16 TÚNELES (16): COMPUERTAS SCI-FI, VORONOI, WORMHOLES & BÓVEDAS', color: '#f472b6', banks: ['WLP16'] },
+  { id: 'G_TLK16', label: '⚡ TLK16 CLUB HUD', title: '⚡ TLK16 CLUB HUD (16): LÁSERES TOOLKIT, RADAR, ESCUDO & GRIETAS LÁSER', color: '#34d399', banks: ['TLK16'] },
+  { id: 'G_HYP16', label: '👁 HYP16 OP-ART', title: '👁 HYP16 OP-ART (16): PÉTALES CROMO, OJO ÓPTICO, DAMERO & FRACTALES', color: '#e879f9', banks: ['HYP16'] }
 ];
 
 export const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];
@@ -2414,8 +2433,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 248)
-      lapTotalLoops: 248,      // Total de loops en la vuelta actual (248 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 312)
+      lapTotalLoops: 312,      // Total de loops en la vuelta actual (312 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

@@ -28,6 +28,8 @@ const orderedFiles = [
   'js/shaders/generators_extra_2.glsl.js',
   'js/shaders/generators_extra_3.glsl.js',
   'js/shaders/generators_extra_4.glsl.js',
+  'js/shaders/generators_extra_5.glsl.js',
+  'js/shaders/generators_extra_6.glsl.js',
   'js/shaders/generators.glsl.js',
   'js/shaders/postfx.glsl.js',
   'js/engine/textLayer.js',

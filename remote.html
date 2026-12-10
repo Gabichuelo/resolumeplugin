@@ -1341,10 +1341,11 @@
         <span id="m-wiz-active-badge" style="color:var(--amber);font-weight:900">TODO EN AUTO</span>
       </div>
       <div class="help-text" style="margin-bottom:8px">
-        Pulsa el estilo del evento y olvídate: deja los 248 loops en 31 familias en automático sin parpadeos raros.
+        Pulsa el estilo del evento y olvídate: deja los 312 loops en 20 súper-familias en automático sin parpadeos raros.
       </div>
       <div class="grid-2" id="m-wizard-preset-grid" style="margin-bottom:8px">
-        <button type="button" class="btn-pad active" data-wiz-preset="AUTO_PRO_56">✨ AUTO 248 LOOPS PRO</button>
+        <button type="button" class="btn-pad active" data-wiz-preset="AUTO_PRO_56">✨ AUTO 312 LOOPS PRO</button>
+        <button type="button" class="btn-pad" data-wiz-preset="MEGA_PACK_64_312" style="border-color: #e879f9; color: #f5d0fe;">🚀 MEGA-OLEADA 64 (16x4)</button>
         <button type="button" class="btn-pad" data-wiz-preset="PACK_48_LOOPS_248" style="border-color: #38bdf8; color: #e0f2fe;">🔥 NUEVOS 48 ESTILOS VJ</button>
         <button type="button" class="btn-pad" data-wiz-preset="NEON_LASER_200" style="border-color: #34d399; color: #a7f3d0;">⚡ NEÓN, LÁSER &amp; CYBER</button>
         <button type="button" class="btn-pad" data-wiz-preset="DOTS_SPARKS_200" style="border-color: #c084fc; color: #e9d5ff;">🔵 PUNTOS &amp; SPARKS</button>
@@ -1439,9 +1440,13 @@
         <button type="button" class="btn-pad" data-pool="G_FLT" style="border-color: #94a3b8; color: #e2e8f0;">⏹ PLANOS/MIN (16)</button>
         <button type="button" class="btn-pad" data-pool="G_GEO" style="border-color: #94a3b8; color: #e2e8f0;">□ FORMAS/BARR (16)</button>
         <button type="button" class="btn-pad" data-pool="G_MOT" style="border-color: #94a3b8; color: #e2e8f0;">◫ ESCENARIO (8)</button>
+        <button type="button" class="btn-pad" data-pool="G_HEX16" style="border-color: #38bdf8; color: #bae6fd;">⬢ HEX16 RELIEVE (16)</button>
+        <button type="button" class="btn-pad" data-pool="G_WLP16" style="border-color: #f472b6; color: #fbcfe8;">🌀 WLP16 TÚNELES (16)</button>
+        <button type="button" class="btn-pad" data-pool="G_TLK16" style="border-color: #34d399; color: #a7f3d0;">⚡ TLK16 CLUB HUD (16)</button>
+        <button type="button" class="btn-pad" data-pool="G_HYP16" style="border-color: #e879f9; color: #f5d0fe;">👁 HYP16 OP-ART (16)</button>
         <button type="button" class="btn-pad" data-pool="PRO_MIX" style="border-color: var(--cyan); color: var(--cyan);">🎨 Mix PRO+4K</button>
         <button type="button" class="btn-pad" data-pool="FLAT_GEO_KIN">40 Planos/2D</button>
-        <button type="button" class="btn-pad active" data-pool="ALL" style="grid-column: span 3;">🌐 TODOS (248 PRO)</button>
+        <button type="button" class="btn-pad active" data-pool="ALL" style="grid-column: span 3;">🌐 TODOS (312 PRO)</button>
       </div>
 
       <div class="card-title" style="margin-top:10px;margin-bottom:6px">
@@ -1463,10 +1468,10 @@
       </div>
     </div>
 
-    <!-- TARJETA 2: 248 LOOPS MANUALES POR FAMILIA -->
+    <!-- TARJETA 2: 312 LOOPS MANUALES POR FAMILIA -->
     <div class="card">
       <div class="card-title">
-        <span>🌀 ELEGIR LOOP MANUALMENTE (248 GENERADORES)</span>
+        <span>🌀 ELEGIR LOOP MANUALMENTE (312 GENERADORES)</span>
       </div>
       <div class="grid-6" id="m-bank-tabs" style="margin-bottom:10px">
         <button type="button" class="btn-pad amber-active" data-bank="G_PRO" style="grid-column: span 3; border-color: var(--amber);">★ PRO &amp; ART (16)</button>
@@ -1485,6 +1490,10 @@
         <button type="button" class="btn-pad" data-bank="G_FLT" style="grid-column: span 3;">⏹ PLANOS &amp; MINIMAL (16)</button>
         <button type="button" class="btn-pad" data-bank="G_GEO" style="grid-column: span 3;">□ FORMAS &amp; BARRIDOS (16)</button>
         <button type="button" class="btn-pad" data-bank="G_MOT" style="grid-column: span 3;">◫ ESCENARIO (8)</button>
+        <button type="button" class="btn-pad" data-bank="G_HEX16" style="grid-column: span 3; border-color: #38bdf8; color: #bae6fd;">⬢ HEX16 RELIEVE (16)</button>
+        <button type="button" class="btn-pad" data-bank="G_WLP16" style="grid-column: span 3; border-color: #f472b6; color: #fbcfe8;">🌀 WLP16 TÚNELES (16)</button>
+        <button type="button" class="btn-pad" data-bank="G_TLK16" style="grid-column: span 3; border-color: #34d399; color: #a7f3d0;">⚡ TLK16 CLUB HUD (16)</button>
+        <button type="button" class="btn-pad" data-bank="G_HYP16" style="grid-column: span 3; border-color: #e879f9; color: #f5d0fe;">👁 HYP16 OP-ART (16)</button>
       </div>
       <div class="grid-2" id="m-scene-grid"></div>
     </div>
@@ -2416,6 +2425,78 @@
           { id: 245, code: 'VTX-246', name: 'GOBO ESCENARIO' },
           { id: 246, code: 'VTX-247', name: 'PENTÁGONOS EQ' },
           { id: 247, code: 'VTX-248', name: 'TURBINA HIPNO' }
+        ],
+        HEX16: [
+          { id: 248, code: 'HEX16-249', name: 'PISTONES HEX 3D' },
+          { id: 249, code: 'HEX16-250', name: 'MURO ACERO X' },
+          { id: 250, code: 'HEX16-251', name: 'MANDALA CUBOS' },
+          { id: 251, code: 'HEX16-252', name: 'TEMPLO DORADO' },
+          { id: 252, code: 'HEX16-253', name: 'GEO CORRIDOR' },
+          { id: 253, code: 'HEX16-254', name: 'PASILLO ESPEJO' },
+          { id: 254, code: 'HEX16-255', name: 'ORIGAMI HIELO' },
+          { id: 255, code: 'HEX16-256', name: 'CUBOS BRONCE 3D' },
+          { id: 256, code: 'HEX16-257', name: 'CRISTAL LOW-POLY' },
+          { id: 257, code: 'HEX16-258', name: 'POLYFLOW MALLA' },
+          { id: 258, code: 'HEX16-259', name: 'OCTAEDRO RAYADO' },
+          { id: 259, code: 'HEX16-260', name: 'RETÍCULA CUBOS' },
+          { id: 260, code: 'HEX16-261', name: 'ESPIRAL BLOQUES' },
+          { id: 261, code: 'HEX16-262', name: 'TORRE MONOLITO' },
+          { id: 262, code: 'HEX16-263', name: 'CRISTAL OSCURO' },
+          { id: 263, code: 'HEX16-264', name: 'FRAGMENTOS 3D' }
+        ],
+        WLP16: [
+          { id: 264, code: 'WLP16-265', name: 'COMPUERTA HAZARD' },
+          { id: 265, code: 'WLP16-266', name: 'VORONOI VOLCÁN' },
+          { id: 266, code: 'WLP16-267', name: 'CROMO ESTRIADO' },
+          { id: 267, code: 'WLP16-268', name: 'WORMHOLE RAYAS' },
+          { id: 268, code: 'WLP16-269', name: 'DOBLE BÓVEDA' },
+          { id: 269, code: 'WLP16-270', name: 'AROS TOROIDES' },
+          { id: 270, code: 'WLP16-271', name: 'TURBINA HIGH-KEY' },
+          { id: 271, code: 'WLP16-272', name: 'COSTILLAS NEÓN' },
+          { id: 272, code: 'WLP16-273', name: 'ESPIRAL RESORTE' },
+          { id: 273, code: 'WLP16-274', name: 'PASILLO CURVADO' },
+          { id: 274, code: 'WLP16-275', name: 'HYPERBOX DATOS' },
+          { id: 275, code: 'WLP16-276', name: 'TÚNEL EQ 3D' },
+          { id: 276, code: 'WLP16-277', name: 'POZO ENERGÍA' },
+          { id: 277, code: 'WLP16-278', name: 'CUBOS KNOCKOUT' },
+          { id: 278, code: 'WLP16-279', name: 'TIME WARP' },
+          { id: 279, code: 'WLP16-280', name: 'CELOSÍA CRISTAL' }
+        ],
+        TLK16: [
+          { id: 280, code: 'TLK16-281', name: 'LÁSER DIAGONAL' },
+          { id: 281, code: 'TLK16-282', name: 'ROMBOS CHEVRON' },
+          { id: 282, code: 'TLK16-283', name: 'ESTADIO CURVO' },
+          { id: 283, code: 'TLK16-284', name: 'TOPO MERCURIO' },
+          { id: 284, code: 'TLK16-285', name: 'CLÚSTER WIRE 3D' },
+          { id: 285, code: 'TLK16-286', name: 'ESCUDO REACTOR' },
+          { id: 286, code: 'TLK16-287', name: 'CUBOS + RAYS' },
+          { id: 287, code: 'TLK16-288', name: 'ESTRELLA CUBOS' },
+          { id: 288, code: 'TLK16-289', name: 'GEODÉSICA ARCOS' },
+          { id: 289, code: 'TLK16-290', name: 'RADAR ANILLOS' },
+          { id: 290, code: 'TLK16-291', name: 'ARCOS HORIZONTE' },
+          { id: 291, code: 'TLK16-292', name: 'ROMBO RADAR' },
+          { id: 292, code: 'TLK16-293', name: 'REACTOR CILINDRO' },
+          { id: 293, code: 'TLK16-294', name: 'MOSAICO BICUBIC' },
+          { id: 294, code: 'TLK16-295', name: 'GRIETAS LÁSER' },
+          { id: 295, code: 'TLK16-296', name: 'PILAS NEÓN' }
+        ],
+        HYP16: [
+          { id: 296, code: 'HYP16-297', name: 'PÉTALES CROMO' },
+          { id: 297, code: 'HYP16-298', name: 'OJO ÓPTICO' },
+          { id: 298, code: 'HYP16-299', name: 'DAMERO HIPNO' },
+          { id: 299, code: 'HYP16-300', name: 'ESPIRAL CUADROS' },
+          { id: 300, code: 'HYP16-301', name: 'OP-ART ESFERAS' },
+          { id: 301, code: 'HYP16-302', name: 'TRAZOS BRUSH' },
+          { id: 302, code: 'HYP16-303', name: 'CASCADA ROMBOS' },
+          { id: 303, code: 'HYP16-304', name: 'FRACTAL LASER' },
+          { id: 304, code: 'HYP16-305', name: 'CUADROS SERRADOS' },
+          { id: 305, code: 'HYP16-306', name: 'TESELAS LED' },
+          { id: 306, code: 'HYP16-307', name: 'ESFERAS CRISTAL' },
+          { id: 307, code: 'HYP16-308', name: 'ESFERAS + PRISMA' },
+          { id: 308, code: 'HYP16-309', name: 'CRISTAL ESPIRAL' },
+          { id: 309, code: 'HYP16-310', name: 'SUNBURST MINIMAL' },
+          { id: 310, code: 'HYP16-311', name: 'PLASMA LÍQUIDO' },
+          { id: 311, code: 'HYP16-312', name: 'ESPEJO CUÁNTICO' }
         ]
       };
 
@@ -2435,7 +2516,11 @@
         G_PIX: ['PIX', 'SPC'],
         G_FLT: ['FLT', 'MIN'],
         G_GEO: ['GEO', 'KIN'],
-        G_MOT: ['MOT']
+        G_MOT: ['MOT'],
+        G_HEX16: ['HEX16'],
+        G_WLP16: ['WLP16'],
+        G_TLK16: ['TLK16'],
+        G_HYP16: ['HYP16']
       };
 
       function getScenesForRemoteBank(bankKey) {
@@ -5714,7 +5799,8 @@
           const wizBadge = document.getElementById('m-wiz-active-badge');
           if (wizBadge) {
             const labels = {
-              AUTO_PRO_56: 'AUTO 248 LOOPS',
+              AUTO_PRO_56: 'AUTO 312 LOOPS',
+              MEGA_PACK_64_312: 'MEGA-OLEADA 64 (16x4)',
               PACK_48_LOOPS_248: 'NUEVOS 48 ESTILOS VJ',
               NEON_LASER_200: 'NEÓN, LÁSER & CYBER',
               DOTS_SPARKS_200: 'PUNTOS & SPARKS',
