@@ -312,8 +312,18 @@ elif [ -f "$USER_HOME/resolumeplugin/scripts/aether-usb-tether.sh" ]; then
 fi
 
 cat > /etc/udev/rules.d/99-aether-usb-tether.rules <<'EOF'
-ACTION=="add", SUBSYSTEM=="net", ENV{ID_BUS}=="usb", DRIVERS=="rndis_host|cdc_ether|cdc_ncm|ipheth|cdc_mbim|qmi_wwan", RUN+="/usr/local/bin/aether-usb-tether.sh --up %k"
+ACTION=="add", SUBSYSTEM=="net", ENV{ID_BUS}=="usb", DRIVERS=="rndis_host|cdc_ether|cdc_ncm|huawei_cdc_ncm|cdc_eem|ipheth|cdc_mbim|qmi_wwan", RUN+="/usr/local/bin/aether-usb-tether.sh --up %k"
 EOF
+
+if [ -f "$SCRIPT_DIR/scripts/disable-usb-popups.sh" ]; then
+  cp -f "$SCRIPT_DIR/scripts/disable-usb-popups.sh" /usr/local/bin/aether-disable-usb-popups.sh
+  chmod +x /usr/local/bin/aether-disable-usb-popups.sh
+  bash "$SCRIPT_DIR/scripts/disable-usb-popups.sh" || true
+elif [ -f "$USER_HOME/resolumeplugin/scripts/disable-usb-popups.sh" ]; then
+  cp -f "$USER_HOME/resolumeplugin/scripts/disable-usb-popups.sh" /usr/local/bin/aether-disable-usb-popups.sh
+  chmod +x /usr/local/bin/aether-disable-usb-popups.sh
+  bash "$USER_HOME/resolumeplugin/scripts/disable-usb-popups.sh" || true
+fi
 
 nmcli general reload 2>/dev/null || true
 udevadm control --reload-rules 2>/dev/null || true

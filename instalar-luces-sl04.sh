@@ -160,10 +160,16 @@ ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="00:13:26:*", RUN+="/usr/local/b
 ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="00:15:2a:*", RUN+="/usr/local/bin/sl04-usb-net.sh"
 EOF
 
-# Regla udev para activar DHCP en USB tethering del móvil (Android / iPhone) sin cortar AETHER-HOTSPOT
+# Regla udev para activar DHCP en USB tethering del móvil (Android / Honor / iPhone) sin cortar AETHER-HOTSPOT
 cat > /etc/udev/rules.d/99-aether-usb-tether.rules << 'EOF'
-ACTION=="add", SUBSYSTEM=="net", ENV{ID_BUS}=="usb", DRIVERS=="rndis_host|cdc_ether|cdc_ncm|ipheth|cdc_mbim|qmi_wwan", RUN+="/usr/local/bin/aether-usb-tether.sh --up %k"
+ACTION=="add", SUBSYSTEM=="net", ENV{ID_BUS}=="usb", DRIVERS=="rndis_host|cdc_ether|cdc_ncm|huawei_cdc_ncm|cdc_eem|ipheth|cdc_mbim|qmi_wwan", RUN+="/usr/local/bin/aether-usb-tether.sh --up %k"
 EOF
+
+if [ -f "$SCRIPT_DIR/scripts/disable-usb-popups.sh" ]; then
+  cp -f "$SCRIPT_DIR/scripts/disable-usb-popups.sh" /usr/local/bin/aether-disable-usb-popups.sh
+  chmod +x /usr/local/bin/aether-disable-usb-popups.sh
+  bash "$SCRIPT_DIR/scripts/disable-usb-popups.sh" || true
+fi
 
 nmcli general reload 2>/dev/null || true
 udevadm control --reload-rules 2>/dev/null || true

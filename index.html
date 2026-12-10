@@ -342,10 +342,15 @@
           <div class="help-step-num">📱</div>
           <div style="flex:1">
             <h3>INTERNET CON TU MÓVIL (SIN RJ45: USB O WI-FI CON AUTO-RETORNO)</h3>
-            <p><strong>Opción 1 (Cable USB, sin cortes):</strong> conecta el móvil por USB y activa "Anclaje a red por USB" (Android) o "Compartir Internet" (iPhone). <code>AETHER-VJ</code> sigue activo sin desconectarse.</p>
-            <button type="button" class="btn-console-action primary" data-desk-preset="usb-tether-check" style="width:100%;margin-top:6px;margin-bottom:10px">
-              🔌 13. Activar / Probar Internet USB Móvil
-            </button>
+            <p><strong>Opción 1 (Cable USB, sin cortes):</strong> conecta el móvil por USB y activa "Anclaje a red por USB" (Android / Honor) o "Compartir Internet" (iPhone). <code>AETHER-VJ</code> sigue activo sin desconectarse.</p>
+            <div style="display:flex;gap:6px;margin-top:6px;margin-bottom:10px">
+              <button type="button" id="btn-desk-usb-update-now" class="btn-console-action primary" style="flex:2">
+                🔌 ACTIVAR USB MÓVIL Y ACTUALIZAR AHORA
+              </button>
+              <button type="button" class="btn-console-action" data-desk-preset="usb-tether-check" style="flex:1">
+                🔍 13. Probar USB
+              </button>
+            </div>
             <p style="border-top:1px solid #1e293b;padding-top:8px"><strong>Opción 2 (Sin cable):</strong> el Mini-PC apaga 30-60s <code>AETHER-VJ</code>, se conecta al Punto Wi-Fi de tu móvil, actualiza desde GitHub y <strong>siempre vuelve solo a AETHER-VJ</strong>.</p>
             <div style="display:flex;gap:6px;margin-top:6px">
               <input type="text" id="desk-phone-wifi-ssid" class="v2-text-input" style="flex:1" maxlength="32" placeholder="Nombre Punto Wi-Fi del móvil" autocomplete="off" spellcheck="false" />

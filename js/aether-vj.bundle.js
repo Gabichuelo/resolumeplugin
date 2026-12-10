@@ -28002,18 +28002,20 @@ class SyncBridge {
       if (e.target === d.remoteModalBackdrop) d.remoteModalBackdrop.classList.add('hidden');
     });
 
-    d.btnRunInternetUpdate?.addEventListener('click', async () => {
+    const runDeskInternetUpdate = async (activateUsb) => {
       if (!this._isHttp) return;
       const repoUrl = d.updateRepoUrlInput ? d.updateRepoUrlInput.value.trim() : '';
       if (d.updateStatusMsg) {
         d.updateStatusMsg.style.color = '#00e5ff';
-        d.updateStatusMsg.textContent = '⏳ Descargando actualización por Internet y recompilando motor...';
+        d.updateStatusMsg.textContent = activateUsb
+          ? '⏳ Activando Internet por USB del móvil y descargando actualización...'
+          : '⏳ Descargando actualización por Internet y recompilando motor...';
       }
       try {
         const res = await fetch('/api/system-update', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ repoUrl })
+          body: JSON.stringify({ repoUrl, activateUsb: Boolean(activateUsb) })
         });
         const data = await res.json();
         if (data.ok) {
@@ -28049,7 +28051,10 @@ class SyncBridge {
           }
         }, 5000);
       }
-    });
+    };
+
+    d.btnRunInternetUpdate?.addEventListener('click', () => runDeskInternetUpdate(false));
+    document.getElementById('btn-desk-usb-update-now')?.addEventListener('click', () => runDeskInternetUpdate(true));
 
     if (this._isHttp) {
       refreshNetworkAndStats();

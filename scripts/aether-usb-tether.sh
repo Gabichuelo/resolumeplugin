@@ -73,11 +73,17 @@ is_usb_tether_iface() {
     return 1
   fi
   case "$IF_DRV" in
-    rndis_host|cdc_ether|cdc_ncm|ipheth|cdc_mbim|qmi_wwan) return 0 ;;
+    rndis_host|cdc_ether|cdc_ncm|huawei_cdc_ncm|cdc_eem|ipheth|cdc_mbim|qmi_wwan) return 0 ;;
   esac
   case "$iface" in
     usb*) return 0 ;;
   esac
+  local bus_path="" iface_type=""
+  bus_path="$(readlink -f "$devpath/device" 2>/dev/null || true)"
+  iface_type="$(cat "$devpath/type" 2>/dev/null || true)"
+  if [[ "$bus_path" == *"/usb"* ]] && [ "$iface_type" = "1" ]; then
+    return 0
+  fi
   return 1
 }
 
@@ -115,6 +121,15 @@ activate_tether_iface() {
 do_up() {
   ensure_usb_tether_profile
   local devpath iface found=0
+  for sr in /dev/sr*; do
+    [ -e "$sr" ] && umount "$sr" 2>/dev/null || true
+  done
+  if command -v xdotool >/dev/null 2>&1 && pgrep -f -- "--kiosk" >/dev/null 2>&1; then
+    for wid in $(DISPLAY=:0 xdotool search --onlyvisible --name "Honor|HiSuite|HiLink" 2>/dev/null || true); do
+      DISPLAY=:0 xdotool windowclose "$wid" 2>/dev/null || DISPLAY=:0 xdotool windowminimize "$wid" 2>/dev/null || true
+    done
+    DISPLAY=:0 xdotool search --onlyvisible --class "google-chrome|chromium" windowactivate windowraise 2>/dev/null || true
+  fi
   for devpath in /sys/class/net/*; do
     [ -e "$devpath" ] || continue
     iface="$(basename "$devpath")"

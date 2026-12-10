@@ -749,6 +749,7 @@
       <span id="role-title">AETHER // MÓVIL</span>
     </div>
     <div class="top-right-cluster">
+      <button type="button" id="btn-top-update" class="btn-logout admin-only" style="border-color:rgba(0,229,255,0.6);color:var(--cyan)" title="Ir directo a Actualizar Mini-PC por USB o Wi-Fi">🔄 ACTUALIZAR</button>
       <button type="button" id="btn-top-luces" class="btn-logout" style="border-color:rgba(255,171,0,0.6);color:var(--amber)" title="Cambiar al mando de luces GrandDas">💡 LUCES</button>
       <div id="live-scene-pill" class="status-pill">CONECTADO</div>
       <button type="button" id="btn-logout" class="btn-logout" title="Cerrar sesión o cambiar de clave">🔒 SALIR</button>
@@ -2035,11 +2036,14 @@
         <div class="card-title" style="margin-bottom:6px;color:var(--cyan)">
           <span>📱 INTERNET CON TU MÓVIL (EN BOLOS SIN RJ45)</span>
         </div>
-        <button type="button" class="btn-pad green-live btn-full" data-term-preset="usb-tether-check" style="padding:12px 10px;font-size:12px">
-          🔌 13. Activar / Probar Internet por Cable USB
+        <button type="button" id="btn-m-usb-update-now" class="btn-pad green-live btn-big btn-full" style="margin-bottom:8px">
+          🔌 ACTIVAR USB MÓVIL Y ACTUALIZAR AHORA (1 CLIC)
+        </button>
+        <button type="button" class="btn-pad active btn-full" data-term-preset="usb-tether-check" style="padding:10px;font-size:11px">
+          🔍 13. Solo Probar / Ver Estado USB Móvil
         </button>
         <div class="help-text" style="margin:5px 0 10px">
-          Conecta el móvil por USB y activa <strong>"Anclaje a red por USB"</strong> (Android) o <strong>"Compartir Internet"</strong> (iPhone). <strong>AETHER-VJ sigue activo sin cortes.</strong>
+          Conecta el móvil por USB y activa <strong>"Anclaje a red por USB"</strong> (Android / Honor) o <strong>"Compartir Internet"</strong> (iPhone). <strong>AETHER-VJ sigue activo sin cortes.</strong>
         </div>
 
         <div style="font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:6px;border-top:1px solid var(--border);padding-top:8px">
@@ -3876,21 +3880,31 @@
       setInterval(fetchMobileSysStats, 5000);
       setTimeout(fetchMobileSysStats, 1200);
 
+      document.getElementById('btn-top-update')?.addEventListener('click', () => {
+        activateTab('tab-mapping');
+        setTimeout(() => {
+          document.getElementById('card-minipc-console')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      });
+
       document.getElementById('btn-jump-minipc-console')?.addEventListener('click', () => {
         document.getElementById('card-minipc-console')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
-      document.getElementById('btn-m-internet-update')?.addEventListener('click', async () => {
+      async function runMobileSystemUpdate(activateUsb) {
         if (!msgUpdate) return;
         msgUpdate.style.color = 'var(--cyan)';
-        msgUpdate.textContent = '⏳ Descargando actualización y recompilando en el Mini-PC...';
+        msgUpdate.textContent = activateUsb
+          ? '⏳ Activando Internet por USB del móvil y descargando última versión...'
+          : '⏳ Descargando actualización y recompilando en el Mini-PC...';
         try {
           const res = await fetch('/api/system-update', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               pin: sessionPin || '1234',
-              repoUrl: inpUpdateRepo ? inpUpdateRepo.value.trim() : ''
+              repoUrl: inpUpdateRepo ? inpUpdateRepo.value.trim() : '',
+              activateUsb: Boolean(activateUsb)
             })
           });
           const data = await res.json();
@@ -3904,8 +3918,8 @@
           } else {
             msgUpdate.style.color = 'var(--red)';
             msgUpdate.textContent = '❌ ' + (data.error || 'Error al actualizar');
-            if (termOutput && (data.log || data.error)) {
-              termOutput.value = '=== ERROR AL ACTUALIZAR ===\n' + (data.error || '') + '\n' + (data.log || '');
+            if (termOutput && (data.output || data.log || data.error)) {
+              termOutput.value = '=== ERROR AL ACTUALIZAR ===\n' + (data.error || '') + '\n' + (data.output || data.log || '');
             }
           }
         } catch (err) {
@@ -3927,7 +3941,10 @@
             msgUpdate.textContent = '❌ Error de conexión: ' + err.message;
           }, 5000);
         }
-      });
+      }
+
+      document.getElementById('btn-m-internet-update')?.addEventListener('click', () => runMobileSystemUpdate(false));
+      document.getElementById('btn-m-usb-update-now')?.addEventListener('click', () => runMobileSystemUpdate(true));
 
       // ==================== INTERNET POR WI-FI DEL MÓVIL (AUTO-RETORNO) ====================
       const inpPhoneWifiSsid = document.getElementById('m-phone-wifi-ssid');

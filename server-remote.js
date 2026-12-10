@@ -762,7 +762,7 @@ function applyLinuxKioskKeyringFix() {
         } catch (_) {}
       }
     }
-    exec('chmod +x quitar-claves.sh instalar-luces-sl04.sh instalar-todo.sh clonar-m2.sh scripts/aether-usb-tether.sh scripts/update-via-phone-wifi.sh 2>/dev/null || true', { cwd: __dirname }, () => {});
+    exec('chmod +x quitar-claves.sh instalar-luces-sl04.sh instalar-todo.sh clonar-m2.sh scripts/aether-usb-tether.sh scripts/update-via-phone-wifi.sh scripts/disable-usb-popups.sh 2>/dev/null || true; (sudo -n cp -f scripts/aether-usb-tether.sh /usr/local/bin/aether-usb-tether.sh && sudo -n chmod +x /usr/local/bin/aether-usb-tether.sh && sudo -n bash scripts/disable-usb-popups.sh) 2>/dev/null || true', { cwd: __dirname }, () => {});
   } catch (_) {}
 }
 applyLinuxKioskKeyringFix();
@@ -974,20 +974,28 @@ const requestHandler = async (req, res) => {
         return;
       }
 
+      const activateUsb = Boolean(body.activateUsb);
       const safeGit = 'git -c safe.directory="*"';
+      const preUpdateCmd = process.platform === 'linux'
+        ? `(sudo -n bash scripts/aether-usb-tether.sh --up 2>/dev/null || sudo -n /usr/local/bin/aether-usb-tether.sh --up 2>/dev/null || true)${activateUsb ? ' && sleep 1' : ''}`
+        : '';
       const fetchMain = `(${safeGit} fetch -4 origin main || ${safeGit} fetch origin main)`;
-      const postUpdateCmd = 'node build-bundle.js && ( [ ! -d /opt/planecreator ] || sudo -n bash instalar-luces-sl04.sh 2>/dev/null || true ) && (sudo -n bash quitar-claves.sh 2>/dev/null || true)';
-      const cmd = hasGitDir
+      const postUpdateCmd = 'node build-bundle.js && (sudo -n bash scripts/disable-usb-popups.sh 2>/dev/null || true) && ( [ ! -d /opt/planecreator ] || sudo -n bash instalar-luces-sl04.sh 2>/dev/null || true ) && (sudo -n bash quitar-claves.sh 2>/dev/null || true)';
+      const gitUpdateCmd = hasGitDir
         ? (repoUrl
           ? `${safeGit} remote set-url origin "${repoUrl}" && ${fetchMain} && ${safeGit} reset --hard origin/main && ${postUpdateCmd}`
           : `${fetchMain} && ${safeGit} reset --hard origin/main && ${postUpdateCmd}`)
         : `${safeGit} init && ${safeGit} remote add origin "${repoUrl}" && (${safeGit} fetch -4 --depth=1 origin main || ${safeGit} fetch --depth=1 origin main) && ${safeGit} reset --hard origin/main && ${postUpdateCmd}`;
+      const cmd = preUpdateCmd ? `${preUpdateCmd} && ${gitUpdateCmd}` : gitUpdateCmd;
 
       exec(cmd, { cwd: __dirname, timeout: 180000, maxBuffer: 4 * 1024 * 1024 }, (err, stdout, stderr) => {
         if (err) {
+          const usbHint = activateUsb
+            ? ' (Comprueba que el cable USB está conectado y "Anclaje a red por USB" está activado en tu móvil)'
+            : '';
           sendJson(res, 500, {
             ok: false,
-            error: 'Error al actualizar: ' + (stderr || err.message || '').slice(0, 300),
+            error: 'Error al actualizar: ' + (stderr || err.message || '').slice(0, 300) + usbHint,
             output: (stdout || '') + '\n' + (stderr || '')
           });
           return;
@@ -995,13 +1003,17 @@ const requestHandler = async (req, res) => {
         persistedConfig.lastUpdateAt = new Date().toISOString();
         scheduleConfigSave();
         applyLinuxKioskKeyringFix();
-        // Esperar a que termine de enviarse la respuesta HTTP antes de reiniciar el servicio
+        // Esperar a que termine de enviarse la respuesta HTTP antes de reiniciar el servicio y recargar Kiosco
         const scheduleRestart = () => {
           if (scheduleRestart._done) return;
           scheduleRestart._done = true;
           writeSse(masterClients, { type: 'REMOTE_COMMAND', action: 'RELOAD_ENGINE' });
           if (process.platform === 'linux') {
-            setTimeout(() => process.exit(0), 1500);
+            setTimeout(() => {
+              exec('pkill -TERM -f "/opt/google/chrome/[c]hrome" 2>/dev/null || true', () => {
+                setTimeout(() => process.exit(0), 250);
+              });
+            }, 1300);
           }
         };
         res.once('finish', scheduleRestart);
@@ -1667,13 +1679,19 @@ if (process.platform === 'linux') {
       '  [ -d "$usb_path" ] || continue;',
       '  usb_if="$(basename "$usb_path")";',
       '  usb_drv="$(basename "$(readlink -f "$usb_path/device/driver" 2>/dev/null || true)" 2>/dev/null || true)";',
-      '  case "$usb_drv" in rndis_host|cdc_ether|cdc_ncm|ipheth) ;; *) continue ;; esac;',
+      '  case "$usb_drv:$usb_if" in hahan_sl04_rndis:*) continue ;; rndis_host:*|cdc_ether:*|cdc_ncm:*|huawei_cdc_ncm:*|cdc_eem:*|ipheth:*|*:usb*) ;; *) continue ;; esac;',
       '  usb_mac="$(cat "$usb_path/address" 2>/dev/null || true)";',
       '  case "$usb_mac" in 00:13:26:*|00:15:2a:*) continue ;; esac;',
       '  if ! ip -4 -o addr show dev "$usb_if" 2>/dev/null | grep -q "inet "; then',
       '    sudo -n /usr/local/bin/aether-usb-tether.sh --up "$usb_if" >/dev/null 2>&1 || true;',
       '  fi;',
-      'done'
+      'done;',
+      'if pgrep -f -- "--kiosk" >/dev/null 2>&1; then',
+      '  for wid in $(DISPLAY=:0 xdotool search --onlyvisible --name "Honor|HiSuite|HiLink" 2>/dev/null || true); do',
+      '    DISPLAY=:0 xdotool windowclose "$wid" 2>/dev/null || DISPLAY=:0 xdotool windowminimize "$wid" 2>/dev/null || true;',
+      '    DISPLAY=:0 xdotool search --onlyvisible --class "google-chrome|chromium" windowactivate windowraise 2>/dev/null || true;',
+      '  done;',
+      'fi'
     ].join(' ');
     exec(watchdogCmd, { timeout: 8000 }, () => {});
   };
