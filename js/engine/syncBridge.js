@@ -4,7 +4,7 @@
  * via BroadcastChannel and direct window reference for zero-latency Resolume / NDI / Spout capture.
  */
 
-import { MACRO_DEFS, TRANSITION_BARS, BAR_STEP_OPTIONS, BAR_STEP_SEQUENCES, defaultCorners, defaultMasks, defaultCustomSlices, CUSTOM_SLICE_PRESETS } from '../state.js';
+import { MACRO_DEFS, TRANSITION_BARS, BAR_STEP_OPTIONS, BAR_STEP_SEQUENCES, defaultCorners, defaultMasks, defaultCustomSlices, CUSTOM_SLICE_PRESETS, resolveSuperBankId, getGeneratorsForBankOrGroup } from '../state.js';
 import { PALETTES } from '../palettes.js';
 import { capturePreset, applyPreset } from './presetManager.js';
 import { processLogoDataUrl } from './logoProcessor.js';
@@ -461,15 +461,15 @@ export class SyncBridge {
         break;
       case 'SELECT_BANK':
         if (cmd.bank) {
-          st.activeBankTab = cmd.bank;
+          st.activeBankTab = resolveSuperBankId(cmd.bank);
           if (this.onBankChanged) this.onBankChanged();
         }
         break;
       case 'SELECT_POOL':
         if (cmd.pool) {
           st.autopilotBankPool = cmd.pool;
-          if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'PIX', 'RIG', 'SPK', 'NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2', 'REL', 'TNL', 'FLW', 'STG', 'DSC', 'VTX', 'FLT', 'MIN', 'MOT', 'GEO', 'KIN', 'SPC'].includes(cmd.pool)) {
-            st.activeBankTab = cmd.pool;
+          if (getGeneratorsForBankOrGroup(cmd.pool).length > 0) {
+            st.activeBankTab = resolveSuperBankId(cmd.pool);
             if (this.onBankChanged) this.onBankChanged();
           }
           if (st.autoMods && this.autopilot && typeof this.autopilot._getAllowedGenerators === 'function') {

@@ -31,7 +31,11 @@ import {
   TRANSITION_BARS,
   EDGE_BLEND_MODES,
   BG_FILL_MODES,
-  WIZARD_PRESETS
+  WIZARD_PRESETS,
+  getResolvedBankGroups,
+  resolveSuperBankId,
+  getGeneratorsForBankOrGroup,
+  DIRECT_PALETTE_IDS
 } from '../state.js';
 import { PALETTES } from '../palettes.js';
 import { capturePreset, applyPreset } from '../engine/presetManager.js';
@@ -101,6 +105,7 @@ export class ConsoleController {
     this._buildSliceSelectors();
     this._buildPresetPads();
     this._buildMacroStrips();
+    this._buildDynamicBankTabs();
     this._buildGeneratorBanks();
     this._buildPaletteGrid();
     this._buildWizardModal();
@@ -475,7 +480,7 @@ export class ConsoleController {
     this.autopilot.applyPanic();
     this.presetArmMode = null;
     this._presetSignature = '';
-    this.state.activeBankTab = 'FLT';
+    this.state.activeBankTab = 'G_FLT';
     this._buildGeneratorBanks();
     this._populateTriggerOptions();
     this._syncMacroLfoButtons();
@@ -731,6 +736,52 @@ export class ConsoleController {
     }
   }
 
+  _buildDynamicBankTabs() {
+    const groups = getResolvedBankGroups();
+    const matrixPills = document.getElementById('matrix-bank-pills');
+    const abTabs = document.getElementById('ab-bank-tabs');
+    const apPoolGrid = document.getElementById('ap-pool-dynamic-grid');
+
+    if (matrixPills) matrixPills.innerHTML = '';
+    if (abTabs) abTabs.innerHTML = '';
+    if (apPoolGrid) apPoolGrid.innerHTML = '';
+
+    groups.forEach((grp, idx) => {
+      if (matrixPills) {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `btn-bank-tab ${idx === 0 ? 'active' : ''}`;
+        pill.setAttribute('data-bank', grp.id);
+        pill.style.borderColor = grp.color || 'var(--border-bright)';
+        pill.style.color = grp.color || 'var(--text-primary)';
+        pill.title = grp.title;
+        pill.textContent = grp.label;
+        matrixPills.appendChild(pill);
+      }
+      if (abTabs) {
+        const ab = document.createElement('button');
+        ab.type = 'button';
+        ab.className = `btn-bank-tab ${idx === 0 ? 'active' : ''}`;
+        ab.setAttribute('data-bank', grp.id);
+        ab.style.color = grp.color || 'var(--text-primary)';
+        ab.title = grp.title;
+        ab.textContent = grp.label;
+        abTabs.appendChild(ab);
+      }
+      if (apPoolGrid) {
+        const ap = document.createElement('button');
+        ap.type = 'button';
+        ap.className = 'btn-ap-pool';
+        ap.setAttribute('data-pool', grp.id);
+        ap.style.borderColor = grp.color || 'var(--border-bright)';
+        ap.style.color = grp.color || 'var(--text-primary)';
+        ap.title = grp.title;
+        ap.textContent = `${grp.label} (${grp.generators.length})`;
+        apPoolGrid.appendChild(ap);
+      }
+    });
+  }
+
   _buildGeneratorBanks() {
     const bankA = document.getElementById('deck-a-generators');
     const bankB = document.getElementById('deck-b-generators');
@@ -744,8 +795,11 @@ export class ConsoleController {
     this.genButtonsB = {};
     this.directSceneBtns = {};
 
-    const activeBank = this.state.activeBankTab || 'FLT';
-    const visibleGens = GENERATORS.filter((g) => g.bank === activeBank);
+    const activeBank = resolveSuperBankId(this.state.activeBankTab || 'G_PRO');
+    this.state.activeBankTab = activeBank;
+    const groups = getResolvedBankGroups();
+    const activeGroup = groups.find((g) => g.id === activeBank);
+    const visibleGens = activeGroup ? activeGroup.generators : getGeneratorsForBankOrGroup(activeBank);
 
     visibleGens.forEach((gen, localIdx) => {
       if (bankA) {
@@ -778,15 +832,15 @@ export class ConsoleController {
         const pad = document.createElement('button');
         pad.type = 'button';
         pad.className = 'btn-scene-pad';
+        const hotkeyHint = localIdx < 9 ? ` [${localIdx + 1}]` : '';
         pad.innerHTML = `
           <div class="pad-top">
-            <span class="pad-code">${gen.code} [${localIdx + 1}]</span>
+            <span class="pad-code">${gen.code}${hotkeyHint}</span>
             <span class="pad-led"></span>
           </div>
           <div class="pad-name">${gen.shortName}</div>
-          <div class="pad-cat">${gen.category}</div>
         `;
-        pad.title = `${gen.name} — ${gen.description} (Hotkey: ${localIdx + 1})`;
+        pad.title = `${gen.name} — ${gen.description}${localIdx < 9 ? ` (Tecla: ${localIdx + 1})` : ''}`;
         pad.addEventListener('click', () => {
           this.autopilot.triggerNextScene(gen.id);
         });
@@ -797,80 +851,18 @@ export class ConsoleController {
 
     const titleEl = document.getElementById('matrix-bank-title');
     if (titleEl) {
-      if (activeBank === 'PRO') {
-        titleEl.textContent = '★ FAMILIA PRO: VISUAL LAB — COLOR LLENO, 3D Y DISEÑO GRÁFICO';
-      } else if (activeBank === 'HOLO') {
-        titleEl.textContent = '🌌 FAMILIA HOLO: AFTERLIFE & ERIC PRYDZ — COLUMNAS, PORTALES Y HOLOGRAMAS 3D';
-      } else if (activeBank === 'ART') {
-        titleEl.textContent = '🧬 FAMILIA ART: PEXELS — CÁUSTICAS, NEBULOSAS, MANDALAS, ÓPTICO Y HIGH-KEY';
-      } else if (activeBank === 'TUN') {
-        titleEl.textContent = '🌀 FAMILIA TUN: TÚNELES 3D INFINITOS — PSICODÉLICO, NEÓN, HEXAGONAL Y PORTALES';
-      } else if (activeBank === 'OPT') {
-        titleEl.textContent = '👁️ FAMILIA OPT: TÚNELES ÓPTICOS & HIPNÓTICOS — ESTRELLA, MOIRÉ, ESPIRAL Y CIRCUITOS';
-      } else if (activeBank === 'FLX') {
-        titleEl.textContent = '🪩 FAMILIA FLX: REFLEJOS 4K, BOKEH, CUBO LIMINAL Y CORREDORES INDUSTRIALES';
-      } else if (activeBank === 'PIX') {
-        titleEl.textContent = '🎬 FAMILIA PIX: TOP PIXABAY — SYNTHWAVE, VORONOI BIO-CROMO, MANDELBULB 3D Y CRISTAL';
-      } else if (activeBank === 'RIG') {
-        titleEl.textContent = '💡 FAMILIA RIG: STAGE LED RIG — TUBOS LED, PERSIANAS METÁLICAS Y ARQUITECTURA 4K';
-      } else if (activeBank === 'SPK') {
-        titleEl.textContent = '🎆 FAMILIA SPK: FIGURAS 3D COLOR, ARCOS 3D, PUNTOS DISCO, PARTÍCULAS Y SPARKS';
-      } else if (activeBank === 'NEO') {
-        titleEl.textContent = '✨ FAMILIA NEO: NEÓN DE CRISTAL, ESPEJOS INFINITOS Y SUELO HÚMEDO';
-      } else if (activeBank === 'LAS') {
-        titleEl.textContent = '⚡ FAMILIA LAS: LÁSERES 3D VOLUMÉTRICOS Y ABANICOS DE ESCENARIO';
-      } else if (activeBank === 'CYB') {
-        titleEl.textContent = '🌀 FAMILIA CYB: TÚNELES CYBER, PORTALES STARGATE Y ANILLOS CROMO';
-      } else if (activeBank === 'PRZ') {
-        titleEl.textContent = '💎 FAMILIA PRZ: PRISMAS 3D MULTICOLOR, CUBOS Y FORMAS EN PROGRESIÓN';
-      } else if (activeBank === 'DOT') {
-        titleEl.textContent = '🔵 FAMILIA DOT: ESFERAS 3D DE PUNTOS, CONSTELACIONES Y MATRIZ LED';
-      } else if (activeBank === 'STR') {
-        titleEl.textContent = '☄️ FAMILIA STR: COMETAS, METEORITOS, GALAXIAS Y EXPLOSIONES SPARKS';
-      } else if (activeBank === 'WAV') {
-        titleEl.textContent = '🌊 FAMILIA WAV: ONDAS 3D, DOBLE HÉLICE TRENZADA Y SEDA LÍQUIDA';
-      } else if (activeBank === 'KLD') {
-        titleEl.textContent = '❄️ FAMILIA KLD: MANDALAS NEÓN, VITRALES Y CALEIDOSCOPIOS 3D';
-      } else if (activeBank === 'ARC') {
-        titleEl.textContent = '🏛 FAMILIA ARC: BÓVEDAS, COLUMNAS DE ESTADIO, TRUSS Y PANELES 3D';
-      } else if (activeBank === 'OPT2') {
-        titleEl.textContent = '👁 FAMILIA OPT2: MOIRÉ, PROGRESIONES MORPH, ESCHER Y FINALE 200';
-      } else if (activeBank === 'REL') {
-        titleEl.textContent = '🧊 FAMILIA REL: RELIEVE 3D REAL, BISELES METÁLICOS, VOXEL & CARDÁN';
-      } else if (activeBank === 'TNL') {
-        titleEl.textContent = '🌀 FAMILIA TNL: TÚNELES 3D ARQUITECTÓNICOS, TUBERÍAS NEÓN & MECHA';
-      } else if (activeBank === 'FLW') {
-        titleEl.textContent = '🕸️ FAMILIA FLW: CUERDAS LISSAJOUS, PLEXUS LÁSER, FERROFLUIDO & ONDAS';
-      } else if (activeBank === 'STG') {
-        titleEl.textContent = '⚡ FAMILIA STG: LÁSERES SKYWARD, MOVING HEADS, PCB & SKYLINE 3D';
-      } else if (activeBank === 'DSC') {
-        titleEl.textContent = '🪩 FAMILIA DSC: BOLA DISCO LED 3D, PUNTOS HORIZONTE & BOKEH PROFUNDO';
-      } else if (activeBank === 'VTX') {
-        titleEl.textContent = '🔥 FAMILIA VTX: PLASMA, JETS PYRO, FLOR DE LA VIDA & GOBO ESCENARIO';
-      } else if (activeBank === 'FLT') {
-        titleEl.textContent = 'FAMILIA 1: GEOMETRÍA 100% PLANA (SIN BRILLO NI EFECTOS)';
-      } else if (activeBank === 'MIN') {
-        titleEl.textContent = 'FAMILIA 2: ARCOS, ECLIPSES, METRÓNOMO Y MINIMALISMO';
-      } else if (activeBank === 'MOT') {
-        titleEl.textContent = 'FAMILIA 3: CORTINAS DE ESCENARIO, MARCO 4 ESQUINAS Y SIMETRÍA';
-      } else if (activeBank === 'GEO') {
-        titleEl.textContent = 'FAMILIA 4: FORMAS GEOMÉTRICAS 2D (CUADRADOS, TRIÁNGULOS Y POLÍGONOS)';
-      } else if (activeBank === 'KIN') {
-        titleEl.textContent = 'FAMILIA 5: LÍNEAS DE GROSOR VARIABLE Y BARRIDOS IZQ ➔ DER';
-      } else {
-        titleEl.textContent = 'FAMILIA 6: OBJETOS 3D VOLUMÉTRICOS (CUBO, PIRÁMIDE, ESFERA, GIROSCOPIO Y PÓRTICOS)';
-      }
+      titleEl.textContent = activeGroup ? activeGroup.title : `FAMILIA ${activeBank}`;
     }
   }
 
   _buildPaletteGrid() {
     const grid = document.getElementById('palette-grid');
-    if (!grid) return;
-    grid.innerHTML = '';
+    const modalGrid = document.getElementById('palette-modal-grid');
+    if (grid) grid.innerHTML = '';
+    if (modalGrid) modalGrid.innerHTML = '';
     this.paletteButtons = [];
-    this.wizardCards = [];
 
-    PALETTES.forEach((pal) => {
+    const makeSwatch = (pal) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-palette-swatch';
@@ -886,9 +878,21 @@ export class ConsoleController {
         this.state.paletteFastFade = true;
         this.syncBridge?._pushStatusToRemoteServer?.();
       });
-      grid.appendChild(btn);
-      this.paletteButtons.push(btn);
-    });
+      this.paletteButtons.push({ id: pal.id, el: btn });
+      return btn;
+    };
+
+    if (grid) {
+      DIRECT_PALETTE_IDS.forEach((palId) => {
+        const pal = PALETTES.find((p) => p.id === palId);
+        if (pal) grid.appendChild(makeSwatch(pal));
+      });
+    }
+    if (modalGrid) {
+      PALETTES.forEach((pal) => {
+        modalGrid.appendChild(makeSwatch(pal));
+      });
+    }
   }
 
   _buildWizardModal() {
@@ -1059,7 +1063,20 @@ export class ConsoleController {
       wizardBarsBtns: Array.from(document.querySelectorAll('.wizard-bars-btn')),
       wizardBgFillBtns: Array.from(document.querySelectorAll('.wizard-bgfill-btn')),
       bgModeBtns: Array.from(document.querySelectorAll('.btn-bg-mode')),
-      resScaleBtns: Array.from(document.querySelectorAll('.btn-res-scale'))
+      resScaleBtns: Array.from(document.querySelectorAll('.btn-res-scale')),
+      btnToggleApFamilies: $('btn-toggle-ap-families'),
+      apPoolFamiliesDrawer: $('ap-pool-families-drawer'),
+      btnOpenMappingModal: $('btn-open-mapping-modal'),
+      btnOpenMediaModal: $('btn-open-media-modal'),
+      btnOpenStyleModal: $('btn-open-style-modal'),
+      btnOpenFxModal: $('btn-open-fx-modal'),
+      btnOpenPaletteModal: $('btn-open-palette-modal'),
+      mappingModalBackdrop: $('mapping-modal-backdrop'),
+      mediaModalBackdrop: $('media-modal-backdrop'),
+      styleModalBackdrop: $('style-modal-backdrop'),
+      fxModalBackdrop: $('fx-modal-backdrop'),
+      paletteModalBackdrop: $('palette-modal-backdrop'),
+      modalTriggerBtns: Array.from(document.querySelectorAll('.modal-trigger-btn'))
     };
   }
 
@@ -1086,9 +1103,62 @@ export class ConsoleController {
       st.simpleUiMode = !st.simpleUiMode;
       document.body.classList.toggle('simple-ui-mode', st.simpleUiMode);
       if (d.btnToggleSimpleUi) {
-        d.btnToggleSimpleUi.textContent = st.simpleUiMode ? '✨ MODO: FÁCIL' : '🎛️ MODO: PRO';
+        d.btnToggleSimpleUi.textContent = st.simpleUiMode ? '✨ FÁCIL' : '🎛 PRO';
         d.btnToggleSimpleUi.classList.toggle('pro-active', !st.simpleUiMode);
       }
+    });
+
+    const openToolModal = (modalId) => {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.remove('hidden');
+      if (modalId === 'mapping-modal-backdrop') {
+        this._cslicePreviewSig = '';
+        this._editorSig = '';
+      }
+    };
+    const modalMap = [
+      [d.btnOpenMappingModal, 'mapping-modal-backdrop'],
+      [d.btnOpenMediaModal, 'media-modal-backdrop'],
+      [d.btnOpenStyleModal, 'style-modal-backdrop'],
+      [d.btnOpenFxModal, 'fx-modal-backdrop'],
+      [d.btnOpenPaletteModal, 'palette-modal-backdrop']
+    ];
+    modalMap.forEach(([btn, targetId]) => {
+      btn?.addEventListener('click', () => openToolModal(targetId));
+    });
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-open-modal');
+        if (targetId) openToolModal(targetId);
+      });
+    });
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-close-modal');
+        document.getElementById(targetId)?.classList.add('hidden');
+      });
+    });
+    [d.mappingModalBackdrop, d.mediaModalBackdrop, d.styleModalBackdrop, d.fxModalBackdrop, d.paletteModalBackdrop].forEach((bd) => {
+      bd?.addEventListener('click', (e) => {
+        if (e.target === bd) bd.classList.add('hidden');
+      });
+    });
+    document.querySelectorAll('#media-modal-tabs [data-media-tab]').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        const key = tabBtn.getAttribute('data-media-tab');
+        document.querySelectorAll('#media-modal-tabs [data-media-tab]').forEach((b) => b.classList.toggle('active', b === tabBtn));
+        document.getElementById('media-pane-logo')?.classList.toggle('hidden-block', key !== 'logo');
+        document.getElementById('media-pane-text')?.classList.toggle('hidden-block', key !== 'text');
+        document.getElementById('media-pane-video')?.classList.toggle('hidden-block', key !== 'video');
+      });
+    });
+    d.btnToggleApFamilies?.addEventListener('click', () => {
+      if (!d.apPoolFamiliesDrawer) return;
+      const isHidden = d.apPoolFamiliesDrawer.classList.toggle('hidden-block');
+      d.btnToggleApFamilies.textContent = isHidden
+        ? '📂 FILTRAR POR FAMILIA (16 GRUPOS) ▾'
+        : '📂 OCULTAR FAMILIAS (16 GRUPOS) ▴';
     });
 
     // Modal de Ayuda Rápida
@@ -1165,8 +1235,8 @@ export class ConsoleController {
     d.apPoolBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         st.autopilotBankPool = btn.getAttribute('data-pool');
-        if (['PRO', 'HOLO', 'ART', 'TUN', 'OPT', 'FLX', 'PIX', 'RIG', 'SPK', 'NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2', 'REL', 'TNL', 'FLW', 'STG', 'DSC', 'VTX', 'GEO', 'KIN', 'FLT', 'SPC', 'MIN', 'MOT'].includes(st.autopilotBankPool)) {
-          st.activeBankTab = st.autopilotBankPool;
+        if (getGeneratorsForBankOrGroup(st.autopilotBankPool).length > 0) {
+          st.activeBankTab = resolveSuperBankId(st.autopilotBankPool);
           this._buildGeneratorBanks();
         }
       });
@@ -1625,6 +1695,11 @@ export class ConsoleController {
       // PANIC works always, even with a slider or text box focused
       if (e.key === 'Escape') {
         e.preventDefault();
+        const openModals = Array.from(document.querySelectorAll('.help-modal-backdrop:not(.hidden)'));
+        if (openModals.length > 0) {
+          openModals.forEach((m) => m.classList.add('hidden'));
+          return;
+        }
         this._triggerPanic();
         return;
       }
@@ -1637,8 +1712,9 @@ export class ConsoleController {
         this.toggleCleanOutputMode();
       } else if (key === 'tab') {
         e.preventDefault();
-        const order = ['FLT', 'MIN', 'MOT', 'GEO', 'KIN', 'SPC'];
-        const nextIdx = (order.indexOf(this.state.activeBankTab) + 1) % order.length;
+        const order = getResolvedBankGroups().map((g) => g.id);
+        const cur = resolveSuperBankId(this.state.activeBankTab);
+        const nextIdx = (order.indexOf(cur) + 1) % order.length;
         this.state.activeBankTab = order[nextIdx];
         this._buildGeneratorBanks();
       } else if (key === 'p') {
@@ -1673,11 +1749,10 @@ export class ConsoleController {
         this.autopilot.triggerNextScene();
       } else if (key === 'r') {
         this.autopilot.randomizeMacrosNow();
-      } else if (key >= '1' && key <= '8') {
-        const bankOffsets = { GEO: 0, KIN: 8, FLT: 16, SPC: 24, MIN: 32, MOT: 40, PRO: 48 };
-        const bankOffset = bankOffsets[this.state.activeBankTab] || 0;
-        const genIdx = bankOffset + (parseInt(key, 10) - 1);
-        this.autopilot.triggerNextScene(genIdx);
+      } else if (key >= '1' && key <= '9') {
+        const activeGens = getGeneratorsForBankOrGroup(resolveSuperBankId(this.state.activeBankTab));
+        const pick = activeGens[parseInt(key, 10) - 1];
+        if (pick) this.autopilot.triggerNextScene(pick.id);
       }
     });
 
@@ -1998,10 +2073,56 @@ export class ConsoleController {
       this.directSceneBtns[i]?.classList.toggle('live-mix', isLive);
     }
 
-    // Palette Swatches
+    // Palette Swatches (Direct 8 + Full 30 Modal)
     for (let i = 0; i < this.paletteButtons.length; i++) {
-      this.paletteButtons[i].classList.toggle('active', st.paletteTarget === i);
+      const item = this.paletteButtons[i];
+      item.el.classList.toggle('active', st.paletteTarget === item.id);
     }
+
+    // Active indicators on Modal Launcher Buttons
+    const mapSt = st.fx.mapping || {};
+    const edgeSt = st.fx.edgeBlend || {};
+    const isMapActive = Boolean(
+      mapSt.ledScalerEnabled ||
+      mapSt.sliceMode > 0 ||
+      mapSt.sliceOutlineMode > 0 ||
+      mapSt.cornerPin ||
+      mapSt.showTestGrid ||
+      edgeSt.mode > 0 ||
+      (Array.isArray(mapSt.masks) && mapSt.masks.some((mk) => mk && mk.enabled))
+    );
+    const isMediaActive = Boolean(
+      (st.fx.logo && st.fx.logo.enabled) ||
+      (st.text && st.text.enabled) ||
+      (st.media && st.media.enabled)
+    );
+    const isStyleActive = Boolean(
+      st.shapeMode > 0 ||
+      st.styleMode > 0 ||
+      st.sweepMode > 0 ||
+      (st.fx.effect3d && st.fx.effect3d.mode > 0) ||
+      st.bgFillMode > 0
+    );
+    const isFxActive = Boolean(
+      !st.pureFlatBypassFx ||
+      st.bgMode !== 'SOLID' ||
+      st.fx.kaleidoscope.enabled ||
+      st.fx.rgbShift.enabled ||
+      st.fx.feedback.enabled ||
+      st.fx.glitch.enabled ||
+      st.fx.pixelate.enabled
+    );
+    d.btnOpenMappingModal?.classList.toggle('has-active', isMapActive);
+    d.btnOpenMediaModal?.classList.toggle('has-active', isMediaActive);
+    d.btnOpenStyleModal?.classList.toggle('has-active', isStyleActive);
+    d.btnOpenFxModal?.classList.toggle('has-active', isFxActive);
+    d.modalTriggerBtns?.forEach((b) => {
+      const tgt = b.getAttribute('data-open-modal');
+      if (tgt === 'mapping-modal-backdrop') b.classList.toggle('has-active', isMapActive);
+      else if (tgt === 'media-modal-backdrop') b.classList.toggle('has-active', isMediaActive);
+      else if (tgt === 'style-modal-backdrop') b.classList.toggle('has-active', isStyleActive);
+      else if (tgt === 'fx-modal-backdrop') b.classList.toggle('has-active', isFxActive);
+    });
 
     // Autopilot Brain Status & Progress
     d.btnAutopilotToggle?.classList.toggle('active', st.autopilot.enabled);

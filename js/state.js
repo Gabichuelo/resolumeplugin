@@ -2031,6 +2031,75 @@ export const AUTOPILOT_MODES = {
   }
 };
 
+export const SUPER_BANKS = [
+  { id: 'G_PRO', label: '★ PRO & ART', title: '★ PRO & ART (16): VISUAL LAB, SEDA 3D, CÁUSTICAS Y NEBULOSAS', color: '#ff9d00', banks: ['PRO', 'ART'] },
+  { id: 'G_HOLO', label: '🌌 HOLO & 4K', title: '🌌 HOLO & REFLEJOS 4K (16): AFTERLIFE, PRYDZ, BOKEH Y CUBO LIMINAL', color: '#c084fc', banks: ['HOLO', 'FLX'] },
+  { id: 'G_TUN', label: '🌀 TÚNELES 3D', title: '🌀 TÚNELES 3D (16): TÚNELES INFINITOS, TUBERÍAS NEÓN, TURBINA Y MECHA', color: '#f472b6', banks: ['TUN', 'TNL'] },
+  { id: 'G_CYB', label: '✨ NEÓN & CYBER', title: '✨ NEÓN & CYBER (16): ESPEJOS INFINITOS, PORTALES STARGATE Y CROMO', color: '#67e8f9', banks: ['NEO', 'CYB'] },
+  { id: 'G_LAS', label: '⚡ LÁSER & STAGE', title: '⚡ LÁSER & STAGE (16): ABANICOS LÁSER, MOVING HEADS, PCB Y SKYLINE 3D', color: '#34d399', banks: ['LAS', 'STG'] },
+  { id: 'G_PRZ', label: '💎 PRISMAS & RELIEVE', title: '💎 PRISMAS & RELIEVE 3D (16): CUBOS BISELADOS, VOXEL, CRISTALES Y PISTONES', color: '#38bdf8', banks: ['PRZ', 'REL'] },
+  { id: 'G_DOT', label: '🪩 PUNTOS & DISCO', title: '🪩 PUNTOS & DISCO LED (16): BOLA DISCO 3D, ESFERAS LED, PERLAS Y BOKEH', color: '#c084fc', banks: ['DOT', 'DSC'] },
+  { id: 'G_SPK', label: '🎆 SPARKS & COMETAS', title: '🎆 SPARKS & COMETAS (16): CHISPAS 3D, FUEGO FRÍO, METEORITOS Y GALAXIA', color: '#fbbf24', banks: ['SPK', 'STR'] },
+  { id: 'G_WAV', label: '🌊 ONDAS & PLEXUS', title: '🌊 ONDAS & PLEXUS (16): SEDA 3D, ESPECTRO, CUERDAS, PLEXUS Y FERROFLUIDO', color: '#2dd4bf', banks: ['WAV', 'FLW'] },
+  { id: 'G_KLD', label: '🔥 MANDALA & PLASMA', title: '🔥 MANDALA & PLASMA (16): CALEIDOSCOPIOS, FLOR DE LA VIDA, PYRO Y GOBOS', color: '#fb923c', banks: ['KLD', 'VTX'] },
+  { id: 'G_OPT', label: '👁️ ÓPTICO & HIPNO', title: '👁️ ÓPTICO & HIPNO (16): MOIRÉ, ESPIRALES, ESCHER, LABERINTOS Y FINALE 200', color: '#fda4af', banks: ['OPT', 'OPT2'] },
+  { id: 'G_ARC', label: '🏛 ARQ & RIG LED', title: '🏛 ARQUITECTURA & RIG LED (16): BÓVEDAS, COLUMNAS, BLINDERS Y STAGE RIG', color: '#cbd5e1', banks: ['ARC', 'RIG'] },
+  { id: 'G_PIX', label: '🎬 PIXABAY & 3D', title: '🎬 PIXABAY & OBJETOS 3D (16): SYNTHWAVE, MANDELBULB, CUBO Y GIROSCOPIO', color: '#facc15', banks: ['PIX', 'SPC'] },
+  { id: 'G_FLT', label: '⏹ PLANOS & MINIMAL', title: '⏹ PLANOS & MINIMAL (16): GEOMETRÍA PLANA, CÁPSULAS, ARCOS Y ECLIPSES', color: '#94a3b8', banks: ['FLT', 'MIN'] },
+  { id: 'G_GEO', label: '□ FORMAS & BARRIDOS', title: '□ FORMAS 2D & BARRIDOS (16): POLÍGONOS, BAUHAUS, PERSIANAS Y FLECHAS 3D', color: '#94a3b8', banks: ['GEO', 'KIN'] },
+  { id: 'G_MOT', label: '◫ ESCENARIO', title: '◫ ESCENARIO (8+): CORTINAS, MARCO 4 ESQUINAS, CASCADA Y TÓTEM LED', color: '#94a3b8', banks: ['MOT'] }
+];
+
+export const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];
+
+export function getResolvedBankGroups() {
+  const mappedBanks = new Set();
+  const groups = [];
+  for (const sb of SUPER_BANKS) {
+    sb.banks.forEach((b) => mappedBanks.add(b));
+    const gens = [];
+    for (const b of sb.banks) {
+      for (const g of GENERATORS) {
+        if (g.bank === b) gens.push(g);
+      }
+    }
+    if (gens.length > 0) {
+      groups.push({ ...sb, generators: gens });
+    }
+  }
+  const unmapped = GENERATORS.filter((g) => !mappedBanks.has(g.bank));
+  for (let i = 0; i < unmapped.length; i += 16) {
+    const chunk = unmapped.slice(i, i + 16);
+    const num = Math.floor(i / 16) + 1;
+    const extraBanks = Array.from(new Set(chunk.map((g) => g.bank)));
+    groups.push({
+      id: `G_NEW_${num}`,
+      label: `🆕 NUEVOS #${num}`,
+      title: `🆕 NUEVOS #${num} (${chunk.length}): ${extraBanks.join(' + ')}`,
+      color: '#38bdf8',
+      banks: extraBanks,
+      generators: chunk
+    });
+  }
+  return groups;
+}
+
+export function resolveSuperBankId(bankOrGroupId) {
+  const key = String(bankOrGroupId || '');
+  const groups = getResolvedBankGroups();
+  if (groups.some((g) => g.id === key)) return key;
+  const parent = groups.find((g) => g.banks.includes(key));
+  return parent ? parent.id : 'G_PRO';
+}
+
+export function getGeneratorsForBankOrGroup(key) {
+  const k = String(key || '');
+  const groups = getResolvedBankGroups();
+  const grp = groups.find((g) => g.id === k);
+  if (grp) return grp.generators;
+  return GENERATORS.filter((g) => g.bank === k);
+}
+
 export const BAR_STEP_OPTIONS = [0, 1, 4, 8, 16];
 
 export const BAR_STEP_SEQUENCES = {
@@ -2184,7 +2253,7 @@ export function createInitialState() {
     sweepMode: 0,             // 0: OFF, 1: L->R, 2: R->L, 3: PING-PONG, 4: SPLIT, 5: CURTAIN WIPE
     weightMode: 1,            // 1: Respira suavemente entre línea fina y gruesa
     pureFlatBypassFx: true,   // Mantiene la imagen nítida sin borrosidades ni RGBs aleatorios
-    activeBankTab: 'PRO',     // Arranca en el banco 'PRO' (Visual Lab) para máximo impacto gráfico
+    activeBankTab: 'G_PRO',   // Arranca en el súper-banco 'G_PRO' (16 loops PRO & ART)
     autopilotBankPool: 'ALL', // Rota por los 56 loops mejorados a nivel PRO para sesiones largas sin repetición
     activeWizardPreset: 'AUTO_PRO_56',
     wizardSpeed: 'normal',

@@ -17,7 +17,8 @@ import {
   MEDIA_FX_MODES,
   BAR_STEP_SEQUENCES,
   CURATED_ART_LOOKS,
-  WIZARD_PRESETS
+  WIZARD_PRESETS,
+  getGeneratorsForBankOrGroup
 } from '../state.js';
 import { PALETTES } from '../palettes.js';
 
@@ -284,30 +285,16 @@ export class AutopilotBrain {
       WIZ_PACK48: Array.from({ length: 48 }, (_, i) => 200 + i)
     };
     const EXTRA_STUDIO_BANKS = new Set(['NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2', 'REL', 'TNL', 'FLW', 'STG', 'DSC', 'VTX']);
-    return GENERATORS.filter((g) => {
-      if (WIZ_POOLS[bankPool]) return WIZ_POOLS[bankPool].includes(g.id);
-      if (EXTRA_STUDIO_BANKS.has(bankPool)) return g.bank === bankPool;
-      if (bankPool === 'PRO') return g.bank === 'PRO';
-      if (bankPool === 'HOLO') return g.bank === 'HOLO';
-      if (bankPool === 'ART') return g.bank === 'ART';
-      if (bankPool === 'TUN') return g.bank === 'TUN';
-      if (bankPool === 'OPT') return g.bank === 'OPT';
-      if (bankPool === 'FLX') return g.bank === 'FLX';
-      if (bankPool === 'PIX') return g.bank === 'PIX';
-      if (bankPool === 'RIG') return g.bank === 'RIG';
-      if (bankPool === 'SPK') return g.bank === 'SPK';
-      if (bankPool === 'PRO_MIX') {
-        return EXTRA_STUDIO_BANKS.has(g.bank) || g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'ART' || g.bank === 'TUN' || g.bank === 'OPT' || g.bank === 'FLX' || g.bank === 'PIX' || g.bank === 'RIG' || g.bank === 'SPK' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id);
-      }
-      if (bankPool === 'FLAT_GEO_KIN') return !EXTRA_STUDIO_BANKS.has(g.bank) && g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO' && g.bank !== 'ART' && g.bank !== 'TUN' && g.bank !== 'OPT' && g.bank !== 'FLX' && g.bank !== 'PIX' && g.bank !== 'RIG' && g.bank !== 'SPK';
-      if (bankPool === 'FLT') return g.bank === 'FLT';
-      if (bankPool === 'MIN') return g.bank === 'MIN';
-      if (bankPool === 'MOT') return g.bank === 'MOT';
-      if (bankPool === 'KIN') return g.bank === 'KIN';
-      if (bankPool === 'GEO') return g.bank === 'GEO';
-      if (bankPool === 'SPC') return g.bank === 'SPC';
-      return true;
-    }).map((g) => g.id);
+    if (WIZ_POOLS[bankPool]) return GENERATORS.filter((g) => WIZ_POOLS[bankPool].includes(g.id)).map((g) => g.id);
+    if (bankPool === 'PRO_MIX') {
+      return GENERATORS.filter((g) => EXTRA_STUDIO_BANKS.has(g.bank) || g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'ART' || g.bank === 'TUN' || g.bank === 'OPT' || g.bank === 'FLX' || g.bank === 'PIX' || g.bank === 'RIG' || g.bank === 'SPK' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id)).map((g) => g.id);
+    }
+    if (bankPool === 'FLAT_GEO_KIN') {
+      return GENERATORS.filter((g) => !EXTRA_STUDIO_BANKS.has(g.bank) && g.bank !== 'SPC' && g.bank !== 'PRO' && g.bank !== 'HOLO' && g.bank !== 'ART' && g.bank !== 'TUN' && g.bank !== 'OPT' && g.bank !== 'FLX' && g.bank !== 'PIX' && g.bank !== 'RIG' && g.bank !== 'SPK').map((g) => g.id);
+    }
+    const groupGens = getGeneratorsForBankOrGroup(bankPool);
+    if (groupGens.length > 0) return groupGens.map((g) => g.id);
+    return GENERATORS.map((g) => g.id);
   }
 
   /**

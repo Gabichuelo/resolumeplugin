@@ -1151,14 +1151,14 @@ const SHADER_FLAT_CAPSULES = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
 
-  float rows = floor(4.0 + uScale * 5.0); // 4 a 9 carriles limpios sin huecos vacíos
+  float rows = floor(3.0 + uScale * 3.0); // 3 a 6 carriles amplios y sedosos sin dientes de sierra
   float rowH = 1.72 / rows;
   float gy = p.y / rowH + rows * 0.5;
   float rowId = floor(gy);
   float ly = (fract(gy) - 0.5) * rowH;
   float inStage = step(0.0, rowId) * step(rowId, rows - 0.5);
 
-  float cellW = rowH * mix(1.95, 1.35, uComplexity);
+  float cellW = rowH * mix(2.05, 1.45, uComplexity);
   float rowDir = (mod(abs(rowId), 2.0) < 0.5) ? 1.0 : -1.0;
   float laneSpeed = (0.36 + hash21(vec2(rowId, 3.7)) * 0.30) * rowH;
   float gx = (p.x - uTime * laneSpeed * rowDir) / cellW;
@@ -1169,44 +1169,47 @@ void main() {
   float phase = uTime * 0.55 + cellHash * TAU + rowId * 0.85;
   float morph = 0.5 + 0.5 * sin(phase);
 
-  float rad = rowH * mix(0.14, 0.25, clamp(uThickness * 0.78 + 0.22 * uBeatPulse, 0.05, 1.0));
+  float rad = rowH * mix(0.20, 0.31, clamp(uThickness * 0.78 + 0.22 * uBeatPulse, 0.05, 1.0));
   float maxHalfLen = max(0.01, cellW * 0.30 - rad);
   float isOrbCell = step(0.5, mod(abs(cellId + rowId), 2.0));
-  float halfLen = mix(mix(rad * 0.25, maxHalfLen, morph), 0.0, isOrbCell);
+  float halfLen = mix(mix(rad * 0.28, maxHalfLen, morph), 0.0, isOrbCell);
 
   float swayX = sin(uTime * 0.72 + cellHash * TAU) * (cellW * 0.04) * (0.2 + 0.8 * uChaos);
   vec2 qp = vec2(lx - swayX, ly);
 
-  // SDF isotrópico exacto (cápsula perfectamente redonda en los extremos o esfera pura)
+  // SDF isotrópico exacto con anti-aliasing suave consciente de píxel (cero escalonado)
   float dCap = sdSegment(qp, vec2(-halfLen, 0.0), vec2(halfLen, 0.0)) - rad;
-  float cellFade = smoothstep(rowH * 0.48, rowH * 0.28, abs(ly))
-                 * smoothstep(cellW * 0.48, cellW * 0.30, abs(lx))
+  float cellFade = smoothstep(rowH * 0.49, rowH * 0.32, abs(ly))
+                 * smoothstep(cellW * 0.49, cellW * 0.32, abs(lx))
                  * inStage;
-  float fillMask = flatFill(dCap) * cellFade;
+  float px = max(2.2 / max(min(uResolution.x, uResolution.y), 1.0), fwidth(dCap) * 1.45);
+  float fillMask = smoothstep(px, -px, dCap) * cellFade;
 
-  // Acabado satinado luminoso (gradiente suave + brillo superior limpio, cero sombras negras)
+  // Normal esférica/cilíndrica 3D real desde la espina de la cápsula -> sombreado satinado ultra-limpio
+  vec2 spinePt = vec2(clamp(qp.x, -halfLen, halfLen), 0.0);
+  vec2 norm2 = (qp - spinePt) / max(rad, 0.001);
+  float nz = sqrt(max(1.0 - dot(norm2, norm2), 0.0001));
+  vec3 pillN = normalize(vec3(norm2, nz));
+  vec3 keyDir = normalize(vec3(-0.45, 0.68, 0.84));
+  vec3 halfVec = normalize(keyDir + vec3(0.0, 0.0, 1.0));
+  float diff = 0.28 + 0.72 * max(dot(pillN, keyDir), 0.0);
+  float spec = pow(max(dot(pillN, halfVec), 0.0001), 28.0) * 0.56;
+  float fresnel = pow(max(1.0 - pillN.z, 0.0001), 2.4) * 0.44;
+
   float horizT = clamp((qp.x / max(halfLen + rad, 0.01)) * 0.5 + 0.5, 0.0, 1.0);
   vec3 colA = proPalette(fract(rowId * 0.16 + cellHash * 0.22));
   vec3 colB = proPalette(fract(rowId * 0.16 + cellHash * 0.22 + 0.36));
   vec3 pillGrad = mix(colA, colB, horizT);
-
-  float topCurve = clamp((qp.y / max(rad, 0.005)) * 0.5 + 0.5, 0.0, 1.0);
-  float satinSheen = mix(0.76, 1.06, smoothstep(0.08, 0.92, topCurve));
-  float specLine = smoothstep(0.58, 0.94, topCurve) * smoothstep(-rad * 0.08, -rad * 0.42, dCap) * 0.26;
-
-  vec3 solidCol = pillGrad * satinSheen + mix(colB, vec3(1.0), 0.52) * specLine;
-  float borderW = mix(0.003, 0.010, uThickness);
-  float strokeMask = flatStroke(dCap, borderW) * cellFade;
+  vec3 solidCol = pillGrad * diff + mix(colB, vec3(1.0), 0.52) * spec + colB * fresnel;
 
   vec3 color = vec3(0.0);
   if (uStyleMode == 1 || uStyleMode == 2) {
-    color = mix(pillGrad * strokeMask * 0.95, solidCol * fillMask, (uStyleMode == 1) ? 0.85 : 0.0);
-    color += colB * strokeMask * 0.45;
+    float rimSoft = smoothstep(px * 2.8, px * 0.3, abs(dCap)) * cellFade;
+    color = mix(pillGrad * rimSoft * 0.92, solidCol * fillMask, (uStyleMode == 1) ? 0.92 : 0.0);
   } else {
-    float aura = exp(-max(dCap, 0.0) / max(rowH * 0.16, 0.015)) * 0.24 * cellFade;
-    float isOutlineOnly = mod(abs(cellId * 2.0 + rowId), 3.0) < 0.5 ? 1.0 : 0.0;
-    vec3 fillPart = solidCol * fillMask * mix(0.92, 0.32, isOutlineOnly);
-    color = fillPart + pillGrad * aura + renderNeonTube(dCap, borderW * 0.68, mix(colB, colA, isOrbCell)) * 0.72 * cellFade;
+    float aura = exp(-max(dCap, 0.0) / max(rowH * 0.18, 0.016)) * 0.28 * cellFade;
+    float rimBloom = exp(-abs(dCap) / max(px * 1.6, 0.006)) * 0.36 * cellFade;
+    color = solidCol * fillMask + pillGrad * (aura + rimBloom);
   }
 
   color = proGrade(color);
