@@ -762,7 +762,7 @@ function applyLinuxKioskKeyringFix() {
         } catch (_) {}
       }
     }
-    exec('chmod +x quitar-claves.sh instalar-luces-sl04.sh instalar-todo.sh clonar-m2.sh scripts/aether-usb-tether.sh scripts/update-via-phone-wifi.sh scripts/disable-usb-popups.sh 2>/dev/null || true; (sudo -n cp -f scripts/aether-usb-tether.sh /usr/local/bin/aether-usb-tether.sh && sudo -n chmod +x /usr/local/bin/aether-usb-tether.sh && sudo -n bash scripts/disable-usb-popups.sh) 2>/dev/null || true', { cwd: __dirname }, () => {});
+    exec('chmod +x quitar-claves.sh instalar-luces-sl04.sh instalar-todo.sh clonar-m2.sh scripts/aether-usb-tether.sh scripts/update-via-phone-wifi.sh scripts/disable-usb-popups.sh scripts/harden-minipc-stability.sh 2>/dev/null || true; (sudo -n cp -f scripts/aether-usb-tether.sh /usr/local/bin/aether-usb-tether.sh && sudo -n chmod +x /usr/local/bin/aether-usb-tether.sh && sudo -n bash scripts/disable-usb-popups.sh) 2>/dev/null || true', { cwd: __dirname }, () => {});
   } catch (_) {}
 }
 applyLinuxKioskKeyringFix();

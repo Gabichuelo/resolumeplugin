@@ -18,6 +18,7 @@ cat > /etc/udev/rules.d/99-aether-block-phone-cdrom.rules <<'EOF'
 # Bloquear CD-ROM virtuales de móviles (Honor Suite / HiSuite / Android) para que no abran ventanas sobre el Kiosco
 SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ENV{ID_CDROM}=="1", ENV{UDISKS_IGNORE}="1", ENV{UDISKS_AUTO}="0", ENV{UDISKS_PRESENTATION_HIDE}="1"
 SUBSYSTEM=="block", ATTRS{idVendor}=="12d1", ENV{ID_CDROM}=="1", ENV{UDISKS_IGNORE}="1", ENV{UDISKS_AUTO}="0", ENV{UDISKS_PRESENTATION_HIDE}="1"
+SUBSYSTEM=="block", ATTRS{idVendor}=="339b", ENV{ID_CDROM}=="1", ENV{UDISKS_IGNORE}="1", ENV{UDISKS_AUTO}="0", ENV{UDISKS_PRESENTATION_HIDE}="1"
 SUBSYSTEM=="block", ATTRS{idVendor}=="3537", ENV{ID_CDROM}=="1", ENV{UDISKS_IGNORE}="1", ENV{UDISKS_AUTO}="0", ENV{UDISKS_PRESENTATION_HIDE}="1"
 SUBSYSTEM=="block", ENV{ID_FS_LABEL}=="*Honor*|*HiSuite*|*Suite*", ENV{UDISKS_IGNORE}="1", ENV{UDISKS_AUTO}="0", ENV{UDISKS_PRESENTATION_HIDE}="1"
 EOF

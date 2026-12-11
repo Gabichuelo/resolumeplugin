@@ -468,6 +468,17 @@ if [ -d /boot/efi/EFI/ubuntu ]; then
   fi
 fi
 
+# Blindaje anti-cuelgues Intel i915 / C-states, Wi-Fi sin powersave, panic auto-reboot y watchdog
+if [ -f "$SCRIPT_DIR/scripts/harden-minipc-stability.sh" ]; then
+  cp -f "$SCRIPT_DIR/scripts/harden-minipc-stability.sh" /usr/local/bin/aether-harden-stability.sh
+  chmod +x /usr/local/bin/aether-harden-stability.sh
+  bash "$SCRIPT_DIR/scripts/harden-minipc-stability.sh" || true
+elif [ -f "$USER_HOME/resolumeplugin/scripts/harden-minipc-stability.sh" ]; then
+  cp -f "$USER_HOME/resolumeplugin/scripts/harden-minipc-stability.sh" /usr/local/bin/aether-harden-stability.sh
+  chmod +x /usr/local/bin/aether-harden-stability.sh
+  bash "$USER_HOME/resolumeplugin/scripts/harden-minipc-stability.sh" || true
+fi
+
 # 6. Crear comando corto de 1 palabra 'quitar-claves'
 echo "[6/6] Creando comando corto 'quitar-claves'..."
 cat > /usr/local/bin/quitar-claves <<EOF
