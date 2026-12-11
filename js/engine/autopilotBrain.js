@@ -283,9 +283,17 @@ export class AutopilotBrain {
       WIZ_DOTS_SPARKS: [112, 113, 114, 115, 116, 117, 118, 119, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167],
       WIZ_PRISMS_KLD: [144, 145, 146, 147, 148, 149, 150, 151, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199],
       WIZ_PACK48: Array.from({ length: 48 }, (_, i) => 200 + i),
-      WIZ_MEGA64: Array.from({ length: 64 }, (_, i) => 248 + i)
+      WIZ_MEGA64: Array.from({ length: 64 }, (_, i) => 248 + i),
+      WIZ_W3_64: Array.from({ length: 64 }, (_, i) => 312 + i),
+      WIZ_W4_64: Array.from({ length: 64 }, (_, i) => 376 + i)
     };
-    const EXTRA_STUDIO_BANKS = new Set(['NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2', 'REL', 'TNL', 'FLW', 'STG', 'DSC', 'VTX', 'HEX16', 'WLP16', 'TLK16', 'HYP16']);
+    const EXTRA_STUDIO_BANKS = new Set([
+      'NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2',
+      'REL', 'TNL', 'FLW', 'STG', 'DSC', 'VTX',
+      'HEX16', 'WLP16', 'TLK16', 'HYP16',
+      'HUD16', 'EQ16', 'SCU16', 'STR16',
+      'MAP16', 'FER16', 'SAC16', 'GOB16'
+    ]);
     if (WIZ_POOLS[bankPool]) return GENERATORS.filter((g) => WIZ_POOLS[bankPool].includes(g.id)).map((g) => g.id);
     if (bankPool === 'PRO_MIX') {
       return GENERATORS.filter((g) => EXTRA_STUDIO_BANKS.has(g.bank) || g.bank === 'PRO' || g.bank === 'HOLO' || g.bank === 'ART' || g.bank === 'TUN' || g.bank === 'OPT' || g.bank === 'FLX' || g.bank === 'PIX' || g.bank === 'RIG' || g.bank === 'SPK' || g.bank === 'SPC' || [4, 17, 33, 37].includes(g.id)).map((g) => g.id);

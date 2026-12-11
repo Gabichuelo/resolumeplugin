@@ -234,11 +234,155 @@ export const EXTRA_GENERATORS_200 = [
   { id: 308, bank: 'HYP16', code: 'HYP16-309', name: 'CRISTAL CENTRAL & ESPIRAL', shortName: 'CRISTAL ESPIRAL', category: 'CRISTAL / VÓRTICE', description: 'Cristal 3D facetado frente a una espiral de bandas neón.' },
   { id: 309, bank: 'HYP16', code: 'HYP16-310', name: 'SUNBURST ABANICO MINIMAL', shortName: 'SUNBURST MINIMAL', category: 'RADIAL / LIMPIO', description: 'Abanico radial arquitectónico de rayos geométricos sobre negro.' },
   { id: 310, bank: 'HYP16', code: 'HYP16-311', name: 'VÓRTICE PLASMA LÍQUIDO', shortName: 'PLASMA LÍQUIDO', category: 'FLUIDO / SEDA', description: 'Remolino fluido 3D de seda y plasma luminoso.' },
-  { id: 311, bank: 'HYP16', code: 'HYP16-312', name: 'ESPEJO CUÁNTICO DE ESTRELLAS', shortName: 'ESPEJO CUÁNTICO', category: 'PARTÍCULAS / EJE', description: 'Columna central luminosa con nube simétrica de estrellas 3D.' }
+  { id: 311, bank: 'HYP16', code: 'HYP16-312', name: 'ESPEJO CUÁNTICO DE ESTRELLAS', shortName: 'ESPEJO CUÁNTICO', category: 'PARTÍCULAS / EJE', description: 'Columna central luminosa con nube simétrica de estrellas 3D.' },
+
+  // MEGA-BANK HUD16 (312..327): SCI-FI HUD, ESFERAS, REACTORES & INTERFACES CYBER (16)
+  { id: 312, bank: 'HUD16', code: 'HUD16-313', name: 'RADAR ORBITAL HUD', shortName: 'RADAR ORBITAL', category: 'HUD / RADAR', description: 'Anillos orbitales concéntricos con marcas de telemetría y haz radar.' },
+  { id: 313, bank: 'HUD16', code: 'HUD16-314', name: 'DIAL REACTOR ADN', shortName: 'DIAL REACTOR', category: 'HUD / REACTOR', description: 'Dial circular de reactor sci-fi con marcas rotatorias y núcleo.' },
+  { id: 314, bank: 'HUD16', code: 'HUD16-315', name: 'ICOSFERA GLITCH 3D', shortName: 'ICOSFERA 3D', category: '3D / MALLA', description: 'Icosfera geodésica 3D luminosa con destello cromático técnico.' },
+  { id: 315, bank: 'HUD16', code: 'HUD16-316', name: 'VISOR HEX CUBOS 3D', shortName: 'VISOR HEX 3D', category: 'HUD / 3D', description: 'Pila isométrica de cubos 3D enmarcada en visor HUD hexagonal.' },
+  { id: 316, bank: 'HUD16', code: 'HUD16-317', name: 'BURBUJA ÓPTICA COBALTO', shortName: 'BURBUJA ÓPTICA', category: 'HUD / CRISTAL', description: 'Anillos cobalto excéntricos con burbujas ópticas flotantes.' },
+  { id: 317, bank: 'HUD16', code: 'HUD16-318', name: 'ORBE PLASMA CRISTAL', shortName: 'ORBE PLASMA', category: '3D / PLASMA', description: 'Orbe translúcido con cáusticas internas y satélites orbitales.' },
+  { id: 318, bank: 'HUD16', code: 'HUD16-319', name: 'TELEMETRÍA DIAMANTE HUD', shortName: 'TELEMETRÍA ◇', category: 'HUD / TELEMETRÍA', description: 'Barra horizontal de telemetría con apertura de diamante central.' },
+  { id: 319, bank: 'HUD16', code: 'HUD16-320', name: 'ESCALERA NEÓN PIXEL', shortName: 'ESCALERA PIXEL', category: 'CYBER / PIXEL', description: 'Trazos láser pixelados en escalera diagonal sobre retícula.' },
+  { id: 320, bank: 'HUD16', code: 'HUD16-321', name: 'TURBINA RADAR TAGI', shortName: 'TURBINA TAGI', category: 'MECHA / RADAR', description: 'Turbina radar cromada circular con arcos de escaneo segmentados.' },
+  { id: 321, bank: 'HUD16', code: 'HUD16-322', name: 'MOTOR MECHA XRAD', shortName: 'MOTOR XRAD', category: 'MECHA / CROMO', description: 'Chasis simétrico cromo-cian con núcleo hexagonal de fusión.' },
+  { id: 322, bank: 'HUD16', code: 'HUD16-323', name: 'PLATO HUD BEAT 3D', shortName: 'PLATO HUD 3D', category: 'HUD / FUGA', description: 'Platos HUD 3D en perspectiva girando con segmentos bitono.' },
+  { id: 323, bank: 'HUD16', code: 'HUD16-324', name: 'COLISEO TURBINA 3D', shortName: 'COLISEO 3D', category: 'ARQ 3D / HUD', description: 'Turbina arquitectónica escalonada 3D iluminada en estudio.' },
+  { id: 324, bank: 'HUD16', code: 'HUD16-325', name: 'PULSO ORBITAL DATOS', shortName: 'PULSO DATOS', category: 'CYBER / FLUJO', description: 'Cinta curva de flujo de datos 3D con balizas triangulares.' },
+  { id: 325, bank: 'HUD16', code: 'HUD16-326', name: 'MURO CÁPSULAS DATOS', shortName: 'MURO DATOS', category: 'HUD / 3D', description: 'Pared 3D inclinada de cápsulas cúbicas de datos con barrido.' },
+  { id: 326, bank: 'HUD16', code: 'HUD16-327', name: 'ÁRBOL CIRCUITO RADIAL', shortName: 'CIRCUITO RADIAL', category: 'PCB / RADIAL', description: 'Estallido radial tipo árbol de circuitos y nodos luminosos.' },
+  { id: 327, bank: 'HUD16', code: 'HUD16-328', name: 'ASPAS BLINDADAS HEX', shortName: 'ASPAS HEX', category: 'MECHA / HEX', description: 'Aspas blindadas hexagonales biseladas girando en torno al núcleo.' },
+
+  // MEGA-BANK EQ16 (328..343): AUDIO EQ, OSCILOSCOPIOS, CUBOS OBSIDIANA & COLUMNAS (16)
+  { id: 328, bank: 'EQ16', code: 'EQ16-329', name: 'OSCILOSCOPIO RING EQ', shortName: 'RING EQ', category: 'AUDIO / OSC', description: 'Osciloscopio circular reactivo con barras de espectro radiales.' },
+  { id: 329, bank: 'EQ16', code: 'EQ16-330', name: 'DIAMANTE RAYO EQ', shortName: 'DIAMANTE RAYO', category: 'AUDIO / LÁSER', description: 'Diamante neón rotatorio con descarga eléctrica de espectro vivo.' },
+  { id: 330, bank: 'EQ16', code: 'EQ16-331', name: 'SOLAR BURST EQ', shortName: 'SOLAR BURST EQ', category: 'AUDIO / RADIAL', description: 'Estallido solar de 360° en barras EQ con eclipse negro central.' },
+  { id: 331, bank: 'EQ16', code: 'EQ16-332', name: 'PIRÁMIDE LED EQ', shortName: 'PIRÁMIDE LED EQ', category: 'AUDIO / LED', description: 'Pirámide triangular EQ luminosa sobre cortina de matriz LED.' },
+  { id: 332, bank: 'EQ16', code: 'EQ16-333', name: 'DUELO TORRES EQ 3D', shortName: 'DUELO TORRES', category: 'AUDIO / 3D', description: 'Dos muros de torres EQ enfrentados en fuga 3D profunda.' },
+  { id: 333, bank: 'EQ16', code: 'EQ16-334', name: 'CÚPULA EQ CILÍNDRICA', shortName: 'CÚPULA EQ 3D', category: 'AUDIO / DOMO', description: 'Cúpula cilíndrica 3D envuelta en bandas LED reactivas.' },
+  { id: 334, bank: 'EQ16', code: 'EQ16-335', name: 'PIRÁMIDE BIT BLASTER', shortName: 'BIT BLASTER', category: 'AUDIO / BIT', description: 'Pirámide de barras horizontales EQ con partículas laterales.' },
+  { id: 335, bank: 'EQ16', code: 'EQ16-336', name: 'CIUDAD OBSIDIANA LED', shortName: 'CIUDAD OBSIDIANA', category: '3D / CIUDAD', description: 'Rascacielos obsidiana 3D atravesados por rendijas verticales neón.' },
+  { id: 336, bank: 'EQ16', code: 'EQ16-337', name: 'CUBO OBSIDIANA NEÓN', shortName: 'CUBO OBSIDIANA', category: '3D / OBSIDIANA', description: 'Gran cubo obsidiana 3D biselado con hendiduras neón afiladas.' },
+  { id: 337, bank: 'EQ16', code: 'EQ16-338', name: 'CRUZ OBSIDIANA 3D', shortName: 'CRUZ OBSIDIANA', category: '3D / RETÍCULA', description: 'Malla de cubos oscuros biselados con cruces neón bitono.' },
+  { id: 338, bank: 'EQ16', code: 'EQ16-339', name: 'TUBOS VACÍO PLASMA', shortName: 'TUBOS PLASMA', category: 'AUDIO / PLASMA', description: 'Columnas de vidrio oscuro con arcos de plasma eléctricos.' },
+  { id: 339, bank: 'EQ16', code: 'EQ16-340', name: 'TÚNEL CUBOS DISCO', shortName: 'TÚNEL CUBOS', category: 'TÚNEL / CUBOS', description: 'Corredor profundo en fuga 3D de cubos perfilados multicolor.' },
+  { id: 340, bank: 'EQ16', code: 'EQ16-341', name: 'CORTINA LED ÁMBAR', shortName: 'CORTINA ÁMBAR', category: 'LED / ÁMBAR', description: 'Cortina ondulante horizontal de puntos LED cálidos ámbar.' },
+  { id: 341, bank: 'EQ16', code: 'EQ16-342', name: 'LLUVIA MATRIZ LED', shortName: 'LLUVIA LED', category: 'LED / MATRIX', description: 'Lluvia vertical dorada de columnas en matriz LED luminosa.' },
+  { id: 342, bank: 'EQ16', code: 'EQ16-343', name: 'SILUETA CUBOS RAYOS', shortName: 'CUBOS GOD-RAY', category: '3D / RAYOS', description: 'Cubos oscuros flotantes retroiluminados por haces radiales.' },
+  { id: 343, bank: 'EQ16', code: 'EQ16-344', name: 'OCTAEDRO BLUEPRINT', shortName: 'OCTAEDRO 3D', category: '3D / CRISTAL', description: 'Octaedro metálico 3D flotando sobre retícula hexagonal técnica.' },
+
+  // MEGA-BANK SCU16 (344..359): TUBOS ESCULTURALES 3D, HÉLICES, CABLES & ESPIRALES (16)
+  { id: 344, bank: 'SCU16', code: 'SCU16-345', name: 'JAULA GIROSCOPIO 3D', shortName: 'JAULA GIRO 3D', category: '3D / ESCULTURA', description: 'Esfera central brillante dentro de anillos giroscopio metálicos.' },
+  { id: 345, bank: 'SCU16', code: 'SCU16-346', name: 'SACACORCHOS ANILLOS', shortName: 'SACACORCHOS', category: 'HÉLICE / ANILLOS', description: 'Sacacorchos en fuga de anillos neón bitono entrelazados.' },
+  { id: 346, bank: 'SCU16', code: 'SCU16-347', name: 'CABLES TRENZADOS 3D', shortName: 'CABLES TRENZA', category: '3D / CABLES', description: 'Cables sinusoidales 3D trenzados con brillo especular.' },
+  { id: 347, bank: 'SCU16', code: 'SCU16-348', name: 'CORTINA ESTELAR WARP', shortName: 'CORTINA WARP', category: 'MALLA / WARP', description: 'Cortina de malla estelar deformada con ondas 3D fluidas.' },
+  { id: 348, bank: 'SCU16', code: 'SCU16-349', name: 'RED LÁSER ELÉCTRICA', shortName: 'RED ELÉCTRICA', category: 'LÁSER / ONDA', description: 'Retícula láser cuadrada distorsionada por turbulencia eléctrica.' },
+  { id: 349, bank: 'SCU16', code: 'SCU16-350', name: 'ONDAS TOPOGRÁFICAS', shortName: 'TOPO ONDAS', category: 'LÍNEAS / TOPO', description: 'Curvas de nivel topográficas multicolor fluyendo en relieve.' },
+  { id: 350, bank: 'SCU16', code: 'SCU16-351', name: 'TÚNEL CINTAS NEÓN', shortName: 'CINTAS NEÓN', category: 'TÚNEL / CINTAS', description: 'Túnel helicoidal de cintas neón curvadas girando al fondo.' },
+  { id: 351, bank: 'SCU16', code: 'SCU16-352', name: 'MUELLE TORO WIREFRAME', shortName: 'MUELLE TORO', category: 'WIREFRAME / TORO', description: 'Muelle toroidal helicoidal en trazo wireframe luminoso.' },
+  { id: 352, bank: 'SCU16', code: 'SCU16-353', name: 'DOBLE HÉLICE PUNTOS', shortName: 'HÉLICE PUNTOS', category: 'ADN / PUNTOS', description: 'Onda doble hélice formada por hileras de esferas bokeh.' },
+  { id: 353, bank: 'SCU16', code: 'SCU16-354', name: 'TÚNEL BOKEH DISCO', shortName: 'TÚNEL BOKEH', category: 'DISCO / BOKEH', description: 'Túnel circular profundo de grandes puntos bokeh disco cálidos.' },
+  { id: 354, bank: 'SCU16', code: 'SCU16-355', name: 'NAUTILUS ESFERAS 3D', shortName: 'NAUTILUS 3D', category: '3D / ESPIRAL', description: 'Espiral áurea nautilus construida con esferas 3D sombreadas.' },
+  { id: 355, bank: 'SCU16', code: 'SCU16-356', name: 'VÓRTICE TUBOS CROMO', shortName: 'TUBOS CROMO', category: '3D / CROMO', description: 'Vórtice 3D de engranajes tubulares cromados entrelazados.' },
+  { id: 356, bank: 'SCU16', code: 'SCU16-357', name: 'ESPIRAL CROMO LÍQUIDO', shortName: 'ESPIRAL CROMO', category: 'CROMO / FLUIDO', description: 'Caracola en espiral 3D de cromo líquido y obsidiana cian.' },
+  { id: 357, bank: 'SCU16', code: 'SCU16-358', name: 'ESCALERA CARACOL 3D', shortName: 'ESCALERA 3D', category: '3D / ORO', description: 'Turbina escalera de caracol 3D dorada girando en profundidad.' },
+  { id: 358, bank: 'SCU16', code: 'SCU16-359', name: 'ESCULTURA VÉRTEBRAS', shortName: 'VÉRTEBRAS 3D', category: '3D / BIO', description: 'Escultura metálica cobalto tipo columna vertebral y costillas.' },
+  { id: 359, bank: 'SCU16', code: 'SCU16-360', name: 'HÉLICE CRISTAL ROJO', shortName: 'HÉLICE RUBÍ', category: 'HÉLICE / CRISTAL', description: 'Doble hélice cruzada de tubos y cerchas de cristal rubí.' },
+
+  // MEGA-BANK STR16 (360..375): ESTRELLAS, VECTORES MINIMALISTAS & TÚNELES HIPNO (16)
+  { id: 360, bank: 'STR16', code: 'STR16-361', name: 'ESTRELLA MATRIZ LED', shortName: 'ESTRELLA LED', category: 'ESTRELLAS / LED', description: 'Estrellas concéntricas de 5 puntas dibujadas con puntos LED.' },
+  { id: 361, bank: 'STR16', code: 'STR16-362', name: 'EMANACIÓN ESTRELLAS', shortName: 'EMANACIÓN ☆', category: 'ESTRELLAS / NEÓN', description: 'Marcos expansivos concéntricos de estrellas neón de alto contraste.' },
+  { id: 362, bank: 'STR16', code: 'STR16-363', name: 'GLOBO CONSTELACIÓN', shortName: 'GLOBO ESTRELLA', category: 'DISCO / 3D', description: 'Globo 3D disco giratorio texturizado con constelaciones estelares.' },
+  { id: 363, bank: 'STR16', code: 'STR16-364', name: 'ESTRELLAS PARTÍCULAS', shortName: 'ESTRELLAS POLVO', category: 'PARTÍCULAS / ☆', description: 'Contornos concéntricos de estrellas formados por polvo luminoso.' },
+  { id: 364, bank: 'STR16', code: 'STR16-365', name: 'TÚNEL RAYAS BURTON', shortName: 'RAYAS BURTON', category: 'TÚNEL / OP-ART', description: 'Túnel hipnótico de pilares retorcidos a rayas en alto contraste.' },
+  { id: 365, bank: 'STR16', code: 'STR16-366', name: 'CUEVA ACERO HELADO', shortName: 'CUEVA ACERO', category: '3D / TÚNEL', description: 'Caverna 3D de púas de cristal metálico helado en avance continuo.' },
+  { id: 366, bank: 'STR16', code: 'STR16-367', name: 'TÚNEL ESTRELLA CALIBRE', shortName: 'TÚNEL CALIBRE', category: 'TÚNEL / ÓPTICO', description: 'Túnel óptico de estrella tentacular blanco/color sobre negro.' },
+  { id: 367, bank: 'STR16', code: 'STR16-368', name: 'ANILLO LED PERFORADO', shortName: 'ANILLO PERFORADO', category: '3D / LED', description: 'Anillo LED blanco brillante sobre pared oscura perforada 3D.' },
+  { id: 368, bank: 'STR16', code: 'STR16-369', name: 'ÓRBITAS TANGENTES', shortName: 'ÓRBITAS LÁSER', category: 'MINIMAL / LÁSER', description: 'Anillos orbitales minimalistas con finas tangentes láser giratorias.' },
+  { id: 369, bank: 'STR16', code: 'STR16-370', name: 'BARRAS NEÓN DIAGONAL', shortName: 'BARRAS DIAGONAL', category: 'MINIMAL / NEÓN', description: 'Barras luminosas diagonales bitono deslizándose limpiamente.' },
+  { id: 370, bank: 'STR16', code: 'STR16-371', name: 'MARCO DENTADO RADIAL', shortName: 'MARCO DENTADO', category: 'HUD / CLUB', description: 'Marco rectangular inclinado con marcas radiales dentadas.' },
+  { id: 371, bank: 'STR16', code: 'STR16-372', name: 'NÚCLEO CUBO CHISPAS', shortName: 'CUBO CHISPAS', category: 'ORO / SPARKS', description: 'Núcleo dorado isométrico rodeado de media luna de chispas.' },
+  { id: 372, bank: 'STR16', code: 'STR16-373', name: 'ORIGAMI POLIEDRO 3D', shortName: 'ORIGAMI 3D', category: '3D / POLIEDRO', description: 'Poliedro origami facetado y arrugado en plata y negro.' },
+  { id: 373, bank: 'STR16', code: 'STR16-374', name: 'MONTAÑA CHEVRON WIRE', shortName: 'CHEVRON WIRE', category: 'MINIMAL / WIRE', description: 'Ondas paralelas wireframe estilo sierra chevron en fuga.' },
+  { id: 374, bank: 'STR16', code: 'STR16-375', name: 'FLECHAS ENLAZADAS', shortName: 'FLECHAS CLUB', category: 'VECTOR / CLUB', description: 'Flechas geométricas entrelazadas convergiendo en marco central.' },
+  { id: 375, bank: 'STR16', code: 'STR16-376', name: 'ESPIRAL TRIÁNGULOS', shortName: 'ESPIRAL △', category: 'SPIRAL / WIRE', description: 'Espiral logarítmica wireframe de triángulos entrelazados.' },
+
+  // MEGA-BANK MAP16 (376..391): 3D PROJECTION MAPPING & RELIEVE ARQUITECTÓNICO (16)
+  { id: 376, bank: 'MAP16', code: 'MAP16-377', name: 'PISTONES HEX 3D WAVE', shortName: 'PISTONES HEX', category: 'MAPPING / 3D', description: 'Muro 3D de pistones hexagonales azul cobalto en ondas suaves.' },
+  { id: 377, bank: 'MAP16', code: 'MAP16-378', name: 'RELIEVE CRUCES ISO', shortName: 'RELIEVE CRUCES', category: 'MAPPING / RELIEVE', description: 'Mosaico 3D arquitectónico de cruces biseladas con relieve.' },
+  { id: 378, bank: 'MAP16', code: 'MAP16-379', name: 'ESTRELLA RELIEVE 3D', shortName: 'ESTRELLA MAPPING', category: 'MAPPING / METAL', description: 'Pared octogonal escalonada 3D en relieve simétrico metálico.' },
+  { id: 379, bank: 'MAP16', code: 'MAP16-380', name: 'LAMAS BLANCAS 3D', shortName: 'LAMAS BLANCAS', category: 'MAPPING / BLANCO', description: 'Oleaje de lamas blancas arquitectónicas 3D girando en secuencia.' },
+  { id: 380, bank: 'MAP16', code: 'MAP16-381', name: 'MOSAICO CUBOS ROTOR', shortName: 'CUBOS ROTOR', category: 'MAPPING / CUBOS', description: 'Rejilla de cubos 3D rotando con tapas de color luminoso.' },
+  { id: 381, bank: 'MAP16', code: 'MAP16-382', name: 'TÚNEL COLUMNAS CUBO', shortName: 'COLUMNAS CUBO', category: 'MAPPING / 3D', description: 'Corredor profundo de columnas cuadradas extruidas en ondas 3D.' },
+  { id: 382, bank: 'MAP16', code: 'MAP16-383', name: 'ESPIRAL CILINDROS 3D', shortName: 'ESPIRAL PRISMAS', category: 'MAPPING / COLOR', description: 'Muro curvo de filas 3D barridas por ondas de color vibrante.' },
+  { id: 383, bank: 'MAP16', code: 'MAP16-384', name: 'ANILLOS BLOQUES 3D', shortName: 'ANILLOS BLOQUES', category: 'MAPPING / RADIAL', description: 'Anillos concéntricos de bloques metálicos 3D pulsando al ritmo.' },
+  { id: 384, bank: 'MAP16', code: 'MAP16-385', name: 'PRISMAS ABATIBLES 3D', shortName: 'PRISMAS 3D', category: 'MAPPING / PRISMAS', description: 'Muro arquitectónico de prismas triangulares girando ante luz rasante.' },
+  { id: 385, bank: 'MAP16', code: 'MAP16-386', name: 'ORIGAMI AZUL 3D', shortName: 'ORIGAMI AZUL', category: 'MAPPING / ORIGAMI', description: 'Placas triangulares origami azul cobalto plegándose con bisel.' },
+  { id: 386, bank: 'MAP16', code: 'MAP16-387', name: 'MALLA ARISTA FUEGO', shortName: 'ARISTA FUEGO', category: 'MAPPING / LAVA', description: 'Placas triangulares oscuras con bordes incandescentes de fuego.' },
+  { id: 387, bank: 'MAP16', code: 'MAP16-388', name: 'ROMBOS INCANDESCENTES', shortName: 'ROMBOS FUEGO', category: 'MAPPING / BRASA', description: 'Retícula simétrica de rombos oscuros con canales incandescentes.' },
+  { id: 388, bank: 'MAP16', code: 'MAP16-389', name: 'RELIEVE BLANCO FLIP', shortName: 'BLANCO FLIP', category: 'MAPPING / CLEAN', description: 'Baldosas blancas puras 3D abatiéndose con sombra de contacto.' },
+  { id: 389, bank: 'MAP16', code: 'MAP16-390', name: 'ESCÁNER BLOQUES 3D', shortName: 'ESCÁNER BLOQUE', category: 'MAPPING / TECH', description: 'Pared metálica acanalada 3D recorrida por un haz escáner.' },
+  { id: 390, bank: 'MAP16', code: 'MAP16-391', name: 'OBSIDIANA BISEL ORO', shortName: 'OBSIDIANA ORO', category: 'MAPPING / ORO', description: 'Cubos obsidiana pulida con filete dorado deslizándose en 3D.' },
+  { id: 391, bank: 'MAP16', code: 'MAP16-392', name: 'HORMIGÓN CUBOS 3D', shortName: 'HORMIGÓN 3D', category: 'MAPPING / STONE', description: 'Relieve limpio arquitectónico de cubos de hormigón extruidos.' },
+
+  // MEGA-BANK FER16 (392..407): FERROFLUIDOS, MERCURIO CROMO & LÍQUIDOS NEÓN (16)
+  { id: 392, bank: 'FER16', code: 'FER16-393', name: 'REACTOR FERROFLUIDO', shortName: 'FERRO REACTOR', category: 'FERRO / 3D', description: 'Cubo magnético de ferrofluido negro brillante envisor HUD.' },
+  { id: 393, bank: 'FER16', code: 'FER16-394', name: 'NUDO MERCURIO 3D', shortName: 'NUDO MERCURIO', category: 'CROMO / 3D', description: 'Toro-nudo 3D de mercurio líquido cromado con reflejo especular.' },
+  { id: 394, bank: 'FER16', code: 'FER16-395', name: 'MURO METAL LÍQUIDO', shortName: 'METAL LÍQUIDO', category: 'CROMO / FLUIDO', description: 'Superficie líquida metálica negra con reflejos de estudio.' },
+  { id: 395, bank: 'FER16', code: 'FER16-396', name: 'PICOS FERRO BRASA', shortName: 'PICOS FERRO', category: 'FERRO / LAVA', description: 'Montañas magnéticas de ferrofluido con brasas en los valles.' },
+  { id: 396, bank: 'FER16', code: 'FER16-397', name: 'PLATA LÍQUIDA FLOW', shortName: 'PLATA LÍQUIDA', category: 'CROMO / ONDAS', description: 'Interferencias fluidas de plata líquida en alto contraste.' },
+  { id: 397, bank: 'FER16', code: 'FER16-398', name: 'COSTILLAS CROMO 3D', shortName: 'COSTILLAS CROMO', category: 'CROMO / SIMETRÍA', description: 'Ondas simétricas esculpidas en cromo blanco plateado.' },
+  { id: 398, bank: 'FER16', code: 'FER16-399', name: 'ABISMO BIOLUMINISCENTE', shortName: 'ABISMO BIO', category: 'BIO / ÁMBAR', description: 'Filamentos abisales oscuros con orbes bioluminiscentes ámbar.' },
+  { id: 399, bank: 'FER16', code: 'FER16-400', name: 'FLORES CROMO ORIGAMI', shortName: 'FLORES CROMO', category: '3D / CROMO', description: 'Flores origami esculpidas en cromo pulido girando suavemente.' },
+  { id: 400, bank: 'FER16', code: 'FER16-401', name: 'ANÉMONA PROFUNDA', shortName: 'ANÉMONA BIO', category: 'BIO / ESQUEMA', description: 'Tallos abisales mecidos con puntas bioluminiscentes cian.' },
+  { id: 401, bank: 'FER16', code: 'FER16-402', name: 'TÚNEL ANÉMONA FUEGO', shortName: 'TÚNEL ANÉMONA', category: 'TÚNEL / BIO', description: 'Vórtice radial de filamentos luminosos fuego y azul eléctrico.' },
+  { id: 402, bank: 'FER16', code: 'FER16-403', name: 'REJILLA TOPO 4D', shortName: 'TOPO 4D', category: 'WIRE / TOPO', description: 'Curvas topográficas blancas 4D fluyendo sobre fondo negro.' },
+  { id: 403, bank: 'FER16', code: 'FER16-404', name: 'ONDAS LÍQUIDAS CIAN', shortName: 'ONDAS CIAN', category: 'FLUIDO / 3D', description: 'Plano 3D infinito de ondas líquidas concéntricas azul cian.' },
+  { id: 404, bank: 'FER16', code: 'FER16-405', name: 'GRIETA DIMENSIONAL', shortName: 'GRIETA PLASMA', category: 'PLASMA / HAZ', description: 'Fisura horizontal de plasma azul eléctrico con rayos de luz.' },
+  { id: 405, bank: 'FER16', code: 'FER16-406', name: 'CÁUSTICAS AGUA NEÓN', shortName: 'CÁUSTICAS NEÓN', category: 'AGUA / VORONOI', description: 'Cáusticas celulares brillantes de agua neón sobre negro.' },
+  { id: 406, bank: 'FER16', code: 'FER16-407', name: 'MARMOLADO ORO POP', shortName: 'MÁRMOL ORO', category: 'FLUIDO / POP', description: 'Bandas marmoladas en oro líquido, blanco puro y obsidiana.' },
+  { id: 407, bank: 'FER16', code: 'FER16-408', name: 'LAZOS MAGNÉTICOS', shortName: 'LAZOS MAGNÉTICO', category: 'CAMPO / NEÓN', description: 'Curvas de campo magnético entrelazadas en naranja y cobalto.' },
+
+  // MEGA-BANK SAC16 (408..423): GEOMETRÍA SAGRADA, MANDALAS, FRACTALES 3D & ARPAS (16)
+  { id: 408, bank: 'SAC16', code: 'SAC16-409', name: 'TRIÁNGULO ESPIRÓGRAFO', shortName: '△ ESPIRÓGRAFO', category: 'SAGRADA / △', description: 'Triángulo equilátero sagrado dentro de anillo de espirógrafo.' },
+  { id: 409, bank: 'SAC16', code: 'SAC16-410', name: 'PENTAGRAMA TEJIDO', shortName: 'PENTAGRAMA', category: 'SAGRADA / MANDALA', description: 'Mandala sagrado pentagonal tejido en verde esmeralda y oro.' },
+  { id: 410, bank: 'SAC16', code: 'SAC16-411', name: 'MANDALA METATRÓN', shortName: 'METATRÓN', category: 'SAGRADA / NEÓN', description: 'Cubo de Metatrón luminoso y geometría floral multicolor.' },
+  { id: 411, bank: 'SAC16', code: 'SAC16-412', name: 'ESTRELLA HEX NODOS', shortName: 'HEX NODOS', category: 'SAGRADA / HEX', description: 'Estrella hexagonal cristalina rodeada de seis hexágonos satélite.' },
+  { id: 412, bank: 'SAC16', code: 'SAC16-413', name: 'TRI-PRISMA SAGRADO', shortName: 'TRI-PRISMA', category: 'SAGRADA / 3D', description: 'Prisma triangular biselado 3D enmarcado por anillos astronómicos.' },
+  { id: 413, bank: 'SAC16', code: 'SAC16-414', name: 'TETRAEDRO SIERPINSKI', shortName: 'SIERPINSKI 3D', category: 'FRACTAL / ORO', description: 'Pirámide fractal Sierpinski dorada 3D sobre rejilla hexagonal.' },
+  { id: 414, bank: 'SAC16', code: 'SAC16-415', name: 'FLOR DE LA VIDA 3D', shortName: 'FLOR VIDA 3D', category: 'SAGRADA / BRONCE', description: 'Flor de la Vida sagrada en relieve metálico biselado.' },
+  { id: 415, bank: 'SAC16', code: 'SAC16-416', name: 'COPO FRACTAL ORO', shortName: 'COPO FRACTAL', category: 'FRACTAL / JULIA', description: 'Mandala copo fractal fino de órbita dorada y ámbar.' },
+  { id: 416, bank: 'SAC16', code: 'SAC16-417', name: 'MANCUERNA FRACTAL 3D', shortName: 'HIPER-FRACTAL', category: 'FRACTAL / 3D', description: 'Escultura hiper-fractal simétrica 3D con bandas grabadas.' },
+  { id: 417, bank: 'SAC16', code: 'SAC16-418', name: 'ESPONJA MENGER 3D', shortName: 'MENGER 3D', category: 'FRACTAL / VUELO', description: 'Vuelo por el interior de una esponja de Menger fractal dorada.' },
+  { id: 418, bank: 'SAC16', code: 'SAC16-419', name: 'ORBE MANDELBULB 3D', shortName: 'MANDELBULB 3D', category: 'FRACTAL / ORBE', description: 'Núcleo fractal Mandelbulb 3D irradiando haces violeta y oro.' },
+  { id: 419, bank: 'SAC16', code: 'SAC16-420', name: 'ARPA CUERDAS VERDE', shortName: 'ARPA CUERDAS', category: 'ARMÓNICO / HARP', description: 'Arpa simétrica luminosa de cuerdas armónicas en fase.' },
+  { id: 420, bank: 'SAC16', code: 'SAC16-421', name: 'JAULA LISSAJOUS', shortName: 'JAULA LISSAJOUS', category: 'LÍNEAS / ARMÓNICO', description: 'Jaula simétrica de cintas Lissajous luminosas entrelazadas.' },
+  { id: 421, bank: 'SAC16', code: 'SAC16-422', name: 'FLOR ESPIRÓGRAFO', shortName: 'FLOR ESPIRÓGRAFO', category: 'ESPIRÓGRAFO', description: 'Rosa luminosa de espirógrafo multipétalo en cian eléctrico.' },
+  { id: 422, bank: 'SAC16', code: 'SAC16-423', name: 'COPO CIMÁTICO', shortName: 'COPO CIMÁTICO', category: 'CIMÁTICA / HIELO', description: 'Patrón nodal de interferencia cimática cuántica cristalina.' },
+  { id: 423, bank: 'SAC16', code: 'SAC16-424', name: 'FLOR ATÓMICA FUEGO', shortName: 'FLOR ATÓMICA', category: 'SAGRADA / FUEGO', description: 'Estallido floral de doce órbitas elípticas oro y magenta.' },
+
+  // MEGA-BANK GOB16 (424..439): GOBOS B&W OP-ART, MINIMAL CLUB & CIRCUITOS CYBER (16)
+  { id: 424, bank: 'GOB16', code: 'GOB16-425', name: 'GOBO PUNTOS OP-ART', shortName: 'GOBO PUNTOS', category: 'GOBO / B&W', description: 'Mandala concéntrico gobo de puntos op-art en blanco puro.' },
+  { id: 425, bank: 'GOB16', code: 'GOB16-426', name: 'ESFERA AJEDREZ 3D', shortName: 'ESFERA AJEDREZ', category: 'OP-ART / 3D', description: 'Esfera 3D ajedrezada suspendida entre planos damero.' },
+  { id: 426, bank: 'GOB16', code: 'GOB16-427', name: 'TÚNEL DAMERO SUNBURST', shortName: 'DAMERO SUNBURST', category: 'OP-ART / TÚNEL', description: 'Rayos radiales B&W fundiéndose en vórtice de damero.' },
+  { id: 427, bank: 'GOB16', code: 'GOB16-428', name: 'TORO INFINITO DOBLE', shortName: 'TORO DOBLE', category: 'OP-ART / TORO', description: 'Distorsión bipolar hipnótica de doble ojo en blanco y negro.' },
+  { id: 428, bank: 'GOB16', code: 'GOB16-429', name: 'CELOSÍA STENCIL GOBO', shortName: 'CELOSÍA GOBO', category: 'GOBO / STENCIL', description: 'Celosía geométrica de arcos y rombos estilo gobo rotatorio.' },
+  { id: 429, bank: 'GOB16', code: 'GOB16-430', name: 'RAYOS ONDULADOS B&W', shortName: 'RAYOS ONDA B&W', category: 'OP-ART / RAYOS', description: 'Rayos solares hipnóticos ondulantes en altísimo contraste B&W.' },
+  { id: 430, bank: 'GOB16', code: 'GOB16-431', name: 'CORREDOR DIAMANTES OP', shortName: 'CORREDOR ◇ OP', category: 'OP-ART / FUGA', description: 'Corredor ilusionista de malla romboidal en blanco y negro.' },
+  { id: 431, bank: 'GOB16', code: 'GOB16-432', name: 'MANDALA ESTELAR GOBO', shortName: 'MANDALA GOBO', category: 'GOBO / MANDALA', description: 'Mandala gobo ornamental blanco nítido sobre negro puro.' },
+  { id: 432, bank: 'GOB16', code: 'GOB16-433', name: 'TÚNEL CUADROS MINIMAL', shortName: 'CUADROS MINIMAL', category: 'MINIMAL / CLUB', description: 'Marcos cuadrados rotatorios minimalistas en blanco afilado.' },
+  { id: 433, bank: 'GOB16', code: 'GOB16-434', name: 'ANILLOS HUD MINIMAL', shortName: 'ANILLOS MINIMAL', category: 'MINIMAL / HUD', description: 'Anillos segmentados blancos girando en sentido contrario.' },
+  { id: 434, bank: 'GOB16', code: 'GOB16-435', name: 'OJOS TURQUESA TILE', shortName: 'OJOS TURQUESA', category: 'MINIMAL / TILE', description: 'Teselado luminoso en turquesa de óvalos geométricos concéntricos.' },
+  { id: 435, bank: 'GOB16', code: 'GOB16-436', name: 'HEX ARQUITECTÓNICO', shortName: 'HEX MINIMAL', category: 'MINIMAL / HEX', description: 'Baliza hexagonal blanca con haces luminosos simétricos.' },
+  { id: 436, bank: 'GOB16', code: 'GOB16-437', name: 'MARCOS NEÓN STACK', shortName: 'MARCOS STACK', category: 'MINIMAL / NEÓN', description: 'Marcos neón cuadrados entrelazados orbitando con limpieza.' },
+  { id: 437, bank: 'GOB16', code: 'GOB16-438', name: 'DOBLE RUEDA LED', shortName: 'DOBLE RUEDA', category: 'LED / CLUB', description: 'Dos ruletas radiales LED tricolores pulsando al compás.' },
+  { id: 438, bank: 'GOB16', code: 'GOB16-439', name: 'CIRCUITO PCB COBALTO', shortName: 'PCB COBALTO', category: 'CYBER / PCB', description: 'Pistas simétricas de circuito PCB azul cobalto con pulsos.' },
+  { id: 439, bank: 'GOB16', code: 'GOB16-440', name: 'PLACA CYBER ÁMBAR', shortName: 'PLACA ÁMBAR', category: 'CYBER / ÁMBAR', description: 'Esquema de placa base futurista con buses y bloques ámbar.' }
 ];
 
 export const EXTRA_CURATED_LOOKS_200 = {};
-for (let id = 120; id < 312; id++) {
+for (let id = 120; id < 440; id++) {
   const bankIdx = Math.floor((id - 120) / 8);
   const presetPalettes = [
     [16, 20, 22, 14], // NEO
@@ -264,7 +408,23 @@ for (let id = 120; id < 312; id++) {
     [22, 16, 28, 14], // TLK16 A
     [28, 16, 29, 22], // TLK16 B
     [24, 20, 27, 22], // HYP16 A
-    [25, 23, 27, 19]  // HYP16 B
+    [25, 23, 27, 19], // HYP16 B
+    [16, 20, 24, 28], // HUD16 A
+    [22, 28, 16, 14], // HUD16 B
+    [28, 16, 29, 22], // EQ16 A
+    [14, 22, 27, 20], // EQ16 B
+    [25, 23, 27, 19], // SCU16 A
+    [20, 24, 26, 14], // SCU16 B
+    [16, 22, 24, 27], // STR16 A
+    [14, 28, 18, 22], // STR16 B
+    [16, 20, 28, 22], // MAP16 A
+    [27, 14, 22, 28], // MAP16 B
+    [20, 28, 16, 25], // FER16 A
+    [22, 14, 27, 24], // FER16 B
+    [27, 24, 20, 25], // SAC16 A
+    [25, 21, 14, 27], // SAC16 B
+    [28, 16, 22, 20], // GOB16 A
+    [16, 24, 27, 14]  // GOB16 B
   ];
   EXTRA_CURATED_LOOKS_200[id] = {
     palettes: presetPalettes[bankIdx] || [20, 22, 24, 27],

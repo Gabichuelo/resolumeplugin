@@ -1555,9 +1555,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (312 LOOPS PRO)',
+    title: 'TODO EN AUTO (440 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 312 loops en 20 súper-familias (Relieve 3D, Mega-Bancos x16 HEX/WLP/TLK/HYP, Túneles, Láseres, Disco LED, Hologramas y más) casi 5 horas sin repetir.',
+    desc: 'Recorre los 440 loops en 28 súper-familias (Relieve/Mapping 3D, HUD Sci-Fi, EQ, Ferrofluidos, Geometría Sagrada, Gobos, Túneles, Láseres y más) casi 7 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1581,6 +1581,36 @@ export const WIZARD_PRESETS = [
     styleMode: 0,
     startGen: 248,
     palettes: [16, 18, 20, 22, 24, 27, 28]
+  },
+  {
+    id: 'MEGA_PACK_W3_64',
+    icon: '🛰️',
+    title: 'OLEADA 3: HUD, EQ, TUBOS & ☆ (64)',
+    badge: 'OLEADA 3',
+    desc: '64 estilos únicos x16: HUD16 Sci-Fi, EQ16 Audio & Cubos, SCU16 Hélices & Cables 3D y STR16 Estrellas & Túneles.',
+    pool: 'WIZ_W3_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 312,
+    palettes: [16, 20, 22, 24, 27, 28]
+  },
+  {
+    id: 'MEGA_PACK_W4_64',
+    icon: '🧱',
+    title: 'OLEADA 4: MAPPING, FERRO, SAGRADA & GOBO (64)',
+    badge: 'OLEADA 4',
+    desc: '64 estilos únicos x16: MAP16 Relieve 3D, FER16 Ferrofluidos & Mercurio, SAC16 Mandalas & Fractales 3D y GOB16 Gobos Op-Art.',
+    pool: 'WIZ_W4_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 376,
+    palettes: [14, 16, 20, 24, 27, 28]
   },
   {
     id: 'PACK_48_LOOPS_248',
@@ -2066,7 +2096,15 @@ export const SUPER_BANKS = [
   { id: 'G_HEX16', label: '⬢ HEX16 RELIEVE', title: '⬢ HEX16 RELIEVE 3D (16): PISTONES HEX, TEMPLO DORADO, ORIGAMI & CRISTALES', color: '#38bdf8', banks: ['HEX16'] },
   { id: 'G_WLP16', label: '🌀 WLP16 TÚNELES', title: '🌀 WLP16 TÚNELES (16): COMPUERTAS SCI-FI, VORONOI, WORMHOLES & BÓVEDAS', color: '#f472b6', banks: ['WLP16'] },
   { id: 'G_TLK16', label: '⚡ TLK16 CLUB HUD', title: '⚡ TLK16 CLUB HUD (16): LÁSERES TOOLKIT, RADAR, ESCUDO & GRIETAS LÁSER', color: '#34d399', banks: ['TLK16'] },
-  { id: 'G_HYP16', label: '👁 HYP16 OP-ART', title: '👁 HYP16 OP-ART (16): PÉTALES CROMO, OJO ÓPTICO, DAMERO & FRACTALES', color: '#e879f9', banks: ['HYP16'] }
+  { id: 'G_HYP16', label: '👁 HYP16 OP-ART', title: '👁 HYP16 OP-ART (16): PÉTALES CROMO, OJO ÓPTICO, DAMERO & FRACTALES', color: '#e879f9', banks: ['HYP16'] },
+  { id: 'G_HUD16', label: '🛰 HUD16 SCI-FI', title: '🛰 HUD16 SCI-FI (16): RADAR ORBITAL, REACTORES, ICOSFERA & MOTORES MECHA', color: '#38bdf8', banks: ['HUD16'] },
+  { id: 'G_EQ16', label: '📊 EQ16 AUDIO', title: '📊 EQ16 AUDIO (16): OSCILOSCOPIOS, CUBOS OBSIDIANA, TORRES EQ & LED MATRIX', color: '#f43f5e', banks: ['EQ16'] },
+  { id: 'G_SCU16', label: '🧬 SCU16 TUBOS 3D', title: '🧬 SCU16 TUBOS 3D (16): GIROSCOPIO, CABLES TRENZADOS, CINTAS & VÉRTEBRAS', color: '#a855f7', banks: ['SCU16'] },
+  { id: 'G_STR16', label: '⭐ STR16 ESTRELLAS', title: '⭐ STR16 ESTRELLAS (16): ESTRELLAS LED, GLOBO CONSTELACIÓN, CUEVAS & ORIGAMI', color: '#facc15', banks: ['STR16'] },
+  { id: 'G_MAP16', label: '🧱 MAP16 RELIEVE 3D', title: '🧱 MAP16 RELIEVE 3D (16): PISTONES HEX, PRISMAS, ORIGAMI AZUL & OBSIDIANA', color: '#60a5fa', banks: ['MAP16'] },
+  { id: 'G_FER16', label: '💧 FER16 FERROFLUID', title: '💧 FER16 FERROFLUIDO (16): MERCURIO 3D, METAL LÍQUIDO, CÁUSTICAS & BIOLUM', color: '#2dd4bf', banks: ['FER16'] },
+  { id: 'G_SAC16', label: '🔯 SAC16 SAGRADA', title: '🔯 SAC16 SAGRADA (16): METATRÓN, SIERPINSKI, MENGER, MANDELBULB & ARPAS', color: '#f59e0b', banks: ['SAC16'] },
+  { id: 'G_GOB16', label: '◐ GOB16 GOBO B&W', title: '◐ GOB16 GOBO B&W (16): OP-ART AJEDREZ 3D, GOBOS STENCIL, MINIMAL & PCB', color: '#e2e8f0', banks: ['GOB16'] }
 ];
 
 export const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];
@@ -2433,8 +2471,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 312)
-      lapTotalLoops: 312,      // Total de loops en la vuelta actual (312 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 440)
+      lapTotalLoops: 440,      // Total de loops en la vuelta actual (440 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
