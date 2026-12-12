@@ -663,44 +663,56 @@ const SHADER_SLIDING_MONOLITHS = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
 
-  float panelsX = floor(1.0 + uScale * 3.0);
-  float panelsY = floor(1.0 + uComplexity * 2.0);
+  float cellScale = 1.0 + floor(uScale * 2.0 + uComplexity * 0.5);
+  vec2 grid = p * cellScale * 0.65;
+  vec2 baseId = floor(grid);
 
-  vec2 grid = vec2(p.x * panelsX * 0.5, p.y * panelsY * 0.5);
-  vec2 panelId = floor(grid);
-  vec2 localUv = fract(grid) - 0.5;
-
-  float h = hash21(panelId);
-  float doorSlide = sin(uTime * 0.36 + h * TAU) * 0.24;
-  vec2 doorP = localUv - vec2(doorSlide, 0.0);
-  float borderW = computeDynamicWeight(p, panelId.x + panelId.y * 3.0, 0.008, 0.05);
-
-  // Compuertas monolito 3D biseladas + reflejo infinito interior sin sombra rota
   const float eps = 0.005;
-  float prog = uTime * 0.12 + h * 2.0;
-  float dDoor = sdMorphProg(doorP, 0.38, prog);
-  vec2 dGrad = vec2(
-    sdMorphProg(doorP + vec2(eps, 0.0), 0.38, prog) - dDoor,
-    sdMorphProg(doorP + vec2(0.0, eps), 0.38, prog) - dDoor
-  ) / eps;
-  float dMirror1 = sdMorphProg(doorP * 1.32, 0.38, prog);
-  float dMirror2 = sdMorphProg(doorP * 1.75, 0.38, prog);
+  vec3 bodies = vec3(0.0);
+  vec3 glows = vec3(0.0);
 
-  float slitPos = cos(uTime * 0.48 + panelId.x) * 0.22;
-  float dSlit = abs(doorP.x - slitPos) - 0.008;
-  float innerSlit = flatFill(dSlit) * flatFill(dDoor);
+  // Evaluación 3x3 entre celdas vecinas para que ningún panel ni su halo queden cortados en bordes cuadrados
+  for (int ky = -1; ky <= 1; ky++) {
+    for (int kx = -1; kx <= 1; kx++) {
+      vec2 cellId = baseId + vec2(float(kx), float(ky));
+      vec2 localUv = grid - (cellId + 0.5);
 
-  vec3 colFrame = proPalette(h * 0.5 + 0.1);
-  vec3 colMirror = proPalette(h * 0.5 + 0.38);
-  vec3 colSlit = proPalette(0.65);
+      float h = hash21(cellId);
+      float doorSlide = sin(uTime * 0.36 + h * TAU) * 0.16;
+      vec2 doorP = localUv - vec2(doorSlide, 0.0);
+      float borderW = computeDynamicWeight(p, cellId.x + cellId.y * 3.0, 0.008, 0.045);
 
-  vec3 doorBody = shadeBevelShape(dDoor, dGrad, 0.08, colFrame * 0.35, colMirror, 0.75);
-  vec3 color = doorBody;
-  color += renderNeonTube(dDoor, borderW * 0.42, colFrame) * 0.80;
-  color += renderNeonTube(dMirror1, borderW * 0.28, colMirror) * 0.55;
-  color += renderNeonTube(dMirror2, borderW * 0.20, colSlit) * 0.34;
-  color += colSlit * innerSlit * 0.65;
+      float prog = uTime * 0.12 + h * 2.0;
+      float dDoor = sdMorphProg(doorP, 0.28, prog);
+      float dMirror1 = sdMorphProg(doorP * 1.32, 0.28, prog);
+      float dMirror2 = sdMorphProg(doorP * 1.75, 0.28, prog);
 
+      float slitPos = cos(uTime * 0.48 + cellId.x) * 0.16;
+      float dSlit = abs(doorP.x - slitPos) - 0.008;
+      float innerSlit = flatFill(dSlit) * flatFill(dDoor);
+
+      vec3 colFrame = proPalette(h * 0.5 + 0.1);
+      vec3 colMirror = proPalette(h * 0.5 + 0.38);
+      vec3 colSlit = proPalette(0.65);
+
+      float doorMask = flatFill(dDoor);
+      if (doorMask > 0.001) {
+        vec2 dGrad = vec2(
+          sdMorphProg(doorP + vec2(eps, 0.0), 0.28, prog) - dDoor,
+          sdMorphProg(doorP + vec2(0.0, eps), 0.28, prog) - dDoor
+        ) / eps;
+        vec3 doorBody = shadeBevelShape(dDoor, dGrad, 0.065, colFrame * 0.35, colMirror, 0.75);
+        bodies = mix(bodies, doorBody, doorMask);
+      }
+
+      glows += renderNeonTube(dDoor, borderW * 0.38, colFrame) * 0.75;
+      glows += renderNeonTube(dMirror1, borderW * 0.26, colMirror) * 0.50;
+      glows += renderNeonTube(dMirror2, borderW * 0.18, colSlit) * 0.32;
+      glows += colSlit * innerSlit * 0.62;
+    }
+  }
+
+  vec3 color = bodies + glows;
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();

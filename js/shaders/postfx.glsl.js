@@ -226,33 +226,26 @@ vec3 applyGlobalTunnelPupil(vec3 col, vec2 uv, float amount) {
 vec3 buildStageColorBackdrop(vec2 uv, float aspect) {
   vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
   float dx = abs(uv.x - 0.5);
-  float dy = abs(uv.y - 0.5);
   float rad = length(p);
   float ang = atan(p.y, p.x);
 
   vec3 colA = cosPalette(0.15 + uTime * 0.02);
   vec3 colB = cosPalette(0.64 + uTime * 0.02);
 
-  // Haces de luz escénicos diagonales y horizontales en las bandas laterales
+  // Baño de luz escénico suave hacia los laterales sin barras ni franjas artificiales
   float beam1 = 0.5 + 0.5 * cos(ang * 4.0 + uTime * 0.25);
-  float beam2 = 0.5 + 0.5 * sin((p.x * 2.1 - abs(p.y) * 1.4) * 3.0 - uTime * 0.45);
+  float beam2 = 0.5 + 0.5 * sin((p.x * 1.4 - abs(p.y) * 1.1) * 2.0 - uTime * 0.35);
   float wingFocus = smoothstep(0.14, 0.46, dx);
   float vignette = 1.0 - smoothstep(0.28, 1.35, rad);
 
-  // Marco y anillos geométricos sutiles para dar profundidad sin competir con el centro
-  float sideLine = 1.0 - smoothstep(0.002, 0.010, abs(dx - 0.39));
-  float outerRing = 1.0 - smoothstep(0.002, 0.012, abs(rad - (0.64 + 0.03 * uBeatPulse)));
-  float scanChev = smoothstep(0.55, 0.95, sin((dx * 16.0 - dy * 8.0) - uTime * 1.6)) * wingFocus;
-
-  vec3 wash = mix(colA * 0.36, colB * 0.42, beam1 * 0.65 + beam2 * 0.35);
+  vec3 wash = mix(colA * 0.34, colB * 0.40, beam1 * 0.65 + beam2 * 0.35);
   wash *= (0.45 + 0.55 * wingFocus) * (0.42 + 0.58 * vignette);
   wash *= (0.85 + 0.25 * uBeatPulse + 0.18 * uAudioFFT.x);
-  wash += mix(colB, colA, 0.5) * (sideLine * 0.22 + outerRing * 0.18 + scanChev * 0.14);
 
   // Mantener contraste oscuro para que la figura central destaque nítida
   float peak = max(wash.r, max(wash.g, wash.b));
-  if (peak > 0.48) wash *= 0.48 / peak;
-  return clamp(wash, 0.0, 0.48);
+  if (peak > 0.44) wash *= 0.44 / peak;
+  return clamp(wash, 0.0, 0.44);
 }
 
 vec3 sampleMirrorCopy(sampler2D tex, vec2 uv, vec2 targetCenter, vec2 sampleScale, float signX, float signY) {
@@ -300,36 +293,27 @@ vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode, float tunnelPupil, fl
     vec3 quadCol = mix(quadRaw, quadRaw * palTint, 0.28) * quadFade * 0.88;
     framed = max(base, quadCol);
   } else if (mode == 2) {
-    // Modo 2: Espejo 2 Lados desde el borde exterior + Columnas LED laterales
+    // Modo 2: Espejo 2 Lados con respiración suave al beat y atmósfera lateral limpia
     float breathe = 1.06 - 0.04 * uBeatPulse;
     vec2 sideCenter = vec2((uv.x < 0.5) ? 0.0 : 1.0, 0.5);
     vec3 wingRaw = sampleMirrorCopy(tex, uv, sideCenter, vec2(breathe, breathe), signX, 1.0);
     float sideFade = smoothstep(0.24, 0.36, dx) * centerSafe;
     vec3 wingCol = mix(wingRaw, wingRaw * cosPalette(0.38 + uTime * 0.025), 0.20) * sideFade * 0.85;
-
-    float pillarMask = smoothstep(0.452, 0.478, dx);
-    float innerBar = 1.0 - smoothstep(0.0015, 0.008, abs(dx - 0.445));
-    float chev = 0.45 + 0.55 * smoothstep(0.15, 0.85, sin((uv.y * 18.0 - dx * 24.0) - uTime * 2.2));
-    vec3 pillarCol = mix(cosPalette(0.14 + uTime * 0.03), cosPalette(0.72 + uTime * 0.03), chev);
-    pillarCol *= (pillarMask * (0.45 + 0.55 * chev) + innerBar * 0.55) * (0.75 + 0.35 * uBeatPulse) * centerSafe;
-    framed = max(base, max(wingCol, pillarCol));
+    vec3 bgSoft = buildStageColorBackdrop(uv, aspect) * 0.45 * centerSafe;
+    framed = max(base, max(wingCol, bgSoft));
   } else if (mode == 3) {
     // Modo 3: Relleno de Color Escénico detrás de la figura
     vec3 bg = buildStageColorBackdrop(uv, aspect);
     float fgPresence = smoothstep(0.08, 0.45, lumaOf(base));
     framed = max(base, bg * (1.0 - fgPresence * 0.65));
   } else {
-    // Modo 4: Híbrido Espejo 4 Esquinas (asomando desde esquina) + Color Escénico + Escuadras LED
+    // Modo 4: Híbrido Espejo 4 Esquinas (asomando desde esquina) + Color Escénico limpio
     vec2 quadCenter = vec2((uv.x < 0.5) ? 0.0 : 1.0, (uv.y < 0.5) ? 0.0 : 1.0);
     vec3 quadRaw = sampleMirrorCopy(tex, uv, quadCenter, vec2(1.24, 1.24), signX, signY);
     float quadFade = smoothstep(0.22, 0.35, dx) * smoothstep(0.10, 0.28, dy) * centerSafe;
     vec3 quadCol = mix(quadRaw, quadRaw * cosPalette(0.28 + uTime * 0.03), 0.26) * quadFade * 0.72;
     vec3 bg = buildStageColorBackdrop(uv, aspect) * 0.62;
-
-    float cornerBox = (1.0 - smoothstep(0.002, 0.008, max(abs(dx - 0.46), max(0.0, 0.36 - dy))))
-                    + (1.0 - smoothstep(0.002, 0.008, max(abs(dy - 0.45), max(0.0, 0.38 - dx))));
-    vec3 bracketCol = cosPalette(0.82 + uTime * 0.03) * clamp(cornerBox, 0.0, 1.0) * (0.35 + 0.30 * uBeatPulse) * centerSafe;
-    vec3 hybridFill = max(quadCol, bg) + bracketCol * 0.5;
+    vec3 hybridFill = max(quadCol, bg);
     float fgPresence = smoothstep(0.08, 0.45, lumaOf(base));
     framed = max(base, hybridFill * (1.0 - fgPresence * 0.45));
   }
