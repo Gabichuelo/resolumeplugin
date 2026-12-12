@@ -846,16 +846,30 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.48;
   vec2 qp = p * rot2D(0.785398);
-  float pitch = mix(0.32, 0.16, uScale);
-  float idx = floor(qp.x / pitch + 0.5);
-  float fx = qp.x - idx * pitch;
+  float pitch = mix(0.30, 0.16, uScale);
+  float baseLane = floor(qp.x / pitch + 0.5);
+  float w = mix(0.008, 0.022, uThickness);
+  float yCellLen = 1.15;
 
-  float slide = fract(qp.y * 0.45 - t * 0.35 * ((mod(idx, 2.0) < 0.5) ? 1.0 : -1.0) + idx * 0.23);
-  float barLen = smoothstep(0.05, 0.15, slide) * smoothstep(0.65, 0.52, slide);
-  float w = mix(0.008, 0.025, uThickness);
+  vec3 col = vec3(0.0);
+  // Multi-neighbor capsule SDF evaluation eliminates tile-edge bloom clipping and square shadow boxes
+  for (int k = -1; k <= 1; k++) {
+    float idx = baseLane + float(k);
+    float fx = qp.x - idx * pitch;
+    float parity = mod(abs(idx), 2.0);
+    float dir = (parity < 0.5) ? 1.0 : -1.0;
+    float yShift = qp.y - t * 0.52 * dir + idx * 0.37;
+    float baseSeg = floor(yShift / yCellLen + 0.5);
+    vec3 cBar = (parity < 0.5) ? proPalette(0.24) : proPalette(0.84);
 
-  vec3 cBar = (mod(idx, 2.0) < 0.5) ? proPalette(0.24) : proPalette(0.84);
-  vec3 col = renderNeonTube(abs(fx), w, cBar) * barLen * (0.92 + 0.3 * uBeatPulse);
+    for (int j = -1; j <= 1; j++) {
+      float seg = baseSeg + float(j);
+      float fy = yShift - seg * yCellLen;
+      float halfLen = mix(0.18, 0.34, hash21(vec2(idx, seg))) * (0.85 + 0.25 * uComplexity);
+      float dBar = length(vec2(fx, max(abs(fy) - halfLen, 0.0)));
+      col += renderNeonTube(dBar, w, cBar) * (0.82 + 0.28 * uBeatPulse);
+    }
+  }
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

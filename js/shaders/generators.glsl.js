@@ -2478,38 +2478,52 @@ void main() {
 `;
 
 /**
- * 47. MOT-47: ABANICO LÁSER DE TECHO Y SUELO (Top/Bottom Laser Fan)
- * Haces de líneas rectas que nacen desde arriba y abajo abriéndose suavemente en abanico.
+ * 47. MOT-47: CINTAS KINETIC 3D (Kinetic 3D Neon Ribbon Waves)
+ * Cintas luminosas tridimensionales a pantalla completa con paralaje de profundidad,
+ * bordes neón y pulso reactivo al beat (reemplaza al antiguo abanico de líneas).
  */
 const SHADER_MOT_LASER_FAN = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.55;
   vec3 color = vec3(0.0);
 
-  vec2 originTop = vec2(sin(uTime * 0.35) * 0.35, 1.15);
-  vec2 relTop = p - originTop;
-  float aTop = atan(relTop.x, -relTop.y);
+  int layers = 4 + int(floor(uComplexity * 3.0 + 0.5));
+  float baseW = mix(0.005, 0.016, uThickness);
 
-  float rays = floor(4.0 + uScale * 10.0);
-  float rayCoord = aTop * rays / PI;
-  float rayId = floor(rayCoord + 0.5);
-  float rayDist = abs(fract(rayCoord + 0.5) - 0.5) * length(relTop) * (PI / rays);
+  for (int i = 0; i < 7; i++) {
+    if (i >= layers) break;
+    float fi = float(i);
+    float depthT = fi / max(float(layers - 1), 1.0);
+    float zScale = 0.72 + fi * 0.16;
+    vec2 q = p * zScale;
+    float tilt = 0.14 * sin(t * 0.35 + fi * 0.85);
+    q = q * rot2D(tilt);
 
-  float w = computeDynamicWeight(p, rayId, 0.003, 0.032);
-  float fanSpread = 0.45 + 0.35 * (0.5 + 0.5 * sin(uTime * 0.45));
-  float inFan = smoothstep(fanSpread + 0.05, fanSpread, abs(aTop));
-  float topBeams = renderStrokeOrStyle(rayDist, w) * inFan;
+    float waveFreq = 1.8 + uScale * 1.4 + fi * 0.25;
+    float phase = t * (0.9 + fi * 0.14) + fi * 1.15;
+    float centerY = (fi - float(layers - 1) * 0.5) * 0.17
+                  + sin(q.x * waveFreq + phase) * 0.20
+                  + cos(q.x * (waveFreq * 0.55) - phase * 0.7) * 0.11;
 
-  vec3 colTop = iqPalette(rayId * 0.10);
-  color += colTop * topBeams * 0.85;
+    float dy = q.y - centerY;
+    float slope = waveFreq * 0.20 * cos(q.x * waveFreq + phase)
+                - (waveFreq * 0.55) * 0.11 * sin(q.x * (waveFreq * 0.55) - phase * 0.7);
+    float perpDist = abs(dy) / sqrt(1.0 + slope * slope);
 
-  if (uComplexity > 0.30) {
-    vec2 originBot = vec2(-sin(uTime * 0.35) * 0.35, -1.15);
-    vec2 relBot = p - originBot;
-    float aBot = atan(relBot.x, relBot.y);
-    float botDist = abs(fract(aBot * rays / PI + 0.5) - 0.5) * length(relBot) * (PI / rays);
-    float botBeams = renderStrokeOrStyle(botDist, w * 0.85) * smoothstep(fanSpread + 0.05, fanSpread, abs(aBot));
-    color += iqPalette(0.55) * botBeams * 0.70;
+    float ribbonHalf = (0.045 + 0.030 * uThickness) * (1.0 - depthT * 0.32) * (0.88 + 0.20 * uBeatPulse);
+    float bodyMask = 1.0 - smoothstep(ribbonHalf * 0.75, ribbonHalf + 0.015, perpDist);
+    float edgeDist = abs(perpDist - ribbonHalf);
+
+    vec3 cCore = iqPalette(0.12 + fi * 0.14);
+    vec3 cEdge = iqPalette(0.58 + fi * 0.14);
+    float sheens = 0.45 + 0.55 * smoothstep(-ribbonHalf, ribbonHalf, dy);
+    vec3 ribbonBody = cCore * (0.16 + 0.34 * sheens) * bodyMask;
+    vec3 ribbonRim = renderNeonTube(edgeDist, baseW * (1.1 - depthT * 0.25), mix(cCore, cEdge, 0.55));
+    float energyPulse = 0.75 + 0.25 * sin(q.x * 3.5 - t * 2.2 + fi * 1.4);
+
+    float depthFade = 1.0 - depthT * 0.35;
+    color += (ribbonBody + ribbonRim * energyPulse) * depthFade * (0.72 + 0.22 * uBeatPulse);
   }
 
   color = proStageFinish(color, vUv);

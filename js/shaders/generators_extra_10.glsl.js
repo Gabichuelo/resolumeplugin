@@ -246,23 +246,42 @@ void main() {
 `;
 
 const SHADER_SAC16_FRACTAL_SNOWFLAKE_GOLD = `${COMMON_GLSL_HEADER}
+float sac415_juliaTrap(vec2 z, vec2 c, float ringTarget, int iters) {
+  float orbitTrap = 10.0;
+  for (int i = 0; i < 20; i++) {
+    if (i >= iters) break;
+    z = vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y) + c;
+    orbitTrap = min(orbitTrap, abs(length(z) - ringTarget));
+    if (dot(z, z) > 16.0) break;
+  }
+  return orbitTrap;
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.42;
-  vec2 z = p * (1.25 - 0.35 * uScale);
-  z = z * rot2D(t * 0.12);
   vec2 c = vec2(0.355 + 0.04 * cos(t * 0.45), 0.355 + 0.04 * sin(t * 0.38));
 
-  float orbitTrap = 10.0;
-  for (int i = 0; i < 20; i++) {
-    z = vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y) + c;
-    orbitTrap = min(orbitTrap, abs(length(z) - 0.55));
-    if (dot(z, z) > 16.0) break;
-  }
+  // Capa 1: Tapiz fractal hexagonal/caleidoscópico continuo cubriendo 100% del 16:9
+  vec2 qBg = p * rot2D(t * 0.06);
+  float tileScale = mix(0.68, 1.25, uScale);
+  vec2 zBg = abs(fract(qBg * tileScale + 0.5) - 0.5) * 2.15;
+  vec2 foldN = vec2(0.5, 0.8660254);
+  zBg -= 2.0 * min(0.0, dot(zBg, foldN)) * foldN;
+  zBg = abs(zBg) * rot2D(-t * 0.09);
 
-  float edge = exp(-orbitTrap * (10.0 + uComplexity * 10.0));
-  vec3 cFractal = proPalette(0.14 + orbitTrap * 0.9);
-  vec3 col = cFractal * edge * (1.15 + 0.35 * uBeatPulse);
+  float trapBg = sac415_juliaTrap(zBg, c, 0.58, 16);
+  float edgeBg = exp(-trapBg * (8.5 + uComplexity * 7.5));
+  vec3 cBg = proPalette(0.62 + trapBg * 0.85) * edgeBg * 0.72;
+
+  // Capa 2: Filigrana fractal protagonista panorámica que integra centro y bordes
+  vec2 zHero = p * (0.78 - 0.22 * uScale) * rot2D(t * 0.12);
+  float trapHero = sac415_juliaTrap(zHero, c, 0.55, 20);
+  float edgeHero = exp(-trapHero * (9.5 + uComplexity * 9.5));
+  vec3 cHero = proPalette(0.14 + trapHero * 0.90) * edgeHero * 0.95;
+
+  vec3 col = max(cBg, cHero) + cBg * cHero * 0.35;
+  col *= (1.05 + 0.32 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

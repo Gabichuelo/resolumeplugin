@@ -207,21 +207,53 @@ void main() {
 const SHADER_HEX16_BRUTAL_MIRROR_HALL = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.42;
+  float t = uTime * 0.45;
   vec3 col = vec3(0.0);
 
-  // Perspective brutalist corridor with reflective floor & glowing portal at vanishing point
+  // Brutalist perspective walls with animated depth ribs & rim light
   float ax = abs(p.x);
-  float wallMask = smoothstep(0.28, 0.34, ax);
-  float depth = 1.0 / max(ax, 0.04) + t * 1.5;
-  float ribs = 0.5 + 0.5 * cos(depth * mix(4.0, 9.0, uScale));
+  float wallMask = smoothstep(0.26, 0.34, ax);
+  float depth = 1.0 / max(ax, 0.04) + t * 1.65;
+  float ribs = 0.5 + 0.5 * cos(depth * mix(4.2, 9.0, uScale));
+  float wallEdge = exp(-abs(ax - 0.30) * 32.0);
 
-  float floorReflect = smoothstep(0.0, -0.75, p.y) * (1.0 - wallMask);
-  float portal = flatFill(sdRoundedBox(p, vec2(0.22, 0.42), 0.03)) * (0.75 + 0.25 * uBeatPulse);
+  vec3 cWallBase = mix(vec3(0.09, 0.11, 0.15), proPalette(0.18), 0.30) * (0.28 + 0.72 * ribs);
+  vec3 cAccentA = proPalette(0.66);
+  vec3 cAccentB = proPalette(0.14);
+  col = cWallBase * wallMask + mix(cAccentA, cAccentB, 0.5) * wallEdge * 0.38;
 
-  vec3 cWall = mix(vec3(0.18, 0.20, 0.24), proPalette(0.18), 0.25) * (0.35 + 0.65 * ribs);
-  vec3 cPortal = mix(vec3(0.92, 0.96, 1.0), proPalette(0.68), 0.35);
-  col = mix(cWall * 0.15, cWall, wallMask) + cPortal * (portal + floorReflect * 0.48 * (0.5 + 0.5 * ribs));
+  // Animated dark-mirror doorway with receding neon portal frames & vertical energy ripples
+  vec2 doorHalf = vec2(0.23, 0.44);
+  float dDoor = sdRoundedBox(p, doorHalf, 0.03);
+  float insideDoor = 1.0 - smoothstep(-0.008, 0.008, dDoor);
+
+  vec3 mirrorCol = vec3(0.0);
+  if (insideDoor > 0.001) {
+    float depthVanish = smoothstep(0.035, 0.24, length(p * vec2(1.35, 0.85)));
+    float flowWave = 0.5 + 0.5 * sin(p.y * 14.0 - t * 3.2 + cos(p.x * 11.0 + t * 1.4) * 1.5);
+    float curtain = smoothstep(0.35, 0.95, flowWave) * depthVanish;
+    mirrorCol += mix(cAccentB, cAccentA, flowWave) * curtain * (0.24 + 0.14 * uBeatPulse);
+
+    float wInner = mix(0.004, 0.011, uThickness);
+    for (int k = 0; k < 6; k++) {
+      float phase = fract(float(k) / 6.0 + t * 0.42);
+      float sc = mix(0.10, 0.98, phase * phase);
+      float dRecede = sdRoundedBox(p, doorHalf * sc, 0.026 * sc);
+      vec3 frameTint = (mod(float(k), 2.0) < 0.5) ? cAccentA : cAccentB;
+      float fadeDepth = smoothstep(0.06, 0.28, phase) * (1.0 - smoothstep(0.88, 1.0, phase));
+      mirrorCol += renderNeonTube(abs(dRecede), wInner * (0.45 + 0.55 * phase), frameTint) * fadeDepth * 0.78;
+    }
+  }
+
+  float wFrame = mix(0.006, 0.015, uThickness);
+  vec3 doorRim = renderNeonTube(abs(dDoor), wFrame, mix(cAccentA, vec3(0.95), 0.22)) * (0.88 + 0.28 * uBeatPulse);
+
+  // Reflective animated mirror floor (fixed smoothstep order, reflects animated doorway motion)
+  float floorReflect = smoothstep(0.0, 0.72, -p.y) * (1.0 - wallMask);
+  float floorRipple = 0.5 + 0.5 * cos(p.y * 22.0 + t * 4.2 + sin(p.x * 12.0));
+  vec3 floorCol = mix(cAccentB, cAccentA, floorRipple) * floorReflect * (0.28 + 0.42 * ribs) * (1.0 - insideDoor * 0.55);
+
+  col += mirrorCol * insideDoor + doorRim + floorCol;
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

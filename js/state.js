@@ -708,10 +708,10 @@ export const GENERATORS = [
     id: 46,
     bank: 'MOT',
     code: 'MOT-47',
-    name: 'ABANICO LÁSER TECHO / SUELO',
-    shortName: 'ABANICO DE LÍNEAS',
-    category: 'PEINE LÁSER',
-    description: 'Haces rectos de líneas que nacen desde arriba y abajo abriéndose suavemente en abanico.'
+    name: 'CINTAS KINETIC 3D',
+    shortName: 'CINTAS KINETIC',
+    category: 'CINTAS 3D',
+    description: 'Cintas luminosas 3D ondulantes a pantalla completa con paralaje de profundidad y pulso al beat.'
   },
   {
     id: 47,
