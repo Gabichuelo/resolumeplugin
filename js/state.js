@@ -1555,9 +1555,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (440 LOOPS PRO)',
+    title: 'TODO EN AUTO (568 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 440 loops en 28 súper-familias (Relieve/Mapping 3D, HUD Sci-Fi, EQ, Ferrofluidos, Geometría Sagrada, Gobos, Túneles, Láseres y más) casi 7 horas sin repetir.',
+    desc: 'Recorre los 568 loops en 36 súper-familias (Láser/Piro, Cosmos, Bronce 3D, Hiper-Túneles, Audio/Tesla, Esferas, Cristal, Bio, Mapping 3D, HUD y más) ~9 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1611,6 +1611,36 @@ export const WIZARD_PRESETS = [
     styleMode: 0,
     startGen: 376,
     palettes: [14, 16, 20, 24, 27, 28]
+  },
+  {
+    id: 'MEGA_PACK_W5_64',
+    icon: '🔥',
+    title: 'OLEADA 5: LÁSER, COSMOS, ARQ & HYT (64)',
+    badge: 'OLEADA 5',
+    desc: '64 estilos únicos x16: LAS16 Láser/Piro/LED, COS16 Cosmos & Vórtices, ARC16 Arquitectura Bronce y HYT16 Hiper-Túneles.',
+    pool: 'WIZ_W5_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 440,
+    palettes: [14, 18, 22, 24, 27, 28]
+  },
+  {
+    id: 'MEGA_PACK_W6_64',
+    icon: '🔊',
+    title: 'OLEADA 6: AUDIO, ESFERAS, CRISTAL & BIO (64)',
+    badge: 'OLEADA 6',
+    desc: '64 estilos únicos x16: AUD16 Subwoofers/VU/Tesla, SPH16 Esferas Disco, POL16 Poliedros Cristal y ORG16 Micro/Bio.',
+    pool: 'WIZ_W6_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 504,
+    palettes: [16, 20, 22, 24, 27, 28]
   },
   {
     id: 'PACK_48_LOOPS_248',
@@ -2104,7 +2134,15 @@ export const SUPER_BANKS = [
   { id: 'G_MAP16', label: '🧱 MAP16 RELIEVE 3D', title: '🧱 MAP16 RELIEVE 3D (16): PISTONES HEX, PRISMAS, ORIGAMI AZUL & OBSIDIANA', color: '#60a5fa', banks: ['MAP16'] },
   { id: 'G_FER16', label: '💧 FER16 FERROFLUID', title: '💧 FER16 FERROFLUIDO (16): MERCURIO 3D, METAL LÍQUIDO, CÁUSTICAS & BIOLUM', color: '#2dd4bf', banks: ['FER16'] },
   { id: 'G_SAC16', label: '🔯 SAC16 SAGRADA', title: '🔯 SAC16 SAGRADA (16): METATRÓN, SIERPINSKI, MENGER, MANDELBULB & ARPAS', color: '#f59e0b', banks: ['SAC16'] },
-  { id: 'G_GOB16', label: '◐ GOB16 GOBO B&W', title: '◐ GOB16 GOBO B&W (16): OP-ART AJEDREZ 3D, GOBOS STENCIL, MINIMAL & PCB', color: '#e2e8f0', banks: ['GOB16'] }
+  { id: 'G_GOB16', label: '◐ GOB16 GOBO B&W', title: '◐ GOB16 GOBO B&W (16): OP-ART AJEDREZ 3D, GOBOS STENCIL, MINIMAL & PCB', color: '#e2e8f0', banks: ['GOB16'] },
+  { id: 'G_LAS16', label: '🔥 LAS16 LÁSER/PYRO', title: '🔥 LAS16 LÁSER/PYRO (16): ABANICOS LÁSER FESTIVAL, PIROTECNIA & MUROS LED', color: '#22c55e', banks: ['LAS16'] },
+  { id: 'G_COS16', label: '🌌 COS16 COSMOS', title: '🌌 COS16 COSMOS (16): ECLIPSE SOLAR, AGUJERO NEGRO, VÓRTICES & BOKEH', color: '#818cf8', banks: ['COS16'] },
+  { id: 'G_ARC16', label: '🏛 ARC16 BRONCE 3D', title: '🏛 ARC16 BRONCE 3D (16): BÓVEDAS BRONCE, ARCOS TITANIO, SALAS & MONOLITOS', color: '#f59e0b', banks: ['ARC16'] },
+  { id: 'G_HYT16', label: '🌀 HYT16 HIPER-TÚNEL', title: '🌀 HYT16 HIPER-TÚNEL (16): HIPER-ESPIRAL, VIDRIERA, PUERTAS TRANSFORMER & EQ', color: '#ec4899', banks: ['HYT16'] },
+  { id: 'G_AUD16', label: '🔊 AUD16 SUB/TESLA', title: '🔊 AUD16 SUB/TESLA (16): SUBWOOFERS 3D, VU METERS ANALÓGICOS, ENGRANAJES & TESLA', color: '#ef4444', banks: ['AUD16'] },
+  { id: 'G_SPH16', label: '🪩 SPH16 ESFERAS', title: '🪩 SPH16 ESFERAS (16): ESFERAS VIDRIERA, BOLA ESPEJO, RUBIK LED & GEODÉSICAS', color: '#38bdf8', banks: ['SPH16'] },
+  { id: 'G_POL16', label: '💎 POL16 CRISTAL 3D', title: '💎 POL16 CRISTAL 3D (16): CUBO PLASMA, GIROSCOPIO, GLITCH X & PENTÁGONOS', color: '#a855f7', banks: ['POL16'] },
+  { id: 'G_ORG16', label: '🧬 ORG16 MICRO/BIO', title: '🧬 ORG16 MICRO/BIO (16): ANÉMONAS BIOLUM, SINAPSIS 3D, CORAL & FILIGRANA', color: '#10b981', banks: ['ORG16'] }
 ];
 
 export const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];
@@ -2471,8 +2509,8 @@ export function createInitialState() {
     autoMods: {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
-      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 440)
-      lapTotalLoops: 440,      // Total de loops en la vuelta actual (440 en modo ALL)
+      loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 568)
+      lapTotalLoops: 568,      // Total de loops en la vuelta actual (568 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

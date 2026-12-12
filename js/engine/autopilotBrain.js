@@ -285,14 +285,18 @@ export class AutopilotBrain {
       WIZ_PACK48: Array.from({ length: 48 }, (_, i) => 200 + i),
       WIZ_MEGA64: Array.from({ length: 64 }, (_, i) => 248 + i),
       WIZ_W3_64: Array.from({ length: 64 }, (_, i) => 312 + i),
-      WIZ_W4_64: Array.from({ length: 64 }, (_, i) => 376 + i)
+      WIZ_W4_64: Array.from({ length: 64 }, (_, i) => 376 + i),
+      WIZ_W5_64: Array.from({ length: 64 }, (_, i) => 440 + i),
+      WIZ_W6_64: Array.from({ length: 64 }, (_, i) => 504 + i)
     };
     const EXTRA_STUDIO_BANKS = new Set([
       'NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2',
       'REL', 'TNL', 'FLW', 'STG', 'DSC', 'VTX',
       'HEX16', 'WLP16', 'TLK16', 'HYP16',
       'HUD16', 'EQ16', 'SCU16', 'STR16',
-      'MAP16', 'FER16', 'SAC16', 'GOB16'
+      'MAP16', 'FER16', 'SAC16', 'GOB16',
+      'LAS16', 'COS16', 'ARC16', 'HYT16',
+      'AUD16', 'SPH16', 'POL16', 'ORG16'
     ]);
     if (WIZ_POOLS[bankPool]) return GENERATORS.filter((g) => WIZ_POOLS[bankPool].includes(g.id)).map((g) => g.id);
     if (bankPool === 'PRO_MIX') {
