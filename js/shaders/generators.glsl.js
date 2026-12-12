@@ -2825,7 +2825,7 @@ void main() {
  * Explosion radial de cristales facetados 3D con brillos metalicos y colores complementarios.
  */
 const SHADER_PRO_CRYSTAL_SHARDS = `${COMMON_GLSL_HEADER}
-void evalCrystalVoronoi(vec2 uv, float t, out float outEdge, out float outCellId, out vec2 outGrad) {
+void evalCrystalVoronoi(vec2 uv, float t, float wrapX, out float outEdge, out float outCellId, out vec2 outGrad) {
   vec2 iSt = floor(uv);
   vec2 fSt = fract(uv);
   float minD1 = 8.0;
@@ -2836,40 +2836,44 @@ void evalCrystalVoronoi(vec2 uv, float t, out float outEdge, out float outCellId
   for (int y = -1; y <= 1; y++) {
     for (int x = -1; x <= 1; x++) {
       vec2 nb = vec2(float(x), float(y));
-      vec2 pt = hash22(iSt + nb);
-      pt = 0.5 + 0.42 * sin(t * 0.75 + TAU * pt);
+      vec2 cellCoord = iSt + nb;
+      if (wrapX > 0.5) {
+        cellCoord.x = mod(cellCoord.x, wrapX);
+      }
+      vec2 baseHash = hash22(cellCoord);
+      vec2 pt = 0.5 + 0.36 * sin(t * 0.42 + TAU * baseHash);
       vec2 diff = nb + pt - fSt;
       float d = dot(diff, diff);
       if (d < minD1) {
         minD2 = minD1;
         minD1 = d;
         bestOffset = diff;
-        bestSeed = pt;
+        bestSeed = baseHash;
       } else if (d < minD2) {
         minD2 = d;
       }
     }
   }
   outEdge = sqrt(minD2) - sqrt(minD1);
-  outCellId = hash21(bestSeed * 19.3);
+  outCellId = hash21(bestSeed * 19.3 + 3.7);
   outGrad = normalize(bestOffset + vec2(0.0001));
 }
 
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.61;
+  float t = uTime * 0.24;
 
   float r = length(p);
   float ang = atan(p.y, p.x);
 
   // Coordenadas comprimidas radialmente para generar astillas/cristales que nacen del centro
   float scaleN = mix(2.2, 4.4, uScale);
-  vec2 radialShardUv = vec2(ang * 2.546479, log(max(r, 0.04)) * scaleN - t * 0.65);
+  vec2 radialShardUv = vec2(ang * 2.54647909, log(max(r, 0.045)) * scaleN - t * 0.28);
 
   float edge1, id1, edge2, id2;
   vec2 grad1, grad2;
-  evalCrystalVoronoi(radialShardUv, t, edge1, id1, grad1);
-  evalCrystalVoronoi(p * (scaleN * 0.75) + vec2(t * 0.12, -t * 0.08), t * 0.7, edge2, id2, grad2);
+  evalCrystalVoronoi(radialShardUv, t, 16.0, edge1, id1, grad1);
+  evalCrystalVoronoi(p * (scaleN * 0.72) + vec2(t * 0.09, -t * 0.06), t * 0.55, 0.0, edge2, id2, grad2);
 
   // Normal 3D facetada por cada astilla de cristal
   vec3 normal = normalize(vec3(grad1.x * 0.85 + grad2.x * 0.35, grad1.y * 0.85 + grad2.y * 0.35, 0.55));

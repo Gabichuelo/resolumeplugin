@@ -10,7 +10,8 @@
  * AETHER-VJ: Curated Cosine Gradient Palettes (Inigo Quilez Mathematical Model)
  * Formula: color(t) = a + b * cos(6.28318 * (c * t + d))
  * Designed for high-contrast LED walls, laser projection, and Resolume luma/alpha keying.
- */const PALETTES = [
+ */
+const PALETTES = [
   {
     id: 0,
     name: 'CYBERPUNK',
@@ -316,7 +317,8 @@
 /**
  * Linearly interpolates between two palette coefficient sets (for smooth palette morphing)
  * Writes directly into pre-allocated Float32Arrays to avoid GC pressure during 8h sessions.
- */function interpolatePalette(palA, palB, mix, outA, outB, outC, outD) {
+ */
+function interpolatePalette(palA, palB, mix, outA, outB, outC, outD) {
   const inv = 1.0 - mix;
   for (let i = 0; i < 3; i++) {
     outA[i] = palA.a[i] * inv + palB.a[i] * mix;
@@ -328,7 +330,8 @@
 
 /**
  * Evaluates a palette in JS for UI swatch/LED color feedback
- */function samplePaletteHex(paletteIndex, t) {
+ */
+function samplePaletteHex(paletteIndex, t) {
   const p = PALETTES[paletteIndex] || PALETTES[0];
   const TAU = 6.28318530718;
   const r = Math.min(255, Math.max(0, Math.round((p.a[0] + p.b[0] * Math.cos(TAU * (p.c[0] * t + p.d[0]))) * 255)));
@@ -3202,7 +3205,8 @@ for (let id = 120; id < 440; id++) {
  *   - Dynamic Line-Weight Engine (Morphing Thin 1px <-> Giant Monolith Bars)
  *   - Global Directional Sweep Engine (L->R, R->L, Ping-Pong, Center Split, Curtain Wipe)
  *   - Exact 2D Signed Distance Fields (Square, Triangle, Hexagon, Rhombus, Circle, Capsule)
- */const VERTEX_SHADER_SRC = `#version 300 es
+ */
+const VERTEX_SHADER_SRC = `#version 300 es
 precision highp float;
 
 layout(location = 0) in vec2 aPosition;
@@ -3212,7 +3216,8 @@ void main() {
   vUv = aPosition * 0.5 + 0.5;
   gl_Position = vec4(aPosition, 0.0, 1.0);
 }
-`;const COMMON_GLSL_HEADER = `#version 300 es
+`;
+const COMMON_GLSL_HEADER = `#version 300 es
 precision highp float;
 
 in vec2 vUv;
@@ -3928,6 +3933,7 @@ float computeStrobeGain() {
  *   - BANK S (144..151) [PRZ]: Prismas & Figuras 3D Color
  *   - BANK T (152..159) [DOT]: Juegos de Puntos, Esferas & Matrices LED
  */
+
 // ============================================================================
 // BANK P (120..127) [NEO]: NEÓN & ESPEJOS INFINITOS
 // ============================================================================
@@ -5418,7 +5424,8 @@ void main() {
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
-`;const EXTRA_SHADERS_P_TO_T = [
+`;
+const EXTRA_SHADERS_P_TO_T = [
   // BANK P (120..127) [NEO]
   SHADER_NEO_INFINITY_MIRROR,
   SHADER_NEO_WET_ARCH_HALL,
@@ -5476,6 +5483,7 @@ void main() {
  *   - BANK X (184..191) [ARC]: Arquitectura de Escenario & Paneles LED
  *   - BANK Y (192..199) [OPT2]: Ilusiones Ópticas, Moiré & Finale 200
  */
+
 // ============================================================================
 // BANK U (160..167) [STR]: PARTÍCULAS, COMETAS & LLUVIA DE SPARKS
 // ============================================================================
@@ -6501,7 +6509,8 @@ void main() {
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
-`;const EXTRA_SHADERS_U_TO_Y = [
+`;
+const EXTRA_SHADERS_U_TO_Y = [
   // BANK U (160..167) [STR]
   SHADER_STR_DIAGONAL_METEORS,
   SHADER_STR_RADIAL_SPARK_BURST,
@@ -6557,7 +6566,6 @@ void main() {
  *   - BANK AA (208..215) [TNL]: Túneles 3D Arquitectónicos, Tuberías & Mecha
  *   - BANK AB (216..223) [FLW]: Cuerdas 3D, Plexus, Ferrofluido & Ondas
  */
-
 // ============================================================================
 // BANK Z (200..207) [REL]: RELIEVE 3D REAL, BISELES & ESCULTURA
 // ============================================================================
@@ -7657,8 +7665,7 @@ void main() {
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
-`;
-const EXTRA_SHADERS_Z_TO_AB = [
+`;const EXTRA_SHADERS_Z_TO_AB = [
   // BANK Z (200..207) [REL]
   SHADER_REL_BEVEL_METAL_CUBES,
   SHADER_REL_HEX_MAPPING_3D,
@@ -7696,7 +7703,6 @@ const EXTRA_SHADERS_Z_TO_AB = [
  *   - BANK AD (232..239) [DSC]: Bola Disco LED 3D, Puntos & Nube Bokeh/Sparks
  *   - BANK AE (240..247) [VTX]: Plasma, Fuego Pyro, Geometría Sagrada & Gobos
  */
-
 // ============================================================================
 // BANK AC (224..231) [STG]: LÁSERES CLUB, MOVING HEADS, PCB & SKYLINE 3D
 // ============================================================================
@@ -8650,8 +8656,7 @@ void main() {
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
-`;
-const EXTRA_SHADERS_AC_TO_AE = [
+`;const EXTRA_SHADERS_AC_TO_AE = [
   // BANK AC (224..231) [STG]
   SHADER_STG_SKYWARD_LASERS,
   SHADER_STG_MOVING_HEADS_RIG,
@@ -10741,7 +10746,6 @@ void main() {
  *   - BANK HUD16 (312..327) [HUD16]: Sci-Fi HUD, Spheres, Reactors & Cyber Interfaces (16)
  *   - BANK EQ16  (328..343) [EQ16]:  Audio EQ, Oscilloscopes, Obsidian Cubes & Columns (16)
  */
-
 // ============================================================================
 // BANK HUD16 (312..327): SCI-FI HUD, ESFERAS, REACTORES E INTERFACES CYBER
 // ============================================================================
@@ -11938,8 +11942,7 @@ void main() {
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
-`;
-const EXTRA_SHADERS_HUD_EQ = [
+`;const EXTRA_SHADERS_HUD_EQ = [
   // BANK HUD16 (312..327)
   SHADER_HUD16_ORBITAL_RADAR,
   SHADER_HUD16_DNA_REACTOR_DIAL,
@@ -11983,7 +11986,6 @@ const EXTRA_SHADERS_HUD_EQ = [
  *   - BANK SCU16 (344..359) [SCU16]: Tubos Esculturales 3D, Hélices, Cables y Espirales Orgánicas (16)
  *   - BANK STR16 (360..375) [STR16]: Estrellas, Vectores Minimalistas de Club y Túneles Hipnóticos (16)
  */
-
 // ============================================================================
 // BANK SCU16 (344..359): TUBOS ESCULTURALES 3D, HÉLICES, CABLES Y ESPIRALES
 // ============================================================================
@@ -13007,8 +13009,7 @@ void main() {
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
-`;
-const EXTRA_SHADERS_SCU_STR = [
+`;const EXTRA_SHADERS_SCU_STR = [
   // BANK SCU16 (344..359)
   SHADER_SCU16_GYROSCOPE_CAGE_ORB,
   SHADER_SCU16_CORKSCREW_RINGS,
@@ -13052,7 +13053,6 @@ const EXTRA_SHADERS_SCU_STR = [
  *   - BANK MAP16 (376..391) [MAP16]: 3D Projection Mapping & Relieve Arquitectónico (16)
  *   - BANK FER16 (392..407) [FER16]: Ferrofluidos, Mercurio Cromo & Líquidos Neón (16)
  */
-
 // ============================================================================
 // BANK MAP16 (376..391): 3D PROJECTION MAPPING & RELIEVE ARQUITECTÓNICO
 // ============================================================================
@@ -14002,8 +14002,7 @@ void main() {
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
-`;
-const EXTRA_SHADERS_MAP_FER = [
+`;const EXTRA_SHADERS_MAP_FER = [
   // BANK MAP16 (376..391)
   SHADER_MAP16_HEX_PISTONS_WAVE,
   SHADER_MAP16_ISO_CROSS_RELIEF,
@@ -14047,7 +14046,6 @@ const EXTRA_SHADERS_MAP_FER = [
  *   - BANK SAC16 (408..423) [SAC16]: Geometría Sagrada, Mandalas, Fractales 3D & Arpas (16)
  *   - BANK GOB16 (424..439) [GOB16]: Gobos B&W Op-Art, Minimal Club & Circuitos Cyber (16)
  */
-
 // ============================================================================
 // BANK SAC16 (408..423): GEOMETRÍA SAGRADA, MANDALAS, FRACTALES 3D & ARPAS
 // ============================================================================
@@ -14983,8 +14981,7 @@ void main() {
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
-`;
-const EXTRA_SHADERS_SAC_GOB = [
+`;const EXTRA_SHADERS_SAC_GOB = [
   // BANK SAC16 (408..423)
   SHADER_SAC16_SPIROGRAPH_TRIANGLE,
   SHADER_SAC16_WOVEN_PENTAGRAM,
@@ -17837,7 +17834,7 @@ void main() {
  * Explosion radial de cristales facetados 3D con brillos metalicos y colores complementarios.
  */
 const SHADER_PRO_CRYSTAL_SHARDS = `${COMMON_GLSL_HEADER}
-void evalCrystalVoronoi(vec2 uv, float t, out float outEdge, out float outCellId, out vec2 outGrad) {
+void evalCrystalVoronoi(vec2 uv, float t, float wrapX, out float outEdge, out float outCellId, out vec2 outGrad) {
   vec2 iSt = floor(uv);
   vec2 fSt = fract(uv);
   float minD1 = 8.0;
@@ -17848,40 +17845,44 @@ void evalCrystalVoronoi(vec2 uv, float t, out float outEdge, out float outCellId
   for (int y = -1; y <= 1; y++) {
     for (int x = -1; x <= 1; x++) {
       vec2 nb = vec2(float(x), float(y));
-      vec2 pt = hash22(iSt + nb);
-      pt = 0.5 + 0.42 * sin(t * 0.75 + TAU * pt);
+      vec2 cellCoord = iSt + nb;
+      if (wrapX > 0.5) {
+        cellCoord.x = mod(cellCoord.x, wrapX);
+      }
+      vec2 baseHash = hash22(cellCoord);
+      vec2 pt = 0.5 + 0.36 * sin(t * 0.42 + TAU * baseHash);
       vec2 diff = nb + pt - fSt;
       float d = dot(diff, diff);
       if (d < minD1) {
         minD2 = minD1;
         minD1 = d;
         bestOffset = diff;
-        bestSeed = pt;
+        bestSeed = baseHash;
       } else if (d < minD2) {
         minD2 = d;
       }
     }
   }
   outEdge = sqrt(minD2) - sqrt(minD1);
-  outCellId = hash21(bestSeed * 19.3);
+  outCellId = hash21(bestSeed * 19.3 + 3.7);
   outGrad = normalize(bestOffset + vec2(0.0001));
 }
 
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.61;
+  float t = uTime * 0.24;
 
   float r = length(p);
   float ang = atan(p.y, p.x);
 
   // Coordenadas comprimidas radialmente para generar astillas/cristales que nacen del centro
   float scaleN = mix(2.2, 4.4, uScale);
-  vec2 radialShardUv = vec2(ang * 2.546479, log(max(r, 0.04)) * scaleN - t * 0.65);
+  vec2 radialShardUv = vec2(ang * 2.54647909, log(max(r, 0.045)) * scaleN - t * 0.28);
 
   float edge1, id1, edge2, id2;
   vec2 grad1, grad2;
-  evalCrystalVoronoi(radialShardUv, t, edge1, id1, grad1);
-  evalCrystalVoronoi(p * (scaleN * 0.75) + vec2(t * 0.12, -t * 0.08), t * 0.7, edge2, id2, grad2);
+  evalCrystalVoronoi(radialShardUv, t, 16.0, edge1, id1, grad1);
+  evalCrystalVoronoi(p * (scaleN * 0.72) + vec2(t * 0.09, -t * 0.06), t * 0.55, 0.0, edge2, id2, grad2);
 
   // Normal 3D facetada por cada astilla de cristal
   vec3 normal = normalize(vec3(grad1.x * 0.85 + grad2.x * 0.35, grad1.y * 0.85 + grad2.y * 0.35, 0.55));
@@ -22219,7 +22220,8 @@ void main() {
 /**
  * AETHER-VJ: Master A/B Crossfade, Ping-Pong Feedback & 6-Stage Post-FX Rack Shader
  * Engineered for Resolume Arena Luma/Alpha keying and 60 FPS GPU execution.
- */const FEEDBACK_COMPOSITE_SHADER_SRC = `#version 300 es
+ */
+const FEEDBACK_COMPOSITE_SHADER_SRC = `#version 300 es
 precision highp float;
 
 in vec2 vUv;
@@ -22251,6 +22253,13 @@ uniform vec3 uPalA;
 uniform vec3 uPalB;
 uniform vec3 uPalC;
 uniform vec3 uPalD;
+
+// Motor global de relleno panorámico anti-huecos negros (5 modos aleatorios por loop)
+uniform vec2 uResolution;
+uniform int uStageFillEnabled;
+uniform int uStageFillAllowBg;
+uniform int uStageFillModeA;
+uniform int uStageFillModeB;
 
 mat2 rot2D(float a) {
   float s = sin(a), c = cos(a);
@@ -22385,6 +22394,146 @@ vec4 sampleMediaFx(vec2 uv) {
   return vec4(c, srcA);
 }
 
+float detectLonelyCenter(sampler2D tex) {
+  float xs[4] = float[4](0.06, 0.14, 0.86, 0.94);
+  float ys[3] = float[3](0.24, 0.50, 0.76);
+  float wingSum = 0.0;
+  float wingMax = 0.0;
+  for (int ix = 0; ix < 4; ix++) {
+    for (int iy = 0; iy < 3; iy++) {
+      float lv = lumaOf(texture(tex, vec2(xs[ix], ys[iy])).rgb);
+      wingSum += lv;
+      wingMax = max(wingMax, lv);
+    }
+  }
+  float wingAvg = wingSum / 12.0;
+  float wingScore = max(wingAvg * 2.2, wingMax * 0.55);
+
+  float cxs[3] = float[3](0.38, 0.50, 0.62);
+  float cys[3] = float[3](0.34, 0.50, 0.66);
+  float centerMax = 0.0;
+  for (int ix = 0; ix < 3; ix++) {
+    for (int iy = 0; iy < 3; iy++) {
+      float lv = lumaOf(texture(tex, vec2(cxs[ix], cys[iy])).rgb);
+      centerMax = max(centerMax, lv);
+    }
+  }
+  return smoothstep(0.03, 0.14, centerMax) * (1.0 - smoothstep(0.035, 0.125, wingScore));
+}
+
+vec3 buildStageColorBackdrop(vec2 uv, float aspect) {
+  vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+  float dx = abs(uv.x - 0.5);
+  float dy = abs(uv.y - 0.5);
+  float rad = length(p);
+  float ang = atan(p.y, p.x);
+
+  vec3 colA = cosPalette(0.15 + uTime * 0.02);
+  vec3 colB = cosPalette(0.64 + uTime * 0.02);
+
+  // Haces de luz escénicos diagonales y horizontales en las bandas laterales
+  float beam1 = 0.5 + 0.5 * cos(ang * 4.0 + uTime * 0.25);
+  float beam2 = 0.5 + 0.5 * sin((p.x * 2.1 - abs(p.y) * 1.4) * 3.0 - uTime * 0.45);
+  float wingFocus = smoothstep(0.14, 0.46, dx);
+  float vignette = 1.0 - smoothstep(0.28, 1.35, rad);
+
+  // Marco y anillos geométricos sutiles para dar profundidad sin competir con el centro
+  float sideLine = 1.0 - smoothstep(0.002, 0.010, abs(dx - 0.39));
+  float outerRing = 1.0 - smoothstep(0.002, 0.012, abs(rad - (0.64 + 0.03 * uBeatPulse)));
+  float scanChev = smoothstep(0.55, 0.95, sin((dx * 16.0 - dy * 8.0) - uTime * 1.6)) * wingFocus;
+
+  vec3 wash = mix(colA * 0.36, colB * 0.42, beam1 * 0.65 + beam2 * 0.35);
+  wash *= (0.45 + 0.55 * wingFocus) * (0.42 + 0.58 * vignette);
+  wash *= (0.85 + 0.25 * uBeatPulse + 0.18 * uAudioFFT.x);
+  wash += mix(colB, colA, 0.5) * (sideLine * 0.22 + outerRing * 0.18 + scanChev * 0.14);
+
+  // Mantener contraste oscuro para que la figura central destaque nítida
+  float peak = max(wash.r, max(wash.g, wash.b));
+  if (peak > 0.48) wash *= 0.48 / peak;
+  return clamp(wash, 0.0, 0.48);
+}
+
+vec3 sampleMirrorCopy(sampler2D tex, vec2 uv, vec2 targetCenter, vec2 sampleScale, float signX, float signY) {
+  vec2 rel = (uv - targetCenter) * sampleScale;
+  rel.x *= signX;
+  rel.y *= signY;
+  vec2 suv = rel + 0.5;
+  float edgeMask = smoothstep(0.02, 0.14, suv.x) * (1.0 - smoothstep(0.86, 0.98, suv.x))
+                 * smoothstep(0.02, 0.14, suv.y) * (1.0 - smoothstep(0.86, 0.98, suv.y));
+  if (edgeMask <= 0.001) return vec3(0.0);
+  return texture(tex, clamp(suv, 0.002, 0.998)).rgb * edgeMask;
+}
+
+vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode) {
+  vec3 base = texture(tex, uv).rgb;
+  if (uStageFillEnabled == 0) return base;
+
+  float lonely = detectLonelyCenter(tex);
+  if (lonely <= 0.005) return base;
+
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  int mode = (uStageFillAllowBg == 0 && rawMode >= 3) ? (rawMode - 3) : rawMode;
+  float dx = abs(uv.x - 0.5);
+  float signX = (uv.x < 0.5) ? -1.0 : 1.0;
+  float signY = (uv.y < 0.5) ? -1.0 : 1.0;
+  vec3 framed = base;
+
+  if (mode == 0) {
+    // Modo 0: Espejo 2 Lados / Tríptico simétrico hacia los laterales
+    vec2 sideCenter = vec2((uv.x < 0.5) ? 0.17 : 0.83, 0.5);
+    vec3 wingRaw = sampleMirrorCopy(tex, uv, sideCenter, vec2(1.18, 1.18), signX, 1.0);
+    float sideFade = smoothstep(0.14, 0.27, dx);
+    vec3 palTint = mix(vec3(0.65), cosPalette(0.25 + uTime * 0.03), 0.75);
+    vec3 wingCol = mix(wingRaw, wingRaw * palTint, 0.25) * sideFade * 0.88;
+    framed = max(base, wingCol);
+  } else if (mode == 1) {
+    // Modo 1: Espejo 4 Lados / 4 Esquinas reflejadas
+    vec2 quadCenter = vec2((uv.x < 0.5) ? 0.16 : 0.84, (uv.y < 0.5) ? 0.26 : 0.74);
+    vec3 quadRaw = sampleMirrorCopy(tex, uv, quadCenter, vec2(1.62, 1.62), signX, signY);
+    float radCenter = length((uv - 0.5) * vec2(aspect, 1.0));
+    float quadFade = smoothstep(0.16, 0.30, radCenter);
+    vec3 palTint = mix(vec3(0.60), cosPalette(0.52 + uTime * 0.03), 0.80);
+    vec3 quadCol = mix(quadRaw, quadRaw * palTint, 0.28) * quadFade * 0.86;
+    framed = max(base, quadCol);
+  } else if (mode == 2) {
+    // Modo 2: Espejo Panorámico + Columnas LED laterales reactivas al bombo
+    float breathe = 1.04 - 0.04 * uBeatPulse;
+    vec2 sideCenter = vec2((uv.x < 0.5) ? 0.165 : 0.835, 0.5);
+    vec3 wingRaw = sampleMirrorCopy(tex, uv, sideCenter, vec2(breathe, breathe), signX, 1.0);
+    float sideFade = smoothstep(0.15, 0.28, dx);
+    vec3 wingCol = mix(wingRaw, wingRaw * cosPalette(0.38 + uTime * 0.025), 0.20) * sideFade * 0.85;
+
+    float pillarMask = smoothstep(0.452, 0.478, dx);
+    float innerBar = 1.0 - smoothstep(0.0015, 0.008, abs(dx - 0.445));
+    float chev = 0.45 + 0.55 * smoothstep(0.15, 0.85, sin((uv.y * 18.0 - dx * 24.0) - uTime * 2.2));
+    vec3 pillarCol = mix(cosPalette(0.14 + uTime * 0.03), cosPalette(0.72 + uTime * 0.03), chev);
+    pillarCol *= (pillarMask * (0.45 + 0.55 * chev) + innerBar * 0.55) * (0.75 + 0.35 * uBeatPulse);
+    framed = max(base, max(wingCol, pillarCol));
+  } else if (mode == 3) {
+    // Modo 3: Relleno de Color Escénico detrás de la figura
+    vec3 bg = buildStageColorBackdrop(uv, aspect);
+    float fgPresence = smoothstep(0.08, 0.45, lumaOf(base));
+    framed = max(base, bg * (1.0 - fgPresence * 0.65));
+  } else {
+    // Modo 4: Híbrido Espejo 2 Lados + Color Escénico + Escuadras LED
+    vec2 sideCenter = vec2((uv.x < 0.5) ? 0.17 : 0.83, 0.5);
+    vec3 wingRaw = sampleMirrorCopy(tex, uv, sideCenter, vec2(1.18, 1.18), signX, 1.0);
+    float sideFade = smoothstep(0.14, 0.27, dx);
+    vec3 wingCol = mix(wingRaw, wingRaw * cosPalette(0.28 + uTime * 0.03), 0.26) * sideFade * 0.74;
+    vec3 bg = buildStageColorBackdrop(uv, aspect) * 0.62;
+
+    float dy = abs(uv.y - 0.5);
+    float cornerBox = (1.0 - smoothstep(0.002, 0.008, max(abs(dx - 0.46), max(0.0, 0.36 - dy))))
+                    + (1.0 - smoothstep(0.002, 0.008, max(abs(dy - 0.45), max(0.0, 0.38 - dx))));
+    vec3 bracketCol = cosPalette(0.82 + uTime * 0.03) * clamp(cornerBox, 0.0, 1.0) * (0.35 + 0.30 * uBeatPulse);
+    vec3 hybridFill = max(wingCol, bg) + bracketCol * 0.5;
+    float fgPresence = smoothstep(0.08, 0.45, lumaOf(base));
+    framed = max(base, hybridFill * (1.0 - fgPresence * 0.35));
+  }
+
+  return mix(base, framed, lonely);
+}
+
 void main() {
   // Smooth S-curve power-preserving crossfade between Deck A and Deck B
   float mixVal = smoothstep(0.0, 1.0, uCrossfade);
@@ -22393,10 +22542,10 @@ void main() {
   vec3 colB = vec3(0.0);
 
   if (mixVal < 0.999) {
-    colA = texture(uTexDeckA, vUv).rgb;
+    colA = sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA);
   }
   if (mixVal > 0.001) {
-    colB = texture(uTexDeckB, vUv).rgb;
+    colB = sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB);
   }
 
   // Constant-power crossfade boost at midpoint so brightness never dips during morphs
@@ -22438,7 +22587,8 @@ void main() {
 
   fragColor = vec4(clamp(liveColor, 0.0, 1.0), 1.0);
 }
-`;const POSTFX_RACK_SHADER_SRC = `#version 300 es
+`;
+const POSTFX_RACK_SHADER_SRC = `#version 300 es
 precision highp float;
 
 in vec2 vUv;
@@ -23872,7 +24022,8 @@ void main() {
 
   fragColor = vec4(clamp(color, 0.0, 1.0), outAlpha);
 }
-`;const SIGNAGE_ZONE_SHADER_SRC = `#version 300 es
+`;
+const SIGNAGE_ZONE_SHADER_SRC = `#version 300 es
 precision highp float;
 
 in vec2 vUv;
@@ -23989,8 +24140,10 @@ void main() {
  * AETHER-VJ: Generador de textura de texto
  * Dibuja el texto (1-3 líneas) en blanco sobre transparente; el shader le aplica color, halo, glitch, ticker, onda, 3D...
  */
+
 const BASE_FONT_PX = 170;
-const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex) {
+const MAX_CANVAS_W = 4096;
+function renderTextCanvas(canvas, content, fontIndex) {
   const fontDef = TEXT_FONTS[fontIndex] || TEXT_FONTS[0];
   const lines = String(content || '')
     .slice(0, 140)
@@ -24047,7 +24200,8 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
 /**
  * Homografía que lleva el cuadrado unidad (0,0),(1,0),(1,1),(0,1) a las 4 esquinas dadas.
  * Devuelve la matriz 3x3 por filas [a,b,c,d,e,f,g,h,1].
- */function squareToQuad(corners) {
+ */
+function squareToQuad(corners) {
   const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = corners;
   const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
   const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
@@ -24065,7 +24219,8 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
     d = y1 - y0 + g * y1; e = y3 - y0 + h * y3; f = y0;
   }
   return [a, b, c, d, e, f, g, h, 1];
-}function invert3x3(m) {
+}
+function invert3x3(m) {
   const [a, b, c, d, e, f, g, h, i] = m;
   const A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g;
   const det = a * A + b * B + c * C;
@@ -24076,7 +24231,8 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
     B * inv, (a * i - c * g) * inv, -(a * f - c * d) * inv,
     C * inv, -(a * h - b * g) * inv, (a * e - b * d) * inv
   ];
-}function applyHomography(m, x, y) {
+}
+function applyHomography(m, x, y) {
   const w = m[6] * x + m[7] * y + m[8];
   return [(m[0] * x + m[1] * y + m[2]) / w, (m[3] * x + m[4] * y + m[5]) / w, w];
 }
@@ -24084,7 +24240,8 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
 /**
  * Escribe en `out` (Float32Array(9), orden por columnas para uniformMatrix3fv) la matriz
  * pantalla → imagen para las esquinas dadas. Devuelve false si las esquinas son degeneradas.
- */function writeCornerPinMatrix(corners, out) {
+ */
+function writeCornerPinMatrix(corners, out) {
   const fwd = Array.isArray(corners) && corners.length === 4 ? squareToQuad(corners) : null;
   const inv = fwd ? invert3x3(fwd) : null;
   if (!inv) {
@@ -24096,7 +24253,8 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
   out[3] = inv[1]; out[4] = inv[4]; out[5] = inv[7];
   out[6] = inv[2]; out[7] = inv[5]; out[8] = inv[8];
   return true;
-}function cornersKey(corners) {
+}
+function cornersKey(corners) {
   if (!Array.isArray(corners)) return '';
   let s = '';
   for (const p of corners) s += (p && p[0]) + ',' + (p && p[1]) + ';';
@@ -24112,7 +24270,8 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
  *   Pass 2: Active Deck B Generator -> fboDeckB (Executed ONLY when crossfade > 0.001)
  *   Pass 3: Crossfade A/B + Ping-Pong Feedback Trails -> fboFeedback[writeIdx]
  *   Pass 4: 6-Stage Post-FX Rack + Luma/Alpha Key -> Default Screen Framebuffer
- */class WebGLRenderer {
+ */
+class WebGLRenderer {
   constructor(canvas) {
     this.canvas = canvas;
     this.gl = null;
@@ -24144,6 +24303,12 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
     this.fboDeckB = null;
     this.fboFeedback = [null, null];
     this.feedbackReadIndex = 0;
+
+    // Selección aleatoria por loop para rellenar pantallas anchas en figuras centradas (5 modos: 0..4)
+    this._stageFillLastGenA = -1;
+    this._stageFillLastGenB = -1;
+    this._stageFillModeA = Math.floor(Math.random() * 5);
+    this._stageFillModeB = (this._stageFillModeA + 1) % 5;
 
     this.texLogo = null;
     this._lastLogoDataUrl = '';
@@ -24302,6 +24467,7 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
     const fbUniformNames = [
       'uTexDeckA', 'uTexDeckB', 'uTexPrevFeedback',
       'uCrossfade', 'uFeedbackWet', 'uTime', 'uBeatPulse',
+      'uResolution', 'uStageFillEnabled', 'uStageFillAllowBg', 'uStageFillModeA', 'uStageFillModeB',
       'uTexMedia', 'uMediaMix', 'uMediaBlend', 'uMediaFx', 'uMediaUvScale', 'uMediaMirror',
       'uMediaZoom', 'uMediaTexel', 'uMediaAspect', 'uSignageTransMode', 'uSignageTrans', 'uAudioFFT',
       'uPalA', 'uPalB', 'uPalC', 'uPalD'
@@ -24726,6 +24892,11 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
     return { total: GENERATOR_SHADERS.length, compiled, failed };
   }
 
+  _pickRandomStageFillMode(prevMode) {
+    const next = Math.floor(Math.random() * 4);
+    return next >= prevMode ? (next + 1) % 5 : next;
+  }
+
   _renderGeneratorPass(genIndex, targetFbo, state) {
     const gl = this.gl;
     const genObj = this._getGeneratorProgram(genIndex) || this.generatorPrograms[0];
@@ -24867,6 +25038,22 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
     gl.uniform1f(fbU.uTime, state.renderTime % 18000.0);
     gl.uniform1f(fbU.uBeatPulse, isSignage ? 0.0 : state.bpm.syncPulse);
 
+    // Relleno panorámico inteligente (solo actúa cuando detecta figura solitaria en el centro)
+    if (state.deckA !== this._stageFillLastGenA) {
+      this._stageFillLastGenA = state.deckA;
+      this._stageFillModeA = this._pickRandomStageFillMode(this._stageFillModeA);
+    }
+    if (state.deckB !== this._stageFillLastGenB) {
+      this._stageFillLastGenB = state.deckB;
+      this._stageFillModeB = this._pickRandomStageFillMode(this._stageFillModeB);
+    }
+    const allowBgFill = (state.bgMode === 'ALPHA' || state.bgMode === 'CHROMA') ? 0 : 1;
+    gl.uniform2f(fbU.uResolution, this.width, this.height);
+    gl.uniform1i(fbU.uStageFillEnabled, isSignage ? 0 : 1);
+    gl.uniform1i(fbU.uStageFillAllowBg, allowBgFill);
+    gl.uniform1i(fbU.uStageFillModeA, this._stageFillModeA);
+    gl.uniform1i(fbU.uStageFillModeB, this._stageFillModeB);
+
     // Capa de vídeo / GIF / foto / cámara
     this._syncMediaTexture();
     const med = state.media;
@@ -24912,12 +25099,14 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
       const sgMode = (isSignage && sgState && sgState.transProgress > 0.001) ? (sgState.transModeActive || 0) : 0;
       gl.uniform1i(fbU.uSignageTransMode, sgMode);
       gl.uniform2f(fbU.uSignageTrans, sgMode ? (sgState.transProgress || 0.0) : 0.0, sgMode ? (sgState.transDir || 0.0) : 0.0);
-      gl.uniform3f(fbU.uAudioFFT, state.audio.bass, state.audio.mid, state.audio.high);
-      gl.uniform3fv(fbU.uPalA, this.palA);
-      gl.uniform3fv(fbU.uPalB, this.palB);
-      gl.uniform3fv(fbU.uPalC, this.palC);
-      gl.uniform3fv(fbU.uPalD, this.palD);
     }
+
+    // Subir siempre paleta y audio al programa FeedbackComposite para espejos y fondos de relleno
+    gl.uniform3f(fbU.uAudioFFT, state.audio.bass, state.audio.mid, state.audio.high);
+    gl.uniform3fv(fbU.uPalA, this.palA);
+    gl.uniform3fv(fbU.uPalB, this.palB);
+    gl.uniform3fv(fbU.uPalC, this.palC);
+    gl.uniform3fv(fbU.uPalD, this.palD);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
@@ -25242,7 +25431,8 @@ const MAX_CANVAS_W = 4096;function renderTextCanvas(canvas, content, fontIndex)
 /**
  * AETHER-VJ: Web Audio API Real-Time FFT Analyzer & Techno Line-Check Simulator
  * Extracts normalized Bass (20-160Hz), Mid (160-2000Hz), and High (2000-16000Hz) envelopes.
- */class AudioAnalyzer {
+ */
+class AudioAnalyzer {
   constructor(state) {
     this.state = state;
     this.audioCtx = null;
@@ -26503,7 +26693,10 @@ function smooth01(t) {
  * forma/acabado/grosor/barrido, efecto 3D, rack de efectos y comportamiento del piloto automático.
  * No guarda la imagen del logo ni el mapping (eso depende del DJ y del local, no del "look").
  */
-const FX_KEYS = ['kaleidoscope', 'rgbShift', 'feedback', 'glitch', 'pixelate'];function capturePreset(st) {
+
+
+const FX_KEYS = ['kaleidoscope', 'rgbShift', 'feedback', 'glitch', 'pixelate'];
+function capturePreset(st) {
   const dominantGen = st.crossfade >= 0.5 ? st.deckB : st.deckA;
   const gen = GENERATORS[dominantGen] || GENERATORS[0];
   const pal = PALETTES[st.paletteTarget] || PALETTES[0];
@@ -26550,7 +26743,8 @@ const FX_KEYS = ['kaleidoscope', 'rgbShift', 'feedback', 'glitch', 'pixelate'];
       triggerSeconds: st.autopilot.triggerSeconds
     }
   };
-}function applyPreset(st, autopilot, p) {
+}
+function applyPreset(st, autopilot, p) {
   if (!p) return;
 
   // Transición sincronizada al BPM: el Autopilot funde todo durante N compases empezando en el próximo beat
@@ -26564,7 +26758,8 @@ const FX_KEYS = ['kaleidoscope', 'rgbShift', 'feedback', 'glitch', 'pixelate'];
 
 /**
  * Aplica el Look al instante (modo "Corte"). Si `cut` es true el cambio de visual es casi inmediato.
- */function applyPresetImmediate(st, autopilot, p, cut = false) {
+ */
+function applyPresetImmediate(st, autopilot, p, cut = false) {
   if (!p) return;
 
   // 1. Autopilot behaviour first, so the scene change below respects it
@@ -26642,9 +26837,11 @@ const FX_KEYS = ['kaleidoscope', 'rgbShift', 'feedback', 'glitch', 'pixelate'];
  *  - Con servidor (http://localhost:8080): se guarda en el disco en aether-config.json (sin límite práctico de tamaño).
  *  - Sin servidor (doble clic en index.html): se guarda en localStorage del navegador (los logos pueden no caber).
  */
+
 const LS_CONFIG_KEY = 'aether_vj_config_v1';
 const LS_LOGOS_KEY = 'aether_vj_logos_v1';
-const SAVE_INTERVAL_SEC = 1.5;class Persistence {
+const SAVE_INTERVAL_SEC = 1.5;
+class Persistence {
   constructor(state, syncBridge) {
     this.state = state;
     this.syncBridge = syncBridge;
@@ -27046,7 +27243,8 @@ const SAVE_INTERVAL_SEC = 1.5;class Persistence {
 
 const PPQN = 24;
 const TICK_WINDOW = 96;           // 4 negras de historial para un BPM estable
-const RECEIVE_TIMEOUT_MS = 1200;  // Sin pulsos durante este tiempo = reloj perdidoclass MidiClock {
+const RECEIVE_TIMEOUT_MS = 1200;  // Sin pulsos durante este tiempo = reloj perdido
+class MidiClock {
   constructor(state) {
     this.state = state;
     this.access = null;
@@ -27198,12 +27396,14 @@ const RECEIVE_TIMEOUT_MS = 1200;  // Sin pulsos durante este tiempo = reloj perd
  * y entrega cada fotograma nuevo al renderizador WebGL para mezclarlo con los visuales y aplicarle efectos.
  */
 
-const MAX_GIF_SIDE = 960;function detectMediaKind(nameOrType = '') {
+const MAX_GIF_SIDE = 960;
+function detectMediaKind(nameOrType = '') {
   const s = String(nameOrType).toLowerCase();
   if (s.includes('gif')) return 'gif';
   if (/(^image\/)|\.(png|jpe?g|webp|bmp|svg)(\?|$)/.test(s)) return 'image';
   return 'video';
-}class MediaLayer {
+}
+class MediaLayer {
   constructor(state, stateKey = 'media') {
     this.state = state;
     this.stateKey = stateKey;
@@ -27577,7 +27777,8 @@ const MAX_GIF_SIDE = 960;function detectMediaKind(nameOrType = '') {
  * AETHER-VJ: Reproductor de Kiosco de Publicidad / Cartelería LED (Digital Signage)
  * Reproduce en bucle 24/7 un vídeo o un carrusel temporizado de fotos/GIFs/vídeos
  * desde /media/ en las proporciones X×Y y brillo configurados.
- */class SignagePlayer {
+ */
+class SignagePlayer {
   constructor(state, mediaLayer, syncBridge, signageKey = 'signage', mediaKey = 'media') {
     this.state = state;
     this.media = mediaLayer;
@@ -28055,7 +28256,8 @@ function findOpaqueBounds(data, w, h) {
  * @param {string} dataUrl  Imagen original (PNG/JPG/WEBP/SVG en dataURL)
  * @param {'auto'|'white'|'black'|'none'} mode
  * @returns {Promise<{dataUrl: string, aspect: number, removed: boolean}>}
- */async function processLogoDataUrl(dataUrl, mode = 'auto') {
+ */
+async function processLogoDataUrl(dataUrl, mode = 'auto') {
   const img = await loadImage(dataUrl);
   let srcW = img.naturalWidth || img.width;
   let srcH = img.naturalHeight || img.height;
@@ -28124,6 +28326,11 @@ function findOpaqueBounds(data, w, h) {
  * Synchronizes Master Console state with the Clean Output Projector Window
  * via BroadcastChannel and direct window reference for zero-latency Resolume / NDI / Spout capture.
  */
+
+
+
+
+
 function evalPaletteRgb(paletteIndex, t) {
   const pal = PALETTES[paletteIndex] || PALETTES[0];
   if (!pal || !pal.a || !pal.b || !pal.c || !pal.d) return [0, 220, 255];
@@ -28145,7 +28352,8 @@ function clampNum(v, lo, hi, fallback) {
   const n = Number(v);
   if (!Number.isFinite(n)) return fallback;
   return Math.max(lo, Math.min(hi, n));
-}class SyncBridge {
+}
+class SyncBridge {
   constructor(state, role = 'master') {
     this.state = state;
     this.role = role; // 'master' | 'projector'

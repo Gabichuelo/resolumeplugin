@@ -36,6 +36,13 @@ uniform vec3 uPalB;
 uniform vec3 uPalC;
 uniform vec3 uPalD;
 
+// Motor global de relleno panorámico anti-huecos negros (5 modos aleatorios por loop)
+uniform vec2 uResolution;
+uniform int uStageFillEnabled;
+uniform int uStageFillAllowBg;
+uniform int uStageFillModeA;
+uniform int uStageFillModeB;
+
 mat2 rot2D(float a) {
   float s = sin(a), c = cos(a);
   return mat2(c, -s, s, c);
@@ -169,6 +176,146 @@ vec4 sampleMediaFx(vec2 uv) {
   return vec4(c, srcA);
 }
 
+float detectLonelyCenter(sampler2D tex) {
+  float xs[4] = float[4](0.06, 0.14, 0.86, 0.94);
+  float ys[3] = float[3](0.24, 0.50, 0.76);
+  float wingSum = 0.0;
+  float wingMax = 0.0;
+  for (int ix = 0; ix < 4; ix++) {
+    for (int iy = 0; iy < 3; iy++) {
+      float lv = lumaOf(texture(tex, vec2(xs[ix], ys[iy])).rgb);
+      wingSum += lv;
+      wingMax = max(wingMax, lv);
+    }
+  }
+  float wingAvg = wingSum / 12.0;
+  float wingScore = max(wingAvg * 2.2, wingMax * 0.55);
+
+  float cxs[3] = float[3](0.38, 0.50, 0.62);
+  float cys[3] = float[3](0.34, 0.50, 0.66);
+  float centerMax = 0.0;
+  for (int ix = 0; ix < 3; ix++) {
+    for (int iy = 0; iy < 3; iy++) {
+      float lv = lumaOf(texture(tex, vec2(cxs[ix], cys[iy])).rgb);
+      centerMax = max(centerMax, lv);
+    }
+  }
+  return smoothstep(0.03, 0.14, centerMax) * (1.0 - smoothstep(0.035, 0.125, wingScore));
+}
+
+vec3 buildStageColorBackdrop(vec2 uv, float aspect) {
+  vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+  float dx = abs(uv.x - 0.5);
+  float dy = abs(uv.y - 0.5);
+  float rad = length(p);
+  float ang = atan(p.y, p.x);
+
+  vec3 colA = cosPalette(0.15 + uTime * 0.02);
+  vec3 colB = cosPalette(0.64 + uTime * 0.02);
+
+  // Haces de luz escénicos diagonales y horizontales en las bandas laterales
+  float beam1 = 0.5 + 0.5 * cos(ang * 4.0 + uTime * 0.25);
+  float beam2 = 0.5 + 0.5 * sin((p.x * 2.1 - abs(p.y) * 1.4) * 3.0 - uTime * 0.45);
+  float wingFocus = smoothstep(0.14, 0.46, dx);
+  float vignette = 1.0 - smoothstep(0.28, 1.35, rad);
+
+  // Marco y anillos geométricos sutiles para dar profundidad sin competir con el centro
+  float sideLine = 1.0 - smoothstep(0.002, 0.010, abs(dx - 0.39));
+  float outerRing = 1.0 - smoothstep(0.002, 0.012, abs(rad - (0.64 + 0.03 * uBeatPulse)));
+  float scanChev = smoothstep(0.55, 0.95, sin((dx * 16.0 - dy * 8.0) - uTime * 1.6)) * wingFocus;
+
+  vec3 wash = mix(colA * 0.36, colB * 0.42, beam1 * 0.65 + beam2 * 0.35);
+  wash *= (0.45 + 0.55 * wingFocus) * (0.42 + 0.58 * vignette);
+  wash *= (0.85 + 0.25 * uBeatPulse + 0.18 * uAudioFFT.x);
+  wash += mix(colB, colA, 0.5) * (sideLine * 0.22 + outerRing * 0.18 + scanChev * 0.14);
+
+  // Mantener contraste oscuro para que la figura central destaque nítida
+  float peak = max(wash.r, max(wash.g, wash.b));
+  if (peak > 0.48) wash *= 0.48 / peak;
+  return clamp(wash, 0.0, 0.48);
+}
+
+vec3 sampleMirrorCopy(sampler2D tex, vec2 uv, vec2 targetCenter, vec2 sampleScale, float signX, float signY) {
+  vec2 rel = (uv - targetCenter) * sampleScale;
+  rel.x *= signX;
+  rel.y *= signY;
+  vec2 suv = rel + 0.5;
+  float edgeMask = smoothstep(0.02, 0.14, suv.x) * (1.0 - smoothstep(0.86, 0.98, suv.x))
+                 * smoothstep(0.02, 0.14, suv.y) * (1.0 - smoothstep(0.86, 0.98, suv.y));
+  if (edgeMask <= 0.001) return vec3(0.0);
+  return texture(tex, clamp(suv, 0.002, 0.998)).rgb * edgeMask;
+}
+
+vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode) {
+  vec3 base = texture(tex, uv).rgb;
+  if (uStageFillEnabled == 0) return base;
+
+  float lonely = detectLonelyCenter(tex);
+  if (lonely <= 0.005) return base;
+
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  int mode = (uStageFillAllowBg == 0 && rawMode >= 3) ? (rawMode - 3) : rawMode;
+  float dx = abs(uv.x - 0.5);
+  float signX = (uv.x < 0.5) ? -1.0 : 1.0;
+  float signY = (uv.y < 0.5) ? -1.0 : 1.0;
+  vec3 framed = base;
+
+  if (mode == 0) {
+    // Modo 0: Espejo 2 Lados / Tríptico simétrico hacia los laterales
+    vec2 sideCenter = vec2((uv.x < 0.5) ? 0.17 : 0.83, 0.5);
+    vec3 wingRaw = sampleMirrorCopy(tex, uv, sideCenter, vec2(1.18, 1.18), signX, 1.0);
+    float sideFade = smoothstep(0.14, 0.27, dx);
+    vec3 palTint = mix(vec3(0.65), cosPalette(0.25 + uTime * 0.03), 0.75);
+    vec3 wingCol = mix(wingRaw, wingRaw * palTint, 0.25) * sideFade * 0.88;
+    framed = max(base, wingCol);
+  } else if (mode == 1) {
+    // Modo 1: Espejo 4 Lados / 4 Esquinas reflejadas
+    vec2 quadCenter = vec2((uv.x < 0.5) ? 0.16 : 0.84, (uv.y < 0.5) ? 0.26 : 0.74);
+    vec3 quadRaw = sampleMirrorCopy(tex, uv, quadCenter, vec2(1.62, 1.62), signX, signY);
+    float radCenter = length((uv - 0.5) * vec2(aspect, 1.0));
+    float quadFade = smoothstep(0.16, 0.30, radCenter);
+    vec3 palTint = mix(vec3(0.60), cosPalette(0.52 + uTime * 0.03), 0.80);
+    vec3 quadCol = mix(quadRaw, quadRaw * palTint, 0.28) * quadFade * 0.86;
+    framed = max(base, quadCol);
+  } else if (mode == 2) {
+    // Modo 2: Espejo Panorámico + Columnas LED laterales reactivas al bombo
+    float breathe = 1.04 - 0.04 * uBeatPulse;
+    vec2 sideCenter = vec2((uv.x < 0.5) ? 0.165 : 0.835, 0.5);
+    vec3 wingRaw = sampleMirrorCopy(tex, uv, sideCenter, vec2(breathe, breathe), signX, 1.0);
+    float sideFade = smoothstep(0.15, 0.28, dx);
+    vec3 wingCol = mix(wingRaw, wingRaw * cosPalette(0.38 + uTime * 0.025), 0.20) * sideFade * 0.85;
+
+    float pillarMask = smoothstep(0.452, 0.478, dx);
+    float innerBar = 1.0 - smoothstep(0.0015, 0.008, abs(dx - 0.445));
+    float chev = 0.45 + 0.55 * smoothstep(0.15, 0.85, sin((uv.y * 18.0 - dx * 24.0) - uTime * 2.2));
+    vec3 pillarCol = mix(cosPalette(0.14 + uTime * 0.03), cosPalette(0.72 + uTime * 0.03), chev);
+    pillarCol *= (pillarMask * (0.45 + 0.55 * chev) + innerBar * 0.55) * (0.75 + 0.35 * uBeatPulse);
+    framed = max(base, max(wingCol, pillarCol));
+  } else if (mode == 3) {
+    // Modo 3: Relleno de Color Escénico detrás de la figura
+    vec3 bg = buildStageColorBackdrop(uv, aspect);
+    float fgPresence = smoothstep(0.08, 0.45, lumaOf(base));
+    framed = max(base, bg * (1.0 - fgPresence * 0.65));
+  } else {
+    // Modo 4: Híbrido Espejo 2 Lados + Color Escénico + Escuadras LED
+    vec2 sideCenter = vec2((uv.x < 0.5) ? 0.17 : 0.83, 0.5);
+    vec3 wingRaw = sampleMirrorCopy(tex, uv, sideCenter, vec2(1.18, 1.18), signX, 1.0);
+    float sideFade = smoothstep(0.14, 0.27, dx);
+    vec3 wingCol = mix(wingRaw, wingRaw * cosPalette(0.28 + uTime * 0.03), 0.26) * sideFade * 0.74;
+    vec3 bg = buildStageColorBackdrop(uv, aspect) * 0.62;
+
+    float dy = abs(uv.y - 0.5);
+    float cornerBox = (1.0 - smoothstep(0.002, 0.008, max(abs(dx - 0.46), max(0.0, 0.36 - dy))))
+                    + (1.0 - smoothstep(0.002, 0.008, max(abs(dy - 0.45), max(0.0, 0.38 - dx))));
+    vec3 bracketCol = cosPalette(0.82 + uTime * 0.03) * clamp(cornerBox, 0.0, 1.0) * (0.35 + 0.30 * uBeatPulse);
+    vec3 hybridFill = max(wingCol, bg) + bracketCol * 0.5;
+    float fgPresence = smoothstep(0.08, 0.45, lumaOf(base));
+    framed = max(base, hybridFill * (1.0 - fgPresence * 0.35));
+  }
+
+  return mix(base, framed, lonely);
+}
+
 void main() {
   // Smooth S-curve power-preserving crossfade between Deck A and Deck B
   float mixVal = smoothstep(0.0, 1.0, uCrossfade);
@@ -177,10 +324,10 @@ void main() {
   vec3 colB = vec3(0.0);
 
   if (mixVal < 0.999) {
-    colA = texture(uTexDeckA, vUv).rgb;
+    colA = sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA);
   }
   if (mixVal > 0.001) {
-    colB = texture(uTexDeckB, vUv).rgb;
+    colB = sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB);
   }
 
   // Constant-power crossfade boost at midpoint so brightness never dips during morphs

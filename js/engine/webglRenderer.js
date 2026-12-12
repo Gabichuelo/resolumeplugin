@@ -47,6 +47,12 @@ export class WebGLRenderer {
     this.fboFeedback = [null, null];
     this.feedbackReadIndex = 0;
 
+    // Selección aleatoria por loop para rellenar pantallas anchas en figuras centradas (5 modos: 0..4)
+    this._stageFillLastGenA = -1;
+    this._stageFillLastGenB = -1;
+    this._stageFillModeA = Math.floor(Math.random() * 5);
+    this._stageFillModeB = (this._stageFillModeA + 1) % 5;
+
     this.texLogo = null;
     this._lastLogoDataUrl = '';
     this._logoLoading = false;
@@ -204,6 +210,7 @@ export class WebGLRenderer {
     const fbUniformNames = [
       'uTexDeckA', 'uTexDeckB', 'uTexPrevFeedback',
       'uCrossfade', 'uFeedbackWet', 'uTime', 'uBeatPulse',
+      'uResolution', 'uStageFillEnabled', 'uStageFillAllowBg', 'uStageFillModeA', 'uStageFillModeB',
       'uTexMedia', 'uMediaMix', 'uMediaBlend', 'uMediaFx', 'uMediaUvScale', 'uMediaMirror',
       'uMediaZoom', 'uMediaTexel', 'uMediaAspect', 'uSignageTransMode', 'uSignageTrans', 'uAudioFFT',
       'uPalA', 'uPalB', 'uPalC', 'uPalD'
@@ -628,6 +635,11 @@ export class WebGLRenderer {
     return { total: GENERATOR_SHADERS.length, compiled, failed };
   }
 
+  _pickRandomStageFillMode(prevMode) {
+    const next = Math.floor(Math.random() * 4);
+    return next >= prevMode ? (next + 1) % 5 : next;
+  }
+
   _renderGeneratorPass(genIndex, targetFbo, state) {
     const gl = this.gl;
     const genObj = this._getGeneratorProgram(genIndex) || this.generatorPrograms[0];
@@ -769,6 +781,22 @@ export class WebGLRenderer {
     gl.uniform1f(fbU.uTime, state.renderTime % 18000.0);
     gl.uniform1f(fbU.uBeatPulse, isSignage ? 0.0 : state.bpm.syncPulse);
 
+    // Relleno panorámico inteligente (solo actúa cuando detecta figura solitaria en el centro)
+    if (state.deckA !== this._stageFillLastGenA) {
+      this._stageFillLastGenA = state.deckA;
+      this._stageFillModeA = this._pickRandomStageFillMode(this._stageFillModeA);
+    }
+    if (state.deckB !== this._stageFillLastGenB) {
+      this._stageFillLastGenB = state.deckB;
+      this._stageFillModeB = this._pickRandomStageFillMode(this._stageFillModeB);
+    }
+    const allowBgFill = (state.bgMode === 'ALPHA' || state.bgMode === 'CHROMA') ? 0 : 1;
+    gl.uniform2f(fbU.uResolution, this.width, this.height);
+    gl.uniform1i(fbU.uStageFillEnabled, isSignage ? 0 : 1);
+    gl.uniform1i(fbU.uStageFillAllowBg, allowBgFill);
+    gl.uniform1i(fbU.uStageFillModeA, this._stageFillModeA);
+    gl.uniform1i(fbU.uStageFillModeB, this._stageFillModeB);
+
     // Capa de vídeo / GIF / foto / cámara
     this._syncMediaTexture();
     const med = state.media;
@@ -814,12 +842,14 @@ export class WebGLRenderer {
       const sgMode = (isSignage && sgState && sgState.transProgress > 0.001) ? (sgState.transModeActive || 0) : 0;
       gl.uniform1i(fbU.uSignageTransMode, sgMode);
       gl.uniform2f(fbU.uSignageTrans, sgMode ? (sgState.transProgress || 0.0) : 0.0, sgMode ? (sgState.transDir || 0.0) : 0.0);
-      gl.uniform3f(fbU.uAudioFFT, state.audio.bass, state.audio.mid, state.audio.high);
-      gl.uniform3fv(fbU.uPalA, this.palA);
-      gl.uniform3fv(fbU.uPalB, this.palB);
-      gl.uniform3fv(fbU.uPalC, this.palC);
-      gl.uniform3fv(fbU.uPalD, this.palD);
     }
+
+    // Subir siempre paleta y audio al programa FeedbackComposite para espejos y fondos de relleno
+    gl.uniform3f(fbU.uAudioFFT, state.audio.bass, state.audio.mid, state.audio.high);
+    gl.uniform3fv(fbU.uPalA, this.palA);
+    gl.uniform3fv(fbU.uPalB, this.palB);
+    gl.uniform3fv(fbU.uPalC, this.palC);
+    gl.uniform3fv(fbU.uPalD, this.palD);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
