@@ -1093,7 +1093,7 @@ void main() {
     float angShell = atan(sp.y - center.y, sp.x - center.x);
     float dotsPerRing = 10.0 + floor(uComplexity * 10.0);
     float dotGrid = abs(fract(angShell * dotsPerRing / TAU - t * 0.25) - 0.5);
-    float dotGlow = exp(-dToShell * mix(48.0, 22.0, uThickness)) * smoothstep(0.45, 0.06, dotGrid);
+    float dotGlow = exp(-dToShell * mix(48.0, 22.0, uThickness)) * (1.0 - smoothstep(0.06, 0.45, dotGrid));
     float wire = exp(-dToShell * 65.0) * 0.22;
 
     vec3 c = proPalette(fract(fi / float(SHELLS) * 0.75 + 0.1));

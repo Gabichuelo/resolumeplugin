@@ -7692,7 +7692,7 @@ void main() {
     float angShell = atan(sp.y - center.y, sp.x - center.x);
     float dotsPerRing = 10.0 + floor(uComplexity * 10.0);
     float dotGrid = abs(fract(angShell * dotsPerRing / TAU - t * 0.25) - 0.5);
-    float dotGlow = exp(-dToShell * mix(48.0, 22.0, uThickness)) * smoothstep(0.45, 0.06, dotGrid);
+    float dotGlow = exp(-dToShell * mix(48.0, 22.0, uThickness)) * (1.0 - smoothstep(0.06, 0.45, dotGrid));
     float wire = exp(-dToShell * 65.0) * 0.22;
 
     vec3 c = proPalette(fract(fi / float(SHELLS) * 0.75 + 0.1));
@@ -22449,6 +22449,8 @@ uniform int uStageFillModeA;
 uniform int uStageFillModeB;
 uniform float uTunnelPupilA;
 uniform float uTunnelPupilB;
+uniform float uStageFillForceA;
+uniform float uStageFillForceB;
 
 mat2 rot2D(float a) {
   float s = sin(a), c = cos(a);
@@ -22601,16 +22603,19 @@ float detectLonelyCenter(sampler2D tex) {
   float wingContrast = wingMax - wingMin;
   float wingActivity = max(wingContrast * 1.9, max(wingAvg - 0.045, 0.0) * 2.1);
 
-  float cxs[3] = float[3](0.38, 0.50, 0.62);
-  float cys[3] = float[3](0.34, 0.50, 0.66);
+  float cxs[5] = float[5](0.32, 0.41, 0.50, 0.59, 0.68);
+  float cys[3] = float[3](0.28, 0.50, 0.72);
   float centerMax = 0.0;
-  for (int ix = 0; ix < 3; ix++) {
+  for (int ix = 0; ix < 5; ix++) {
     for (int iy = 0; iy < 3; iy++) {
       float lv = lumaOf(texture(tex, vec2(cxs[ix], cys[iy])).rgb);
       centerMax = max(centerMax, lv);
     }
   }
-  return smoothstep(0.03, 0.14, centerMax) * (1.0 - smoothstep(0.035, 0.13, wingActivity));
+  float wingRatio = wingMax / max(centerMax, 0.08);
+  float lowWing = 1.0 - smoothstep(0.035, 0.13, wingActivity);
+  float sparseWing = (1.0 - smoothstep(0.05, 0.22, wingRatio)) * (1.0 - smoothstep(0.08, 0.22, wingAvg));
+  return smoothstep(0.025, 0.12, centerMax) * max(lowWing, sparseWing);
 }
 
 vec3 applyGlobalTunnelPupil(vec3 col, vec2 uv, float amount) {
@@ -22667,11 +22672,11 @@ vec3 sampleMirrorCopy(sampler2D tex, vec2 uv, vec2 targetCenter, vec2 sampleScal
   return texture(tex, clamp(suv, 0.002, 0.998)).rgb * edgeMask;
 }
 
-vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode, float tunnelPupil) {
+vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode, float tunnelPupil, float forceFill) {
   vec3 base = applyGlobalTunnelPupil(texture(tex, uv).rgb, uv, tunnelPupil);
   if (uStageFillEnabled == 0) return base;
 
-  float lonely = detectLonelyCenter(tex);
+  float lonely = (forceFill > 0.5) ? 1.0 : detectLonelyCenter(tex);
   if (lonely <= 0.005) return base;
 
   float aspect = uResolution.x / max(uResolution.y, 1.0);
@@ -22692,11 +22697,11 @@ vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode, float tunnelPupil) {
   } else if (mode == 1) {
     // Modo 1: Espejo 4 Lados / 4 Esquinas reflejadas
     vec2 quadCenter = vec2((uv.x < 0.5) ? 0.16 : 0.84, (uv.y < 0.5) ? 0.26 : 0.74);
-    vec3 quadRaw = sampleMirrorCopy(tex, uv, quadCenter, vec2(1.62, 1.62), signX, signY);
+    vec3 quadRaw = sampleMirrorCopy(tex, uv, quadCenter, vec2(1.48, 1.48), signX, signY);
     float radCenter = length((uv - 0.5) * vec2(aspect, 1.0));
     float quadFade = smoothstep(0.16, 0.30, radCenter);
     vec3 palTint = mix(vec3(0.60), cosPalette(0.52 + uTime * 0.03), 0.80);
-    vec3 quadCol = mix(quadRaw, quadRaw * palTint, 0.28) * quadFade * 0.86;
+    vec3 quadCol = mix(quadRaw, quadRaw * palTint, 0.28) * quadFade * 0.88;
     framed = max(base, quadCol);
   } else if (mode == 2) {
     // Modo 2: Espejo Panorámico + Columnas LED laterales reactivas al bombo
@@ -22718,18 +22723,19 @@ vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode, float tunnelPupil) {
     float fgPresence = smoothstep(0.08, 0.45, lumaOf(base));
     framed = max(base, bg * (1.0 - fgPresence * 0.65));
   } else {
-    // Modo 4: Híbrido Espejo 2 Lados + Color Escénico + Escuadras LED
-    vec2 sideCenter = vec2((uv.x < 0.5) ? 0.17 : 0.83, 0.5);
-    vec3 wingRaw = sampleMirrorCopy(tex, uv, sideCenter, vec2(1.18, 1.18), signX, 1.0);
-    float sideFade = smoothstep(0.14, 0.27, dx);
-    vec3 wingCol = mix(wingRaw, wingRaw * cosPalette(0.28 + uTime * 0.03), 0.26) * sideFade * 0.74;
-    vec3 bg = buildStageColorBackdrop(uv, aspect) * 0.62;
+    // Modo 4: Híbrido Espejo 4 Esquinas + Color Escénico + Escuadras LED
+    vec2 quadCenter = vec2((uv.x < 0.5) ? 0.16 : 0.84, (uv.y < 0.5) ? 0.26 : 0.74);
+    vec3 quadRaw = sampleMirrorCopy(tex, uv, quadCenter, vec2(1.56, 1.56), signX, signY);
+    float radCenter = length((uv - 0.5) * vec2(aspect, 1.0));
+    float quadFade = smoothstep(0.16, 0.30, radCenter);
+    vec3 quadCol = mix(quadRaw, quadRaw * cosPalette(0.28 + uTime * 0.03), 0.26) * quadFade * 0.68;
+    vec3 bg = buildStageColorBackdrop(uv, aspect) * 0.65;
 
     float dy = abs(uv.y - 0.5);
     float cornerBox = (1.0 - smoothstep(0.002, 0.008, max(abs(dx - 0.46), max(0.0, 0.36 - dy))))
                     + (1.0 - smoothstep(0.002, 0.008, max(abs(dy - 0.45), max(0.0, 0.38 - dx))));
     vec3 bracketCol = cosPalette(0.82 + uTime * 0.03) * clamp(cornerBox, 0.0, 1.0) * (0.35 + 0.30 * uBeatPulse);
-    vec3 hybridFill = max(wingCol, bg) + bracketCol * 0.5;
+    vec3 hybridFill = max(quadCol, bg) + bracketCol * 0.5;
     float fgPresence = smoothstep(0.08, 0.45, lumaOf(base));
     framed = max(base, hybridFill * (1.0 - fgPresence * 0.35));
   }
@@ -22745,10 +22751,10 @@ void main() {
   vec3 colB = vec3(0.0);
 
   if (mixVal < 0.999) {
-    colA = sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA, uTunnelPupilA);
+    colA = sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA, uTunnelPupilA, uStageFillForceA);
   }
   if (mixVal > 0.001) {
-    colB = sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB, uTunnelPupilB);
+    colB = sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB, uTunnelPupilB, uStageFillForceB);
   }
 
   // Constant-power crossfade boost at midpoint so brightness never dips during morphs
@@ -24486,6 +24492,17 @@ const TUNNEL_PUPIL_IDS = new Set([
   179, 184, 195, 208, 209, 210, 212, 213, 214, 262, 264, 265, 266, 267, 268,
   269, 270, 271, 272, 275, 301, 339, 364, 366, 432
 ]);
+
+// 116 generadores auditados con figura central solitaria para forzar relleno panorámico sin huecos negros
+const STAGE_FILL_IDS = new Set([
+  24, 25, 26, 27, 56, 67, 71, 99, 100, 111, 120, 123, 124, 125, 126, 129, 133, 139, 143, 150,
+  152, 156, 158, 163, 167, 174, 176, 177, 178, 180, 192, 204, 206, 207, 216, 218, 223, 226,
+  232, 237, 243, 245, 246, 281, 284, 285, 286, 287, 288, 289, 291, 292, 296, 297, 307, 311,
+  312, 313, 314, 315, 316, 320, 321, 322, 324, 326, 327, 329, 330, 333, 336, 337, 342, 344,
+  345, 351, 352, 354, 357, 358, 360, 361, 362, 368, 370, 371, 372, 374, 375, 378, 392, 393,
+  399, 400, 408, 409, 410, 411, 412, 413, 414, 415, 416, 418, 419, 420, 421, 422, 423, 424,
+  427, 431, 433, 435, 436, 437
+]);
 class WebGLRenderer {
   constructor(canvas) {
     this.canvas = canvas;
@@ -24683,7 +24700,7 @@ class WebGLRenderer {
       'uTexDeckA', 'uTexDeckB', 'uTexPrevFeedback',
       'uCrossfade', 'uFeedbackWet', 'uTime', 'uBeatPulse',
       'uResolution', 'uStageFillEnabled', 'uStageFillAllowBg', 'uStageFillModeA', 'uStageFillModeB',
-      'uTunnelPupilA', 'uTunnelPupilB',
+      'uTunnelPupilA', 'uTunnelPupilB', 'uStageFillForceA', 'uStageFillForceB',
       'uTexMedia', 'uMediaMix', 'uMediaBlend', 'uMediaFx', 'uMediaUvScale', 'uMediaMirror',
       'uMediaZoom', 'uMediaTexel', 'uMediaAspect', 'uSignageTransMode', 'uSignageTrans', 'uAudioFFT',
       'uPalA', 'uPalB', 'uPalC', 'uPalD'
@@ -25271,6 +25288,8 @@ class WebGLRenderer {
     gl.uniform1i(fbU.uStageFillModeB, this._stageFillModeB);
     gl.uniform1f(fbU.uTunnelPupilA, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckA)) ? 1.0 : 0.0);
     gl.uniform1f(fbU.uTunnelPupilB, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckB)) ? 1.0 : 0.0);
+    gl.uniform1f(fbU.uStageFillForceA, (!isSignage && STAGE_FILL_IDS.has(state.deckA)) ? 1.0 : 0.0);
+    gl.uniform1f(fbU.uStageFillForceB, (!isSignage && STAGE_FILL_IDS.has(state.deckB)) ? 1.0 : 0.0);
 
     // Capa de vídeo / GIF / foto / cámara
     this._syncMediaTexture();

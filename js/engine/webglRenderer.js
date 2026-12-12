@@ -21,6 +21,17 @@ const TUNNEL_PUPIL_IDS = new Set([
   269, 270, 271, 272, 275, 301, 339, 364, 366, 432
 ]);
 
+// 116 generadores auditados con figura central solitaria para forzar relleno panorámico sin huecos negros
+const STAGE_FILL_IDS = new Set([
+  24, 25, 26, 27, 56, 67, 71, 99, 100, 111, 120, 123, 124, 125, 126, 129, 133, 139, 143, 150,
+  152, 156, 158, 163, 167, 174, 176, 177, 178, 180, 192, 204, 206, 207, 216, 218, 223, 226,
+  232, 237, 243, 245, 246, 281, 284, 285, 286, 287, 288, 289, 291, 292, 296, 297, 307, 311,
+  312, 313, 314, 315, 316, 320, 321, 322, 324, 326, 327, 329, 330, 333, 336, 337, 342, 344,
+  345, 351, 352, 354, 357, 358, 360, 361, 362, 368, 370, 371, 372, 374, 375, 378, 392, 393,
+  399, 400, 408, 409, 410, 411, 412, 413, 414, 415, 416, 418, 419, 420, 421, 422, 423, 424,
+  427, 431, 433, 435, 436, 437
+]);
+
 export class WebGLRenderer {
   constructor(canvas) {
     this.canvas = canvas;
@@ -218,7 +229,7 @@ export class WebGLRenderer {
       'uTexDeckA', 'uTexDeckB', 'uTexPrevFeedback',
       'uCrossfade', 'uFeedbackWet', 'uTime', 'uBeatPulse',
       'uResolution', 'uStageFillEnabled', 'uStageFillAllowBg', 'uStageFillModeA', 'uStageFillModeB',
-      'uTunnelPupilA', 'uTunnelPupilB',
+      'uTunnelPupilA', 'uTunnelPupilB', 'uStageFillForceA', 'uStageFillForceB',
       'uTexMedia', 'uMediaMix', 'uMediaBlend', 'uMediaFx', 'uMediaUvScale', 'uMediaMirror',
       'uMediaZoom', 'uMediaTexel', 'uMediaAspect', 'uSignageTransMode', 'uSignageTrans', 'uAudioFFT',
       'uPalA', 'uPalB', 'uPalC', 'uPalD'
@@ -806,6 +817,8 @@ export class WebGLRenderer {
     gl.uniform1i(fbU.uStageFillModeB, this._stageFillModeB);
     gl.uniform1f(fbU.uTunnelPupilA, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckA)) ? 1.0 : 0.0);
     gl.uniform1f(fbU.uTunnelPupilB, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckB)) ? 1.0 : 0.0);
+    gl.uniform1f(fbU.uStageFillForceA, (!isSignage && STAGE_FILL_IDS.has(state.deckA)) ? 1.0 : 0.0);
+    gl.uniform1f(fbU.uStageFillForceB, (!isSignage && STAGE_FILL_IDS.has(state.deckB)) ? 1.0 : 0.0);
 
     // Capa de vídeo / GIF / foto / cámara
     this._syncMediaTexture();
