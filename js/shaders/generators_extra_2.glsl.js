@@ -519,25 +519,65 @@ void main() {
 `;
 
 const SHADER_KLD_STAR_DEPTH_3D = `${COMMON_GLSL_HEADER}
+float sdStar5Kld179(vec2 p, float r, float rf) {
+  const vec2 k1 = vec2(0.809016994375, -0.587785252292);
+  const vec2 k2 = vec2(-k1.x, k1.y);
+  p.x = abs(p.x);
+  p -= 2.0 * max(dot(k1, p), 0.0) * k1;
+  p -= 2.0 * max(dot(k2, p), 0.0) * k2;
+  p.x = abs(p.x);
+  p.y -= r;
+  vec2 ba = rf * vec2(-k1.y, k1.x) - vec2(0.0, 1.0);
+  float h = clamp(dot(p, ba) / max(dot(ba, ba), 0.0001), 0.0, r);
+  return length(p - ba * h) * sign(p.y * ba.x - p.x * ba.y);
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.28;
+  float t = uTime * 0.72;
   float r = length(p);
   float a = atan(p.y, p.x);
-  vec3 col = vec3(0.0);
-  for (int i = 0; i < 8; i++) {
+
+  vec3 cDeep = proPalette(0.06) * 0.07;
+  vec3 cLineA = proPalette(0.22);
+  vec3 cLineB = proPalette(0.76);
+  vec3 color = cDeep;
+
+  // Rieles radiales convergentes conectando las puntas de la estrella en profundidad
+  float railAng = fract((a + t * 0.24) * 5.0 / TAU) - 0.5;
+  float rails = exp(-abs(railAng) * 26.0 * max(r, 0.22)) * smoothstep(0.08, 0.30, r) * 0.26;
+  color += mix(cLineA, cLineB, 0.5) * rails;
+
+  float depthBase = fract(t * 0.56);
+  float lineW = mix(0.008, 0.024, uThickness);
+  float rotTwist = 0.20 + uComplexity * 0.26;
+
+  for (int i = 0; i < 20; i++) {
     float fi = float(i);
-    float z = fract(fi / 8.0 + t * 0.28);
-    float sc = 0.06 * exp(z * 2.95) * mix(0.85, 1.3, uScale);
-    float starR = sc * (0.72 + 0.28 * cos((a + t * 0.35 + fi * 0.2) * 5.0));
-    float d = abs(r - starR);
-    float fade = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
-    col += renderNeonTube(d, mix(0.004, 0.018, uThickness), proPalette(fract(z * 0.6 + fi * 0.1))) * fade;
+    float z = (fi + (1.0 - depthBase)) * 0.36;
+    float persp = 1.72 / max(z, 0.16);
+    float fade = exp(-z * 0.21) * (1.0 - smoothstep(4.8, 7.2, z));
+
+    vec2 qp = p * rot2D(z * rotTwist - t * 0.30 * (1.0 + uRotation * 0.4));
+    float starSz = 0.44 * persp * (1.06 - 0.14 * uScale);
+    float innerRatio = (mod(fi, 2.0) < 0.5) ? 0.44 : 0.68;
+    float dStar = sdStar5Kld179(qp, starSz, innerRatio);
+
+    float edge = exp(-abs(dStar) / max(lineW * persp * 0.32, 0.003));
+    float glow = exp(-abs(dStar) * 16.0) * 0.28;
+    vec3 lCol = mix(cLineA, cLineB, fract(fi * 0.14 + t * 0.07));
+    color += lCol * (edge * 0.80 + glow) * fade * (0.88 + 0.22 * uBeatPulse);
   }
-  vec3 color = proGrade(col);
-  color = applyGlobalSweep(color);
-  color *= computeStrobeGain();
-  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+
+  // Pupila negra central nítida rodeada de halo estilo OPT-83
+  float pupil = 1.0 - smoothstep(0.055, 0.11, r);
+  color *= (1.0 - pupil * 0.94);
+  color += mix(cLineA, cLineB, 0.5) * exp(-abs(r - 0.105) * 28.0) * (1.0 - pupil * 0.70) * (0.38 + 0.18 * uBeatPulse);
+
+  vec3 colorOut = proGrade(color);
+  colorOut = applyGlobalSweep(colorOut);
+  colorOut *= computeStrobeGain();
+  fragColor = vec4(clamp(colorOut, 0.0, 1.0), 1.0);
 }
 `;
 

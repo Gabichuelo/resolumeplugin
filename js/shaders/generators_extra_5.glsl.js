@@ -477,25 +477,78 @@ void main() {
 `;
 
 const SHADER_HEX16_FLUTED_MONOLITH = `${COMMON_GLSL_HEADER}
+vec3 evalFlutedTower(vec2 p, float cx, float halfWBot, float halfWTop, float topY, float botY, float t, float fluteCount, vec3 colBase, vec3 colTrim, float depthGain, out float hitMask) {
+  float yNorm = clamp((p.y - botY) / max(topY - botY, 0.01), 0.0, 1.0);
+  float widthAtY = mix(halfWBot, halfWTop, yNorm);
+  float dx = p.x - cx;
+  float dSide = abs(dx) - widthAtY;
+  float dVert = max(botY - p.y, p.y - topY);
+  float dTower = max(dSide, dVert);
+  hitMask = flatFill(dTower);
+
+  float cylU = clamp(dx / max(widthAtY, 0.02), -1.0, 1.0);
+  float cylNz = sqrt(max(0.08, 1.0 - cylU * cylU * 0.82));
+  float flutes = 0.5 + 0.5 * cos(cylU * PI * fluteCount);
+  float ridgeSpec = pow(max(flutes, 0.0001), 2.4);
+  float lightTerm = clamp(0.28 + 0.55 * cylNz - 0.26 * cylU, 0.12, 1.0);
+  float climbPulse = 0.65 + 0.35 * sin(p.y * 8.0 - t * 2.4 + abs(cx) * 2.0);
+
+  vec3 surf = colBase * lightTerm * (0.35 + 0.72 * ridgeSpec) * climbPulse;
+  float edgeGlow = exp(-max(abs(dSide), 0.0) * 32.0) * (1.0 - smoothstep(topY, topY + 0.05, p.y)) * smoothstep(botY - 0.04, botY, p.y);
+  float capGlow = exp(-abs(p.y - topY) * 36.0) * step(abs(dx), widthAtY + 0.02);
+  surf += colTrim * (edgeGlow * 0.65 + capGlow * 0.85) * (0.75 + 0.35 * uBeatPulse);
+  return (surf * hitMask + colTrim * edgeGlow * 0.42 * (1.0 - hitMask)) * depthGain;
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.44;
-  vec3 col = vec3(0.0);
 
-  // Diagonal tech wireframe beams behind the monolith
-  vec2 bp = p * rot2D(0.55);
-  float techLines = exp(-abs(fract(bp.x * 6.0 - t * 0.4) - 0.5) * 28.0);
-  col += proPalette(0.62) * techLines * 0.45;
+  vec3 cSky = proPalette(0.08) * 0.10;
+  vec3 cBeam = proPalette(0.62);
+  vec3 cMainA = proPalette(0.18);
+  vec3 cMainB = proPalette(0.32);
+  vec3 cTrim = proPalette(0.82);
 
-  // Central fluted architectural monolith pyramid
-  float widthAtY = mix(0.52, 0.18, clamp((p.y + 0.85) * 0.6, 0.0, 1.0)) * mix(0.8, 1.25, uScale);
-  float inMono = step(abs(p.x), widthAtY) * step(-0.95, p.y) * step(p.y, 0.85);
-  float flutes = 0.5 + 0.5 * cos((p.x / max(widthAtY, 0.05)) * PI * (8.0 + floor(uComplexity * 8.0)));
-  float spec = pow(max(flutes, 0.0001), 2.5);
+  // Haces láser diagonales arquitectónicos detrás de la columnata 3D
+  vec2 bp = p * rot2D(0.52);
+  float techLines = exp(-abs(fract(bp.x * 5.0 - t * 0.35) - 0.5) * 26.0);
+  vec2 bp2 = p * rot2D(-0.52);
+  float techLines2 = exp(-abs(fract(bp2.x * 5.0 + t * 0.30) - 0.5) * 28.0);
+  vec3 col = cSky + cBeam * (techLines * 0.34 + techLines2 * 0.24) * (0.75 + 0.25 * uBeatPulse);
 
-  vec3 cMono = mix(proPalette(0.18), proPalette(0.32), spec);
-  col = mix(col, cMono * (0.45 + 0.75 * spec) * (0.85 + 0.3 * uBeatPulse), inMono);
-  col += proPalette(0.75) * exp(-abs(abs(p.x) - widthAtY) * 24.0) * step(p.y, 0.85) * 0.55;
+  float floorY = -0.58;
+  vec2 pf = vec2(p.x, (p.y < floorY) ? (2.0 * floorY - p.y) : p.y);
+  float isFloor = step(p.y, floorY);
+
+  float scaleW = mix(0.85, 1.20, uScale);
+  float flutesN = 7.0 + floor(uComplexity * 7.0);
+  vec3 towerCol = vec3(0.0);
+  float maskSum = 0.0;
+
+  // 2 torres exteriores + 2 intermedias + 1 monolito central hero
+  float mOutL, mOutR, mMidL, mMidR, mHero;
+  vec3 tOutL = evalFlutedTower(pf, -1.22, 0.24 * scaleW, 0.14 * scaleW, 0.54, floorY, t, max(flutesN - 2.0, 4.0), mix(cMainB, cBeam, 0.45), cTrim, 0.56, mOutL);
+  vec3 tOutR = evalFlutedTower(pf,  1.22, 0.24 * scaleW, 0.14 * scaleW, 0.54, floorY, t, max(flutesN - 2.0, 4.0), mix(cMainB, cBeam, 0.45), cTrim, 0.56, mOutR);
+  vec3 tMidL = evalFlutedTower(pf, -0.64, 0.28 * scaleW, 0.15 * scaleW, 0.68, floorY, t, max(flutesN - 1.0, 5.0), mix(cMainA, cMainB, 0.5), cTrim, 0.78, mMidL);
+  vec3 tMidR = evalFlutedTower(pf,  0.64, 0.28 * scaleW, 0.15 * scaleW, 0.68, floorY, t, max(flutesN - 1.0, 5.0), mix(cMainA, cMainB, 0.5), cTrim, 0.78, mMidR);
+  vec3 tHero = evalFlutedTower(pf,  0.00, 0.36 * scaleW, 0.18 * scaleW, 0.86, floorY, t, flutesN, mix(cMainA, cMainB, 0.35), cTrim, 1.00, mHero);
+
+  towerCol = max(max(tOutL, tOutR), max(tMidL, tMidR));
+  towerCol = mix(towerCol, tHero, mHero) + tHero * (1.0 - mHero);
+  maskSum = clamp(mOutL + mOutR + mMidL + mMidR + mHero, 0.0, 1.0);
+
+  if (isFloor > 0.5) {
+    float fy = max(floorY - p.y, 0.03);
+    float gz = 0.75 / fy + t * 0.75;
+    float gx = p.x / fy * 0.9;
+    float grid = max(exp(-abs(fract(gx) - 0.5) * 20.0), exp(-abs(fract(gz) - 0.5) * 20.0));
+    float reflAtten = (1.0 - smoothstep(0.02, 0.45, fy)) * 0.48;
+    col = mix(col * 0.4, towerCol * reflAtten, maskSum * 0.8) + cTrim * grid * smoothstep(0.02, 0.22, fy) * 0.28;
+  } else {
+    col = mix(col, towerCol, maskSum) + towerCol * (1.0 - maskSum);
+  }
+  col += cTrim * exp(-abs(p.y - floorY) * 32.0) * 0.55;
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

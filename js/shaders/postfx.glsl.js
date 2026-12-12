@@ -36,12 +36,14 @@ uniform vec3 uPalB;
 uniform vec3 uPalC;
 uniform vec3 uPalD;
 
-// Motor global de relleno panorámico anti-huecos negros (5 modos aleatorios por loop)
+// Motor global de relleno panorámico anti-huecos negros (5 modos aleatorios por loop) + pupila de fuga en túneles
 uniform vec2 uResolution;
 uniform int uStageFillEnabled;
 uniform int uStageFillAllowBg;
 uniform int uStageFillModeA;
 uniform int uStageFillModeB;
+uniform float uTunnelPupilA;
+uniform float uTunnelPupilB;
 
 mat2 rot2D(float a) {
   float s = sin(a), c = cos(a);
@@ -181,15 +183,18 @@ float detectLonelyCenter(sampler2D tex) {
   float ys[3] = float[3](0.24, 0.50, 0.76);
   float wingSum = 0.0;
   float wingMax = 0.0;
+  float wingMin = 10.0;
   for (int ix = 0; ix < 4; ix++) {
     for (int iy = 0; iy < 3; iy++) {
       float lv = lumaOf(texture(tex, vec2(xs[ix], ys[iy])).rgb);
       wingSum += lv;
       wingMax = max(wingMax, lv);
+      wingMin = min(wingMin, lv);
     }
   }
   float wingAvg = wingSum / 12.0;
-  float wingScore = max(wingAvg * 2.2, wingMax * 0.55);
+  float wingContrast = wingMax - wingMin;
+  float wingActivity = max(wingContrast * 1.9, max(wingAvg - 0.045, 0.0) * 2.1);
 
   float cxs[3] = float[3](0.38, 0.50, 0.62);
   float cys[3] = float[3](0.34, 0.50, 0.66);
@@ -200,7 +205,18 @@ float detectLonelyCenter(sampler2D tex) {
       centerMax = max(centerMax, lv);
     }
   }
-  return smoothstep(0.03, 0.14, centerMax) * (1.0 - smoothstep(0.035, 0.125, wingScore));
+  return smoothstep(0.03, 0.14, centerMax) * (1.0 - smoothstep(0.035, 0.13, wingActivity));
+}
+
+vec3 applyGlobalTunnelPupil(vec3 col, vec2 uv, float amount) {
+  if (amount <= 0.01) return col;
+  vec2 p = (uv - 0.5) * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
+  float r = length(p);
+  float pupil = 1.0 - smoothstep(0.055, 0.108, r);
+  vec3 outCol = col * mix(1.0, 1.0 - pupil * 0.93, amount);
+  float rim = exp(-abs(r - 0.102) * 26.0) * (0.24 + 0.16 * uBeatPulse) * (1.0 - pupil * 0.72) * amount;
+  outCol += cosPalette(0.45 + uTime * 0.03) * rim;
+  return outCol;
 }
 
 vec3 buildStageColorBackdrop(vec2 uv, float aspect) {
@@ -246,8 +262,8 @@ vec3 sampleMirrorCopy(sampler2D tex, vec2 uv, vec2 targetCenter, vec2 sampleScal
   return texture(tex, clamp(suv, 0.002, 0.998)).rgb * edgeMask;
 }
 
-vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode) {
-  vec3 base = texture(tex, uv).rgb;
+vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode, float tunnelPupil) {
+  vec3 base = applyGlobalTunnelPupil(texture(tex, uv).rgb, uv, tunnelPupil);
   if (uStageFillEnabled == 0) return base;
 
   float lonely = detectLonelyCenter(tex);
@@ -324,10 +340,10 @@ void main() {
   vec3 colB = vec3(0.0);
 
   if (mixVal < 0.999) {
-    colA = sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA);
+    colA = sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA, uTunnelPupilA);
   }
   if (mixVal > 0.001) {
-    colB = sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB);
+    colB = sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB, uTunnelPupilB);
   }
 
   // Constant-power crossfade boost at midpoint so brightness never dips during morphs

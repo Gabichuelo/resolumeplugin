@@ -14,6 +14,13 @@ import { PALETTES, interpolatePalette } from '../palettes.js';
 import { renderTextCanvas } from './textLayer.js';
 import { writeCornerPinMatrix } from './outputMapping.js';
 
+// Túneles radiales concéntricos que deben terminar siempre en una pupila de fuga oscura limpia estilo OPT-83
+const TUNNEL_PUPIL_IDS = new Set([
+  55, 73, 74, 75, 76, 77, 78, 80, 85, 86, 87, 91, 114, 134, 136, 137, 138, 140,
+  179, 184, 195, 208, 209, 210, 212, 213, 214, 262, 264, 265, 266, 267, 268,
+  269, 270, 271, 272, 275, 301, 339, 364, 366, 432
+]);
+
 export class WebGLRenderer {
   constructor(canvas) {
     this.canvas = canvas;
@@ -211,6 +218,7 @@ export class WebGLRenderer {
       'uTexDeckA', 'uTexDeckB', 'uTexPrevFeedback',
       'uCrossfade', 'uFeedbackWet', 'uTime', 'uBeatPulse',
       'uResolution', 'uStageFillEnabled', 'uStageFillAllowBg', 'uStageFillModeA', 'uStageFillModeB',
+      'uTunnelPupilA', 'uTunnelPupilB',
       'uTexMedia', 'uMediaMix', 'uMediaBlend', 'uMediaFx', 'uMediaUvScale', 'uMediaMirror',
       'uMediaZoom', 'uMediaTexel', 'uMediaAspect', 'uSignageTransMode', 'uSignageTrans', 'uAudioFFT',
       'uPalA', 'uPalB', 'uPalC', 'uPalD'
@@ -796,6 +804,8 @@ export class WebGLRenderer {
     gl.uniform1i(fbU.uStageFillAllowBg, allowBgFill);
     gl.uniform1i(fbU.uStageFillModeA, this._stageFillModeA);
     gl.uniform1i(fbU.uStageFillModeB, this._stageFillModeB);
+    gl.uniform1f(fbU.uTunnelPupilA, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckA)) ? 1.0 : 0.0);
+    gl.uniform1f(fbU.uTunnelPupilB, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckB)) ? 1.0 : 0.0);
 
     // Capa de vídeo / GIF / foto / cámara
     this._syncMediaTexture();

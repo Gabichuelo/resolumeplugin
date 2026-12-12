@@ -762,17 +762,24 @@ const SHADER_STR16_CALIBRE_STAR_TUNNEL = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.48;
-  float r = max(length(p), 0.04);
+  float rawR = length(p);
+  float r = max(rawR, 0.045);
   float a = atan(p.y, p.x);
 
   float arms = 5.0 + floor(uComplexity * 3.0);
   float swirl = a * arms + sin(0.8 / r - t * 2.5) * 1.4 - t * 1.2;
   float starDist = abs(sin(swirl * 0.5)) + 0.15 * sin(0.9 / r - t * 3.0);
   float thresh = mix(0.32, 0.62, uThickness);
-  float highContrast = smoothstep(thresh + 0.05, thresh - 0.05, starDist);
+  float highContrast = 1.0 - smoothstep(thresh - 0.05, thresh + 0.05, starDist);
 
   vec3 cFG = mix(vec3(0.96), proPalette(0.28 + 0.2 / r), 0.35);
-  vec3 col = mix(vec3(0.02, 0.02, 0.05), cFG, highContrast) * smoothstep(0.04, 0.25, r) * (0.92 + 0.28 * uBeatPulse);
+  vec3 cRim = proPalette(0.72);
+  vec3 col = mix(vec3(0.02, 0.02, 0.05), cFG, highContrast) * smoothstep(0.06, 0.24, rawR) * (0.92 + 0.28 * uBeatPulse);
+
+  // Pupila central oscura nítida + borde de fuga estilo OPT-83
+  float pupil = 1.0 - smoothstep(0.055, 0.11, rawR);
+  col *= (1.0 - pupil * 0.94);
+  col += mix(cFG, cRim, 0.5) * exp(-abs(rawR - 0.105) * 28.0) * (1.0 - pupil * 0.70) * (0.38 + 0.18 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -890,20 +897,49 @@ void main() {
   float r = length(p);
   float a = atan(p.y, p.x);
 
-  // Golden beveled hexagonal/isometric core
-  float coreR = (0.22 + 0.09 * uScale) * (1.0 + 0.08 * uBeatPulse);
-  vec2 hp = p * rot2D(t * 0.25);
-  float dHex = sdHexagon(hp, coreR);
-  vec3 goldBase = mix(vec3(0.95, 0.72, 0.18), proPalette(0.14), 0.35);
-  vec3 col = shadeBevelShape(dHex, normalize(hp + 0.0001), 0.055, goldBase, vec3(1.0, 0.92, 0.65), 1.0);
+  // Cubo 3D isométrico real con 3 caras diferenciadas + aristas luminosas + chispas orbitales
+  float coreR = (0.24 + 0.09 * uScale) * (1.0 + 0.07 * uBeatPulse);
+  vec2 hp = p * rot2D(sin(t * 0.28) * 0.16);
+  float dHex = sdHexagon(hp * rot2D(PI / 6.0), coreR);
+  float insideCube = flatFill(dHex);
 
-  // Circular spark crescent rotating cleanly around cube core
-  float sparkR = coreR + 0.18;
-  float arcA = fract((a - t * 1.4) / TAU);
-  float crescent = smoothstep(0.05, 0.22, arcA) * smoothstep(0.72, 0.42, arcA);
-  float sparkDots = smoothstep(0.25, 0.08, abs(fract(arcA * 32.0) - 0.5));
-  float dRing = abs(r - sparkR);
-  col += renderNeonTube(dRing, mix(0.004, 0.012, uThickness), goldBase) * crescent * (0.45 + 0.85 * sparkDots);
+  float relA = atan(hp.y, hp.x);
+  // Caras isométricas: superior, izquierda y derecha (normales simuladas 3D)
+  float isTop = step(PI / 6.0, relA) * step(relA, 5.0 * PI / 6.0);
+  float isRight = (1.0 - isTop) * step(0.0, hp.x);
+  vec3 goldHi = mix(vec3(1.0, 0.88, 0.45), proPalette(0.14), 0.28);
+  vec3 goldMid = mix(vec3(0.84, 0.56, 0.14), proPalette(0.26), 0.35);
+  vec3 goldDark = mix(vec3(0.36, 0.22, 0.06), proPalette(0.68), 0.35);
+
+  float gradTop = clamp(0.75 + hp.y * 0.9 - hp.x * 0.4, 0.5, 1.1);
+  float gradSide = clamp(0.65 - abs(hp.x) * 0.8 + hp.y * 0.35, 0.35, 1.0);
+  vec3 faceCol = (isTop > 0.5)
+    ? (goldHi * gradTop)
+    : ((isRight > 0.5) ? (goldMid * gradSide) : (goldDark * (0.75 + 0.35 * gradSide)));
+
+  // Aristas en Y internas del cubo isométrico + marco exterior biselado
+  float dEdgeY1 = sdSegment(hp, vec2(0.0, 0.0), vec2(0.0, -coreR * 1.15));
+  float dEdgeY2 = sdSegment(hp, vec2(0.0, 0.0), vec2(coreR * 0.996, coreR * 0.575));
+  float dEdgeY3 = sdSegment(hp, vec2(0.0, 0.0), vec2(-coreR * 0.996, coreR * 0.575));
+  float dSeams = min(dEdgeY1, min(dEdgeY2, dEdgeY3));
+  float wEdge = mix(0.004, 0.011, uThickness);
+
+  vec3 col = faceCol * insideCube;
+  col += renderNeonTube(dSeams, wEdge * 0.72, goldHi) * insideCube * 0.85;
+  col += renderNeonTube(abs(dHex), wEdge, goldHi) * 0.95;
+
+  // Doble estela de chispas doradas contrarrotatorias alrededor del cubo 3D
+  float sparkR1 = coreR + 0.16;
+  float arcA1 = fract((a - t * 1.35) / TAU);
+  float crescent1 = smoothstep(0.04, 0.22, arcA1) * (1.0 - smoothstep(0.45, 0.78, arcA1));
+  float dots1 = 1.0 - smoothstep(0.08, 0.25, abs(fract(arcA1 * 32.0) - 0.5));
+  col += renderNeonTube(abs(r - sparkR1), wEdge * 0.9, goldHi) * crescent1 * (0.45 + 0.85 * dots1);
+
+  float sparkR2 = coreR + 0.26;
+  float arcA2 = fract((a + t * 0.95 + 0.5) / TAU);
+  float crescent2 = smoothstep(0.05, 0.25, arcA2) * (1.0 - smoothstep(0.42, 0.74, arcA2));
+  float dots2 = 1.0 - smoothstep(0.08, 0.24, abs(fract(arcA2 * 24.0) - 0.5));
+  col += renderNeonTube(abs(r - sparkR2), wEdge * 0.72, proPalette(0.68)) * crescent2 * (0.40 + 0.80 * dots2);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

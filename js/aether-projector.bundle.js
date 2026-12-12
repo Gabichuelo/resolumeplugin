@@ -5994,25 +5994,65 @@ void main() {
 `;
 
 const SHADER_KLD_STAR_DEPTH_3D = `${COMMON_GLSL_HEADER}
+float sdStar5Kld179(vec2 p, float r, float rf) {
+  const vec2 k1 = vec2(0.809016994375, -0.587785252292);
+  const vec2 k2 = vec2(-k1.x, k1.y);
+  p.x = abs(p.x);
+  p -= 2.0 * max(dot(k1, p), 0.0) * k1;
+  p -= 2.0 * max(dot(k2, p), 0.0) * k2;
+  p.x = abs(p.x);
+  p.y -= r;
+  vec2 ba = rf * vec2(-k1.y, k1.x) - vec2(0.0, 1.0);
+  float h = clamp(dot(p, ba) / max(dot(ba, ba), 0.0001), 0.0, r);
+  return length(p - ba * h) * sign(p.y * ba.x - p.x * ba.y);
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.28;
+  float t = uTime * 0.72;
   float r = length(p);
   float a = atan(p.y, p.x);
-  vec3 col = vec3(0.0);
-  for (int i = 0; i < 8; i++) {
+
+  vec3 cDeep = proPalette(0.06) * 0.07;
+  vec3 cLineA = proPalette(0.22);
+  vec3 cLineB = proPalette(0.76);
+  vec3 color = cDeep;
+
+  // Rieles radiales convergentes conectando las puntas de la estrella en profundidad
+  float railAng = fract((a + t * 0.24) * 5.0 / TAU) - 0.5;
+  float rails = exp(-abs(railAng) * 26.0 * max(r, 0.22)) * smoothstep(0.08, 0.30, r) * 0.26;
+  color += mix(cLineA, cLineB, 0.5) * rails;
+
+  float depthBase = fract(t * 0.56);
+  float lineW = mix(0.008, 0.024, uThickness);
+  float rotTwist = 0.20 + uComplexity * 0.26;
+
+  for (int i = 0; i < 20; i++) {
     float fi = float(i);
-    float z = fract(fi / 8.0 + t * 0.28);
-    float sc = 0.06 * exp(z * 2.95) * mix(0.85, 1.3, uScale);
-    float starR = sc * (0.72 + 0.28 * cos((a + t * 0.35 + fi * 0.2) * 5.0));
-    float d = abs(r - starR);
-    float fade = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
-    col += renderNeonTube(d, mix(0.004, 0.018, uThickness), proPalette(fract(z * 0.6 + fi * 0.1))) * fade;
+    float z = (fi + (1.0 - depthBase)) * 0.36;
+    float persp = 1.72 / max(z, 0.16);
+    float fade = exp(-z * 0.21) * (1.0 - smoothstep(4.8, 7.2, z));
+
+    vec2 qp = p * rot2D(z * rotTwist - t * 0.30 * (1.0 + uRotation * 0.4));
+    float starSz = 0.44 * persp * (1.06 - 0.14 * uScale);
+    float innerRatio = (mod(fi, 2.0) < 0.5) ? 0.44 : 0.68;
+    float dStar = sdStar5Kld179(qp, starSz, innerRatio);
+
+    float edge = exp(-abs(dStar) / max(lineW * persp * 0.32, 0.003));
+    float glow = exp(-abs(dStar) * 16.0) * 0.28;
+    vec3 lCol = mix(cLineA, cLineB, fract(fi * 0.14 + t * 0.07));
+    color += lCol * (edge * 0.80 + glow) * fade * (0.88 + 0.22 * uBeatPulse);
   }
-  vec3 color = proGrade(col);
-  color = applyGlobalSweep(color);
-  color *= computeStrobeGain();
-  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+
+  // Pupila negra central nítida rodeada de halo estilo OPT-83
+  float pupil = 1.0 - smoothstep(0.055, 0.11, r);
+  color *= (1.0 - pupil * 0.94);
+  color += mix(cLineA, cLineB, 0.5) * exp(-abs(r - 0.105) * 28.0) * (1.0 - pupil * 0.70) * (0.38 + 0.18 * uBeatPulse);
+
+  vec3 colorOut = proGrade(color);
+  colorOut = applyGlobalSweep(colorOut);
+  colorOut *= computeStrobeGain();
+  fragColor = vec4(clamp(colorOut, 0.0, 1.0), 1.0);
 }
 `;
 
@@ -9164,25 +9204,78 @@ void main() {
 `;
 
 const SHADER_HEX16_FLUTED_MONOLITH = `${COMMON_GLSL_HEADER}
+vec3 evalFlutedTower(vec2 p, float cx, float halfWBot, float halfWTop, float topY, float botY, float t, float fluteCount, vec3 colBase, vec3 colTrim, float depthGain, out float hitMask) {
+  float yNorm = clamp((p.y - botY) / max(topY - botY, 0.01), 0.0, 1.0);
+  float widthAtY = mix(halfWBot, halfWTop, yNorm);
+  float dx = p.x - cx;
+  float dSide = abs(dx) - widthAtY;
+  float dVert = max(botY - p.y, p.y - topY);
+  float dTower = max(dSide, dVert);
+  hitMask = flatFill(dTower);
+
+  float cylU = clamp(dx / max(widthAtY, 0.02), -1.0, 1.0);
+  float cylNz = sqrt(max(0.08, 1.0 - cylU * cylU * 0.82));
+  float flutes = 0.5 + 0.5 * cos(cylU * PI * fluteCount);
+  float ridgeSpec = pow(max(flutes, 0.0001), 2.4);
+  float lightTerm = clamp(0.28 + 0.55 * cylNz - 0.26 * cylU, 0.12, 1.0);
+  float climbPulse = 0.65 + 0.35 * sin(p.y * 8.0 - t * 2.4 + abs(cx) * 2.0);
+
+  vec3 surf = colBase * lightTerm * (0.35 + 0.72 * ridgeSpec) * climbPulse;
+  float edgeGlow = exp(-max(abs(dSide), 0.0) * 32.0) * (1.0 - smoothstep(topY, topY + 0.05, p.y)) * smoothstep(botY - 0.04, botY, p.y);
+  float capGlow = exp(-abs(p.y - topY) * 36.0) * step(abs(dx), widthAtY + 0.02);
+  surf += colTrim * (edgeGlow * 0.65 + capGlow * 0.85) * (0.75 + 0.35 * uBeatPulse);
+  return (surf * hitMask + colTrim * edgeGlow * 0.42 * (1.0 - hitMask)) * depthGain;
+}
+
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.44;
-  vec3 col = vec3(0.0);
 
-  // Diagonal tech wireframe beams behind the monolith
-  vec2 bp = p * rot2D(0.55);
-  float techLines = exp(-abs(fract(bp.x * 6.0 - t * 0.4) - 0.5) * 28.0);
-  col += proPalette(0.62) * techLines * 0.45;
+  vec3 cSky = proPalette(0.08) * 0.10;
+  vec3 cBeam = proPalette(0.62);
+  vec3 cMainA = proPalette(0.18);
+  vec3 cMainB = proPalette(0.32);
+  vec3 cTrim = proPalette(0.82);
 
-  // Central fluted architectural monolith pyramid
-  float widthAtY = mix(0.52, 0.18, clamp((p.y + 0.85) * 0.6, 0.0, 1.0)) * mix(0.8, 1.25, uScale);
-  float inMono = step(abs(p.x), widthAtY) * step(-0.95, p.y) * step(p.y, 0.85);
-  float flutes = 0.5 + 0.5 * cos((p.x / max(widthAtY, 0.05)) * PI * (8.0 + floor(uComplexity * 8.0)));
-  float spec = pow(max(flutes, 0.0001), 2.5);
+  // Haces láser diagonales arquitectónicos detrás de la columnata 3D
+  vec2 bp = p * rot2D(0.52);
+  float techLines = exp(-abs(fract(bp.x * 5.0 - t * 0.35) - 0.5) * 26.0);
+  vec2 bp2 = p * rot2D(-0.52);
+  float techLines2 = exp(-abs(fract(bp2.x * 5.0 + t * 0.30) - 0.5) * 28.0);
+  vec3 col = cSky + cBeam * (techLines * 0.34 + techLines2 * 0.24) * (0.75 + 0.25 * uBeatPulse);
 
-  vec3 cMono = mix(proPalette(0.18), proPalette(0.32), spec);
-  col = mix(col, cMono * (0.45 + 0.75 * spec) * (0.85 + 0.3 * uBeatPulse), inMono);
-  col += proPalette(0.75) * exp(-abs(abs(p.x) - widthAtY) * 24.0) * step(p.y, 0.85) * 0.55;
+  float floorY = -0.58;
+  vec2 pf = vec2(p.x, (p.y < floorY) ? (2.0 * floorY - p.y) : p.y);
+  float isFloor = step(p.y, floorY);
+
+  float scaleW = mix(0.85, 1.20, uScale);
+  float flutesN = 7.0 + floor(uComplexity * 7.0);
+  vec3 towerCol = vec3(0.0);
+  float maskSum = 0.0;
+
+  // 2 torres exteriores + 2 intermedias + 1 monolito central hero
+  float mOutL, mOutR, mMidL, mMidR, mHero;
+  vec3 tOutL = evalFlutedTower(pf, -1.22, 0.24 * scaleW, 0.14 * scaleW, 0.54, floorY, t, max(flutesN - 2.0, 4.0), mix(cMainB, cBeam, 0.45), cTrim, 0.56, mOutL);
+  vec3 tOutR = evalFlutedTower(pf,  1.22, 0.24 * scaleW, 0.14 * scaleW, 0.54, floorY, t, max(flutesN - 2.0, 4.0), mix(cMainB, cBeam, 0.45), cTrim, 0.56, mOutR);
+  vec3 tMidL = evalFlutedTower(pf, -0.64, 0.28 * scaleW, 0.15 * scaleW, 0.68, floorY, t, max(flutesN - 1.0, 5.0), mix(cMainA, cMainB, 0.5), cTrim, 0.78, mMidL);
+  vec3 tMidR = evalFlutedTower(pf,  0.64, 0.28 * scaleW, 0.15 * scaleW, 0.68, floorY, t, max(flutesN - 1.0, 5.0), mix(cMainA, cMainB, 0.5), cTrim, 0.78, mMidR);
+  vec3 tHero = evalFlutedTower(pf,  0.00, 0.36 * scaleW, 0.18 * scaleW, 0.86, floorY, t, flutesN, mix(cMainA, cMainB, 0.35), cTrim, 1.00, mHero);
+
+  towerCol = max(max(tOutL, tOutR), max(tMidL, tMidR));
+  towerCol = mix(towerCol, tHero, mHero) + tHero * (1.0 - mHero);
+  maskSum = clamp(mOutL + mOutR + mMidL + mMidR + mHero, 0.0, 1.0);
+
+  if (isFloor > 0.5) {
+    float fy = max(floorY - p.y, 0.03);
+    float gz = 0.75 / fy + t * 0.75;
+    float gx = p.x / fy * 0.9;
+    float grid = max(exp(-abs(fract(gx) - 0.5) * 20.0), exp(-abs(fract(gz) - 0.5) * 20.0));
+    float reflAtten = (1.0 - smoothstep(0.02, 0.45, fy)) * 0.48;
+    col = mix(col * 0.4, towerCol * reflAtten, maskSum * 0.8) + cTrim * grid * smoothstep(0.02, 0.22, fy) * 0.28;
+  } else {
+    col = mix(col, towerCol, maskSum) + towerCol * (1.0 - maskSum);
+  }
+  col += cTrim * exp(-abs(p.y - floorY) * 32.0) * 0.55;
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -12742,17 +12835,24 @@ const SHADER_STR16_CALIBRE_STAR_TUNNEL = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.48;
-  float r = max(length(p), 0.04);
+  float rawR = length(p);
+  float r = max(rawR, 0.045);
   float a = atan(p.y, p.x);
 
   float arms = 5.0 + floor(uComplexity * 3.0);
   float swirl = a * arms + sin(0.8 / r - t * 2.5) * 1.4 - t * 1.2;
   float starDist = abs(sin(swirl * 0.5)) + 0.15 * sin(0.9 / r - t * 3.0);
   float thresh = mix(0.32, 0.62, uThickness);
-  float highContrast = smoothstep(thresh + 0.05, thresh - 0.05, starDist);
+  float highContrast = 1.0 - smoothstep(thresh - 0.05, thresh + 0.05, starDist);
 
   vec3 cFG = mix(vec3(0.96), proPalette(0.28 + 0.2 / r), 0.35);
-  vec3 col = mix(vec3(0.02, 0.02, 0.05), cFG, highContrast) * smoothstep(0.04, 0.25, r) * (0.92 + 0.28 * uBeatPulse);
+  vec3 cRim = proPalette(0.72);
+  vec3 col = mix(vec3(0.02, 0.02, 0.05), cFG, highContrast) * smoothstep(0.06, 0.24, rawR) * (0.92 + 0.28 * uBeatPulse);
+
+  // Pupila central oscura nítida + borde de fuga estilo OPT-83
+  float pupil = 1.0 - smoothstep(0.055, 0.11, rawR);
+  col *= (1.0 - pupil * 0.94);
+  col += mix(cFG, cRim, 0.5) * exp(-abs(rawR - 0.105) * 28.0) * (1.0 - pupil * 0.70) * (0.38 + 0.18 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -12870,20 +12970,49 @@ void main() {
   float r = length(p);
   float a = atan(p.y, p.x);
 
-  // Golden beveled hexagonal/isometric core
-  float coreR = (0.22 + 0.09 * uScale) * (1.0 + 0.08 * uBeatPulse);
-  vec2 hp = p * rot2D(t * 0.25);
-  float dHex = sdHexagon(hp, coreR);
-  vec3 goldBase = mix(vec3(0.95, 0.72, 0.18), proPalette(0.14), 0.35);
-  vec3 col = shadeBevelShape(dHex, normalize(hp + 0.0001), 0.055, goldBase, vec3(1.0, 0.92, 0.65), 1.0);
+  // Cubo 3D isométrico real con 3 caras diferenciadas + aristas luminosas + chispas orbitales
+  float coreR = (0.24 + 0.09 * uScale) * (1.0 + 0.07 * uBeatPulse);
+  vec2 hp = p * rot2D(sin(t * 0.28) * 0.16);
+  float dHex = sdHexagon(hp * rot2D(PI / 6.0), coreR);
+  float insideCube = flatFill(dHex);
 
-  // Circular spark crescent rotating cleanly around cube core
-  float sparkR = coreR + 0.18;
-  float arcA = fract((a - t * 1.4) / TAU);
-  float crescent = smoothstep(0.05, 0.22, arcA) * smoothstep(0.72, 0.42, arcA);
-  float sparkDots = smoothstep(0.25, 0.08, abs(fract(arcA * 32.0) - 0.5));
-  float dRing = abs(r - sparkR);
-  col += renderNeonTube(dRing, mix(0.004, 0.012, uThickness), goldBase) * crescent * (0.45 + 0.85 * sparkDots);
+  float relA = atan(hp.y, hp.x);
+  // Caras isométricas: superior, izquierda y derecha (normales simuladas 3D)
+  float isTop = step(PI / 6.0, relA) * step(relA, 5.0 * PI / 6.0);
+  float isRight = (1.0 - isTop) * step(0.0, hp.x);
+  vec3 goldHi = mix(vec3(1.0, 0.88, 0.45), proPalette(0.14), 0.28);
+  vec3 goldMid = mix(vec3(0.84, 0.56, 0.14), proPalette(0.26), 0.35);
+  vec3 goldDark = mix(vec3(0.36, 0.22, 0.06), proPalette(0.68), 0.35);
+
+  float gradTop = clamp(0.75 + hp.y * 0.9 - hp.x * 0.4, 0.5, 1.1);
+  float gradSide = clamp(0.65 - abs(hp.x) * 0.8 + hp.y * 0.35, 0.35, 1.0);
+  vec3 faceCol = (isTop > 0.5)
+    ? (goldHi * gradTop)
+    : ((isRight > 0.5) ? (goldMid * gradSide) : (goldDark * (0.75 + 0.35 * gradSide)));
+
+  // Aristas en Y internas del cubo isométrico + marco exterior biselado
+  float dEdgeY1 = sdSegment(hp, vec2(0.0, 0.0), vec2(0.0, -coreR * 1.15));
+  float dEdgeY2 = sdSegment(hp, vec2(0.0, 0.0), vec2(coreR * 0.996, coreR * 0.575));
+  float dEdgeY3 = sdSegment(hp, vec2(0.0, 0.0), vec2(-coreR * 0.996, coreR * 0.575));
+  float dSeams = min(dEdgeY1, min(dEdgeY2, dEdgeY3));
+  float wEdge = mix(0.004, 0.011, uThickness);
+
+  vec3 col = faceCol * insideCube;
+  col += renderNeonTube(dSeams, wEdge * 0.72, goldHi) * insideCube * 0.85;
+  col += renderNeonTube(abs(dHex), wEdge, goldHi) * 0.95;
+
+  // Doble estela de chispas doradas contrarrotatorias alrededor del cubo 3D
+  float sparkR1 = coreR + 0.16;
+  float arcA1 = fract((a - t * 1.35) / TAU);
+  float crescent1 = smoothstep(0.04, 0.22, arcA1) * (1.0 - smoothstep(0.45, 0.78, arcA1));
+  float dots1 = 1.0 - smoothstep(0.08, 0.25, abs(fract(arcA1 * 32.0) - 0.5));
+  col += renderNeonTube(abs(r - sparkR1), wEdge * 0.9, goldHi) * crescent1 * (0.45 + 0.85 * dots1);
+
+  float sparkR2 = coreR + 0.26;
+  float arcA2 = fract((a + t * 0.95 + 0.5) / TAU);
+  float crescent2 = smoothstep(0.05, 0.25, arcA2) * (1.0 - smoothstep(0.42, 0.74, arcA2));
+  float dots2 = 1.0 - smoothstep(0.08, 0.24, abs(fract(arcA2 * 24.0) - 0.5));
+  col += renderNeonTube(abs(r - sparkR2), wEdge * 0.72, proPalette(0.68)) * crescent2 * (0.40 + 0.80 * dots2);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -18379,39 +18508,65 @@ float sminH(float a, float b, float k) {
 }
 
 vec2 mapCyberBust(vec3 p, float t) {
-  float yaw = sin(t * 0.42) * 0.48 + uRotation * 0.4;
-  float pitch = 0.08 * cos(t * 0.35);
+  float yaw = sin(t * 0.42) * 0.44 + uRotation * 0.35;
+  float pitch = 0.06 * cos(t * 0.35);
   p.xz *= rot2D(yaw);
   p.yz *= rot2D(pitch);
 
-  // Cráneo + mandíbula estilizada (geométrica cromada)
-  vec3 qHead = p - vec3(0.0, 0.24, 0.0);
-  float skull = length(qHead * vec3(1.12, 0.90, 1.0)) - 0.42;
-  float jaw = length((qHead - vec3(0.0, -0.20, -0.06)) * vec3(1.38, 1.10, 1.15)) - 0.30;
-  float head = sminH(skull, jaw, 0.14);
+  // Cráneo esculpido + arco ciliar + pómulos angulados + mandíbula y barbilla robótica
+  vec3 qHead = p - vec3(0.0, 0.25, 0.0);
+  float skull = length(qHead * vec3(1.16, 0.92, 1.02)) - 0.40;
+  vec3 qCheek = vec3(abs(qHead.x) - 0.15, qHead.y + 0.07, qHead.z + 0.12);
+  qCheek.xz *= rot2D(0.32);
+  float cheeks = sdRoundBox3D(qCheek, vec3(0.11, 0.12, 0.14), 0.045);
+  float jaw = sdRoundBox3D(qHead - vec3(0.0, -0.22, -0.06), vec3(0.165, 0.13, 0.20), 0.055);
+  float chin = sdRoundBox3D(qHead - vec3(0.0, -0.32, -0.17), vec3(0.085, 0.065, 0.10), 0.032);
+  float brow = sdRoundBox3D(qHead - vec3(0.0, 0.10, -0.28), vec3(0.22, 0.035, 0.08), 0.02);
+  float nose = sdRoundBox3D(qHead - vec3(0.0, -0.04, -0.36), vec3(0.025, 0.09, 0.06), 0.015);
+  float head = sminH(sminH(skull, cheeks, 0.06), sminH(jaw, chin, 0.05), 0.06);
+  head = sminH(head, min(brow, nose), 0.035);
 
-  // Cuello y hombros arquitectónicos
-  float neck = max(length(p.xz - vec2(0.0, 0.04)) - 0.15, abs(p.y + 0.24) - 0.28);
-  vec3 qSh = (p - vec3(0.0, -0.56, 0.02)) * vec3(0.55, 1.45, 1.15);
-  float shoulders = length(qSh) - 0.42;
-  float bust = sminH(head, sminH(neck, shoulders, 0.08), 0.10);
+  // Cuello acanalado + hombreras blindadas simétricas + placa pectoral
+  float neckRib = 0.009 * sin(p.y * 56.0);
+  float neck = max(length(p.xz - vec2(0.0, 0.05)) - (0.138 + neckRib), abs(p.y + 0.22) - 0.25);
+  vec3 qShL = vec3(abs(p.x) - 0.38, p.y + 0.50, p.z - 0.03);
+  qShL.xy *= rot2D(-0.24);
+  float pauldrons = sdRoundBox3D(qShL, vec3(0.28, 0.13, 0.22), 0.065);
+  float collar = sdRoundBox3D(p - vec3(0.0, -0.54, -0.03), vec3(0.30, 0.15, 0.21), 0.055);
+  float torso = sminH(collar, pauldrons, 0.05);
+  float bust = sminH(head, sminH(neck, torso, 0.05), 0.06);
 
-  // Visor cibernético neón incrustado
-  vec3 qVisor = qHead - vec3(0.0, -0.02, -0.34);
-  float visor = length(max(abs(qVisor) - vec3(0.24, 0.048, 0.10), 0.0)) - 0.02;
+  // Visor cibernético envolvente de doble rendija luminosa
+  vec3 qV = qHead - vec3(0.0, 0.015, 0.0);
+  float vAng = atan(qV.x, -qV.z);
+  float vRad = length(qV.xz) - 0.355;
+  float vArc = max(abs(vRad) - 0.045, abs(vAng) - 0.62);
+  float dSlitTop = length(vec2(vArc, qV.y - 0.036)) - 0.014;
+  float dSlitBot = length(vec2(vArc, qV.y + 0.018)) - 0.011;
+  float visor = min(dSlitTop, dSlitBot);
 
-  // Aureola holográfica giratoria detrás de la cabeza
-  vec3 qHalo = p - vec3(0.0, 0.34, 0.18);
-  qHalo.xy *= rot2D(t * 0.3);
-  float halo = length(vec2(length(qHalo.xy) - 0.64, qHalo.z)) - mix(0.014, 0.036, uThickness);
+  // Doble aureola holográfica contrarrotatoria detrás de la cabeza
+  vec3 qHalo1 = p - vec3(0.0, 0.30, 0.24);
+  qHalo1.xy *= rot2D(t * 0.32);
+  float h1Ang = atan(qHalo1.y, qHalo1.x);
+  float h1Seg = smoothstep(-0.35, 0.15, sin(h1Ang * 6.0));
+  float halo1 = length(vec2(length(qHalo1.xy) - (0.68 + 0.02 * h1Seg), qHalo1.z)) - mix(0.012, 0.026, uThickness);
 
-  float d = min(bust, min(visor, halo));
-  float mat = (d == visor || d == halo) ? 1.0 : 0.0;
+  vec3 qHalo2 = p - vec3(0.0, 0.30, 0.20);
+  qHalo2.xz *= rot2D(0.45);
+  qHalo2.xy *= rot2D(-t * 0.46);
+  float halo2 = length(vec2(length(qHalo2.xy) - 0.54, qHalo2.z)) - mix(0.008, 0.018, uThickness);
+  float halos = min(halo1, halo2);
+
+  float d = min(bust, min(visor, halos));
+  float mat = 0.0;
+  if (visor <= bust && visor <= halos) mat = 1.0;
+  else if (halos < bust) mat = 2.0;
   return vec2(d, mat);
 }
 
 vec3 calcBustNormal(vec3 p, float t) {
-  vec2 e = vec2(0.004, 0.0);
+  vec2 e = vec2(0.0035, 0.0);
   return normalize(vec3(
     mapCyberBust(p + e.xyy, t).x - mapCyberBust(p - e.xyy, t).x,
     mapCyberBust(p + e.yxy, t).x - mapCyberBust(p - e.yxy, t).x,
@@ -18421,48 +18576,67 @@ vec3 calcBustNormal(vec3 p, float t) {
 
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.61;
+  float t = uTime * 0.52;
 
-  float camZ = -2.25 + uScale * 0.55;
-  vec3 ro = vec3(0.0, 0.0, camZ);
+  float camZ = -2.25 + uScale * 0.45;
+  vec3 ro = vec3(0.0, -0.02, camZ);
   vec3 rd = normalize(vec3(p, 1.55));
 
-  vec3 cChrome = mix(proPalette(0.45), vec3(0.92, 0.95, 1.0), 0.45);
+  vec3 cChrome = mix(proPalette(0.45), vec3(0.88, 0.93, 1.0), 0.48);
   vec3 cNeon = proPalette(0.84);
+  vec3 cAccent = proPalette(0.22);
   vec3 cVoid = proPalette(0.08);
 
-  // Fondo monolito con haz de luz vertical tipo Afterlife
-  float shaft = exp(-abs(p.x) * 3.2) * (0.20 + 0.14 * uBeatPulse);
-  float gridLine = exp(-abs(fract(p.y * 8.0 + t * 0.25) - 0.5) * 28.0) * 0.08;
-  vec3 color = cVoid * 0.10 + cNeon * (shaft + gridLine * shaft * 2.5);
+  // Escenario catedral completo en pantalla ancha: rayos cenitales + columnas laterales + suelo cibernético
+  float shaft = exp(-abs(p.x) * 2.8) * (0.22 + 0.16 * uBeatPulse);
+  float diagRays = (0.5 + 0.5 * cos(atan(p.y - 0.35, p.x) * 8.0 + t * 0.25)) * smoothstep(0.18, 0.95, length(p)) * 0.14;
+  vec3 color = cVoid * 0.12 + cNeon * shaft + cAccent * diagRays;
+
+  // Torres monolito laterales para llenar laterales en 16:9
+  float ax = abs(p.x);
+  float towerZone = smoothstep(0.74, 0.80, ax);
+  float towerRibs = 0.5 + 0.5 * sin(p.y * 28.0 - t * 1.4);
+  float towerEdge = exp(-abs(ax - 0.78) * 32.0);
+  float outerEdge = exp(-abs(ax - 1.24) * 24.0);
+  color += mix(cVoid * 0.25, cAccent * 0.28, towerRibs) * towerZone * 0.75;
+  color += cNeon * (towerEdge * 0.55 + outerEdge * 0.40) * (0.75 + 0.35 * uBeatPulse);
+
+  // Suelo cibernético en perspectiva bajo el busto
+  if (p.y < -0.44) {
+    float fy = max(-0.44 - p.y, 0.04);
+    float gz = 0.6 / fy + t * 0.65;
+    float gx = p.x / fy * 0.85;
+    float floorGrid = max(exp(-abs(fract(gx) - 0.5) * 22.0), exp(-abs(fract(gz) - 0.5) * 22.0));
+    float floorFade = smoothstep(0.04, 0.24, fy);
+    color += mix(cAccent, cNeon, 0.45) * floorGrid * floorFade * 0.32;
+  }
 
   float dist = 0.0;
   float minD = 100.0;
   vec2 res = vec2(100.0);
-  for (int i = 0; i < 42; i++) {
+  for (int i = 0; i < 48; i++) {
     vec3 pos = ro + rd * dist;
     res = mapCyberBust(pos, t);
     minD = min(minD, res.x);
-    if (res.x < 0.003 || dist > 5.0) break;
-    dist += max(res.x * 0.82, 0.015);
+    if (res.x < 0.0028 || dist > 5.0) break;
+    dist += max(res.x * 0.80, 0.012);
   }
 
-  // Aura holográfica alrededor de la silueta
-  color += cNeon * exp(-minD * 18.0) * 0.35;
+  // Aura holográfica alrededor de la silueta del androide
+  color += cNeon * exp(-minD * 20.0) * (0.34 + 0.16 * uBeatPulse);
 
-  if (res.x < 0.015) {
+  if (res.x < 0.014) {
     vec3 hitP = ro + rd * dist;
     vec3 n = calcBustNormal(hitP, t);
-    vec3 lightDir = normalize(vec3(0.55, 0.75, -0.65));
-    float diff = max(dot(n, lightDir), 0.0);
-    float fresnel = pow(max(1.0 - abs(dot(n, -rd)), 0.0001), 2.5);
-    float scanBands = 0.65 + 0.35 * sin(hitP.y * 36.0 - t * 3.0);
+    float scanBands = 0.72 + 0.28 * sin(hitP.y * 44.0 - t * 2.6);
 
-    if (res.y > 0.5) {
-      color = mix(cNeon, vec3(1.0), 0.45) * (0.85 + uBeatPulse * 0.35);
+    if (res.y > 0.5 && res.y < 1.5) {
+      float hudSweep = 0.72 + 0.28 * sin(hitP.x * 26.0 - t * 6.0);
+      color = mix(cNeon, vec3(1.0), 0.50) * hudSweep * (0.90 + uBeatPulse * 0.35);
+    } else if (res.y >= 1.5) {
+      color = mix(cAccent, cNeon, 0.5 + 0.5 * sin(hitP.x * 4.0 + t)) * (0.85 + uBeatPulse * 0.30);
     } else {
-      vec3 surf = cChrome * (0.18 + 0.75 * diff) * mix(1.0, scanBands, 0.35 + 0.45 * uComplexity);
-      surf += cNeon * fresnel * (0.75 + uBeatPulse * 0.30);
+      vec3 surf = studioShade3D(n, rd, cChrome, cNeon, 1.0) * mix(1.0, scanBands, 0.28 + 0.35 * uComplexity);
       color = surf;
     }
   }
@@ -19604,33 +19778,38 @@ float sdStar5Opt80(vec2 p, float r, float rf) {
 
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.95;
+  float t = uTime * 0.78;
+  float r = length(p);
 
   vec3 cGlow = mix(proPalette(0.28), vec3(0.22, 0.55, 1.0), 0.35);
   vec3 cCore = mix(proPalette(0.82), vec3(0.96, 0.98, 1.0), 0.72);
-  vec3 color = vec3(0.0);
+  vec3 color = proPalette(0.06) * 0.06;
 
-  float depthBase = fract(t * 0.65);
-  float ribbonW = mix(0.010, 0.036, uThickness);
+  float depthBase = fract(t * 0.60);
+  float ribbonW = mix(0.009, 0.032, uThickness);
   float twistAmt = 0.14 + uComplexity * 0.24 + uRotation * 0.22;
 
   for (int i = 0; i < 20; i++) {
     float fi = float(i);
     float z = (fi + (1.0 - depthBase)) * 0.38;
     float persp = 1.65 / max(z, 0.15);
-    float depthFade = exp(-z * 0.22);
+    float depthFade = exp(-z * 0.22) * (1.0 - smoothstep(5.2, 7.6, z));
 
-    vec2 axisShift = vec2(0.10 + 0.10 * sin(z * 0.35 - t * 0.4), 0.06 * cos(z * 0.3 - t * 0.35)) * (0.35 + uChaos * 0.65) * z * 0.22;
-    vec2 qp = (p - axisShift) * rot2D(z * twistAmt - t * 0.42);
+    vec2 axisShift = vec2(sin(z * 0.35 - t * 0.35), cos(z * 0.3 - t * 0.3)) * (0.04 + 0.06 * uChaos) * z * 0.14;
+    vec2 qp = (p - axisShift) * rot2D(z * twistAmt - t * 0.38);
     float dStar = sdStar5Opt80(qp, 0.46 * persp * (1.06 - 0.14 * uScale), 0.46);
 
     float crisp = exp(-abs(dStar) / max(ribbonW * persp * 0.32, 0.0032));
     float bloom = exp(-abs(dStar) * mix(16.0, 7.0, uThickness));
 
-    color += (cCore * crisp * 0.92 + cGlow * bloom * 0.52) * depthFade * (0.85 + 0.22 * uBeatPulse);
+    color += (cCore * crisp * 0.90 + cGlow * bloom * 0.50) * depthFade * (0.86 + 0.22 * uBeatPulse);
   }
 
-  color += cGlow * exp(-length(p - vec2(0.04, 0.0)) * 5.2) * 0.45;
+  // Pupila central oscura nítida + halo de fuga estilo OPT-83
+  float pupil = 1.0 - smoothstep(0.055, 0.11, r);
+  color *= (1.0 - pupil * 0.94);
+  color += mix(cCore, cGlow, 0.5) * exp(-abs(r - 0.105) * 28.0) * (1.0 - pupil * 0.70) * (0.35 + 0.18 * uBeatPulse);
+
   color = proGrade(color);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -19862,37 +20041,45 @@ void main() {
 const SHADER_OPT_SUNBURST_SQUARE = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.90;
-
+  float t = uTime * 0.72;
+  float r = length(p);
   float ang = atan(p.y, p.x);
-  float numRays = 16.0 + floor(uComplexity * 12.0);
-  float rays = smoothstep(-0.06, 0.06, sin(ang * numRays + t * 0.9 * (uRotation > 0.5 ? -1.0 : 1.0)));
 
   vec3 cSunA = proPalette(0.24);
-  vec3 cSunB = proPalette(0.68) * 0.24;
-  vec3 color = mix(cSunB, cSunA, rays);
+  vec3 cSunB = proPalette(0.68);
+  vec3 color = proPalette(0.06) * 0.06;
 
-  // Máscara cuadrada central negra con marcos en zoom infinito
-  float boxBoundary = 0.52 - 0.10 * uScale;
-  float dMask = max(abs(p.x), abs(p.y)) - boxBoundary;
-  float insideMask = flatFill(dMask);
-  color = mix(color, vec3(0.0), insideMask);
+  // Haz de luz volumétrico tipo catedral sunburst + rieles diagonales en perspectiva 3D
+  float numRays = 12.0 + floor(uComplexity * 12.0);
+  float dirSpin = (uRotation > 0.5) ? -1.0 : 1.0;
+  float rays = pow(0.5 + 0.5 * cos(ang * numRays + t * 0.65 * dirSpin), 2.2);
+  float rayFalloff = smoothstep(0.10, 0.55, r) * (0.28 + 0.72 * exp(-r * 0.65));
+  float cornerRails = exp(-abs(abs(p.x) - abs(p.y)) * 28.0) * smoothstep(0.10, 0.26, r);
+  color += mix(cSunB, cSunA, 0.65) * rays * rayFalloff * (0.42 + 0.20 * uBeatPulse);
+  color += mix(cSunA, cSunB, 0.5) * cornerRails * 0.38;
 
-  // Anillos cuadrados concéntricos avanzando dentro de la ventana
-  float depthBase = fract(t * 0.75);
-  float lineW = mix(0.010, 0.038, uThickness);
-  for (int i = 0; i < 14; i++) {
+  // Corredor infinito de 22 portales cuadrados en perspectiva 3D terminando en pupila limpia
+  float depthBase = fract(t * 0.58);
+  float lineW = mix(0.008, 0.026, uThickness);
+  for (int i = 0; i < 22; i++) {
     float fi = float(i);
-    float z = (fi + (1.0 - depthBase)) * 0.45;
-    float persp = 0.55 / max(z, 0.18);
-    float dSq = sdSquare(p, persp);
-    float stroke = flatStroke(dSq, lineW * persp * 0.45) * insideMask;
-    vec3 sqCol = mix(cSunA, proPalette(0.86), fract(fi * 0.2));
-    color = mix(color, sqCol * (0.9 + 0.25 * uBeatPulse), stroke * exp(-z * 0.24));
+    float z = (fi + (1.0 - depthBase)) * 0.34;
+    float persp = 1.65 / max(z, 0.16);
+    float fade = exp(-z * 0.21) * (1.0 - smoothstep(5.0, 7.5, z));
+
+    vec2 qp = p * rot2D(z * 0.08 * sin(t * 0.35) + uChaos * 0.12 * sin(z - t));
+    float boxSz = 0.44 * persp * (1.08 - 0.16 * uScale);
+    float dSq = sdSquare(qp, boxSz);
+    float edge = exp(-abs(dSq) / max(lineW * persp * 0.34, 0.003));
+    float glow = exp(-abs(dSq) * 16.0) * 0.26;
+    vec3 sqCol = mix(cSunA, cSunB, mod(fi, 2.0) * 0.85 + 0.10 * sin(t * 0.4 + fi * 0.3));
+    color += sqCol * (edge * 0.84 + glow) * fade * (0.86 + 0.22 * uBeatPulse);
   }
 
-  float rim = flatStroke(dMask, 0.012);
-  color += mix(cSunA, vec3(1.0), 0.35) * rim;
+  // Pupila central oscura nítida + borde de fuga estilo OPT-83
+  float pupil = 1.0 - smoothstep(0.055, 0.11, r);
+  color *= (1.0 - pupil * 0.94);
+  color += mix(cSunA, vec3(1.0), 0.35) * exp(-abs(r - 0.105) * 26.0) * (1.0 - pupil * 0.70) * (0.35 + 0.18 * uBeatPulse);
 
   color = proGrade(color);
   color = applyGlobalSweep(color);
@@ -22254,12 +22441,14 @@ uniform vec3 uPalB;
 uniform vec3 uPalC;
 uniform vec3 uPalD;
 
-// Motor global de relleno panorámico anti-huecos negros (5 modos aleatorios por loop)
+// Motor global de relleno panorámico anti-huecos negros (5 modos aleatorios por loop) + pupila de fuga en túneles
 uniform vec2 uResolution;
 uniform int uStageFillEnabled;
 uniform int uStageFillAllowBg;
 uniform int uStageFillModeA;
 uniform int uStageFillModeB;
+uniform float uTunnelPupilA;
+uniform float uTunnelPupilB;
 
 mat2 rot2D(float a) {
   float s = sin(a), c = cos(a);
@@ -22399,15 +22588,18 @@ float detectLonelyCenter(sampler2D tex) {
   float ys[3] = float[3](0.24, 0.50, 0.76);
   float wingSum = 0.0;
   float wingMax = 0.0;
+  float wingMin = 10.0;
   for (int ix = 0; ix < 4; ix++) {
     for (int iy = 0; iy < 3; iy++) {
       float lv = lumaOf(texture(tex, vec2(xs[ix], ys[iy])).rgb);
       wingSum += lv;
       wingMax = max(wingMax, lv);
+      wingMin = min(wingMin, lv);
     }
   }
   float wingAvg = wingSum / 12.0;
-  float wingScore = max(wingAvg * 2.2, wingMax * 0.55);
+  float wingContrast = wingMax - wingMin;
+  float wingActivity = max(wingContrast * 1.9, max(wingAvg - 0.045, 0.0) * 2.1);
 
   float cxs[3] = float[3](0.38, 0.50, 0.62);
   float cys[3] = float[3](0.34, 0.50, 0.66);
@@ -22418,7 +22610,18 @@ float detectLonelyCenter(sampler2D tex) {
       centerMax = max(centerMax, lv);
     }
   }
-  return smoothstep(0.03, 0.14, centerMax) * (1.0 - smoothstep(0.035, 0.125, wingScore));
+  return smoothstep(0.03, 0.14, centerMax) * (1.0 - smoothstep(0.035, 0.13, wingActivity));
+}
+
+vec3 applyGlobalTunnelPupil(vec3 col, vec2 uv, float amount) {
+  if (amount <= 0.01) return col;
+  vec2 p = (uv - 0.5) * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
+  float r = length(p);
+  float pupil = 1.0 - smoothstep(0.055, 0.108, r);
+  vec3 outCol = col * mix(1.0, 1.0 - pupil * 0.93, amount);
+  float rim = exp(-abs(r - 0.102) * 26.0) * (0.24 + 0.16 * uBeatPulse) * (1.0 - pupil * 0.72) * amount;
+  outCol += cosPalette(0.45 + uTime * 0.03) * rim;
+  return outCol;
 }
 
 vec3 buildStageColorBackdrop(vec2 uv, float aspect) {
@@ -22464,8 +22667,8 @@ vec3 sampleMirrorCopy(sampler2D tex, vec2 uv, vec2 targetCenter, vec2 sampleScal
   return texture(tex, clamp(suv, 0.002, 0.998)).rgb * edgeMask;
 }
 
-vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode) {
-  vec3 base = texture(tex, uv).rgb;
+vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode, float tunnelPupil) {
+  vec3 base = applyGlobalTunnelPupil(texture(tex, uv).rgb, uv, tunnelPupil);
   if (uStageFillEnabled == 0) return base;
 
   float lonely = detectLonelyCenter(tex);
@@ -22542,10 +22745,10 @@ void main() {
   vec3 colB = vec3(0.0);
 
   if (mixVal < 0.999) {
-    colA = sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA);
+    colA = sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA, uTunnelPupilA);
   }
   if (mixVal > 0.001) {
-    colB = sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB);
+    colB = sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB, uTunnelPupilB);
   }
 
   // Constant-power crossfade boost at midpoint so brightness never dips during morphs
@@ -24271,6 +24474,18 @@ function cornersKey(corners) {
  *   Pass 3: Crossfade A/B + Ping-Pong Feedback Trails -> fboFeedback[writeIdx]
  *   Pass 4: 6-Stage Post-FX Rack + Luma/Alpha Key -> Default Screen Framebuffer
  */
+
+
+
+
+
+
+// Túneles radiales concéntricos que deben terminar siempre en una pupila de fuga oscura limpia estilo OPT-83
+const TUNNEL_PUPIL_IDS = new Set([
+  55, 73, 74, 75, 76, 77, 78, 80, 85, 86, 87, 91, 114, 134, 136, 137, 138, 140,
+  179, 184, 195, 208, 209, 210, 212, 213, 214, 262, 264, 265, 266, 267, 268,
+  269, 270, 271, 272, 275, 301, 339, 364, 366, 432
+]);
 class WebGLRenderer {
   constructor(canvas) {
     this.canvas = canvas;
@@ -24468,6 +24683,7 @@ class WebGLRenderer {
       'uTexDeckA', 'uTexDeckB', 'uTexPrevFeedback',
       'uCrossfade', 'uFeedbackWet', 'uTime', 'uBeatPulse',
       'uResolution', 'uStageFillEnabled', 'uStageFillAllowBg', 'uStageFillModeA', 'uStageFillModeB',
+      'uTunnelPupilA', 'uTunnelPupilB',
       'uTexMedia', 'uMediaMix', 'uMediaBlend', 'uMediaFx', 'uMediaUvScale', 'uMediaMirror',
       'uMediaZoom', 'uMediaTexel', 'uMediaAspect', 'uSignageTransMode', 'uSignageTrans', 'uAudioFFT',
       'uPalA', 'uPalB', 'uPalC', 'uPalD'
@@ -25053,6 +25269,8 @@ class WebGLRenderer {
     gl.uniform1i(fbU.uStageFillAllowBg, allowBgFill);
     gl.uniform1i(fbU.uStageFillModeA, this._stageFillModeA);
     gl.uniform1i(fbU.uStageFillModeB, this._stageFillModeB);
+    gl.uniform1f(fbU.uTunnelPupilA, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckA)) ? 1.0 : 0.0);
+    gl.uniform1f(fbU.uTunnelPupilB, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckB)) ? 1.0 : 0.0);
 
     // Capa de vídeo / GIF / foto / cámara
     this._syncMediaTexture();
