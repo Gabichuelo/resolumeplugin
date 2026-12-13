@@ -25,6 +25,10 @@ import { EXTRA_SHADERS_DSC_DSP } from './generators_extra_15.glsl.js';
 import { EXTRA_SHADERS_EDG_PLX } from './generators_extra_16.glsl.js';
 import { EXTRA_SHADERS_WHT_SYN } from './generators_extra_17.glsl.js';
 import { EXTRA_SHADERS_DRK_WRM } from './generators_extra_18.glsl.js';
+import { EXTRA_SHADERS_GMB_FRX } from './generators_extra_19.glsl.js';
+import { EXTRA_SHADERS_MCH_SQR } from './generators_extra_20.glsl.js';
+import { EXTRA_SHADERS_ORB_RBG } from './generators_extra_21.glsl.js';
+import { EXTRA_SHADERS_EQX_TUN } from './generators_extra_22.glsl.js';
 
 // ============================================================================
 // BANK A (0..7) [GEO]: ORTHOGRAPHIC 2D GEOMETRY, SQUARES & TRIANGLES
@@ -7309,5 +7313,11 @@ export const GENERATOR_SHADERS = [
   ...EXTRA_SHADERS_EDG_PLX,
   // MEGA-BANKS OLEADA 8 (632..695) [WHT16, SYN16, DRK16, WRM16]: +64 Loops (Total 696)
   ...EXTRA_SHADERS_WHT_SYN,
-  ...EXTRA_SHADERS_DRK_WRM
+  ...EXTRA_SHADERS_DRK_WRM,
+  // MEGA-BANKS OLEADA 9 (696..759) [GMB16, FRX16, MCH16, SQR16]: +64 Loops (Total 760)
+  ...EXTRA_SHADERS_GMB_FRX,
+  ...EXTRA_SHADERS_MCH_SQR,
+  // MEGA-BANKS OLEADA 10 (760..823) [ORB16, RBG16, EQX16, TUN16]: +64 Loops (Total 824)
+  ...EXTRA_SHADERS_ORB_RBG,
+  ...EXTRA_SHADERS_EQX_TUN
 ];

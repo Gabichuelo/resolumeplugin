@@ -1555,9 +1555,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (696 LOOPS PRO)',
+    title: 'TODO EN AUTO (824 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 696 loops en 44 súper-familias (Disco, Relieve Mate, Wireframe 3D, Plexus, Mapping Blanco, Cyber, Op-Art B&W, Wormholes, Láser/Piro, Cosmos y más) ~11 horas sin repetir.',
+    desc: 'Recorre los 824 loops en 52 súper-familias (Gimbal, Fractales C4D, Star War Gates, Squared Off, Esferas LED, Trusses Rubí, EQ 3D, Tunnel Vision, Disco, Mapping y más) ~13 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1670,6 +1670,36 @@ export const WIZARD_PRESETS = [
     speed: 0.25,
     styleMode: 0,
     startGen: 632,
+    palettes: [14, 16, 20, 22, 25, 28]
+  },
+  {
+    id: 'MEGA_PACK_W9_64',
+    icon: '🛰️',
+    title: 'OLEADA 9: GIMBAL, FRACTAL, MECHA & SQR (64)',
+    badge: 'OLEADA 9',
+    desc: '64 estilos únicos x16: GMB16 Giroscopios Cyber-Neon, FRX16 Nautilus/Fractales 3D, MCH16 Star War Gates y SQR16 Túneles Zafiro/Oro.',
+    pool: 'WIZ_W9_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 696,
+    palettes: [16, 20, 22, 24, 27, 28]
+  },
+  {
+    id: 'MEGA_PACK_W10_64',
+    icon: '🪩',
+    title: 'OLEADA 10: ORB LED, RUBÍ, EQ & TUNNEL (64)',
+    badge: 'OLEADA 10',
+    desc: '64 estilos únicos x16: ORB16 Matrices Esferas LED, RBG16 Trusses Rubí/ECG, EQX16 Esferas EQ y TUN16 Túneles Voxel/Telaraña.',
+    pool: 'WIZ_W10_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 760,
     palettes: [14, 16, 20, 22, 25, 28]
   },
   {
@@ -2180,7 +2210,15 @@ export const SUPER_BANKS = [
   { id: 'G_WHT16', label: '🏛️ WHT16 BLANCO 3D', title: '🏛️ WHT16 BLANCO 3D (16): MAPPING ALABASTRO, ZIGURAT BAUHAUS, ARCOS & ORO', color: '#f8fafc', banks: ['WHT16'] },
   { id: 'G_SYN16', label: '🏙️ SYN16 CYBER/PCB', title: '🏙️ SYN16 CYBER/PCB (16): VUELO PCB, METRÓPOLIS HOLO, ADN & CONDUCTOS', color: '#22d3ee', banks: ['SYN16'] },
   { id: 'G_DRK16', label: '🌀 DRK16 DARK ARTS', title: '🌀 DRK16 DARK ARTS (16): MOIRÉ B&W, ESPIRALES ÓPTICAS, DAMERO & ESCHER', color: '#e2e8f0', banks: ['DRK16'] },
-  { id: 'G_WRM16', label: '🕳️ WRM16 WORMHOLE', title: '🕳️ WRM16 WORMHOLE (16): TRINCHERA ESTRELLA MUERTE, EVENT HORIZON & VECTOR HUD', color: '#fb923c', banks: ['WRM16'] }
+  { id: 'G_WRM16', label: '🕳️ WRM16 WORMHOLE', title: '🕳️ WRM16 WORMHOLE (16): TRINCHERA ESTRELLA MUERTE, EVENT HORIZON & VECTOR HUD', color: '#fb923c', banks: ['WRM16'] },
+  { id: 'G_GMB16', label: '🟣 GMB16 GIMBAL', title: '🟣 GMB16 GIMBAL (16): GIROSCOPIOS MAGENTA/CIAN, CUBOS ANIDADOS & ESFERAS CORTADAS', color: '#e879f9', banks: ['GMB16'] },
+  { id: 'G_FRX16', label: '🐚 FRX16 FRACTALES', title: '🐚 FRX16 FRACTALES (16): NAUTILUS ORO/NEÓN, HELECHO C4D, CIUDADELA & TURBINA', color: '#f59e0b', banks: ['FRX16'] },
+  { id: 'G_MCH16', label: '⚙️ MCH16 MECHA GATE', title: '⚙️ MCH16 MECHA GATE (16): PISTONES, STAR WAR GATE, PÚLSAR CARMESÍ & METABALLS', color: '#38bdf8', banks: ['MCH16'] },
+  { id: 'G_SQR16', label: '🟦 SQR16 SQUARED', title: '🟦 SQR16 SQUARED (16): TÚNELES CUADRADOS ORO, RETRO SPIRAL & LÁSER ZAFIRO', color: '#facc15', banks: ['SQR16'] },
+  { id: 'G_ORB16', label: '✨ ORB16 MATRIZ LED', title: '✨ ORB16 MATRIZ LED (16): ESFERAS LED ESPECULARES, AUTOPISTA VERDE & STAGE CURVO', color: '#34d399', banks: ['ORB16'] },
+  { id: 'G_RBG16', label: '❤️ RBG16 TRUSS RUBÍ', title: '❤️ RBG16 TRUSS RUBÍ (16): TRUSSES CRISTAL ROJO, CORAZÓN ECG, SUBWOOFERS & TECHO', color: '#f43f5e', banks: ['RBG16'] },
+  { id: 'G_EQX16', label: '📊 EQX16 EQ & ☆', title: '📊 EQX16 EQ & ESTRELLAS (16): ESFERA DISCO EQ, OLA PERLAS ROSA & CONSTELACIONES', color: '#a855f7', banks: ['EQX16'] },
+  { id: 'G_TUN16', label: '🕳 TUN16 TUNNEL 3D', title: '🕳 TUN16 TUNNEL 3D (16): TÚNELES VOXEL CIAN, CIRCUITOS NEÓN & TELARAÑA GEODÉSICA', color: '#22d3ee', banks: ['TUN16'] }
 ];
 
 export const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];
@@ -2548,7 +2586,7 @@ export function createInitialState() {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
       loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 568)
-      lapTotalLoops: 696,      // Total de loops en la vuelta actual (696 en modo ALL)
+      lapTotalLoops: 824,      // Total de loops en la vuelta actual (824 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

@@ -1005,9 +1005,153 @@
   { id: 692, bank: 'WRM16', code: 'WRM16-693', name: 'CAÑONES BIT BLASTER', shortName: 'BIT BLASTER', category: 'VECTOR / ARCADE', description: 'Haces horizontales bit-blaster disparando en simetría.' },
   { id: 693, bank: 'WRM16', code: 'WRM16-694', name: 'BRÚJULA ESTRELLA CALIBRE', shortName: 'ESTRELLA CALIBRE', category: 'VECTOR / ESTRELLA', description: 'Estrella de precisión calibrada girando con doble perímetro.' },
   { id: 694, bank: 'WRM16', code: 'WRM16-695', name: 'FUEGO Y HIELO RADIAL', shortName: 'FUEGO Y HIELO', category: 'RADIAL / CONTRASTE', description: 'Estallido radial oponiendo rayos ámbar caliente y cian frío.' },
-  { id: 695, bank: 'WRM16', code: 'WRM16-696', name: 'EXPLOSIÓN ESPECTRO MANIC', shortName: 'MANIC COLORS', category: 'RADIAL / ESPECTRO', description: 'Abanico radial prismático de festival vibrando al compás.' }
+  { id: 695, bank: 'WRM16', code: 'WRM16-696', name: 'EXPLOSIÓN ESPECTRO MANIC', shortName: 'MANIC COLORS', category: 'RADIAL / ESPECTRO', description: 'Abanico radial prismático de festival vibrando al compás.' },
+
+  // MEGA-BANK GMB16 (696..711): GIMBAL CYBER-NEON — GIROSCOPIOS, CUBOS & ESFERAS 3D (16)
+  { id: 696, bank: 'GMB16', code: 'GMB16-697', name: 'GIROSCOPIO NEÓN MAGENTA', shortName: 'GIRO GIMBAL', category: 'GIMBAL / 3D', description: 'Cinco anillos giroscopio magenta y cian inclinándose sobre núcleo.' },
+  { id: 697, bank: 'GMB16', code: 'GMB16-698', name: 'TRIPLE GIROSCOPIO 3D', shortName: 'TRIPLE GIRO', category: 'GIMBAL / TORO', description: 'Toros mecánicos raymarcheados orbitando en tres ejes simultáneos.' },
+  { id: 698, bank: 'GMB16', code: 'GMB16-699', name: 'TÚNEL ARCOS GIMBAL', shortName: 'TÚNEL GIMBAL', category: 'GIMBAL / TÚNEL', description: 'Aros elípticos segmentados rotando en perspectiva magenta/cian.' },
+  { id: 699, bank: 'GMB16', code: 'GMB16-700', name: 'PÉNDULOS ORBITALES GIMBAL', shortName: 'PÉNDULO GIRO', category: 'GIMBAL / ÓRBITA', description: 'Arcos pendulares contrabalanceados con balizas luminosas en puntas.' },
+  { id: 700, bank: 'GMB16', code: 'GMB16-701', name: 'CUBOS ANIDADOS GIMBAL', shortName: 'CUBOS GIMBAL', category: 'GIMBAL / CUBOS', description: 'Siete marcos cúbicos biselados alternando magenta y cian neón.' },
+  { id: 701, bank: 'GMB16', code: 'GMB16-702', name: 'PILARES LATERALES GIMBAL', shortName: 'PILARES GIMBAL', category: 'GIMBAL / STAGE', description: 'Columnas laterales oscuras ribeteadas en neón avanzando en fuga.' },
+  { id: 702, bank: 'GMB16', code: 'GMB16-703', name: 'CORREDOR CUADRADO GIMBAL', shortName: 'CORREDOR GIRO', category: 'GIMBAL / FUGA', description: 'Pasillo cuadrado torsión continua en neón bicolor de club.' },
+  { id: 703, bank: 'GMB16', code: 'GMB16-704', name: 'COSTILLAS DESLIZANTES', shortName: 'COSTILLAS 3D', category: 'GIMBAL / SLIDER', description: 'Vigas mecánicas verticales deslizándose en ola armónica.' },
+  { id: 704, bank: 'GMB16', code: 'GMB16-705', name: 'MOLINILLO ASPAS GIMBAL', shortName: 'ASPAS GIMBAL', category: 'GIMBAL / ROTOR', description: 'Ocho aspas mecánicas oscilando radialmente con borde neón.' },
+  { id: 705, bank: 'GMB16', code: 'GMB16-706', name: 'ESCENARIO ARCOS SLIDER', shortName: 'ARCOS STAGE', category: 'GIMBAL / ARCOS', description: 'Pórticos horizontales deslizantes en fuga arquitectónica.' },
+  { id: 706, bank: 'GMB16', code: 'GMB16-707', name: 'CRUZ MECÁNICA SLIDER', shortName: 'CRUZ SLIDER', category: 'GIMBAL / CRUZ', description: 'Barras horizontales cruzando mástil central iluminado en neón.' },
+  { id: 707, bank: 'GMB16', code: 'GMB16-708', name: 'ESFERA PARTIDA GIMBAL', shortName: 'ESFERA CORTES', category: 'GIMBAL / ESFERA', description: 'Orbe negro mate cortado por hendiduras curvas bi-color neón.' },
+  { id: 708, bank: 'GMB16', code: 'GMB16-709', name: 'CÁSCARAS ESFERA GIMBAL', shortName: 'CÁSCARAS 3D', category: 'GIMBAL / ÓRBITA', description: 'Esfera negra abrazada por tres arcos orbitales contrarrotantes.' },
+  { id: 709, bank: 'GMB16', code: 'GMB16-710', name: 'NÚCLEO PARTIDO GIMBAL', shortName: 'NÚCLEO GIMBAL', category: 'GIMBAL / NÚCLEO', description: 'Orbe oscuro con banda ecuatorial incandescente y halo externo.' },
+  { id: 710, bank: 'GMB16', code: 'GMB16-711', name: 'PRISMAS TRIANGULARES', shortName: 'PRISMAS △', category: 'GIMBAL / △', description: 'Seis marcos triangulares rotatorios perfilados en neón vivo.' },
+  { id: 711, bank: 'GMB16', code: 'GMB16-712', name: 'TÚNEL TRIÁNGULOS GIMBAL', shortName: 'TÚNEL △ GIRO', category: 'GIMBAL / TÚNEL', description: 'Corredor profundo de triángulos neón serpenteando en cámara.' },
+
+  // MEGA-BANK FRX16 (712..727): SPRY RECURSION & FRACTALS — NAUTILUS & CIUDADELAS 3D (16)
+  { id: 712, bank: 'FRX16', code: 'FRX16-713', name: 'NAUTILUS HOJA DE ORO', shortName: 'NAUTILUS ORO', category: 'RECURSIÓN / ORO', description: 'Espiral áurea nautilus de esferas doradas 3D sombreadas.' },
+  { id: 713, bank: 'FRX16', code: 'FRX16-714', name: 'AMMONITE NEÓN ELÉCTRICO', shortName: 'AMMONITE NEÓN', category: 'RECURSIÓN / 3D', description: 'Concha hexagonal recursiva en púrpura eléctrico y filo neón.' },
+  { id: 714, bank: 'FRX16', code: 'FRX16-715', name: 'HELECHO ÁUREO RECURSIVO', shortName: 'HELECHO C4D', category: 'RECURSIÓN / BIO', description: 'Escultura 3D turquesa en S formada por frondas geométricas.' },
+  { id: 715, bank: 'FRX16', code: 'FRX16-716', name: 'CARACOLA ACERO VÓRTICE', shortName: 'CARACOLA ACERO', category: 'RECURSIÓN / ACERO', description: 'Espiral estriada azul acero con brillos metálicos profundos.' },
+  { id: 716, bank: 'FRX16', code: 'FRX16-717', name: 'ANÉMONA TWIZZLER RUBÍ', shortName: 'ANÉMONA RUBÍ', category: 'RECURSIÓN / RUBÍ', description: 'Turbina orgánica de crestas rubí y obsidiana en rotación.' },
+  { id: 717, bank: 'FRX16', code: 'FRX16-718', name: 'TÚNEL CONCHA ALIENÍGENA', shortName: 'CONCHA ALIEN', category: 'RECURSIÓN / TÚNEL', description: 'Anillos en espiral de orbes bioluminiscentes esmeralda y violeta.' },
+  { id: 718, bank: 'FRX16', code: 'FRX16-719', name: 'COSTILLAS ABISMO ESPIRAL', shortName: 'ABISMO ESPIRAL', category: 'RECURSIÓN / 3D', description: 'Ribetes curvos iridiscentes girando hacia vórtice abisal.' },
+  { id: 719, bank: 'FRX16', code: 'FRX16-720', name: 'TURBINA CROMO ESPIRAL', shortName: 'TURBINA CROMO', category: 'RECURSIÓN / METAL', description: 'Álabes cromados en torsión hiperbólica con centro cálido.' },
+  { id: 720, bank: 'FRX16', code: 'FRX16-721', name: 'ECLIPSE GOTAS CROMADAS', shortName: 'GOTAS ECLIPSE', category: 'CROMO / ECLIPSE', description: 'Campo orbital de gotas metálicas rodeando eclipse luminoso.' },
+  { id: 721, bank: 'FRX16', code: 'FRX16-722', name: 'SUELO FRACTAL GOURDYNE', shortName: 'SUELO FRACTAL', category: 'FRACTAL / ORO', description: 'Plano infinito dorado de pistas fractales puestas en fuga.' },
+  { id: 722, bank: 'FRX16', code: 'FRX16-723', name: 'CORREDOR FRACTAL HEX', shortName: 'PASILLO HEX', category: 'FRACTAL / TÚNEL', description: 'Pórticos hexagonales 3D recursivos en vuelo arquitectónico.' },
+  { id: 723, bank: 'FRX16', code: 'FRX16-724', name: 'PAISAJE TRIÁNGULO TRISCAPE', shortName: 'TRISCAPE △', category: 'FRACTAL / △', description: 'Geometría fractal triangular IFS rotando en doble tono.' },
+  { id: 724, bank: 'FRX16', code: 'FRX16-725', name: 'CIUDADELA FRACTAL MERKADIA', shortName: 'CIUDADELA 3D', category: 'FRACTAL / 3D', description: 'Estructura fractal KIFS raymarcheada con luz de estudio.' },
+  { id: 725, bank: 'FRX16', code: 'FRX16-726', name: 'TELARAÑA ESFÉRICA 3D', shortName: 'ESFERA WEB 3D', category: 'FRACTAL / ESFERA', description: 'Esfera geodésica envuelta en trama fractal de luz continua.' },
+  { id: 726, bank: 'FRX16', code: 'FRX16-727', name: 'TENTÁCULOS PULSO LÁSER', shortName: 'TENTÁCULOS 3D', category: 'RECURSIÓN / LÁSER', description: 'Brazos radiales segmentados ondulando al compás desde núcleo.' },
+  { id: 727, bank: 'FRX16', code: 'FRX16-728', name: 'ENGRANAJE ALUMINIO 3D', shortName: 'ENGRANAJE 3D', category: 'MECHA / METAL', description: 'Triple corona dentada de aluminio cepillado girando en estudio.' },
+
+  // MEGA-BANK MCH16 (728..743): BASS MACHINES, STAR WAR GATES & TECH CHAMBERS (16)
+  { id: 728, bank: 'MCH16', code: 'MCH16-729', name: 'PISTONES HIDRÁULICOS BASS', shortName: 'PISTÓN BASS', category: 'MECHA / AUDIO', description: 'Batería de pistones industriales bombeando al ritmo de graves.' },
+  { id: 729, bank: 'MCH16', code: 'MCH16-730', name: 'TURBINA ACERO DIG45', shortName: 'TURBINA DIG45', category: 'MECHA / TURBINA', description: 'Rotor de turbina metálica radial con aro central incandescente.' },
+  { id: 730, bank: 'MCH16', code: 'MCH16-731', name: 'PUERTAS DORADAS SCI-FI', shortName: 'GOLDEN GATE', category: 'MECHA / PORTAL', description: 'Compuertas acorazadas doradas avanzando en perspectiva.' },
+  { id: 731, bank: 'MCH16', code: 'MCH16-732', name: 'NÚCLEO COSECHADOR MECHA', shortName: 'HARVESTER CORE', category: 'MECHA / REACTOR', description: 'Cuatro mandíbulas mecánicas rotando alrededor de núcleo activo.' },
+  { id: 732, bank: 'MCH16', code: 'MCH16-733', name: 'BÓVEDA RECURSERON 3D', shortName: 'BÓVEDA MECHA', category: 'MECHA / BÓVEDA', description: 'Pórticos octogonales blindados con hendiduras técnicas.' },
+  { id: 733, bank: 'MCH16', code: 'MCH16-734', name: 'COMPUERTA STAR WAR GATE', shortName: 'STAR WAR GATE', category: 'SCI-FI / PUERTA', description: 'Grandes puertas blindadas abriéndose hacia corredor hiperespacial.' },
+  { id: 734, bank: 'MCH16', code: 'MCH16-735', name: 'ESFERA PULSAR ONDAS', shortName: 'PULSE SPHERE', category: 'MECHA / ESFERA', description: 'Esfera metálica estriada emitiendo anillos de choque expansivos.' },
+  { id: 735, bank: 'MCH16', code: 'MCH16-736', name: 'PÚLSAR CARMESÍ RELATIVISTA', shortName: 'RED PULSAR', category: 'COSMOS / PULSAR', description: 'Estrella de neutrones disparando doble chorro energético carmesí.' },
+  { id: 736, bank: 'MCH16', code: 'MCH16-737', name: 'ESTACIÓN ORBITAL MODULAR', shortName: 'SPACE STATION', category: 'SCI-FI / ÓRBITA', description: 'Anillo orbital con radios de acoplamiento y ventanas iluminadas.' },
+  { id: 737, bank: 'MCH16', code: 'MCH16-738', name: 'HANGAR LANZADERA BEAT', shortName: 'BEAT SHUTTLE', category: 'SCI-FI / HANGAR', description: 'Balizas laterales de pista espacial sincronizadas al compás.' },
+  { id: 738, bank: 'MCH16', code: 'MCH16-739', name: 'METABALLS ZAFIRO CROMO', shortName: 'SAPPHIRE BLOBS', category: '3D / FLUIDO', description: 'Esferas líquidas azul zafiro fusionándose con reflejo cromo.' },
+  { id: 739, bank: 'MCH16', code: 'MCH16-740', name: 'CÁMARA ORBES PAN GROW', shortName: 'PAN GROW 3D', category: '3D / ORBES', description: 'Orbes simétricos azul eléctrico respirando en estudio oscuro.' },
+  { id: 740, bank: 'MCH16', code: 'MCH16-741', name: 'PISTÓN HIDRÁULICO ZOOM', shortName: 'PISTÓN ZOOM', category: 'MECHA / PUERTA', description: 'Grandes pilares azules abriéndose y cerrándose sobre eje.' },
+  { id: 741, bank: 'MCH16', code: 'MCH16-742', name: 'ESCALONES ESPEJO CIAN', shortName: 'SQUARE STEPS', category: 'MECHA / ESPEJO', description: 'Escalones simétricos iluminados en cian eléctrico sobre negro.' },
+  { id: 742, bank: 'MCH16', code: 'MCH16-743', name: 'CÁMARA ALTERED CARBON', shortName: 'ALTERED CARBON', category: 'CYBER / 3D', description: 'Anillos acorazados violeta/cian girando en maquinaria oscura.' },
+  { id: 743, bank: 'MCH16', code: 'MCH16-744', name: 'TANGO LUZ ULTRAVIOLETA', shortName: 'UV TANGO', category: 'GIMBAL / UV', description: 'Aros elípticos ultravioleta y cian entrelazados en rotación.' },
+
+  // MEGA-BANK SQR16 (744..759): SQUARED OFF, RETRO STRIPE & LÁSER ZAFIRO (16)
+  { id: 744, bank: 'SQR16', code: 'SQR16-745', name: 'MARCO ÁMBAR TRAMADO HUD', shortName: 'MARCO ÁMBAR', category: 'HUD / ÁMBAR', description: 'Marcos concéntricos ámbar y rojo con núcleo diagonal rayado.' },
+  { id: 745, bank: 'SQR16', code: 'SQR16-746', name: 'ROMBOS & PUNTOS ÁMBAR', shortName: 'ROMBOS PUNTOS', category: 'LÁSER / ÁMBAR', description: 'Rombos en expansión sobre malla fina de puntos dorados.' },
+  { id: 746, bank: 'SQR16', code: 'SQR16-747', name: 'POZO CUADRADOS NEÓN ORO', shortName: 'POZO CUADROS', category: 'TÚNEL / ORO', description: 'Túnel limpio de marcos cuadrados en oro incandescente.' },
+  { id: 747, bank: 'SQR16', code: 'SQR16-748', name: 'CUBOS WIREFRAME ROTATORIOS', shortName: 'CUBOS WIRE', category: 'WIRE / ROTOR', description: 'Anillos cuadrados alternos girando en fase ámbar y fuego.' },
+  { id: 748, bank: 'SQR16', code: 'SQR16-749', name: 'TÚNEL DORADO ANIDADO', shortName: 'TÚNEL DORADO', category: 'TÚNEL / GIRO', description: 'Marcos cuadrados giratorios descendiendo en perspectiva fluida.' },
+  { id: 749, bank: 'SQR16', code: 'SQR16-750', name: 'ESPIRAL VÓRTICE CUADRADO', shortName: 'ESPIRAL □', category: 'ESPIRAL / ORO', description: 'Espiral geométrica de catorce marcos cuadrados rotados.' },
+  { id: 750, bank: 'SQR16', code: 'SQR16-751', name: 'MARCOS GLITCH DESTELLO', shortName: 'GLITCH □', category: 'GLITCH / ÁMBAR', description: 'Segmentos cuadrados cortados con temblor síncrono al beat.' },
+  { id: 751, bank: 'SQR16', code: 'SQR16-752', name: 'HACES DIAGONALES ÁMBAR', shortName: 'HACES ÁMBAR', category: 'LÁSER / BARRAS', description: 'Bandas luminosas diagonales cálidas cruzando el escenario.' },
+  { id: 752, bank: 'SQR16', code: 'SQR16-753', name: 'TÚNEL ESPIRAL RETRO', shortName: 'RETRO SPIRAL', category: 'RETRO / TÚNEL', description: 'Túnel colorido retro en espiral de marcos cuadrados rotados.' },
+  { id: 753, bank: 'SQR16', code: 'SQR16-754', name: 'DIANA CIRCUITO RETRO', shortName: 'RETRO TARGET', category: 'RETRO / DIANA', description: 'Aros concéntricos segmentados rotando como circuito retro.' },
+  { id: 754, bank: 'SQR16', code: 'SQR16-755', name: 'CHEVRONS LÁSER ZAFIRO', shortName: 'ZAFIRO CHEVRON', category: 'LÁSER / ZAFIRO', description: 'Chevrones nítidos azul zafiro y blanco cayendo en cascada.' },
+  { id: 755, bank: 'SQR16', code: 'SQR16-756', name: 'CRUCE LÁSER X-BEAM ZAFIRO', shortName: 'ZAFIRO X-BEAM', category: 'LÁSER / X-BEAM', description: 'Haces en X azul zafiro cruzando un rombo blanco pulsante.' },
+  { id: 756, bank: 'SQR16', code: 'SQR16-757', name: 'TÚNEL CUADRADO ZAFIRO', shortName: 'TÚNEL ZAFIRO', category: 'TÚNEL / ZAFIRO', description: 'Corredor láser azul zafiro y blanco en alto contraste puro.' },
+  { id: 757, bank: 'SQR16', code: 'SQR16-758', name: 'TÚNEL TRIÁNGULO INVERTIDO', shortName: '△ INVERTIDO', category: 'LÁSER / △', description: 'Triángulos invertidos zafiro avanzando con nitidez extrema.' },
+  { id: 758, bank: 'SQR16', code: 'SQR16-759', name: 'OCTAEDRO SYNTHWAVE', shortName: 'OCTAEDRO SYNTH', category: 'SYNTH / CRISTAL', description: 'Octaedros violeta anidados brillando con arista vertical.' },
+  { id: 759, bank: 'SQR16', code: 'SQR16-760', name: 'TRAMA LÁSER CRUZADA', shortName: 'TRAMA LÁSER', category: 'LÁSER / MALLA', description: 'Rejilla diagonal bicolor de haces láser limpios en movimiento.' },
+
+  // MEGA-BANK ORB16 (760..775): ORB EMISSION & MEGA PIXEL — MATRICES LED 3D (16)
+  { id: 760, bank: 'ORB16', code: 'ORB16-761', name: 'TUBO ESFERAS COLOR TUBE', shortName: 'COLOR TUBE', category: 'LED / TÚNEL', description: 'Túnel cilíndrico curvo de esferas LED especulares con brillo.' },
+  { id: 761, bank: 'ORB16', code: 'ORB16-762', name: 'BANDAS LED HORIZONTE', shortName: 'DUAL BANDS', category: 'LED / HORIZONTE', description: 'Planos espejo en perspectiva con línea central de destellos.' },
+  { id: 762, bank: 'ORB16', code: 'ORB16-763', name: 'SALA CURVA FLASH CUBE', shortName: 'FLASH CUBE', category: 'LED / SALA', description: 'Habitación cóncava tapizada de esferas LED cian barridas.' },
+  { id: 763, bank: 'ORB16', code: 'ORB16-764', name: 'ARO ORBITAL FRUITLOOP', shortName: 'FRUITLOOP HALO', category: 'LED / ANILLO', description: 'Anillo elíptico violeta brillando sobre cielo de micro-esferas.' },
+  { id: 764, bank: 'ORB16', code: 'ORB16-765', name: 'AUTOPISTA LED ESMERALDA', shortName: 'GREEN KILO', category: 'LED / AUTOPISTA', description: 'Vía luminosa esmeralda en fuga sobre tapiz oscuro de bolitas.' },
+  { id: 765, bank: 'ORB16', code: 'ORB16-766', name: 'PISTA VIAJERA LED TRAVELLER', shortName: 'LED TRAVELLER', category: 'LED / PISTA', description: 'Pista de aterrizaje en perspectiva formada por perlas blancas.' },
+  { id: 766, bank: 'ORB16', code: 'ORB16-767', name: 'MANDALA ROTACIÓN LED', shortName: 'LIGHT ROTATION', category: 'LED / MANDALA', description: 'Rueda floral simétrica encendiéndose sobre matriz de esferas.' },
+  { id: 767, bank: 'ORB16', code: 'ORB16-768', name: 'ESPIRAL ARCOÍRIS LITE-BRITE', shortName: 'LITE-BRITE', category: 'LED / ESPIRAL', description: 'Espiral cromática brillante trazada sobre rejilla LED densa.' },
+  { id: 768, bank: 'ORB16', code: 'ORB16-769', name: 'DIAGONALES LED LIVE LITE', shortName: 'LIVE LITE', category: 'LED / DIAGONAL', description: 'Bandas diagonales magenta y cian cruzando panel de perlas.' },
+  { id: 769, bank: 'ORB16', code: 'ORB16-770', name: 'MATRIZ ROMBOS VERDES', shortName: 'ROLLING ALONG', category: 'LED / VERDE', description: 'Olas romboidales esmeralda propagándose por muro de esferas.' },
+  { id: 770, bank: 'ORB16', code: 'ORB16-771', name: 'COMETAS LED LATERALES', shortName: 'SIDE FLASHER', category: 'LED / COMETAS', description: 'Estelas de luz blanca deslizando por plano de bolas oscuras.' },
+  { id: 771, bank: 'ORB16', code: 'ORB16-772', name: 'TÚNEL RAYOS SUN BANDS', shortName: 'SUN BANDS', category: 'LED / SOL', description: 'Conducto LED cálido rojo y oro con haces rotatorios solares.' },
+  { id: 772, bank: 'ORB16', code: 'ORB16-773', name: 'RELOJ ARENA TUBULAR LED', shortName: 'TUBULAR LIGHTS', category: 'LED / RELOJ', description: 'Silueta luminosa hiperbólica con destellos en estrella.' },
+  { id: 773, bank: 'ORB16', code: 'ORB16-774', name: 'ESCENARIO CURVO MEGA-PIXEL', shortName: 'STAGE LED WALL', category: 'STAGE / LED', description: 'Gran muro curvo de estadio barrido por ondas cromáticas LED.' },
+  { id: 774, bank: 'ORB16', code: 'ORB16-775', name: 'CRUCE ESCENARIO MEGA-PIXEL', shortName: 'CROSS STAGE', category: 'STAGE / HACES', description: 'Haces cruzados en X sobre pantalla cóncava de micro-orbes.' },
+  { id: 775, bank: 'ORB16', code: 'ORB16-776', name: 'CHISPAS BEAT RAINBOW KICK', shortName: 'RAINBOW KICK', category: 'LED / SPARKS', description: 'Destellos multicolores aleatorios disparándose con el bombo.' },
+
+  // MEGA-BANK RBG16 (776..791): RED GIANTS & FLORESCENT — TRUSSES RUBÍ & ECG (16)
+  { id: 776, bank: 'RBG16', code: 'RBG16-777', name: 'TRUSS CRISTAL RUBÍ ADN', shortName: 'TRUSS RUBÍ ADN', category: 'RUBÍ / TRUSS', description: 'Doble hélice de celosía cristal rubí con brillo escénico.' },
+  { id: 777, bank: 'RBG16', code: 'RBG16-778', name: 'CORREDOR TRUSSES RUBÍ', shortName: 'PASILLO RUBÍ', category: 'RUBÍ / TÚNEL', description: 'Pórticos rectangulares de cristal rojo avanzando en túnel.' },
+  { id: 778, bank: 'RBG16', code: 'RBG16-779', name: 'CORAZÓN LATIDO ECG LED', shortName: 'CORAZÓN ECG', category: 'RUBÍ / ECG', description: 'Emblema corazón neón latiendo con trazo ECG en su interior.' },
+  { id: 779, bank: 'RBG16', code: 'RBG16-780', name: 'ANILLOS HEX CRISTAL RUBÍ', shortName: 'HEX RUBÍ', category: 'RUBÍ / HEX', description: 'Aros hexagonales de vidrio rubí girando en sentido opuesto.' },
+  { id: 780, bank: 'RBG16', code: 'RBG16-781', name: 'REACTOR 8 BRAZOS RUBÍ', shortName: 'REACTOR RUBÍ', category: 'RUBÍ / REACTOR', description: 'Turbina radial de ocho brazos cristal rubí con núcleo vivo.' },
+  { id: 781, bank: 'RBG16', code: 'RBG16-782', name: 'POZO HIPERBÓLICO WIRE RUBÍ', shortName: 'POZO RUBÍ', category: 'RUBÍ / WIRE', description: 'Malla hiperbólica carmesí abriéndose hacia túnel lateral.' },
+  { id: 782, bank: 'RBG16', code: 'RBG16-783', name: 'CÚPULAS GEMELAS RUBÍ', shortName: 'CÚPULAS RUBÍ', category: 'RUBÍ / DÚO', description: 'Dos cúpulas concéntricas carmesí enmarcadas en arco LED.' },
+  { id: 783, bank: 'RBG16', code: 'RBG16-784', name: 'PORTAL OJO HEXAGONAL RUBÍ', shortName: 'PORTAL OJO', category: 'RUBÍ / PORTAL', description: 'Hexágonos verticales alargados formando túnel rubí.' },
+  { id: 784, bank: 'RBG16', code: 'RBG16-785', name: 'TÓTEM SUBWOOFERS RUBÍ', shortName: 'TÓTEM SUBS', category: 'RUBÍ / AUDIO', description: 'Columnas dobles de altavoces vibrando en cristal rojo.' },
+  { id: 785, bank: 'RBG16', code: 'RBG16-786', name: 'MURO ALTAVOCES RUBÍ', shortName: 'MURO SUBS RUBÍ', category: 'RUBÍ / MURO', description: 'Rejilla completa de subwoofers latiendo al ritmo del bajo.' },
+  { id: 786, bank: 'RBG16', code: 'RBG16-787', name: 'COSTILLAS ARCO RUBÍ', shortName: 'COSTILLAS RUBÍ', category: 'RUBÍ / ARCOS', description: 'Láminas horizontales de cristal rojo ondulando en fuga.' },
+  { id: 787, bank: 'RBG16', code: 'RBG16-788', name: 'RED LÁSER CRISTAL RUBÍ', shortName: 'RED RUBÍ', category: 'RUBÍ / RED', description: 'Retícula láser carmesí recorrida por ondas diagonales.' },
+  { id: 788, bank: 'RBG16', code: 'RBG16-789', name: 'TRUSS FLUORESCENTE EN X', shortName: 'TRUSS X NEÓN', category: 'TRUSS / STAGE', description: 'Vigas fluorescentes en X con pulsos luminosos de concierto.' },
+  { id: 789, bank: 'RBG16', code: 'RBG16-790', name: 'ARCOS TRUSS FLUORESCENTE', shortName: 'ARCO TRUSS', category: 'TRUSS / ARCO', description: 'Seis arcos de iluminación fluorescente encendiéndose en ola.' },
+  { id: 790, bank: 'RBG16', code: 'RBG16-791', name: 'TECHO TUBOS FLUORESCENTES', shortName: 'TECHO NEÓN', category: 'TRUSS / TECHO', description: 'Perspectiva infinita de tubos fluorescentes de club.' },
+  { id: 791, bank: 'RBG16', code: 'RBG16-792', name: 'PORTAL RECTANGULAR TRUSS', shortName: 'PORTAL TRUSS', category: 'TRUSS / PORTAL', description: 'Marcos concéntricos fluorescentes pulsando al beat.' },
+
+  // MEGA-BANK EQX16 (792..807): EQUILIZED & CORE CENTRAL — ESFERAS EQ & ESTRELLAS (16)
+  { id: 792, bank: 'EQX16', code: 'EQX16-793', name: 'ECUALIZADOR ALTO CONTRASTE', shortName: 'BEATEN EQ', category: 'AUDIO / EQ', description: 'Columnas EQ simétricas de altísimo contraste reactivas.' },
+  { id: 793, bank: 'EQX16', code: 'EQX16-794', name: 'CUBOS PARTIDOS REACTIVOS', shortName: 'CUBE SPLIT EQ', category: 'AUDIO / CUBOS', description: 'Cubos que se dividen en cuatro cuadrantes con los graves.' },
+  { id: 794, bank: 'EQX16', code: 'EQX16-795', name: 'TORRES CÚBICAS ECUALIZADOR', shortName: 'CUBIC EQ', category: 'AUDIO / 3D', description: 'Bloques cúbicos biselados encendiéndose por nivel de frecuencia.' },
+  { id: 795, bank: 'EQX16', code: 'EQX16-796', name: 'ESFERA DISCO ECUALIZADOR', shortName: 'DISCO EQ', category: 'DISCO / AUDIO', description: 'Globo 3D cubierto por barras EQ radiales en movimiento.' },
+  { id: 796, bank: 'EQX16', code: 'EQX16-797', name: 'PANAL HEXAGONAL DISCO EQ', shortName: 'DISCO HEX EQ', category: 'AUDIO / HEX', description: 'Panal hexagonal expandiéndose desde el centro según pulso.' },
+  { id: 797, bank: 'EQX16', code: 'EQX16-798', name: 'ARCOS ELÉCTRICOS BEAT', shortName: 'ELECTRIC BEAT', category: 'AUDIO / ONDA', description: 'Seis ondas sinusoidales electrificadas vibrando por medios.' },
+  { id: 798, bank: 'EQX16', code: 'EQX16-799', name: 'ONDAS WIREFRAME AUDIO', shortName: 'WIRE WAVE EQ', category: 'AUDIO / WIRE', description: 'Malla paralela de líneas ondulando con la presión sonora.' },
+  { id: 799, bank: 'EQX16', code: 'EQX16-800', name: 'OLA INFINITA PERLAS ROSA', shortName: 'ENDLESS EQ', category: 'AUDIO / PERLAS', description: 'Matriz 3D de perlas rosa sombreadas subiendo como ola EQ.' },
+  { id: 800, bank: 'EQX16', code: 'EQX16-801', name: 'MURO LED ESTADIO EQ', shortName: 'EQ WALL LED', category: 'STAGE / AUDIO', description: 'Pantalla cóncava de estadio dibujando espectro completo.' },
+  { id: 801, bank: 'EQX16', code: 'EQX16-802', name: 'LÍNEAS ECO HORIZONTE', shortName: 'ECHOLINE HORIZ', category: 'LÍNEAS / ECO', description: 'Cuerdas luminosas cian reverberando desde el centro.' },
+  { id: 802, bank: 'EQX16', code: 'EQX16-803', name: 'TÚNEL ROMBOS ECHOLINE', shortName: 'ECHOLINE TÚNEL', category: 'TÚNEL / ECO', description: 'Rombos giratorios en túnel limpio con estela luminosa.' },
+  { id: 803, bank: 'EQX16', code: 'EQX16-804', name: 'LLUVIA ESTRELLAS BRILLANTES', shortName: 'GLOWING STARS', category: 'ESTRELLAS / 3D', description: 'Estrellas destellantes en cuatro puntas volando hacia cámara.' },
+  { id: 804, bank: 'EQX16', code: 'EQX16-805', name: 'ANILLO CONSTELACIÓN ESTELAR', shortName: 'STAR RING', category: 'ESTRELLAS / ARO', description: 'Corona de doce estrellas radiantes girando en órbita.' },
+  { id: 805, bank: 'EQX16', code: 'EQX16-806', name: 'REACTOR RADIAL DE SECTORES', shortName: 'CORE REACTOR', category: 'AUDIO / RADIAL', description: 'Dial circular cuyos sectores disparan rayos hacia afuera.' },
+  { id: 806, bank: 'EQX16', code: 'EQX16-807', name: 'ABANICO ESPECTRO ESCENARIO', shortName: 'ABANICO EQ', category: 'AUDIO / ABANICO', description: 'Semicírculo inferior de espectro irradiando hacia arriba.' },
+  { id: 807, bank: 'EQX16', code: 'EQX16-808', name: 'MATRIZ CUADRADOS AUDIO', shortName: 'AUDIO MATRIX', category: 'AUDIO / GRID', description: 'Rejilla dinámica de cuadrados cuyo tamaño respira al ritmo.' },
+
+  // MEGA-BANK TUN16 (808..823): TUNNEL VISION — TÚNELES VOXEL, CIRCUITOS & TELARAÑA (16)
+  { id: 808, bank: 'TUN16', code: 'TUN16-809', name: 'TÚNEL PIXEL TRIP WARP', shortName: 'PIXEL TRIP', category: 'TÚNEL / PIXEL', description: 'Corredor cilíndrico de bloques LED violeta/cian en hipervelocidad.' },
+  { id: 809, bank: 'TUN16', code: 'TUN16-810', name: 'VÓRTICE TELA ARCOÍRIS', shortName: 'RAINBOW FABRIC', category: 'TÚNEL / SEDA', description: 'Seda luminosa espectral cayendo en agujero negro central.' },
+  { id: 810, bank: 'TUN16', code: 'TUN16-811', name: 'TÚNEL PLACAS REFLECTANTES', shortName: 'REFLECTION TUN', category: 'TÚNEL / METAL', description: 'Láminas radiales brillantes convergiendo hacia el centro.' },
+  { id: 811, bank: 'TUN16', code: 'TUN16-812', name: 'CÁMARA CHEVRONS ESMERALDA', shortName: 'SHAPE CHAMBER', category: 'TÚNEL / CHEVRON', description: 'Habitación geométrica de chevrones luminosos esmeralda.' },
+  { id: 812, bank: 'TUN16', code: 'TUN16-813', name: 'VÓRTICE HIPERTORCIDO AZUL', shortName: 'TOO TWISTED', category: 'VÓRTICE / AZUL', description: 'Espiral turquesa y cobalto retorciéndose en alta rotación.' },
+  { id: 813, bank: 'TUN16', code: 'TUN16-814', name: 'TÚNEL TRIAGON SEGMENTADO', shortName: 'TRIAGON AZUL', category: 'TÚNEL / △', description: 'Túnel triangular azul zafiro construido por aristas segmentadas.' },
+  { id: 814, bank: 'TUN16', code: 'TUN16-815', name: 'ESTELAS HIPERVELOCIDAD', shortName: 'TUBE STREAKING', category: 'TÚNEL / WARP', description: 'Ráfagas radiales esmeralda disparadas en salto hiperespacial.' },
+  { id: 815, bank: 'TUN16', code: 'TUN16-816', name: 'TÚNEL VOXEL BLOQUES CIAN', shortName: 'TUNNEL BLOCKED', category: 'TÚNEL / VOXEL', description: 'Corredor cuadrado revestido de bloques luminosos azul neón.' },
+  { id: 816, bank: 'TUN16', code: 'TUN16-817', name: 'TÚNEL PLEXUS CONEXIONES', shortName: 'TUNNEL CONNEX', category: 'TÚNEL / PLEXUS', description: 'Anillos poligonales violeta conectados con nodos brillantes.' },
+  { id: 817, bank: 'TUN16', code: 'TUN16-818', name: 'VIGAS 3D CIRCUITOS NEÓN', shortName: 'BOXES GLITCH', category: 'CYBER / VIGAS', description: 'Vigas en V grabadas con pistas de circuito oro y cian neón.' },
+  { id: 818, bank: 'TUN16', code: 'TUN16-819', name: 'COLUMNAS CHEVRONS SIMÉTRICAS', shortName: 'ELEMENT CHEVRON', category: 'VECTOR / CLUB', description: 'Bandas verticales de flechas chevron alternando dirección.' },
+  { id: 819, bank: 'TUN16', code: 'TUN16-820', name: 'ESTALLIDO ANILLOS RADIALES', shortName: 'FLAT CIRCLE', category: 'RADIAL / AROS', description: 'Rayos proyectando pequeños anillos dorados y turquesas.' },
+  { id: 820, bank: 'TUN16', code: 'TUN16-821', name: 'PORTAL TURBINA COPO CIAN', shortName: 'SPHERES PORTAL', category: 'PORTAL / HIELO', description: 'Núcleo hexagonal blanco rodeado por vórtice de aspas cian.' },
+  { id: 821, bank: 'TUN16', code: 'TUN16-822', name: 'ESPIRAL ESFERAS BOKEH', shortName: 'BOKEH SPIRAL', category: 'TÚNEL / BOKEH', description: 'Círculos luminosos oro y cian en espiral profunda.' },
+  { id: 822, bank: 'TUN16', code: 'TUN16-823', name: 'TÚNEL TELARAÑA GEODÉSICA', shortName: 'TELARAÑA 3D', category: 'TÚNEL / WIRE', description: 'Malla geodésica blanca tipo telaraña con nodos intersección.' },
+  { id: 823, bank: 'TUN16', code: 'TUN16-824', name: 'HIPER-RED DE NODOS WIRE', shortName: 'HIPER-RED WIRE', category: 'TÚNEL / NODOS', description: 'Red radial de polígonos y estrellas nodales en blanco puro.' }
 ];const EXTRA_CURATED_LOOKS_200 = {};
-for (let id = 120; id < 696; id++) {
+for (let id = 120; id < 824; id++) {
   const bankIdx = Math.floor((id - 120) / 8);
   const presetPalettes = [
     [16, 20, 22, 14], // NEO
@@ -1081,7 +1225,23 @@ for (let id = 120; id < 696; id++) {
     [16, 28, 24, 20], // DRK16 A
     [22, 14, 27, 29], // DRK16 B
     [25, 21, 14, 27], // WRM16 A
-    [22, 28, 16, 20]  // WRM16 B
+    [22, 28, 16, 20], // WRM16 B
+    [20, 24, 26, 16], // GMB16 A
+    [28, 22, 18, 24], // GMB16 B
+    [27, 14, 22, 20], // FRX16 A
+    [21, 17, 25, 28], // FRX16 B
+    [16, 22, 28, 14], // MCH16 A
+    [24, 18, 20, 27], // MCH16 B
+    [14, 27, 22, 16], // SQR16 A
+    [20, 28, 24, 18], // SQR16 B
+    [22, 16, 24, 27], // ORB16 A
+    [25, 21, 28, 14], // ORB16 B
+    [22, 28, 14, 16], // RBG16 A
+    [29, 22, 20, 14], // RBG16 B
+    [20, 24, 27, 22], // EQX16 A
+    [16, 28, 18, 25], // EQX16 B
+    [24, 20, 22, 16], // TUN16 A
+    [27, 18, 25, 28]  // TUN16 B
   ];
   EXTRA_CURATED_LOOKS_200[id] = {
     palettes: presetPalettes[bankIdx] || [20, 22, 24, 27],
@@ -2601,9 +2761,9 @@ for (let id = 120; id < 696; id++) {
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (696 LOOPS PRO)',
+    title: 'TODO EN AUTO (824 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 696 loops en 44 súper-familias (Disco, Relieve Mate, Wireframe 3D, Plexus, Mapping Blanco, Cyber, Op-Art B&W, Wormholes, Láser/Piro, Cosmos y más) ~11 horas sin repetir.',
+    desc: 'Recorre los 824 loops en 52 súper-familias (Gimbal, Fractales C4D, Star War Gates, Squared Off, Esferas LED, Trusses Rubí, EQ 3D, Tunnel Vision, Disco, Mapping y más) ~13 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -2716,6 +2876,36 @@ for (let id = 120; id < 696; id++) {
     speed: 0.25,
     styleMode: 0,
     startGen: 632,
+    palettes: [14, 16, 20, 22, 25, 28]
+  },
+  {
+    id: 'MEGA_PACK_W9_64',
+    icon: '🛰️',
+    title: 'OLEADA 9: GIMBAL, FRACTAL, MECHA & SQR (64)',
+    badge: 'OLEADA 9',
+    desc: '64 estilos únicos x16: GMB16 Giroscopios Cyber-Neon, FRX16 Nautilus/Fractales 3D, MCH16 Star War Gates y SQR16 Túneles Zafiro/Oro.',
+    pool: 'WIZ_W9_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 696,
+    palettes: [16, 20, 22, 24, 27, 28]
+  },
+  {
+    id: 'MEGA_PACK_W10_64',
+    icon: '🪩',
+    title: 'OLEADA 10: ORB LED, RUBÍ, EQ & TUNNEL (64)',
+    badge: 'OLEADA 10',
+    desc: '64 estilos únicos x16: ORB16 Matrices Esferas LED, RBG16 Trusses Rubí/ECG, EQX16 Esferas EQ y TUN16 Túneles Voxel/Telaraña.',
+    pool: 'WIZ_W10_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 760,
     palettes: [14, 16, 20, 22, 25, 28]
   },
   {
@@ -3218,7 +3408,15 @@ for (let id = 120; id < 696; id++) {
   { id: 'G_WHT16', label: '🏛️ WHT16 BLANCO 3D', title: '🏛️ WHT16 BLANCO 3D (16): MAPPING ALABASTRO, ZIGURAT BAUHAUS, ARCOS & ORO', color: '#f8fafc', banks: ['WHT16'] },
   { id: 'G_SYN16', label: '🏙️ SYN16 CYBER/PCB', title: '🏙️ SYN16 CYBER/PCB (16): VUELO PCB, METRÓPOLIS HOLO, ADN & CONDUCTOS', color: '#22d3ee', banks: ['SYN16'] },
   { id: 'G_DRK16', label: '🌀 DRK16 DARK ARTS', title: '🌀 DRK16 DARK ARTS (16): MOIRÉ B&W, ESPIRALES ÓPTICAS, DAMERO & ESCHER', color: '#e2e8f0', banks: ['DRK16'] },
-  { id: 'G_WRM16', label: '🕳️ WRM16 WORMHOLE', title: '🕳️ WRM16 WORMHOLE (16): TRINCHERA ESTRELLA MUERTE, EVENT HORIZON & VECTOR HUD', color: '#fb923c', banks: ['WRM16'] }
+  { id: 'G_WRM16', label: '🕳️ WRM16 WORMHOLE', title: '🕳️ WRM16 WORMHOLE (16): TRINCHERA ESTRELLA MUERTE, EVENT HORIZON & VECTOR HUD', color: '#fb923c', banks: ['WRM16'] },
+  { id: 'G_GMB16', label: '🟣 GMB16 GIMBAL', title: '🟣 GMB16 GIMBAL (16): GIROSCOPIOS MAGENTA/CIAN, CUBOS ANIDADOS & ESFERAS CORTADAS', color: '#e879f9', banks: ['GMB16'] },
+  { id: 'G_FRX16', label: '🐚 FRX16 FRACTALES', title: '🐚 FRX16 FRACTALES (16): NAUTILUS ORO/NEÓN, HELECHO C4D, CIUDADELA & TURBINA', color: '#f59e0b', banks: ['FRX16'] },
+  { id: 'G_MCH16', label: '⚙️ MCH16 MECHA GATE', title: '⚙️ MCH16 MECHA GATE (16): PISTONES, STAR WAR GATE, PÚLSAR CARMESÍ & METABALLS', color: '#38bdf8', banks: ['MCH16'] },
+  { id: 'G_SQR16', label: '🟦 SQR16 SQUARED', title: '🟦 SQR16 SQUARED (16): TÚNELES CUADRADOS ORO, RETRO SPIRAL & LÁSER ZAFIRO', color: '#facc15', banks: ['SQR16'] },
+  { id: 'G_ORB16', label: '✨ ORB16 MATRIZ LED', title: '✨ ORB16 MATRIZ LED (16): ESFERAS LED ESPECULARES, AUTOPISTA VERDE & STAGE CURVO', color: '#34d399', banks: ['ORB16'] },
+  { id: 'G_RBG16', label: '❤️ RBG16 TRUSS RUBÍ', title: '❤️ RBG16 TRUSS RUBÍ (16): TRUSSES CRISTAL ROJO, CORAZÓN ECG, SUBWOOFERS & TECHO', color: '#f43f5e', banks: ['RBG16'] },
+  { id: 'G_EQX16', label: '📊 EQX16 EQ & ☆', title: '📊 EQX16 EQ & ESTRELLAS (16): ESFERA DISCO EQ, OLA PERLAS ROSA & CONSTELACIONES', color: '#a855f7', banks: ['EQX16'] },
+  { id: 'G_TUN16', label: '🕳 TUN16 TUNNEL 3D', title: '🕳 TUN16 TUNNEL 3D (16): TÚNELES VOXEL CIAN, CIRCUITOS NEÓN & TELARAÑA GEODÉSICA', color: '#22d3ee', banks: ['TUN16'] }
 ];const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];function getResolvedBankGroups() {
   const mappedBanks = new Set();
   const groups = [];
@@ -3572,7 +3770,7 @@ for (let id = 120; id < 696; id++) {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
       loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 568)
-      lapTotalLoops: 696,      // Total de loops en la vuelta actual (696 en modo ALL)
+      lapTotalLoops: 824,      // Total de loops en la vuelta actual (824 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
@@ -23120,6 +23318,3332 @@ const EXTRA_SHADERS_DRK_WRM = [
 ];
 
 
+// ==================== MODULE: js/shaders/generators_extra_19.glsl.js ====================
+/**
+ * AETHER-VJ: Extra Shaders Pack 19 — Mega-Banks GMB16 & FRX16 (Indices 696..727)
+ *   - BANK GMB16 (696..711) [GMB16]: Gimbal Cyber-Neon — Giroscopios, Cubos & Esferas 3D (16)
+ *   - BANK FRX16 (712..727) [FRX16]: Spry Recursion & Fractals — Espirales Nautilus & Ciudadelas (16)
+ */
+
+// ============================================================================
+// BANK GMB16 (696..711): GIMBAL CYBER-NEON — GIROSCOPIOS, CUBOS & ESFERAS 3D
+// ============================================================================
+
+const SHADER_GMB16_GYRO_RINGS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 cMag = mix(vec3(0.96, 0.14, 0.72), proPalette(0.84), 0.35);
+  vec3 cCyn = mix(vec3(0.12, 0.92, 0.98), proPalette(0.52), 0.35);
+  vec3 col = cCyn * exp(-length(p) * 5.0) * (0.45 + 0.35 * uBeatPulse);
+  float w = mix(0.006, 0.016, uThickness);
+
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    float tilt = 1.15 + 0.65 * sin(t * 0.65 + fi * 0.9);
+    vec2 qp = p * rot2D(t * 0.38 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) + fi * 0.52);
+    qp.y *= tilt;
+    float R = (0.28 + fi * 0.11) * (0.85 + 0.25 * uScale);
+    float dRing = abs(length(qp) - R);
+    vec3 rc = mix(cMag, cCyn, mod(fi, 2.0));
+    col += renderNeonTube(dRing, w, rc) * 0.88;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_TRIPLE_GYRO = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 ro = vec3(0.0, 0.0, -3.1);
+  vec3 rd = normalize(vec3(p, 1.65));
+  float dist = 0.0;
+  bool hit = false;
+  int hitIdx = 0;
+  vec3 hitQ = vec3(0.0);
+
+  for (int i = 0; i < 48; i++) {
+    vec3 pos = ro + rd * dist;
+    float d = 9.0;
+    for (int k = 0; k < 3; k++) {
+      float fk = float(k);
+      vec3 q = rot3X(rot3Y(pos, t * (0.55 + fk * 0.22)), t * (0.40 - fk * 0.18) + fk * 1.05);
+      float R = 0.38 + fk * 0.22;
+      float dTorus = length(vec2(length(q.xz) - R, q.y)) - 0.045;
+      if (dTorus < d) { d = dTorus; hitIdx = k; hitQ = q; }
+    }
+    if (d < 0.004) { hit = true; break; }
+    dist += d * 0.78;
+    if (dist > 6.5) break;
+  }
+
+  vec3 c1 = proPalette(0.82);
+  vec3 c2 = proPalette(0.52);
+  vec3 col = c2 * exp(-length(p) * 3.8) * 0.28;
+  if (hit) {
+    vec3 n = normalize(hitQ);
+    vec3 rc = mix(c1, c2, float(hitIdx) * 0.5);
+    col = studioShade3D(n, rd, vec3(0.04, 0.05, 0.08), rc, 0.96) + rc * pow(max(1.0 - max(dot(n, -rd), 0.0), 0.0001), 2.0) * 0.9;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_CIRCLE_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.015, uThickness);
+  const int RINGS = 9;
+
+  for (int i = 0; i < RINGS; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(RINGS) + t * 0.24);
+    float rad = 0.07 * exp(z * 2.95) * (0.85 + 0.3 * uScale);
+    vec2 qp = p * rot2D(t * 0.35 + z * 1.4);
+    qp.x *= 1.0 + 0.35 * sin(t * 0.8 + fi);
+    float dRing = abs(length(qp) - rad);
+    float seg = smoothstep(0.12, 0.22, fract(atan(qp.y, qp.x) / TAU * 3.0));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    vec3 rc = mix(proPalette(0.84), proPalette(0.52), mod(fi, 2.0));
+    col += renderNeonTube(dRing, w * (0.5 + 0.6 * z), rc) * seg * env * 0.92;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_ORBIT_PENDULUM = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.013, uThickness);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float ang = sin(t * 0.95 + fi * 0.55) * 0.85;
+    vec2 qp = p * rot2D(ang);
+    float R = 0.22 + fi * 0.11;
+    float dArc = abs(length(qp) - R);
+    float arcGate = smoothstep(0.15, 0.35, -qp.y / max(R, 0.1) + 0.2);
+    vec3 gc = proPalette(fract(0.82 - fi * 0.12));
+    col += renderNeonTube(dArc, w, gc) * arcGate * 0.88;
+    vec2 orbPos = vec2(sin(ang), -cos(ang)) * R;
+    col += gc * exp(-length(p - orbPos) * 26.0) * 0.95;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_NESTED_CUBES = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.014, uThickness);
+
+  for (int i = 0; i < 7; i++) {
+    float fi = float(i);
+    float rad = (0.16 + fi * 0.105) * (0.85 + 0.25 * uScale);
+    vec2 qp = p * rot2D(t * 0.32 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) + fi * 0.22);
+    float dBox = sdRoundedBox(qp, vec2(rad), rad * 0.06);
+    float dIn = sdRoundedBox(qp, vec2(rad - 0.04), rad * 0.04);
+    float dFrame = max(dBox, -dIn);
+    vec3 cc = mix(proPalette(0.84), proPalette(0.52), mod(fi, 2.0));
+    col = mix(col, vec3(0.035, 0.04, 0.065), flatFill(dFrame) * 0.85);
+    col += renderNeonTube(abs(dFrame), w, cc) * 0.88;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_CUBE_PILLARS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.014, uThickness);
+  const int PILLARS = 8;
+
+  for (int i = 0; i < PILLARS; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(PILLARS) + t * 0.22);
+    float sc = 0.08 * exp(z * 2.75);
+    float xOff = 0.65 * (0.25 + z);
+    vec2 pL = (p - vec2(-xOff, 0.0)) * rot2D(sin(t * 0.7 + fi) * 0.15);
+    vec2 pR = (p - vec2( xOff, 0.0)) * rot2D(-sin(t * 0.7 + fi) * 0.15);
+    float dL = sdRoundedBox(pL, vec2(sc * 0.28, sc * 1.15), 0.015);
+    float dR = sdRoundedBox(pR, vec2(sc * 0.28, sc * 1.15), 0.015);
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    vec3 pc = mix(proPalette(0.84), proPalette(0.52), mod(fi, 2.0));
+    col = mix(col, vec3(0.03, 0.035, 0.05), (flatFill(dL) + flatFill(dR)) * env * 0.8);
+    col += (renderNeonTube(abs(dL), w, pc) + renderNeonTube(abs(dR), w, pc)) * env * 0.88;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_CUBE_CORRIDOR = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.013, uThickness);
+  const int FRAMES = 10;
+
+  for (int i = 0; i < FRAMES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(FRAMES) + t * 0.26);
+    float rad = 0.065 * exp(z * 3.0) * (0.85 + 0.25 * uScale);
+    vec2 qp = p * rot2D(sin(t * 0.45 + z * 1.8) * 0.32);
+    float dSq = abs(sdSquare(qp, rad));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    vec3 fc = mix(proPalette(0.84), proPalette(0.52), z);
+    col += renderNeonTube(dSq, w * (0.5 + 0.6 * z), fc) * env * 0.85;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_SLIDER_RIBS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.014, uThickness);
+  int ribs = 8 + int(uComplexity * 6.0);
+
+  for (int i = 0; i < 14; i++) {
+    if (i >= ribs) break;
+    float fi = float(i);
+    float u = (fi / float(ribs - 1)) * 2.0 - 1.0;
+    float slideY = sin(t * 1.35 + fi * 0.48) * 0.28;
+    vec2 qp = p - vec2(u * 0.92, slideY);
+    float dRib = sdRoundedBox(qp, vec2(0.042, 0.36 + 0.14 * sin(t + fi)), 0.012);
+    vec3 rc = mix(proPalette(0.84), proPalette(0.52), fi / float(ribs));
+    col = mix(col, vec3(0.035, 0.04, 0.06), flatFill(dRib));
+    col += renderNeonTube(abs(dRib), w * 0.85, rc) * 0.85;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_SLIDER_PINWHEEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.013, uThickness);
+  const int BLADES = 8;
+
+  for (int i = 0; i < BLADES; i++) {
+    float fi = float(i);
+    float ang = fi * TAU / float(BLADES) + t * 0.45;
+    vec2 qp = p * rot2D(-ang) - vec2(0.38 + 0.14 * sin(t * 1.1 + fi), 0.0);
+    float dBlade = sdRoundedBox(qp, vec2(0.28, 0.055), 0.015);
+    vec3 bc = mix(proPalette(0.84), proPalette(0.52), mod(fi, 2.0));
+    col = mix(col, vec3(0.04, 0.045, 0.065), flatFill(dBlade));
+    col += renderNeonTube(abs(dBlade), w, bc) * 0.88;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_SLIDER_STAGE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.015, uThickness);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float z = fract(fi / 6.0 + t * 0.22);
+    float yOff = (0.5 - z) * 0.45;
+    float halfW = 0.22 + z * 0.92;
+    float dArch = abs(max(abs(p.x) - halfW, p.y - (yOff + 0.42)));
+    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
+    vec3 ac = mix(proPalette(0.84), proPalette(0.52), z);
+    col += renderNeonTube(dArch, w, ac) * step(-0.55, p.y) * env * 0.90;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_SLIDER_CROSS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.014, uThickness);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float shift = sin(t * 1.15 + fi * 0.8) * 0.34;
+    vec2 pH = p - vec2(shift, (fi - 2.5) * 0.22);
+    float dBar = sdRoundedBox(pH, vec2(0.48, 0.045), 0.012);
+    vec3 bc = mix(proPalette(0.84), proPalette(0.52), mod(fi, 2.0));
+    col = mix(col, vec3(0.035, 0.04, 0.06), flatFill(dBar));
+    col += renderNeonTube(abs(dBar), w, bc) * 0.88;
+  }
+  float dVert = sdRoundedBox(p, vec2(0.055, 0.78), 0.015);
+  col = mix(col, vec3(0.04, 0.045, 0.065), flatFill(dVert));
+  col += renderNeonTube(abs(dVert), w * 1.15, proPalette(0.52));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_SPHERE_SLICE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  float R = 0.48 + 0.10 * uScale;
+  float r = length(p);
+  vec3 cMag = proPalette(0.84);
+  vec3 cCyn = proPalette(0.52);
+  vec3 col = cMag * exp(-abs(r - R) * 14.0) * 0.45;
+
+  if (r <= R) {
+    float z = sqrt(max(R * R - r * r, 0.0001));
+    vec3 n = normalize(vec3(p, z));
+    vec3 nr = rot3Y(rot3X(n, 0.35 * sin(t * 0.7)), t * 0.65);
+    float slice = abs(fract(nr.y * 5.0 + 0.25 * sin(nr.x * 3.0)) - 0.5);
+    float neonSeam = exp(-abs(slice - 0.18) * 32.0);
+    col = studioShade3D(n, vec3(0.0, 0.0, -1.0), vec3(0.04, 0.045, 0.06), cCyn, 0.96);
+    col += mix(cMag, cCyn, 0.5 + 0.5 * nr.x) * neonSeam * 1.15;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_SPHERE_SHELLS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float R = 0.40 + 0.09 * uScale;
+  vec3 cMag = proPalette(0.84);
+  vec3 cCyn = proPalette(0.52);
+  vec3 col = vec3(0.0);
+
+  for (int i = 0; i < 3; i++) {
+    float fi = float(i);
+    vec2 qp = p * rot2D(t * 0.45 * (fi - 1.0) + fi * 0.8);
+    qp.y *= 1.45;
+    float dShell = abs(length(qp) - (R + 0.14 + fi * 0.09));
+    float arc = smoothstep(0.0, 0.2, sin(atan(qp.y, qp.x) * 2.0 + t + fi));
+    col += renderNeonTube(dShell, mix(0.006, 0.015, uThickness), mix(cMag, cCyn, fi * 0.5)) * arc * 0.88;
+  }
+
+  if (r <= R) {
+    float z = sqrt(max(R * R - r * r, 0.0001));
+    vec3 n = normalize(vec3(p, z));
+    col = studioShade3D(n, vec3(0.0, 0.0, -1.0), vec3(0.045, 0.05, 0.07), cMag, 0.96);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_SPHERE_CORE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float R = 0.46 + 0.09 * uScale;
+  vec3 cCore = proPalette(0.84);
+  vec3 cRing = proPalette(0.52);
+  vec3 col = cRing * exp(-abs(r - R * 1.18) * 18.0) * 0.65;
+
+  if (r <= R) {
+    float z = sqrt(max(R * R - r * r, 0.0001));
+    vec3 n = normalize(vec3(p, z));
+    vec3 nr = rot3X(rot3Y(n, t * 0.55), 0.35);
+    float bandGap = abs(nr.y);
+    float coreGlow = exp(-bandGap * 14.0) * (1.0 + 0.4 * uBeatPulse);
+    col = studioShade3D(n, vec3(0.0, 0.0, -1.0), vec3(0.035, 0.04, 0.055), cRing, 0.95);
+    col += cCore * coreGlow * 1.25;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_TRI_PRISM = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.014, uThickness);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float rad = (0.18 + fi * 0.11) * (0.85 + 0.25 * uScale);
+    vec2 qp = p * rot2D(t * 0.30 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) + fi * 0.28);
+    float dOuter = sdEquilateralTriangle(qp, rad);
+    float dInner = sdEquilateralTriangle(qp, rad - 0.05);
+    float dFrame = max(dOuter, -dInner);
+    vec3 tc = mix(proPalette(0.84), proPalette(0.52), mod(fi, 2.0));
+    col = mix(col, vec3(0.035, 0.04, 0.06), flatFill(dFrame) * 0.88);
+    col += renderNeonTube(abs(dFrame), w, tc) * 0.88;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_GMB16_TRI_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.013, uThickness);
+  const int FRAMES = 9;
+
+  for (int i = 0; i < FRAMES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(FRAMES) + t * 0.25);
+    float rad = 0.07 * exp(z * 2.95) * (0.85 + 0.25 * uScale);
+    vec2 qp = p * rot2D(sin(t * 0.45 + z * 1.5) * 0.28);
+    float dTri = abs(sdEquilateralTriangle(qp, rad));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    vec3 tc = mix(proPalette(0.84), proPalette(0.52), z);
+    col += renderNeonTube(dTri, w * (0.5 + 0.6 * z), tc) * env * 0.88;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+// ============================================================================
+// BANK FRX16 (712..727): SPRY RECURSION & FRACTALS — NAUTILUS & CIUDADELAS 3D
+// ============================================================================
+
+const SHADER_FRX16_GOLD_LEAF_NAUTILUS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.38;
+  vec3 cGold = mix(vec3(0.95, 0.72, 0.22), proPalette(0.14), 0.30);
+  vec3 col = vec3(0.015, 0.012, 0.010);
+
+  const int SCALES = 28;
+  for (int i = 0; i < SCALES; i++) {
+    float fi = float(i);
+    float prog = fi / float(SCALES);
+    float a = fi * 0.62 - t * 0.85;
+    float r = 0.06 * exp(prog * 2.45) * (0.85 + 0.25 * uScale);
+    vec2 center = vec2(cos(a), sin(a)) * r * 0.55;
+    vec2 qp = p - center;
+    float sRad = 0.04 + prog * 0.16;
+    float d = length(qp) - sRad;
+    if (d < 0.03) {
+      vec2 gn = qp / max(sRad, 0.01);
+      float z = sqrt(max(1.0 - dot(gn, gn), 0.0001));
+      vec3 n = normalize(vec3(gn, z));
+      col = mix(col, studioShade3D(n, vec3(0.0, 0.0, -1.0), cGold * (0.45 + 0.5 * prog), vec3(0.98, 0.88, 0.55), 0.95), flatFill(d));
+    }
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_ELECTRIC_NAUTILUS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 cPurp = mix(vec3(0.62, 0.24, 0.98), proPalette(0.76), 0.35);
+  vec3 cEdge = proPalette(0.45);
+  vec3 col = vec3(0.015, 0.01, 0.03);
+
+  const int SHELLS = 26;
+  for (int i = 0; i < SHELLS; i++) {
+    float fi = float(i);
+    float prog = fi / float(SHELLS);
+    float a = fi * 0.55 + t * 0.9;
+    float r = 0.05 * exp(prog * 2.5);
+    vec2 qp = (p - vec2(cos(a), sin(a)) * r * 0.52) * rot2D(-a);
+    float rad = 0.035 + prog * 0.15;
+    float d = sdHexagon(qp, rad);
+    vec2 grad = vec2(dFdx(d), dFdy(d));
+    vec3 shellLit = shadeBevelShape(d, grad, max(rad * 0.28, 0.015), cPurp * (0.35 + 0.5 * prog), cEdge, 0.85);
+    col = mix(col, shellLit, flatFill(d));
+    col += cEdge * flatStroke(d, 0.004) * 0.65;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_MATH_FERN = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.40;
+  vec3 cMint = mix(vec3(0.14, 0.88, 0.72), proPalette(0.42), 0.35);
+  vec3 cDeep = vec3(0.04, 0.16, 0.22);
+  vec3 col = vec3(0.015, 0.025, 0.03);
+
+  const int FRONDS = 24;
+  for (int i = 0; i < FRONDS; i++) {
+    float fi = float(i);
+    float prog = fi / float(FRONDS);
+    float ang = prog * TAU * 1.4 - t * 0.6;
+    vec2 center = vec2((prog - 0.5) * 1.25, sin(prog * 5.0 + t * 0.9) * 0.28);
+    vec2 qp = (p - center) * rot2D(ang);
+    float rad = 0.06 + 0.14 * sin(prog * PI);
+    float d = sdRoundedBox(qp, vec2(rad, rad * 0.42), 0.02);
+    vec2 grad = vec2(dFdx(d), dFdy(d));
+    vec3 leafLit = shadeBevelShape(d, grad, 0.03, mix(cDeep, cMint, prog), cMint, 0.78);
+    col = mix(col, leafLit, flatFill(d));
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_SHELL_VORTEX = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float spiral = log(max(r, 0.04)) * 4.5 + a * 1.0 - t * 1.1;
+  float ribs = 0.5 + 0.5 * sin(spiral * 6.0);
+  float plate = smoothstep(0.15, 0.85, ribs);
+  vec3 cSteel = mix(vec3(0.32, 0.56, 0.78), proPalette(0.55), 0.35);
+  vec3 col = cSteel * (0.25 + 0.75 * plate) * smoothstep(0.04, 0.25, r);
+  col += proPalette(0.75) * pow(max(plate, 0.0001), 4.0) * 0.45;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_TWIZZLER_ANEMONE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float arms = 12.0 + floor(uComplexity * 8.0);
+  float twist = a + sin(r * 5.0 - t * 1.4) * 0.65;
+  float ridge = 0.5 + 0.5 * cos(twist * arms);
+  float dRing = abs(r - (0.38 + 0.14 * sin(twist * arms * 0.5)));
+  vec3 cRuby = mix(vec3(0.95, 0.16, 0.32), proPalette(0.06), 0.35);
+  vec3 col = mix(vec3(0.12, 0.14, 0.18), cRuby, ridge) * exp(-dRing * 5.5) * (0.75 + 0.45 * ridge);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_ALIEN_SHELL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 col = vec3(0.015, 0.01, 0.025);
+  const int RINGS = 16;
+
+  for (int i = 0; i < RINGS; i++) {
+    float fi = float(i);
+    float prog = fract(fi / float(RINGS) + t * 0.18);
+    float rad = 0.08 * exp(prog * 2.65);
+    float dots = 10.0;
+    float spin = t * 0.35 + prog * 1.8;
+    float env = smoothstep(0.05, 0.25, prog) * smoothstep(1.0, 0.82, prog);
+    for (int k = 0; k < 10; k++) {
+      float a = float(k) * TAU / dots + spin;
+      vec2 center = vec2(cos(a), sin(a)) * rad;
+      float orbR = 0.025 + prog * 0.045;
+      float d = length(p - center) - orbR;
+      if (d < 0.015) {
+        vec3 oc = mix(proPalette(0.75), proPalette(0.38), mod(fi, 2.0));
+        col += oc * (flatFill(d) * 0.75 + exp(-max(d, 0.0) * 32.0) * 0.5) * env;
+      }
+    }
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_ABYSS_RIBS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float ribs = 16.0 + floor(uComplexity * 10.0);
+  float spiralA = a + log(max(r, 0.05)) * 1.8 - t * 0.9;
+  float ribVal = 0.5 + 0.5 * cos(spiralA * ribs);
+  float ribbon = smoothstep(0.25, 0.78, ribVal);
+  vec3 cViolet = proPalette(0.76);
+  vec3 cIce = proPalette(0.50);
+  vec3 col = mix(cViolet, cIce, smoothstep(-0.5, 0.6, p.y)) * ribbon * smoothstep(0.06, 0.45, r) * 1.15;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_SPIRAL_TURBINE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float blades = 18.0 + floor(uComplexity * 10.0);
+  float swirl = a + 1.4 / max(r, 0.14) - t * 1.15;
+  float vane = sin(swirl * blades);
+  float shade = 0.32 + 0.68 * smoothstep(-0.8, 0.8, vane);
+  vec3 cChrome = mix(vec3(0.68, 0.74, 0.82), proPalette(0.55), 0.25);
+  vec3 col = cChrome * shade * smoothstep(0.05, 0.22, r);
+  col += proPalette(0.18) * exp(-abs(r - 0.14) * 18.0) * 0.75;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_EVILUTION_ECLIPSE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  // Chrome liquid droplet field orbiting glowing eclipse rim
+  float dRing = abs(r - (0.30 + 0.06 * uScale));
+  vec3 col = vec3(0.95) * exp(-dRing * 22.0) * (0.9 + 0.35 * uBeatPulse);
+
+  float cellA = a / TAU * 20.0 + sin(r * 6.0 - t * 0.8) * 0.3;
+  float cellR = r * 9.0 - t * 1.6;
+  vec2 cid = floor(vec2(cellA, cellR));
+  vec2 cf = fract(vec2(cellA, cellR)) - 0.5;
+  float drop = flatFill(length(cf) - (0.16 + 0.14 * hash21(cid))) * smoothstep(0.28, 0.55, r);
+  float chromeSpec = 0.35 + 0.65 * smoothstep(-0.3, 0.3, cf.x + cf.y);
+  col += vec3(0.75, 0.80, 0.88) * drop * chromeSpec;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_GOURDYNE_FLOOR = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float py = abs(p.y) + 0.08;
+  float z = 0.85 / py;
+  vec2 uv = vec2(p.x * z, z + t * 1.8);
+  // Recursive fractal circuit floor modulation
+  vec2 g = uv * 1.4;
+  for (int i = 0; i < 3; i++) {
+    g = abs(fract(g) - 0.5) * 2.0;
+  }
+  float trace = min(g.x, g.y);
+  float fog = exp(-z * 0.11) * smoothstep(0.08, 0.28, py);
+  vec3 cGold = mix(vec3(0.96, 0.72, 0.18), proPalette(0.14), 0.35);
+  vec3 col = cGold * exp(-trace * 9.0) * fog * 1.15;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_GEO_CORRIDOR = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.02, 0.025, 0.035);
+  float w = mix(0.004, 0.013, uThickness);
+  const int ARCHES = 10;
+
+  for (int i = 0; i < ARCHES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(ARCHES) + t * 0.24);
+    float sc = 0.07 * exp(z * 2.95) * (0.85 + 0.25 * uScale);
+    vec2 qp = p * rot2D(z * 0.55 * sin(t * 0.4));
+    float dOuter = sdHexagon(qp, sc);
+    float dInner = sdHexagon(qp, sc * 0.74);
+    float dFrame = max(dOuter, -dInner);
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    vec3 ac = proPalette(fract(z * 0.65 + fi * 0.08));
+    col = mix(col, studioShade3D(vec3(qp * 2.0, 1.0), vec3(0.0, 0.0, -1.0), ac * 0.28, ac, 0.94), flatFill(dFrame) * env);
+    col += renderNeonTube(abs(dInner), w, ac) * env * 0.75;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_TRISCAPE_FRACTAL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec2 q = p * (1.35 + 0.45 * uScale) * rot2D(t * 0.14);
+  float trap = 9.0;
+  for (int i = 0; i < 4; i++) {
+    q = abs(q);
+    if (q.x < q.y) q = q.yx;
+    q = q * 1.45 - vec2(0.78 + 0.08 * sin(t * 0.7), 0.36);
+    q *= rot2D(0.45);
+    trap = min(trap, abs(sdEquilateralTriangle(q, 0.28)));
+  }
+  vec3 c1 = proPalette(0.18);
+  vec3 c2 = proPalette(0.62);
+  vec3 col = mix(c1, c2, clamp(length(q) * 0.4, 0.0, 1.0)) * exp(-trap * 12.0) * 1.2;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_MERKADIA_CITADEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 ro = vec3(0.0, 0.0, -3.2);
+  vec3 rd = normalize(vec3(p, 1.65));
+  float dist = 0.0;
+  bool hit = false;
+  vec3 hitQ = vec3(0.0);
+
+  for (int i = 0; i < 40; i++) {
+    vec3 q = rot3Y(rot3X(ro + rd * dist, 0.45 + 0.18 * sin(t * 0.6)), t * 0.48);
+    for (int k = 0; k < 3; k++) {
+      q = abs(q) - vec3(0.32, 0.28, 0.32);
+      q.xz *= rot2D(0.55);
+    }
+    float d = sdRoundBox3D(q, vec3(0.18), 0.02);
+    if (d < 0.005) { hit = true; hitQ = q; break; }
+    dist += d * 0.72;
+    if (dist > 6.5) break;
+  }
+
+  vec3 cCitadel = proPalette(0.24);
+  vec3 cAccent = proPalette(0.66);
+  vec3 col = cAccent * exp(-length(p) * 3.4) * 0.25;
+  if (hit) {
+    vec3 n = normalize(sign(hitQ));
+    col = studioShade3D(n, rd, cCitadel * 0.35, cAccent, 0.94);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_SPHERICAL_WEB = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  float r = length(p);
+  float R = 0.50 + 0.10 * uScale;
+  vec3 cWeb = proPalette(0.52);
+  vec3 col = cWeb * exp(-abs(r - R) * 14.0) * 0.42;
+
+  if (r <= R) {
+    float z = sqrt(max(R * R - r * r, 0.0001));
+    vec3 n = normalize(vec3(p, z));
+    vec3 nr = rot3Y(rot3X(n, t * 0.4), t * 0.65);
+    float s1 = abs(fract(nr.x * 5.0 + nr.y * 4.0) - 0.5);
+    float s2 = abs(fract(nr.z * 5.0 - nr.y * 4.0) - 0.5);
+    float web = min(s1, s2);
+    col = studioShade3D(n, vec3(0.0, 0.0, -1.0), vec3(0.03, 0.04, 0.07), cWeb, 0.95);
+    col += renderNeonTube(web, 0.032, cWeb) * 0.95;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_PULSE_TENTACLES = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.0);
+  const int ARMS = 10;
+
+  for (int i = 0; i < ARMS; i++) {
+    float fi = float(i);
+    float baseA = fi * TAU / float(ARMS) + t * 0.25;
+    vec2 qp = p * rot2D(-baseA);
+    float waveY = sin(qp.x * 6.5 - t * 2.4 + fi) * 0.08 * smoothstep(0.0, 0.5, qp.x);
+    float dArm = abs(qp.y - waveY);
+    float armMask = step(0.04, qp.x) * smoothstep(1.25, 0.15, qp.x);
+    float seg = 0.5 + 0.5 * sin(qp.x * 28.0 - t * 4.0);
+    vec3 ac = proPalette(fract(fi / float(ARMS) + 0.15));
+    col += ac * exp(-dArm * 38.0) * (0.45 + 0.55 * seg) * armMask;
+  }
+  col += proPalette(0.18) * exp(-length(p) * 7.0) * (0.85 + 0.4 * uBeatPulse);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_FRX16_ALUMINUM_GEAR = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.40;
+  vec3 col = vec3(0.02, 0.025, 0.032);
+  vec3 cMetal = mix(vec3(0.72, 0.78, 0.86), proPalette(0.55), 0.25);
+
+  for (int i = 0; i < 3; i++) {
+    float fi = float(i);
+    float dir = (mod(fi, 2.0) < 0.5) ? 1.0 : -1.0;
+    float r = length(p);
+    float a = atan(p.y, p.x) + t * (0.35 + fi * 0.18) * dir;
+    float R = 0.28 + fi * 0.22;
+    float teeth = 12.0 + fi * 6.0;
+    float gearR = R + 0.045 * smoothstep(-0.3, 0.3, cos(a * teeth));
+    float dGear = max(r - gearR, (R - 0.11) - r);
+    vec2 grad = vec2(dFdx(dGear), dFdy(dGear));
+    vec3 gLit = shadeBevelShape(dGear, grad, 0.028, cMetal * (0.48 + 0.16 * fi), proPalette(0.45), 0.88);
+    col = mix(col, gLit, flatFill(dGear));
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+const EXTRA_SHADERS_GMB_FRX = [
+  SHADER_GMB16_GYRO_RINGS,
+  SHADER_GMB16_TRIPLE_GYRO,
+  SHADER_GMB16_CIRCLE_TUNNEL,
+  SHADER_GMB16_ORBIT_PENDULUM,
+  SHADER_GMB16_NESTED_CUBES,
+  SHADER_GMB16_CUBE_PILLARS,
+  SHADER_GMB16_CUBE_CORRIDOR,
+  SHADER_GMB16_SLIDER_RIBS,
+  SHADER_GMB16_SLIDER_PINWHEEL,
+  SHADER_GMB16_SLIDER_STAGE,
+  SHADER_GMB16_SLIDER_CROSS,
+  SHADER_GMB16_SPHERE_SLICE,
+  SHADER_GMB16_SPHERE_SHELLS,
+  SHADER_GMB16_SPHERE_CORE,
+  SHADER_GMB16_TRI_PRISM,
+  SHADER_GMB16_TRI_TUNNEL,
+  SHADER_FRX16_GOLD_LEAF_NAUTILUS,
+  SHADER_FRX16_ELECTRIC_NAUTILUS,
+  SHADER_FRX16_MATH_FERN,
+  SHADER_FRX16_SHELL_VORTEX,
+  SHADER_FRX16_TWIZZLER_ANEMONE,
+  SHADER_FRX16_ALIEN_SHELL,
+  SHADER_FRX16_ABYSS_RIBS,
+  SHADER_FRX16_SPIRAL_TURBINE,
+  SHADER_FRX16_EVILUTION_ECLIPSE,
+  SHADER_FRX16_GOURDYNE_FLOOR,
+  SHADER_FRX16_GEO_CORRIDOR,
+  SHADER_FRX16_TRISCAPE_FRACTAL,
+  SHADER_FRX16_MERKADIA_CITADEL,
+  SHADER_FRX16_SPHERICAL_WEB,
+  SHADER_FRX16_PULSE_TENTACLES,
+  SHADER_FRX16_ALUMINUM_GEAR
+];
+
+
+// ==================== MODULE: js/shaders/generators_extra_20.glsl.js ====================
+/**
+ * AETHER-VJ: Extra Shaders Pack 20 — Mega-Banks MCH16 & SQR16 (Indices 728..759)
+ *   - BANK MCH16 (728..743) [MCH16]: Bass Machines, Star War Gates & Tech Chambers (16)
+ *   - BANK SQR16 (744..759) [SQR16]: Squared Off, Retro Stripe & Láser Zafiro Geometric (16)
+ */
+
+// ============================================================================
+// BANK MCH16 (728..743): BASS MACHINES, STAR WAR GATES & TECH CHAMBERS
+// ============================================================================
+
+const SHADER_MCH16_ACTIVE_PISTON = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float cols = 5.0 + floor(uScale * 5.0);
+  float xCoord = p.x * cols;
+  float cid = floor(xCoord);
+  float fx = fract(xCoord) - 0.5;
+  float strokeY = 0.25 + 0.35 * sin(t * 1.8 + cid * 1.1) + 0.14 * uAudioFFT.x;
+  float dShaft = max(abs(fx) - 0.18, abs(p.y) - 0.92);
+  float dHead = sdRoundedBox(vec2(fx, abs(p.y) - strokeY), vec2(0.36, 0.12), 0.02);
+  vec2 gradH = vec2(dFdx(dHead), dFdy(dHead));
+
+  vec3 cGlow = proPalette(fract(cid * 0.14 + 0.2));
+  vec3 col = studioShade3D(vec3(fx * 3.0, 0.0, 1.0), vec3(0.0, 0.0, -1.0), vec3(0.06, 0.07, 0.09), cGlow, 0.92) * flatFill(dShaft);
+  col = mix(col, shadeBevelShape(dHead, gradH, 0.04, vec3(0.14, 0.16, 0.22), cGlow, 0.88), flatFill(dHead));
+  col += renderNeonTube(abs(dHead), 0.008, cGlow) * 0.72;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_DIG45_TURBINE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float blades = 12.0 + floor(uComplexity * 6.0);
+  float fan = sin((a + t * 0.55 + sin(r * 4.0) * 0.3) * blades);
+  float shade = 0.25 + 0.75 * smoothstep(-0.6, 0.6, fan);
+  float dRing = abs(r - 0.42);
+  vec3 cCore = proPalette(0.14);
+  vec3 col = vec3(0.12, 0.14, 0.18) * shade * smoothstep(0.08, 0.24, r);
+  col += renderNeonTube(dRing, mix(0.006, 0.018, uThickness), cCore) * 0.95;
+  col += cCore * exp(-r * 6.0) * (0.85 + 0.4 * uBeatPulse);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_GOLDEN_GATE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 cGold = mix(vec3(0.96, 0.72, 0.18), proPalette(0.14), 0.30);
+  vec3 col = vec3(0.015, 0.012, 0.01);
+  float w = mix(0.005, 0.014, uThickness);
+  const int GATES = 7;
+
+  for (int i = 0; i < GATES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(GATES) + t * 0.20);
+    float rad = 0.09 * exp(z * 2.75) * (0.85 + 0.25 * uScale);
+    vec2 ap = vec2(abs(p.x), p.y);
+    float dDoor = max(abs(ap.y) - rad * 0.78, max(ap.x - rad * 0.95, (ap.x + abs(ap.y) * 0.55) - rad * 1.18));
+    float dHole = max(abs(ap.y) - rad * 0.58, abs(ap.x) - rad * 0.72);
+    float dFrame = max(dDoor, -dHole);
+    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
+    col = mix(col, vec3(0.08, 0.06, 0.03), flatFill(dFrame) * env);
+    col += renderNeonTube(abs(dFrame), w, cGold) * env * 0.90;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_HARVESTER_CORE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec3 cReactor = proPalette(0.08);
+  vec3 cSteel = vec3(0.12, 0.14, 0.19);
+  vec3 col = cReactor * exp(-r * 3.8) * (0.85 + 0.45 * uBeatPulse);
+
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    float jaws = abs(mod(a + t * 0.35 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0), TAU / 4.0) - TAU / 8.0);
+    float jawGap = step(0.18, jaws);
+    float dBand = abs(r - (0.26 + fi * 0.14)) - 0.045;
+    float m = flatFill(dBand) * jawGap;
+    col = mix(col, cSteel * (0.7 + 0.3 * sin(fi + r * 8.0)), m);
+    col += renderNeonTube(abs(dBand), 0.006, cReactor) * jawGap * 0.78;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_RECURSERON_VAULT = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.012, uThickness);
+  const int DEPTH = 8;
+
+  for (int i = 0; i < DEPTH; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(DEPTH) + t * 0.22);
+    float rad = 0.08 * exp(z * 2.85) * (0.85 + 0.25 * uScale);
+    vec2 qp = p * rot2D(t * 0.18 + fi * 0.15);
+    float dOct = max(abs(qp.x), abs(qp.y)) - rad;
+    dOct = max(dOct, (abs(qp.x) + abs(qp.y)) * 0.7071 - rad * 1.15);
+    float notch = step(0.12, abs(qp.x)) * step(0.12, abs(qp.y));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    vec3 vc = proPalette(fract(z * 0.5 + 0.45));
+    col += renderNeonTube(abs(dOct), w, vc) * notch * env * 0.85;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_STAR_WAR_GATE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.014, uThickness);
+  vec3 cLaser = proPalette(0.54);
+  vec3 cGate = vec3(0.07, 0.09, 0.13);
+
+  // Heavy blast bay doors sliding open radially
+  float open = 0.16 + 0.24 * (0.5 + 0.5 * sin(t * 0.95));
+  for (int k = 0; k < 2; k++) {
+    float sgn = (k == 0) ? -1.0 : 1.0;
+    vec2 qp = p - vec2(sgn * (0.55 + open), 0.0);
+    float dBay = sdBox2D(qp, vec2(0.55, 0.78));
+    dBay = max(dBay, -(abs(p.y) - 0.24));
+    vec2 grad = vec2(dFdx(dBay), dFdy(dBay));
+    col = mix(col, shadeBevelShape(dBay, grad, 0.05, cGate, cLaser, 0.8), flatFill(dBay));
+    col += renderNeonTube(abs(dBay), w, cLaser) * 0.78;
+  }
+
+  // Deep hangar hyperspace grid through central gap
+  float centerMask = step(abs(p.x), open + 0.05);
+  float z = 0.75 / max(abs(p.y) + 0.08, 0.05) + t * 2.2;
+  vec2 guv = vec2(p.x * 8.0, z * 1.4);
+  float gridL = exp(-min(abs(fract(guv.x) - 0.5), abs(fract(guv.y) - 0.5)) * 18.0);
+  col += proPalette(0.14) * gridL * centerMask * 0.85;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_PULSE_SPHERE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  float R = 0.36 + 0.08 * uScale + 0.04 * uBeatPulse;
+  vec3 cPulse = proPalette(0.16);
+  vec3 col = cPulse * exp(-abs(r - R) * 14.0) * 0.85;
+
+  // Concentric shock rings pulsing outward
+  for (int i = 0; i < 4; i++) {
+    float z = fract(float(i) * 0.25 + t * 0.35);
+    float rr = R + z * 0.75;
+    float env = smoothstep(0.0, 0.15, z) * smoothstep(1.0, 0.7, z);
+    col += renderNeonTube(abs(r - rr), 0.005, proPalette(0.55)) * env * 0.75;
+  }
+
+  if (r <= R) {
+    float z = sqrt(max(R * R - r * r, 0.0001));
+    vec3 n = normalize(vec3(p, z));
+    float ribs = 0.5 + 0.5 * sin(n.y * 18.0 + t * 3.0);
+    col = studioShade3D(n, vec3(0.0, 0.0, -1.0), mix(vec3(0.04, 0.05, 0.08), cPulse, ribs * 0.45), cPulse, 0.96);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_RED_PULSAR = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec3 cRed = mix(vec3(0.98, 0.14, 0.18), proPalette(0.06), 0.30);
+
+  // Dual astrophysical relativistic jet cones + glowing spinning neutron core
+  float jetCone = exp(-abs(p.x) * (12.0 - 4.0 * abs(p.y))) * smoothstep(0.06, 0.3, abs(p.y));
+  float eqRing = exp(-abs(p.y * 3.5) * 10.0) * exp(-abs(r - 0.42) * 10.0);
+  float rays = 0.5 + 0.5 * sin(a * 16.0 - t * 2.5);
+  vec3 col = cRed * (jetCone * 1.15 + eqRing * 0.95 + exp(-r * 6.5) * (0.9 + 0.4 * rays));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_SPACE_STATION = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.38;
+  vec2 qp = p * rot2D(t * 0.22);
+  float r = length(qp);
+  float a = atan(qp.y, qp.x);
+  vec3 cMetal = vec3(0.14, 0.16, 0.22);
+  vec3 cHud = proPalette(0.52);
+
+  // Outer rotating orbital habitat ring + radial docking spokes
+  float dRing = abs(r - 0.56) - 0.085;
+  float dHub = length(qp) - 0.16;
+  float spokes = abs(fract(a / TAU * 4.0 + 0.5) - 0.5) * max(r, 0.1) - 0.028;
+  float dStation = min(min(dRing, dHub), max(spokes, max(0.14 - r, r - 0.56)));
+  vec2 grad = vec2(dFdx(dStation), dFdy(dStation));
+
+  vec3 col = shadeBevelShape(dStation, grad, 0.032, cMetal, cHud, 0.85);
+  float windows = step(0.45, fract(a / TAU * 36.0)) * flatStroke(r - 0.56, 0.015);
+  col += cHud * windows * 0.95;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_BEAT_SHUTTLE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.014, uThickness);
+  const int BAY = 8;
+
+  for (int i = 0; i < BAY; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(BAY) + t * 0.26);
+    float sc = 0.08 * exp(z * 2.8);
+    vec2 ap = vec2(abs(p.x), p.y);
+    float dPod = max(abs(ap.x - sc * 0.82) - sc * 0.25, abs(ap.y) - sc * 0.48);
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    vec3 pc = proPalette(fract(z * 0.65 + 0.1));
+    col = mix(col, vec3(0.05, 0.06, 0.09), flatFill(dPod) * env);
+    col += renderNeonTube(abs(dPod), w, pc) * env * 0.90;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_SAPPHIRE_METABALLS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float field = 0.0;
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    vec2 pos = vec2(cos(t * (0.65 + fi * 0.14) + fi * 1.1), sin(t * (0.85 - fi * 0.11) + fi * 1.9)) * 0.42;
+    field += 0.022 / max(dot(p - pos, p - pos), 0.004);
+  }
+  float surface = smoothstep(1.0, 1.12, field);
+  vec2 grad = vec2(dFdx(field), dFdy(field)) * 18.0;
+  vec3 n = normalize(vec3(-grad, 1.0));
+  vec3 cSapph = mix(vec3(0.10, 0.56, 1.0), proPalette(0.56), 0.35);
+  vec3 col = studioShade3D(n, vec3(0.0, 0.0, -1.0), cSapph * 0.45, proPalette(0.75), 0.96) * surface;
+  col += cSapph * exp(-abs(field - 1.0) * 6.0) * 0.55;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_PAN_GROW_TWIST = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec2 qp = vec2(abs(p.x), p.y);
+  vec3 cSapph = mix(vec3(0.14, 0.72, 1.0), proPalette(0.54), 0.35);
+  vec3 col = vec3(0.015, 0.02, 0.03);
+
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    vec2 pos = vec2(0.28 + 0.18 * sin(t * 0.9 + fi), 0.25 * cos(t * 1.1 + fi * 1.4));
+    float rad = 0.09 + 0.06 * sin(t * 1.5 + fi) + 0.03 * uBeatPulse;
+    float d = length(qp - pos) - rad;
+    if (d < 0.04) {
+      vec2 gn = (qp - pos) / max(rad, 0.02);
+      float z = sqrt(max(1.0 - dot(gn, gn), 0.0001));
+      col = mix(col, studioShade3D(normalize(vec3(gn, z)), vec3(0.0, 0.0, -1.0), vec3(0.08, 0.14, 0.24), cSapph, 0.96), flatFill(d));
+    }
+    col += cSapph * exp(-max(d, 0.0) * 24.0) * 0.65;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_PISTON_ZOOM = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec2 ap = vec2(abs(p.x), abs(p.y));
+  float gap = 0.16 + 0.14 * sin(t * 1.35) + 0.04 * uBeatPulse;
+  float dPillar = gap - ap.x;
+  float shade = 0.28 + 0.72 * smoothstep(gap, gap + 0.42, ap.x);
+  vec3 cBlue = mix(vec3(0.12, 0.62, 1.0), proPalette(0.54), 0.35);
+  vec3 col = cBlue * shade * flatFill(-dPillar) * 0.75;
+  col += renderNeonTube(abs(dPillar), mix(0.006, 0.016, uThickness), cBlue) * 0.95;
+  col += cBlue * exp(-abs(p.x) * 8.0) * 0.25;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_SQUARE_STEPS_MIRROR = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec2 ap = vec2(abs(p.x), abs(p.y));
+  vec3 cCyn = mix(vec3(0.12, 0.94, 0.98), proPalette(0.52), 0.35);
+  vec3 col = vec3(0.0);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float xPos = 0.18 + fi * 0.15 + 0.04 * sin(t * 1.4 - fi * 0.6);
+    float barH = 0.68 - fi * 0.09;
+    float dBar = sdRoundedBox(ap - vec2(xPos, 0.0), vec2(0.032, barH), 0.01);
+    col += renderNeonTube(abs(dBar), mix(0.004, 0.012, uThickness), cCyn) * (0.95 - fi * 0.10);
+    col += cCyn * flatFill(dBar) * 0.55;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_ALTERED_CARBON = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec3 col = vec3(0.015, 0.018, 0.025);
+  vec3 cVio = proPalette(0.78);
+  vec3 cCyn = proPalette(0.50);
+
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    float ringR = 0.24 + fi * 0.14;
+    float seg = abs(fract((a + t * 0.25 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0)) / TAU * (4.0 + fi)) - 0.5);
+    float rib = flatFill(max(abs(r - ringR) - 0.045, seg - 0.28));
+    vec3 rc = mix(cVio, cCyn, fi * 0.22);
+    col = mix(col, vec3(0.14, 0.15, 0.20), rib);
+    col += rc * flatStroke(abs(r - ringR) - 0.045, 0.008) * step(seg, 0.28) * 0.90;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_MCH16_BLACKLIGHT_TANGO = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 cUv = mix(vec3(0.88, 0.14, 0.92), proPalette(0.84), 0.35);
+  vec3 col = cUv * exp(-length(p) * 4.5) * 0.42;
+  float w = mix(0.005, 0.014, uThickness);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    vec2 qp = p * rot2D(t * 0.32 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) + fi * 0.52);
+    qp.y *= 1.55;
+    float dRing = abs(length(qp) - (0.30 + fi * 0.10));
+    col += renderNeonTube(dRing, w, mix(cUv, proPalette(0.52), mod(fi, 2.0))) * 0.88;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+// ============================================================================
+// BANK SQR16 (744..759): SQUARED OFF, RETRO STRIPE & LÁSER ZAFIRO
+// ============================================================================
+
+const SHADER_SQR16_AMBER_FRAME_HUD = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 cAmb = mix(vec3(1.0, 0.62, 0.12), proPalette(0.14), 0.30);
+  vec3 cRed = proPalette(0.04);
+  float w = mix(0.005, 0.014, uThickness);
+  vec3 col = vec3(0.0);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float rad = 0.24 + fi * 0.11;
+    float dSq = abs(sdSquare(p, rad));
+    col += renderNeonTube(dSq, w, mix(cAmb, cRed, mod(fi, 2.0))) * 0.85;
+  }
+  // Diagonal hatched core center square
+  float coreMask = flatFill(sdSquare(p, 0.19));
+  float hatch = step(0.5, fract((p.x + p.y) * 18.0 - t * 1.4));
+  col = mix(col, cAmb * (0.25 + 0.65 * hatch), coreMask);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_DIAMOND_DOT_GRID = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 cAmb = proPalette(0.14);
+  vec3 col = vec3(0.0);
+  vec2 rp = p * rot2D(0.7854);
+  float g = 4.0 + floor(uScale * 4.0);
+  vec2 f = fract(rp * g) - 0.5;
+  float dots = exp(-length(f) * 14.0) * 0.45;
+  col += cAmb * dots;
+
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    float rad = fract(fi * 0.20 + t * 0.22) * 0.95;
+    float env = smoothstep(0.05, 0.25, rad) * smoothstep(0.95, 0.72, rad);
+    col += renderNeonTube(abs(sdDiamond(p, rad)), mix(0.005, 0.015, uThickness), cAmb) * env * 0.92;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_NEON_SQUARE_WELL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.0);
+  vec3 cGold = mix(vec3(1.0, 0.74, 0.16), proPalette(0.14), 0.30);
+  float w = mix(0.006, 0.018, uThickness);
+  const int FRAMES = 9;
+
+  for (int i = 0; i < FRAMES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(FRAMES) + t * 0.25);
+    float rad = 0.06 * exp(z * 2.95) * (0.85 + 0.25 * uScale);
+    float dSq = abs(sdSquare(p, rad));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    col += renderNeonTube(dSq, w * (0.5 + 0.6 * z), cGold) * env * 0.92;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_ROTATING_WIRE_CUBES = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.013, uThickness);
+  const int RINGS = 10;
+
+  for (int i = 0; i < RINGS; i++) {
+    float fi = float(i);
+    float rad = 0.14 + fi * 0.085;
+    vec2 qp = p * rot2D(fi * 0.22 + t * 0.35 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0));
+    float dSq = abs(sdSquare(qp, rad));
+    col += renderNeonTube(dSq, w, proPalette(fract(0.12 + fi * 0.06))) * 0.82;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_NESTED_GOLD_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.013, uThickness);
+  const int GATES = 12;
+
+  for (int i = 0; i < GATES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(GATES) + t * 0.26);
+    float rad = 0.06 * exp(z * 2.98);
+    vec2 qp = p * rot2D(z * 1.15 - t * 0.32);
+    float dSq = abs(sdSquare(qp, rad));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    vec3 gc = proPalette(fract(0.14 + z * 0.35));
+    col += renderNeonTube(dSq, w * (0.4 + 0.6 * z), gc) * env * 0.88;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_SPIRAL_SQUARE_VORTEX = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.012, uThickness);
+  const int STEPS = 14;
+
+  for (int i = 0; i < STEPS; i++) {
+    float fi = float(i);
+    float prog = fi / float(STEPS);
+    float rad = (0.10 + prog * 0.86) * (0.85 + 0.25 * uScale);
+    vec2 qp = p * rot2D(fi * 0.16 + sin(t * 0.6) * 0.45 + t * 0.2);
+    float dSq = abs(sdSquare(qp, rad));
+    col += renderNeonTube(dSq, w, proPalette(fract(0.12 + prog * 0.25))) * 0.78;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_GLITCH_SQUARE_FLASH = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.50;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.015, uThickness);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float rad = 0.20 + fi * 0.12;
+    float jitter = (hash11(floor(t * 6.0) + fi * 3.1) - 0.5) * 0.08 * uBeatPulse;
+    vec2 qp = p - vec2(jitter, 0.0);
+    float dSq = abs(sdSquare(qp, rad));
+    float seg = step(0.25, fract(atan(qp.y, qp.x) / TAU * 4.0 + fi * 0.18));
+    col += renderNeonTube(dSq, w, proPalette(fract(0.10 + fi * 0.12))) * seg * 0.92;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_DIAGONAL_AMBER_BEAMS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec2 qp = p * rot2D(0.7854);
+  float lanes = 6.0 + floor(uScale * 6.0);
+  float coord = qp.x * lanes - t * 1.4;
+  float lid = floor(coord);
+  float fx = abs(fract(coord) - 0.5);
+  float beam = flatFill(fx - mix(0.12, 0.34, uThickness));
+  vec3 cAmb = proPalette(fract(0.10 + hash11(lid) * 0.16));
+  vec3 col = cAmb * beam * (0.45 + 0.55 * sin(t * 2.0 + lid)) + renderNeonTube(abs(fx - 0.25), 0.015, cAmb) * 0.55;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_RETRO_SPIRAL_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.015, uThickness);
+  const int GATES = 10;
+
+  for (int i = 0; i < GATES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(GATES) + t * 0.24);
+    float rad = 0.07 * exp(z * 2.9);
+    vec2 qp = p * rot2D(fi * 0.28 + t * 0.28);
+    float dSq = abs(sdSquare(qp, rad));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    vec3 rc = proPalette(fract(z * 0.8 + fi * 0.10));
+    col += renderNeonTube(dSq, w * (0.5 + 0.5 * z), rc) * env * 0.90;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_RETRO_CIRCUIT_TARGET = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.014, uThickness);
+
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    float ringR = 0.20 + fi * 0.14;
+    float notch = step(0.18, fract((a + t * 0.3 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0)) / TAU * (2.0 + fi)));
+    float dR = abs(r - ringR);
+    col += renderNeonTube(dR, w, proPalette(fract(fi * 0.20 + 0.35))) * notch * 0.90;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_BLUE_GEO_CHEVRON = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  vec3 cSapph = mix(vec3(0.16, 0.64, 1.0), proPalette(0.54), 0.32);
+  vec3 col = vec3(0.0);
+  float w = mix(0.006, 0.016, uThickness);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float yShift = fract(fi / 6.0 - t * 0.30) * 1.8 - 0.9;
+    float dChev = abs((abs(p.x) * 0.65 + (p.y - yShift)));
+    col += renderNeonTube(dChev, w, mix(cSapph, vec3(0.95), mod(fi, 2.0) * 0.5)) * smoothstep(0.95, 0.1, abs(p.x)) * 0.90;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_BLUE_GEO_XBEAM = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 cSapph = mix(vec3(0.16, 0.68, 1.0), proPalette(0.54), 0.32);
+  float w = mix(0.008, 0.024, uThickness);
+  vec2 ap = abs(p * rot2D(0.15 * sin(t * 0.7)));
+  float dX = min(abs(ap.x - ap.y), abs(ap.x - 0.65));
+  vec3 col = renderNeonTube(dX, w, cSapph);
+  col += renderNeonTube(abs(sdDiamond(p, 0.48 + 0.08 * uBeatPulse)), w * 0.7, vec3(0.94));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_BLUE_GEO_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  vec3 cSapph = mix(vec3(0.16, 0.64, 1.0), proPalette(0.54), 0.32);
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.015, uThickness);
+
+  for (int i = 0; i < 10; i++) {
+    float fi = float(i);
+    float z = fract(fi / 10.0 + t * 0.28);
+    float rad = 0.06 * exp(z * 2.95) * (0.85 + 0.25 * uScale);
+    float dSq = abs(sdSquare(p, rad));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    col += renderNeonTube(dSq, w * (0.5 + 0.6 * z), mix(cSapph, vec3(0.95), 0.35 * mod(fi, 2.0))) * env * 0.90;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_BLUE_GEO_INVERT_TRI = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 cSapph = mix(vec3(0.16, 0.68, 1.0), proPalette(0.54), 0.32);
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.015, uThickness);
+
+  for (int i = 0; i < 8; i++) {
+    float fi = float(i);
+    float z = fract(fi / 8.0 + t * 0.24);
+    float rad = 0.08 * exp(z * 2.8);
+    vec2 qp = p * rot2D(PI + sin(t * 0.4 + fi * 0.3) * 0.14);
+    float dTri = abs(sdEquilateralTriangle(qp, rad));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    col += renderNeonTube(dTri, w, cSapph) * env * 0.92;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_SYNTH_OCTAHEDRON = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 cSynth = mix(vec3(0.68, 0.22, 0.96), proPalette(0.76), 0.35);
+  vec3 col = cSynth * exp(-length(p) * 3.8) * 0.35;
+  float w = mix(0.005, 0.014, uThickness);
+
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    float s = 0.32 + fi * 0.14;
+    vec2 qp = p * rot2D(sin(t * 0.55 + fi * 0.4) * 0.25);
+    float dDia = sdDiamond(qp, s);
+    float dVert = abs(qp.x);
+    col = mix(col, vec3(0.05, 0.03, 0.12), flatFill(dDia) * 0.55);
+    col += renderNeonTube(abs(dDia), w, cSynth) * 0.90;
+    col += renderNeonTube(dVert, w * 0.5, proPalette(0.45)) * flatFill(dDia) * 0.72;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_SQR16_CROSS_HATCH_LASER = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float g = 3.5 + floor(uScale * 4.5);
+  vec2 gp1 = (p * rot2D(0.7854) + vec2(t * 0.25, 0.0)) * g;
+  vec2 gp2 = (p * rot2D(-0.7854) - vec2(0.0, t * 0.25)) * g;
+  float d1 = abs(fract(gp1.x) - 0.5);
+  float d2 = abs(fract(gp2.x) - 0.5);
+  float w = mix(0.018, 0.055, uThickness);
+  vec3 col = renderNeonTube(d1, w, proPalette(0.54)) * 0.85 + renderNeonTube(d2, w, proPalette(0.18)) * 0.85;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+const EXTRA_SHADERS_MCH_SQR = [
+  SHADER_MCH16_ACTIVE_PISTON,
+  SHADER_MCH16_DIG45_TURBINE,
+  SHADER_MCH16_GOLDEN_GATE,
+  SHADER_MCH16_HARVESTER_CORE,
+  SHADER_MCH16_RECURSERON_VAULT,
+  SHADER_MCH16_STAR_WAR_GATE,
+  SHADER_MCH16_PULSE_SPHERE,
+  SHADER_MCH16_RED_PULSAR,
+  SHADER_MCH16_SPACE_STATION,
+  SHADER_MCH16_BEAT_SHUTTLE,
+  SHADER_MCH16_SAPPHIRE_METABALLS,
+  SHADER_MCH16_PAN_GROW_TWIST,
+  SHADER_MCH16_PISTON_ZOOM,
+  SHADER_MCH16_SQUARE_STEPS_MIRROR,
+  SHADER_MCH16_ALTERED_CARBON,
+  SHADER_MCH16_BLACKLIGHT_TANGO,
+  SHADER_SQR16_AMBER_FRAME_HUD,
+  SHADER_SQR16_DIAMOND_DOT_GRID,
+  SHADER_SQR16_NEON_SQUARE_WELL,
+  SHADER_SQR16_ROTATING_WIRE_CUBES,
+  SHADER_SQR16_NESTED_GOLD_TUNNEL,
+  SHADER_SQR16_SPIRAL_SQUARE_VORTEX,
+  SHADER_SQR16_GLITCH_SQUARE_FLASH,
+  SHADER_SQR16_DIAGONAL_AMBER_BEAMS,
+  SHADER_SQR16_RETRO_SPIRAL_TUNNEL,
+  SHADER_SQR16_RETRO_CIRCUIT_TARGET,
+  SHADER_SQR16_BLUE_GEO_CHEVRON,
+  SHADER_SQR16_BLUE_GEO_XBEAM,
+  SHADER_SQR16_BLUE_GEO_TUNNEL,
+  SHADER_SQR16_BLUE_GEO_INVERT_TRI,
+  SHADER_SQR16_SYNTH_OCTAHEDRON,
+  SHADER_SQR16_CROSS_HATCH_LASER
+];
+
+
+// ==================== MODULE: js/shaders/generators_extra_21.glsl.js ====================
+/**
+ * AETHER-VJ: Extra Shaders Pack 21 — Mega-Banks ORB16 & RBG16 (Indices 760..791)
+ *   - BANK ORB16 (760..775) [ORB16]: Orb Emission — Matrices 3D de Esferas LED & Destellos (16)
+ *   - BANK RBG16 (776..791) [RBG16]: Red Giants & Florescent — Trusses Rubí, ECG & Subwoofers (16)
+ */
+
+const ORB16_SPHERE_HELPER = `
+vec3 orb16_bead(vec2 local, float rad, vec3 col, float glowAmt) {
+  float d = length(local);
+  float mask = smoothstep(rad + 0.04, rad - 0.02, d);
+  vec2 gn = local / max(rad, 0.01);
+  float r2 = dot(gn, gn);
+  float z = sqrt(max(1.0 - r2, 0.0001));
+  vec3 n = normalize(vec3(gn, z));
+  float spec = pow(max(dot(n, normalize(vec3(-0.4, 0.6, 0.85))), 0.0001), 24.0);
+  float flare = exp(-min(abs(local.x), abs(local.y)) * 18.0) * exp(-d * 4.5) * glowAmt;
+  vec3 darkShell = col * (0.14 + 0.55 * max(dot(n, vec3(-0.4, 0.6, 0.8)), 0.0));
+  return (darkShell + mix(col, vec3(1.0), 0.55) * spec * 0.9) * mask + col * exp(-d * 6.5) * glowAmt + vec3(0.95) * flare;
+}
+`;
+
+// ============================================================================
+// BANK ORB16 (760..775): ORB EMISSION & MEGA PIXEL — MATRICES LED 3D
+// ============================================================================
+
+const SHADER_ORB16_COLOR_TUBE = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec2 center = p - vec2(0.16 * sin(t * 0.6), 0.12 * cos(t * 0.5));
+  float r = length(center);
+  float a = atan(center.y, center.x);
+  float rings = 8.0 + floor(uScale * 6.0);
+  float spokes = 22.0 + floor(uComplexity * 10.0);
+  vec2 polar = vec2(a / TAU * spokes + t * 0.6, log(max(r, 0.05)) * rings * 0.4 - t * 1.8);
+  vec2 cid = floor(polar);
+  vec2 f = fract(polar) - 0.5;
+  float blink = step(0.42, sin(cid.y * 0.8 - t * 2.5 + hash21(cid) * TAU));
+  vec3 cLed = mix(proPalette(0.84), proPalette(0.54), fract(cid.x / spokes));
+  vec3 col = orb16_bead(f, 0.28, cLed, 0.25 + 0.75 * blink) * smoothstep(0.05, 0.28, r);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_DUAL_HORIZON_BANDS = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float denom = max(abs(p.y) + 0.14, 0.08);
+  vec2 grid = vec2(p.x / denom, 0.95 / denom + t * 1.6) * (3.2 + uScale * 2.0);
+  vec2 cid = floor(grid);
+  vec2 f = fract(grid) - 0.5;
+  float bandMask = exp(-abs(p.y) * 9.0) + 0.25 * step(0.82, hash21(cid + floor(t * 1.5)));
+  vec3 cLed = proPalette(0.54);
+  vec3 col = orb16_bead(f, 0.30, cLed, bandMask) * smoothstep(0.03, 0.25, abs(p.y));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_FLASH_CUBE_ROOM = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  // Curved LED cube chamber warp
+  float r = length(p);
+  vec2 curved = p * (1.0 + 0.45 * r * r) * (6.5 + floor(uScale * 5.0));
+  vec2 cid = floor(curved);
+  vec2 f = fract(curved) - 0.5;
+  float sweep = 0.5 + 0.5 * sin(cid.x * 0.45 + cid.y * 0.45 - t * 2.4);
+  vec3 cRoom = mix(proPalette(0.54), proPalette(0.45), sweep);
+  vec3 col = orb16_bead(f, 0.34, cRoom, 0.35 + 0.65 * sweep);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_FRUITLOOP_HALO = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec2 g = p * (9.0 + floor(uScale * 6.0));
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  // Glowing orbital elliptical ring over twinkling dark pearl grid
+  vec2 ringP = p * rot2D(0.12 * sin(t * 0.6));
+  ringP.y *= 3.4;
+  float ringDist = abs(length(ringP) - 0.62);
+  float haloPulse = exp(-ringDist * 14.0) * (0.9 + 0.3 * uBeatPulse);
+  float twinkle = step(0.88, hash21(cid + floor(t * 2.0))) * 0.85;
+  vec3 cOrb = proPalette(0.76);
+  vec3 col = orb16_bead(f, 0.28, cOrb, clamp(haloPulse + twinkle, 0.08, 1.1));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_GREEN_KILO_HIGHWAY = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float py = abs(p.y) + 0.12;
+  vec2 uv = vec2(p.x / py, 0.85 / py + t * 2.2) * 3.5;
+  vec2 cid = floor(uv);
+  vec2 f = fract(uv) - 0.5;
+  float highwayBeam = exp(-abs(p.x / max(py, 0.1)) * 3.2);
+  vec3 cEm = mix(vec3(0.22, 0.98, 0.38), proPalette(0.36), 0.30);
+  vec3 col = orb16_bead(f, 0.30, cEm, 0.15 + highwayBeam * 0.95) * smoothstep(0.04, 0.28, abs(p.y));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_LED_TRAVELLER_RUNWAY = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.50;
+  float horizon = 0.04;
+  vec3 col = proPalette(0.54) * exp(-abs(p.y - horizon) * 14.0) * 0.45;
+  if (p.y < horizon - 0.02) {
+    float z = 0.72 / abs(p.y - horizon);
+    vec2 uv = vec2(p.x * z, z + t * 2.6) * 2.8;
+    vec2 cid = floor(uv);
+    vec2 f = fract(uv) - 0.5;
+    float lane = step(0.5, sin(cid.y * 0.7 + t * 2.5)) + step(abs(cid.x), 1.5);
+    float fog = exp(-z * 0.12);
+    col += orb16_bead(f, 0.28, vec3(0.75, 0.88, 1.0), clamp(lane * 0.45, 0.1, 0.95)) * fog;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_LIGHT_ROTATION_MANDALA = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec2 g = p * (10.0 + floor(uScale * 6.0));
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  vec2 worldC = (cid + 0.5) / (10.0 + floor(uScale * 6.0));
+  float r = length(worldC);
+  float a = atan(worldC.y, worldC.x) + t * 0.45 * sign(sin(r * 8.0));
+  float petal = 0.5 + 0.5 * cos(a * 8.0) * sin(r * 14.0 - t * 1.4);
+  vec3 col = orb16_bead(f, 0.34, mix(vec3(0.88, 0.94, 1.0), proPalette(0.54), 0.35), petal);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_LITE_BRITE_SPIRAL = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec2 g = p * (11.0 + floor(uScale * 6.0));
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  vec2 wc = cid / 12.0;
+  float spiral = sin(atan(wc.y, wc.x) * 6.0 + length(wc) * 14.0 - t * 2.2);
+  vec3 cRainbow = proPalette(fract(atan(wc.y, wc.x) / TAU + length(wc) * 0.45 + t * 0.08));
+  vec3 col = orb16_bead(f, 0.33, cRainbow, smoothstep(-0.2, 0.8, spiral) * 0.85);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_LIVE_LITE_DIAGONALS = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec2 g = p * (10.0 + floor(uScale * 6.0));
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  float stripe = 0.5 + 0.5 * sin((cid.x + cid.y) * 0.55 - t * 2.4);
+  vec3 cLed = mix(proPalette(0.54), proPalette(0.84), step(0.5, fract(cid.x * 0.14 - t * 0.3)));
+  vec3 col = orb16_bead(f, 0.34, cLed, pow(max(stripe, 0.0001), 1.8));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_ROLLING_DIAMOND_MATRIX = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec2 g = p * (10.0 + floor(uScale * 6.0));
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  float dDia = abs(cid.x) + abs(cid.y);
+  float wave = 0.5 + 0.5 * sin(dDia * 0.65 - t * 2.6);
+  vec3 cEm = mix(vec3(0.24, 0.98, 0.44), proPalette(0.38), 0.28);
+  vec3 col = orb16_bead(f, 0.34, cEm, wave * (0.85 + 0.25 * uBeatPulse));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_SIDE_FLASHER_COMETS = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float denom = max(abs(p.y) + 0.15, 0.09);
+  vec2 grid = vec2(p.x / denom, 0.9 / denom + t * 2.4) * 3.2;
+  vec2 cid = floor(grid);
+  vec2 f = fract(grid) - 0.5;
+  float streak = smoothstep(0.5, 0.95, sin(cid.y * 0.9 + hash11(cid.x) * TAU + t * 3.0));
+  vec3 cIce = vec3(0.68, 0.86, 1.0);
+  vec3 col = orb16_bead(f, 0.30, cIce, 0.22 + 0.85 * streak) * smoothstep(0.05, 0.28, abs(p.y));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_SUN_BANDS_TUNNEL = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec2 polar = vec2(a / TAU * 20.0 + sin(t * 0.4) * 2.0, log(max(r, 0.05)) * 6.0 - t * 1.9);
+  vec2 cid = floor(polar);
+  vec2 f = fract(polar) - 0.5;
+  float sunFlare = smoothstep(0.4, 0.95, cos(a * 5.0 + t * 0.6));
+  vec3 cSun = mix(proPalette(0.06), proPalette(0.16), sunFlare);
+  vec3 col = orb16_bead(f, 0.30, cSun, 0.35 + 0.65 * sunFlare) * smoothstep(0.05, 0.30, r);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_TUBULAR_HOURGLASS = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec2 g = p * (9.5 + floor(uScale * 5.0));
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  float pinch = abs(p.y) * 1.15 + 0.14 - abs(p.x);
+  float curMask = smoothstep(0.35, -0.05, abs(pinch));
+  vec3 cIce = mix(vec3(0.78, 0.90, 1.0), proPalette(0.55), 0.30);
+  vec3 col = orb16_bead(f, 0.33, cIce, 0.25 + 0.75 * curMask);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_CURVED_STAGE_LED = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  // Concave stadium mega-pixel LED wall
+  vec2 curved = vec2(p.x, p.y / (1.0 - 0.28 * p.x * p.x)) * (8.5 + floor(uScale * 5.0));
+  vec2 cid = floor(curved);
+  vec2 f = fract(curved) - 0.5;
+  float wave = 0.5 + 0.5 * sin(cid.x * 0.4 + t * 2.2) * cos(cid.y * 0.5 - t * 1.5);
+  vec3 cStage = proPalette(fract(cid.x * 0.06 + t * 0.08));
+  vec3 col = orb16_bead(f, 0.34, cStage, 0.25 + 0.75 * wave);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_CROSS_STAGE_BEAMS = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec2 g = p * (9.5 + floor(uScale * 5.0));
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  float crossBeam = max(exp(-abs(p.x - p.y * 1.2 + 0.3 * sin(t)) * 5.0), exp(-abs(p.x + p.y * 1.2 - 0.3 * sin(t)) * 5.0));
+  vec3 cStage = mix(proPalette(0.18), proPalette(0.58), step(0.0, p.x));
+  vec3 col = orb16_bead(f, 0.33, cStage, clamp(0.18 + crossBeam * 0.95, 0.1, 1.1));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_ORB16_RAINBOW_KICK_DOTS = `${COMMON_GLSL_HEADER}
+${ORB16_SPHERE_HELPER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  vec2 g = p * (9.0 + floor(uScale * 6.0));
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  float spark = step(0.68, hash21(cid + floor(t * 3.0))) + 0.55 * uBeatPulse * step(0.45, hash21(cid));
+  vec3 cOrb = proPalette(hash21(cid * 1.7));
+  vec3 col = orb16_bead(f, 0.32, cOrb, clamp(spark, 0.08, 1.15));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+// ============================================================================
+// BANK RBG16 (776..791): RED GIANTS & FLORESCENT — TRUSSES RUBÍ & ECG
+// ============================================================================
+
+const SHADER_RBG16_RUBY_DNA_TRUSS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 cRuby = mix(vec3(0.98, 0.10, 0.16), proPalette(0.04), 0.32);
+  vec3 cGlass = vec3(0.28, 0.02, 0.04);
+  float w = mix(0.008, 0.022, uThickness);
+  float x1 = sin(p.y * 3.2 + t * 1.4) * 0.42;
+  float x2 = sin(p.y * 3.2 + t * 1.4 + PI) * 0.42;
+  vec3 col = renderNeonTube(abs(p.x - x1), w, cRuby) + renderNeonTube(abs(p.x - x2), w, cRuby);
+  // Diagonal ruby lattice truss bars between helical chords
+  float lattice = abs(fract(p.y * 4.0 + p.x * 2.5) - 0.5);
+  float inHull = step(min(x1, x2), p.x) * step(p.x, max(x1, x2));
+  col += cRuby * exp(-lattice * 24.0) * inHull * 0.72 + cGlass * inHull * 0.35;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_RUBY_TRUSS_CORRIDOR = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 cRuby = mix(vec3(0.96, 0.10, 0.14), proPalette(0.04), 0.30);
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.015, uThickness);
+  const int BAYS = 9;
+
+  for (int i = 0; i < BAYS; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(BAYS) + t * 0.24);
+    float rad = 0.07 * exp(z * 2.9);
+    float dBox = sdRoundedBox(p, vec2(rad * 1.15, rad * 0.85), 0.02);
+    float dIn = sdRoundedBox(p, vec2(rad * 0.98, rad * 0.70), 0.015);
+    float dTruss = max(dBox, -dIn);
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    col = mix(col, vec3(0.18, 0.015, 0.025), flatFill(dTruss) * env * 0.75);
+    col += renderNeonTube(abs(dTruss), w * (0.5 + 0.5 * z), cRuby) * env * 0.90;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_LED_ECG_HEARTBEAT = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  vec3 cRuby = mix(vec3(0.98, 0.12, 0.18), proPalette(0.04), 0.30);
+
+  // Analytical glowing heart silhouette + crisp LED ECG waveform across center
+  vec2 hp = p * vec2(1.0, 1.15) - vec2(0.0, -0.10);
+  float beat = 1.0 + 0.08 * sin(t * 3.8) + 0.10 * uBeatPulse;
+  hp /= beat;
+  float hX = abs(hp.x);
+  float heartY = hp.y - sqrt(max(hX, 0.0001)) * 0.55;
+  float dHeart = abs(length(vec2(hX, heartY)) - 0.42);
+  vec3 col = renderNeonTube(dHeart, mix(0.008, 0.020, uThickness), cRuby) * 0.92;
+
+  // ECG heartbeat pulse spike scrolling inside
+  float xWrap = fract(p.x * 0.65 - t * 0.75);
+  float spike = exp(-pow(max(abs(xWrap - 0.5) * 14.0, 0.0001), 2.0)) * 0.28
+              - exp(-pow(max(abs(xWrap - 0.56) * 18.0, 0.0001), 2.0)) * 0.14;
+  float dEcg = abs(p.y - spike);
+  col += renderNeonTube(dEcg, 0.008, vec3(1.0, 0.65, 0.68)) * step(abs(p.x), 0.45);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_RUBY_HEX_RING = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 cRuby = mix(vec3(0.98, 0.12, 0.18), proPalette(0.04), 0.30);
+  vec3 col = vec3(0.0);
+  float w = mix(0.006, 0.016, uThickness);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float rad = 0.20 + fi * 0.12;
+    vec2 qp = p * rot2D(t * 0.24 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0));
+    float dHex = sdHexagon(qp, rad);
+    float dIn = sdHexagon(qp, rad - 0.06);
+    float dRing = max(dHex, -dIn);
+    col = mix(col, vec3(0.16, 0.02, 0.03), flatFill(dRing) * 0.75);
+    col += renderNeonTube(abs(dRing), w, cRuby) * 0.90;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_RUBY_EIGHT_REACTOR = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec3 cRuby = mix(vec3(0.98, 0.10, 0.16), proPalette(0.04), 0.30);
+  float arms = abs(fract((a + t * 0.32) / TAU * 8.0) - 0.5) * max(r, 0.15) - 0.045;
+  float dRing = abs(r - 0.44) - 0.055;
+  float dReactor = min(dRing, max(arms, 0.16 - r));
+  vec2 grad = vec2(dFdx(dReactor), dFdy(dReactor));
+  vec3 col = shadeBevelShape(dReactor, grad, 0.035, vec3(0.24, 0.02, 0.04), cRuby, 0.88);
+  col += renderNeonTube(abs(dReactor), 0.008, cRuby) * 0.92;
+  col += cRuby * exp(-r * 6.0) * (0.85 + 0.4 * uBeatPulse);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_HYPERBOLIC_WIRE_WELL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float px = max(abs(p.x) * 0.55 + 0.14, 0.08);
+  float depthZ = 0.85 / px;
+  vec2 uv = vec2(depthZ + t * 1.8, p.y * depthZ * 0.75);
+  vec2 gf = abs(fract(uv * 2.2) - 0.5);
+  float dGrid = min(gf.x, gf.y);
+  float well = smoothstep(0.14, 0.48, abs(p.x));
+  vec3 cRuby = mix(vec3(0.98, 0.12, 0.18), proPalette(0.04), 0.30);
+  vec3 col = renderNeonTube(dGrid, mix(0.018, 0.05, uThickness), cRuby) * well * exp(-depthZ * 0.08);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_TWIN_RUBY_DOMES = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec2 ap = vec2(abs(p.x) - 0.46, p.y);
+  vec3 cRuby = mix(vec3(0.98, 0.12, 0.18), proPalette(0.04), 0.30);
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.015, uThickness);
+
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    float rad = 0.18 + fi * 0.09;
+    float dRing = abs(length(ap) - rad);
+    col += renderNeonTube(dRing, w, cRuby) * 0.88;
+  }
+  float dArchFrame = abs(sdRoundedBox(p, vec2(0.86, 0.56), 0.14));
+  col += renderNeonTube(dArchFrame, w * 0.8, cRuby) * 0.72;
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_HEX_EYE_PORTAL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 cRuby = mix(vec3(0.98, 0.12, 0.18), proPalette(0.04), 0.30);
+  vec3 col = vec3(0.0);
+  float w = mix(0.006, 0.016, uThickness);
+
+  for (int i = 0; i < 7; i++) {
+    float fi = float(i);
+    float z = fract(fi / 7.0 + t * 0.22);
+    float rad = 0.08 * exp(z * 2.8);
+    vec2 qp = p * vec2(0.85, 1.25);
+    float dHex = abs(sdHexagon(qp, rad));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    col += renderNeonTube(dHex, w * (0.5 + 0.6 * z), cRuby) * env * 0.92;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_RUBY_SUBWOOFER_TOTEM = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  vec3 cRuby = mix(vec3(0.98, 0.12, 0.18), proPalette(0.04), 0.30);
+  vec3 col = vec3(0.0);
+  float punch = 1.0 + 0.16 * uBeatPulse + 0.12 * uAudioFFT.x;
+
+  for (int row = -1; row <= 1; row++) {
+    for (int side = -1; side <= 1; side += 2) {
+      vec2 cp = vec2(float(side) * 0.56, float(row) * 0.42);
+      float d = length(p - cp);
+      float dCone = abs(d - 0.15 * punch);
+      float dEdge = abs(d - 0.22);
+      col += renderNeonTube(min(dCone, dEdge), 0.008, cRuby) * 0.88;
+      col += cRuby * flatFill(d - 0.06 * punch) * 0.72;
+    }
+  }
+  float dTower = abs(sdRoundedBox(p, vec2(0.24, 0.82), 0.02));
+  col += renderNeonTube(dTower, 0.009, cRuby);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_RUBY_SPEAKER_WALL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float g = 3.0 + floor(uScale * 3.0);
+  vec2 q = p * g;
+  vec2 id = floor(q);
+  vec2 f = fract(q) - 0.5;
+  float thump = 1.0 + 0.18 * sin(t * 2.8 + hash21(id) * 2.0) + 0.20 * uAudioFFT.x;
+  float r = length(f);
+  float dCab = abs(sdRoundedBox(f, vec2(0.44), 0.03));
+  float dRing = abs(r - 0.32 * thump);
+  float dDust = r - 0.11 * thump;
+  vec3 cRuby = mix(vec3(0.98, 0.12, 0.18), proPalette(0.04), 0.30);
+  vec3 col = vec3(0.05, 0.015, 0.02) * flatFill(dCab) + renderNeonTube(min(dCab, dRing), 0.018, cRuby) * 0.88;
+  col += cRuby * flatFill(dDust) * 0.75;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_RUBY_PULSE_RIBS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 cRuby = mix(vec3(0.98, 0.12, 0.18), proPalette(0.04), 0.30);
+  float ribs = 7.0 + floor(uScale * 6.0);
+  float py = abs(p.y) * ribs - t * 1.4;
+  float rid = floor(py);
+  float fy = abs(fract(py) - 0.5);
+  float arch = fy - 0.22;
+  float span = 0.65 + 0.25 * sin(rid * 0.6 + t);
+  float dRib = max(arch, abs(p.x) - span);
+  vec2 grad = vec2(dFdx(dRib), dFdy(dRib));
+  vec3 col = shadeBevelShape(dRib, grad, 0.04, vec3(0.22, 0.02, 0.03), cRuby, 0.88);
+  col += renderNeonTube(abs(dRib), 0.008, cRuby) * 0.82;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_RUBY_BEAM_GRID = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 cRuby = mix(vec3(0.98, 0.12, 0.18), proPalette(0.04), 0.30);
+  vec2 qp = p * (3.5 + floor(uScale * 4.0));
+  vec2 gf = abs(fract(qp) - 0.5);
+  float dGrid = min(gf.x, gf.y);
+  float wave = 0.5 + 0.5 * sin(p.x * 3.0 + p.y * 2.0 - t * 2.2);
+  vec3 col = renderNeonTube(dGrid, mix(0.018, 0.048, uThickness), cRuby) * (0.45 + 0.65 * wave);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_FLORESCENT_TRUSS_X = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 cFlor1 = proPalette(0.54);
+  vec3 cFlor2 = proPalette(0.84);
+  float w = mix(0.008, 0.022, uThickness);
+  vec2 ap = abs(p);
+  float dX = min(abs(ap.x - ap.y * 1.15), abs(ap.x - 0.72));
+  float rung = exp(-abs(fract(length(p) * 8.0 - t * 1.2) - 0.5) * 18.0);
+  vec3 col = renderNeonTube(dX, w, mix(cFlor1, cFlor2, smoothstep(0.0, 0.8, ap.x)));
+  col += cFlor2 * rung * 0.45;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_FLORESCENT_ARCH_RIG = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 col = vec3(0.0);
+  float w = mix(0.006, 0.016, uThickness);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float rad = 0.24 + fi * 0.14;
+    float flash = 0.5 + 0.5 * sin(t * 2.2 - fi * 0.7);
+    vec2 qp = p - vec2(0.0, -0.35);
+    float dArch = abs(length(qp) - rad);
+    col += renderNeonTube(dArch, w, proPalette(fract(0.45 + fi * 0.12))) * (0.45 + 0.65 * flash) * step(-0.35, p.y);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_FLORESCENT_CEILING = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float py = max(abs(p.y) + 0.14, 0.10);
+  vec2 uv = vec2(p.x / py, 0.9 / py + t * 2.0) * 2.5;
+  vec2 cid = floor(uv);
+  vec2 f = fract(uv) - 0.5;
+  float dTube = abs(f.y) - 0.08;
+  float pulse = 0.5 + 0.5 * sin(cid.y * 0.9 - t * 2.8);
+  vec3 cFlor = proPalette(fract(cid.y * 0.08 + 0.45));
+  vec3 col = renderNeonTube(dTube, 0.035, cFlor) * (0.45 + 0.65 * pulse) * exp(-0.18 / py);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_RBG16_FLORESCENT_STAGE_GATE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 col = vec3(0.0);
+  float w = mix(0.006, 0.016, uThickness);
+
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    float rad = 0.28 + fi * 0.13;
+    float strobeGate = 0.5 + 0.5 * sin(t * 2.4 + fi * 0.8);
+    float dBox = abs(sdRoundedBox(p, vec2(rad * 1.15, rad * 0.72), 0.04));
+    col += renderNeonTube(dBox, w, proPalette(fract(0.14 + fi * 0.15))) * (0.45 + 0.65 * strobeGate);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+const EXTRA_SHADERS_ORB_RBG = [
+  SHADER_ORB16_COLOR_TUBE,
+  SHADER_ORB16_DUAL_HORIZON_BANDS,
+  SHADER_ORB16_FLASH_CUBE_ROOM,
+  SHADER_ORB16_FRUITLOOP_HALO,
+  SHADER_ORB16_GREEN_KILO_HIGHWAY,
+  SHADER_ORB16_LED_TRAVELLER_RUNWAY,
+  SHADER_ORB16_LIGHT_ROTATION_MANDALA,
+  SHADER_ORB16_LITE_BRITE_SPIRAL,
+  SHADER_ORB16_LIVE_LITE_DIAGONALS,
+  SHADER_ORB16_ROLLING_DIAMOND_MATRIX,
+  SHADER_ORB16_SIDE_FLASHER_COMETS,
+  SHADER_ORB16_SUN_BANDS_TUNNEL,
+  SHADER_ORB16_TUBULAR_HOURGLASS,
+  SHADER_ORB16_CURVED_STAGE_LED,
+  SHADER_ORB16_CROSS_STAGE_BEAMS,
+  SHADER_ORB16_RAINBOW_KICK_DOTS,
+  SHADER_RBG16_RUBY_DNA_TRUSS,
+  SHADER_RBG16_RUBY_TRUSS_CORRIDOR,
+  SHADER_RBG16_LED_ECG_HEARTBEAT,
+  SHADER_RBG16_RUBY_HEX_RING,
+  SHADER_RBG16_RUBY_EIGHT_REACTOR,
+  SHADER_RBG16_HYPERBOLIC_WIRE_WELL,
+  SHADER_RBG16_TWIN_RUBY_DOMES,
+  SHADER_RBG16_HEX_EYE_PORTAL,
+  SHADER_RBG16_RUBY_SUBWOOFER_TOTEM,
+  SHADER_RBG16_RUBY_SPEAKER_WALL,
+  SHADER_RBG16_RUBY_PULSE_RIBS,
+  SHADER_RBG16_RUBY_BEAM_GRID,
+  SHADER_RBG16_FLORESCENT_TRUSS_X,
+  SHADER_RBG16_FLORESCENT_ARCH_RIG,
+  SHADER_RBG16_FLORESCENT_CEILING,
+  SHADER_RBG16_FLORESCENT_STAGE_GATE
+];
+
+
+// ==================== MODULE: js/shaders/generators_extra_22.glsl.js ====================
+/**
+ * AETHER-VJ: Extra Shaders Pack 22 — Mega-Banks EQX16 & TUN16 (Indices 792..823)
+ *   - BANK EQX16 (792..807) [EQX16]: Equilized & Core Central — Esferas EQ & Estrellas (16)
+ *   - BANK TUN16 (808..823) [TUN16]: Tunnel Vision — Túneles Voxel, Circuitos & Telaraña (16)
+ */
+
+// ============================================================================
+// BANK EQX16 (792..807): EQUILIZED & CORE CENTRAL — ESFERAS EQ & ESTRELLAS
+// ============================================================================
+
+const SHADER_EQX16_BEATEN_CONTRAST = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float cols = 12.0 + floor(uScale * 10.0);
+  float cid = floor(p.x * cols);
+  float fx = abs(fract(p.x * cols) - 0.5);
+  float amp = 0.16 + (0.48 + 0.25 * uAudioFFT.x) * pow(max(0.5 + 0.5 * sin(cid * 0.75 - t * 2.6), 0.0001), 1.6);
+  float dBar = max(fx - mix(0.18, 0.36, uThickness), abs(p.y) - amp);
+  vec3 cEq = mix(vec3(0.95), proPalette(fract(abs(cid) * 0.08 + 0.15)), 0.65);
+  vec3 col = cEq * flatFill(dBar) + renderNeonTube(abs(dBar), 0.015, cEq) * 0.72;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_CUBE_SPLIT_EQ = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec2 q = p * (3.2 + floor(uScale * 3.0));
+  vec2 cid = floor(q);
+  vec2 f = fract(q) - 0.5;
+  float level = 0.25 + 0.75 * sin(hash21(cid) * TAU + t * 2.4 + uAudioFFT.x * 2.5);
+  float gap = 0.04 + 0.12 * (1.0 - clamp(level, 0.0, 1.0));
+  vec2 splitF = vec2(abs(f.x) - gap, abs(f.y) - gap);
+  float dSub = sdRoundedBox(splitF, vec2(0.16), 0.015);
+  vec3 cEq = proPalette(fract(hash21(cid) * 0.55 + 0.2));
+  vec3 col = cEq * flatFill(dSub) * (0.45 + 0.65 * clamp(level, 0.0, 1.0)) + renderNeonTube(abs(dSub), 0.014, cEq) * 0.75;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_CUBIC_EQ_TOWER = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float g = 5.0 + floor(uScale * 6.0);
+  vec2 q = p * g;
+  vec2 id = floor(q);
+  vec2 f = fract(q) - 0.5;
+  float maxBar = (0.35 + 0.65 * hash11(id.x)) * (0.6 + 0.5 * sin(t * 2.2 + id.x * 0.9) + 0.4 * uAudioFFT.x);
+  float lit = step(abs(id.y), floor(maxBar * 4.0));
+  float dCell = sdRoundedBox(f, vec2(0.39), 0.03);
+  vec2 grad = vec2(dFdx(dCell), dFdy(dCell));
+  vec3 cc = proPalette(fract(abs(id.y) * 0.15 + id.x * 0.04));
+  vec3 col = shadeBevelShape(dCell, grad, 0.08, cc * (0.12 + 0.85 * lit), cc, 0.84) * (0.20 + 0.80 * lit);
+  col += cc * flatStroke(dCell, 0.015) * lit * 0.65;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_DISCO_EQ_GLOBE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float R = 0.46 + 0.10 * uScale;
+  vec3 col = proPalette(0.54) * exp(-abs(r - R) * 14.0) * 0.45;
+
+  if (r <= R) {
+    float z = sqrt(max(R * R - r * r, 0.0001));
+    vec3 n = normalize(vec3(p, z));
+    float lon = atan(n.x, n.z) + t * 0.55;
+    float lat = asin(clamp(n.y, -0.999, 0.999));
+    vec2 sp = vec2(lon / TAU * 18.0, lat / PI * 10.0);
+    vec2 cid = floor(sp);
+    vec2 f = fract(sp) - 0.5;
+    float eqVal = 0.5 + 0.5 * sin(cid.x * 0.7 - t * 2.8 + uAudioFFT.x * 3.0);
+    float bandLit = step(abs(cid.y), eqVal * 4.2);
+    vec3 tileCol = proPalette(fract(cid.x * 0.08 + 0.15));
+    float cell = flatFill(sdRoundedBox(f, vec2(0.38), 0.04));
+    col = studioShade3D(n, vec3(0.0, 0.0, -1.0), tileCol * (0.12 + 0.82 * bandLit), tileCol, 0.95) * cell;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_DISCO_HEX_EQ = `${COMMON_GLSL_HEADER}
+float eqx16_hex(vec2 uv, out vec2 id) {
+  vec2 r = vec2(1.0, 1.7320508);
+  vec2 h = r * 0.5;
+  vec2 a = mod(uv, r) - h;
+  vec2 b = mod(uv - h, r) - h;
+  vec2 gv = (dot(a, a) < dot(b, b)) ? a : b;
+  id = uv - gv;
+  return sdHexagon(gv, 0.42);
+}
+
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float sc = 4.5 + floor(uScale * 4.0);
+  vec2 hid;
+  float dHex = eqx16_hex(p * sc, hid);
+  float distC = length(hid);
+  float eqRing = 0.5 + 0.5 * sin(t * 2.5 - distC * 0.4 + uAudioFFT.x * 2.5);
+  float lit = step(distC, (2.2 + 3.2 * eqRing));
+  vec3 cHex = proPalette(fract(distC * 0.08 + 0.18));
+  vec3 col = cHex * (0.15 + 0.85 * lit) * flatFill(dHex) + renderNeonTube(abs(dHex), 0.025, cHex) * lit * 0.85;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_ELECTRIC_BEAT_ARCS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.015, uThickness);
+
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float freq = 2.0 + fi * 0.8;
+    float yArc = sin(p.x * freq + t * (1.8 + fi * 0.3)) * (0.16 + 0.18 * uAudioFFT.y) * (1.0 - fi * 0.08);
+    float jit = snoise2D(vec2(p.x * 8.0 + t * 3.0, fi)) * 0.03 * uBeatPulse;
+    vec3 ac = proPalette(fract(fi * 0.16 + 0.25));
+    col += renderNeonTube(abs(p.y - (yArc + jit)), w * 0.75, ac) * 0.75;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_WIREFRAME_WAVE_EQ = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.012, uThickness);
+
+  for (int i = 0; i < 8; i++) {
+    float fi = float(i);
+    float depth = (fi - 3.5) * 0.16;
+    float wave = sin(p.x * 3.5 - t * 2.0 + fi * 0.65) * cos(p.x * 1.4 + t * 1.1) * (0.20 + 0.16 * uAudioFFT.x);
+    float dLine = abs(p.y - (depth + wave));
+    col += renderNeonTube(dLine, w, proPalette(fract(fi * 0.12 + 0.15))) * 0.72;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_ENDLESS_PEARL_EQ = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float cols = 9.0 + floor(uScale * 6.0);
+  vec2 grid = vec2(p.x * cols, p.y * cols);
+  vec2 cid = floor(grid);
+  vec2 f = fract(grid) - 0.5;
+  float maxRow = 2.0 + floor((2.0 + 3.0 * uAudioFFT.x) * (0.5 + 0.5 * sin(cid.x * 0.55 - t * 2.4)));
+  float maskRow = step(abs(cid.y), maxRow);
+  float dBead = length(f) - 0.34;
+  vec2 gn = f / 0.34;
+  float z = sqrt(max(1.0 - dot(gn, gn), 0.0001));
+  vec3 n = normalize(vec3(gn, z));
+  vec3 cPink = mix(vec3(0.98, 0.36, 0.78), proPalette(0.84), 0.35);
+  vec3 col = studioShade3D(n, vec3(0.0, 0.0, -1.0), cPink, vec3(0.98), 0.96) * flatFill(dBead) * maskRow;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_STADIUM_EQ_WALL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec2 curved = vec2(p.x, p.y / (1.0 - 0.25 * p.x * p.x));
+  float cols = 14.0 + floor(uScale * 10.0);
+  float xId = floor(curved.x * cols);
+  float fx = abs(fract(curved.x * cols) - 0.5);
+  float fy = abs(fract(curved.y * 12.0) - 0.5);
+  float hEq = 0.25 + 0.65 * (0.5 + 0.5 * sin(xId * 0.65 - t * 2.5 + hash11(xId) * 3.0)) + 0.20 * uAudioFFT.x;
+  float inBar = step(abs(curved.y), hEq) * flatFill(fx - 0.34) * flatFill(fy - 0.34);
+  vec3 cWall = proPalette(fract(abs(curved.y) * 0.6 + xId * 0.03));
+  vec3 col = cWall * inBar * 1.05 + cWall * exp(-abs(curved.y) * 5.0) * 0.16;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_ECHOLINE_HORIZON = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.012, uThickness);
+  vec3 cEcho = proPalette(0.54);
+
+  for (int i = 0; i < 8; i++) {
+    float fi = float(i);
+    float yLine = (fi - 3.5) * 0.16;
+    float echoWave = sin(p.x * 4.0 - t * (1.8 + fi * 0.1)) * 0.10 * exp(-abs(p.x) * 0.8);
+    col += renderNeonTube(abs(p.y - (yLine + echoWave)), w * 0.75, cEcho) * (1.0 - fi * 0.06);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_ECHOLINE_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  vec3 col = vec3(0.0);
+  float w = mix(0.004, 0.013, uThickness);
+
+  for (int i = 0; i < 9; i++) {
+    float fi = float(i);
+    float z = fract(fi / 9.0 + t * 0.25);
+    float rad = 0.07 * exp(z * 2.9);
+    float dRing = abs(sdDiamond(p * rot2D(z * 0.8 + t * 0.2), rad));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    col += renderNeonTube(dRing, w * (0.5 + 0.6 * z), proPalette(fract(z * 0.7 + 0.4))) * env * 0.88;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_GLOWING_STARS_BURST = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec3 col = vec3(0.0);
+  const int STARS = 14;
+
+  for (int i = 0; i < STARS; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(STARS) + t * 0.22);
+    float a = hash11(fi * 4.7) * TAU + t * 0.15;
+    float r = 0.10 + 0.85 * hash11(fi * 8.3);
+    vec2 center = vec2(cos(a), sin(a)) * r * z * 1.25;
+    vec2 qp = p - center;
+    float dCore = length(qp);
+    float flare = exp(-min(abs(qp.x), abs(qp.y)) * 38.0) * exp(-dCore * 7.0);
+    float env = smoothstep(0.05, 0.25, z) * smoothstep(1.0, 0.82, z);
+    vec3 sc = proPalette(hash11(fi * 2.1));
+    col += (sc * exp(-dCore * 22.0) + vec3(0.95) * flare) * env * (0.85 + 0.4 * uBeatPulse);
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_STAR_RING_CONSTELLATION = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.42;
+  vec3 col = vec3(0.0);
+  const int RING_STARS = 12;
+
+  for (int i = 0; i < RING_STARS; i++) {
+    float fi = float(i);
+    float a = fi * TAU / float(RING_STARS) + t * 0.35;
+    float rad = 0.48 + 0.10 * sin(t * 1.4 + fi * 1.5);
+    vec2 sp = p - vec2(cos(a), sin(a)) * rad;
+    float d = length(sp);
+    float flare = exp(-min(abs(sp.x), abs(sp.y)) * 32.0) * exp(-d * 6.0);
+    vec3 sc = proPalette(fract(fi / float(RING_STARS) + 0.2));
+    col += sc * exp(-d * 20.0) + vec3(0.95) * flare;
+  }
+  col += renderNeonTube(abs(length(p) - 0.48), 0.004, proPalette(0.54)) * 0.45;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_CORE_REACTOR_EQ = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec3 col = proPalette(0.54) * exp(-r * 5.0) * (0.9 + 0.4 * uBeatPulse);
+  float sectors = 16.0;
+  float sid = floor((a + PI) / TAU * sectors);
+  float fa = abs(fract((a + PI) / TAU * sectors) - 0.5);
+  float reach = 0.24 + (0.28 + 0.22 * uAudioFFT.x) * (0.5 + 0.5 * sin(sid * 1.2 - t * 2.8));
+  float bar = flatFill(fa - 0.34) * step(0.18, r) * step(r, reach);
+  vec3 rc = proPalette(fract(sid / sectors));
+  col += rc * bar * 0.95 + renderNeonTube(abs(r - 0.20), 0.006, rc);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_PULSE_SPECTRUM_FAN = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec2 ap = vec2(p.x, p.y + 0.62);
+  float r = length(ap);
+  float a = atan(ap.y, ap.x);
+  float bins = 18.0;
+  float bid = floor(a / PI * bins);
+  float fa = abs(fract(a / PI * bins) - 0.5);
+  float amp = 0.32 + (0.55 + 0.35 * uAudioFFT.y) * (0.5 + 0.5 * sin(bid * 0.85 - t * 2.6));
+  float fanBar = flatFill(fa - 0.34) * step(0.18, r) * step(r, amp) * step(0.0, ap.y);
+  vec3 fc = proPalette(fract(bid / bins));
+  vec3 col = fc * fanBar * 0.95;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_EQX16_AUDIO_GRID_MATRIX = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float g = 7.0 + floor(uScale * 7.0);
+  vec2 q = p * g;
+  vec2 cid = floor(q);
+  vec2 f = fract(q) - 0.5;
+  float energy = 0.5 + 0.5 * sin(cid.x * 0.65 + cos(cid.y * 0.75) - t * 2.8 + uAudioFFT.x * 2.5);
+  float dSq = sdRoundedBox(f, vec2(0.38 * (0.55 + 0.45 * energy)), 0.03);
+  vec3 mc = proPalette(fract(energy * 0.65 + cid.x * 0.04));
+  vec3 col = mc * flatFill(dSq) * (0.35 + 0.75 * energy);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+// ============================================================================
+// BANK TUN16 (808..823): TUNNEL VISION — TÚNELES VOXEL, CIRCUITOS & TELARAÑA
+// ============================================================================
+
+const SHADER_TUN16_PIXEL_TRIP_WARP = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.50;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec2 tunnelUv = vec2(a / TAU * 24.0, 1.1 / max(r, 0.05) + t * 2.4);
+  vec2 cid = floor(tunnelUv);
+  vec2 f = fract(tunnelUv) - 0.5;
+  float lit = step(0.45, hash21(cid));
+  float dPix = sdRoundedBox(f, vec2(0.34, 0.30), 0.04);
+  vec3 cMag = mix(proPalette(0.84), proPalette(0.54), hash21(cid + 3.1));
+  vec3 col = cMag * flatFill(dPix) * lit * smoothstep(0.06, 0.35, r) * 1.15;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_RAINBOW_FABRIC_HOLE = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float warp = sin(a * 6.0 + r * 8.0 - t * 2.2) * 0.08 + sin(a * 11.0 - r * 5.0 + t * 1.6) * 0.04;
+  float folds = exp(-abs(sin((r + warp) * 18.0 - t * 2.4)) * 3.2);
+  vec3 cFab = proPalette(fract(a / TAU + r * 0.35 + t * 0.06));
+  vec3 col = cFab * folds * smoothstep(0.14, 0.32, r) * smoothstep(1.35, 0.25, r) * 1.25;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_REFLECTION_DEPTH_SLABS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float slabs = 14.0 + floor(uComplexity * 6.0);
+  float sid = floor((a + PI) / TAU * slabs);
+  float fa = abs(fract((a + PI) / TAU * slabs) - 0.5);
+  float z = 0.85 / max(r, 0.08) + t * 1.9 + hash11(sid) * 4.0;
+  float slabGlow = 0.4 + 0.6 * sin(z * 1.6);
+  float inSlab = flatFill(fa - 0.32) * smoothstep(0.22, 0.48, r);
+  vec3 sc = proPalette(fract(sid / slabs + 0.72));
+  vec3 col = sc * slabGlow * inSlab * (0.4 + 0.6 * smoothstep(0.22, 0.9, r));
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_SHAPE_CHAMBER_CHEVRON = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec2 ap = abs(p);
+  float dDiag = abs(ap.x - ap.y);
+  float z = 0.9 / max(max(ap.x, ap.y), 0.06) + t * 2.0;
+  float chevrons = exp(-abs(fract(z * 1.2 - dDiag * 2.0) - 0.5) * 16.0);
+  vec3 cChamber = proPalette(0.46);
+  vec3 col = cChamber * chevrons * smoothstep(0.08, 0.35, max(ap.x, ap.y));
+  col += renderNeonTube(abs(sdSquare(p, 0.35)), 0.006, cChamber) * 0.65;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_TOO_TWISTED_VORTEX = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float swirl = a + 3.2 * log(max(r, 0.05)) - t * 1.4;
+  float rib = pow(max(0.5 + 0.5 * cos(swirl * 5.0), 0.0001), 3.0);
+  vec3 cSwirl = mix(proPalette(0.54), vec3(0.95), rib * 0.45);
+  vec3 col = cSwirl * rib * smoothstep(0.06, 0.35, r) * 1.15;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_TRIAGON_BLUE_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  vec3 cBlue = mix(vec3(0.14, 0.56, 1.0), proPalette(0.54), 0.30);
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.015, uThickness);
+  const int FRAMES = 10;
+
+  for (int i = 0; i < FRAMES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(FRAMES) + t * 0.26);
+    float rad = 0.07 * exp(z * 2.95) * (0.85 + 0.25 * uScale);
+    vec2 qp = p * rot2D(z * 0.25 * sin(t * 0.4));
+    float dTri = abs(sdEquilateralTriangle(qp, rad));
+    float seg = step(0.28, fract(atan(qp.y, qp.x) / TAU * 9.0 + fi * 0.15));
+    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    col += renderNeonTube(dTri, w * (0.5 + 0.6 * z), cBlue) * seg * env * 0.95;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_TUBE_STREAKING_WARP = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.52;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float rays = 24.0 + floor(uComplexity * 12.0);
+  float sid = floor((a + PI) / TAU * rays);
+  float fa = abs(fract((a + PI) / TAU * rays) - 0.5);
+  float streak = fract(1.2 / max(r, 0.06) + t * 2.2 + hash11(sid));
+  float mask = smoothstep(0.1, 0.3, streak) * smoothstep(0.85, 0.5, streak);
+  vec3 cEm = proPalette(fract(0.46 + hash11(sid) * 0.14));
+  vec3 col = cEm * exp(-fa * 18.0) * mask * smoothstep(0.08, 0.35, r) * 1.15;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_TUNNEL_BLOCKED_VOXEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float wall = max(abs(p.x), abs(p.y));
+  float z = 0.85 / max(wall, 0.05) + t * 2.1;
+  float side = (abs(p.x) > abs(p.y)) ? p.y * 0.85 / max(abs(p.x), 0.05) : p.x * 0.85 / max(abs(p.y), 0.05);
+  vec2 uv = vec2(side * 4.0, z * 2.2);
+  vec2 cid = floor(uv);
+  vec2 f = fract(uv) - 0.5;
+  float lit = step(0.42, hash21(cid));
+  float dVox = sdRoundedBox(f, vec2(0.38), 0.04);
+  vec3 cCyn = mix(vec3(0.14, 0.88, 1.0), proPalette(0.54), 0.32);
+  vec3 col = cCyn * flatFill(dVox) * lit * smoothstep(0.06, 0.36, wall) * 1.1;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_TUNNEL_CONNEX_PLEXUS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  vec3 col = vec3(0.0);
+  float w = mix(0.003, 0.009, uThickness);
+  vec3 cVio = proPalette(0.75);
+  const int RINGS = 7;
+
+  for (int i = 0; i < RINGS; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(RINGS) + t * 0.24);
+    float rad = 0.12 * exp(z * 2.6);
+    float env = smoothstep(0.05, 0.22, z) * smoothstep(1.0, 0.84, z);
+    for (int k = 0; k < 8; k++) {
+      float a1 = float(k) * TAU / 8.0 + t * 0.2 + z * 1.1;
+      float a2 = float(k + 1) * TAU / 8.0 + t * 0.2 + z * 1.1;
+      vec2 v1 = vec2(cos(a1), sin(a1)) * rad;
+      vec2 v2 = vec2(cos(a2), sin(a2)) * rad;
+      col += renderNeonTube(sdSegment(p, v1, v2), w, cVio) * env * 0.65;
+      col += cVio * exp(-length(p - v1) * 26.0) * env * 0.85;
+    }
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_CIRCUIT_NEON_BEAMS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec2 ap = vec2(abs(p.x), p.y);
+  vec3 col = vec3(0.0);
+  float w = mix(0.005, 0.014, uThickness);
+  vec3 cYel = mix(vec3(0.98, 0.86, 0.18), proPalette(0.16), 0.30);
+  vec3 cCyn = proPalette(0.52);
+
+  // Paired 3D inclined circuit-printed beams forming symmetric V-wings
+  for (int i = 0; i < 2; i++) {
+    float fi = float(i);
+    vec2 qp = (ap - vec2(0.32 + fi * 0.28, 0.05 * sin(t + fi))) * rot2D(0.52 - fi * 0.18);
+    float dBeam = sdRoundedBox(qp, vec2(0.11, 0.62), 0.02);
+    float circuit = exp(-abs(fract(qp.y * 8.0 + abs(qp.x) * 6.0) - 0.5) * 18.0);
+    vec3 bc = mix(cYel, cCyn, fi);
+    col = mix(col, vec3(0.03, 0.05, 0.07) + bc * circuit * 0.85, flatFill(dBeam));
+    col += renderNeonTube(abs(dBeam), w, bc) * 0.92;
+  }
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_CHEVRON_EQ_COLUMNS = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float cols = 5.0 + floor(uScale * 4.0);
+  float cid = floor(p.x * cols);
+  float fx = abs(fract(p.x * cols) - 0.5);
+  float fy = fract(p.y * 5.0 - t * 1.4 * (mod(abs(cid), 2.0) < 0.5 ? 1.0 : -1.0)) - 0.5;
+  float dChev = abs(fy + fx * 0.65);
+  float chev = exp(-dChev * 18.0) * step(fx, 0.36);
+  vec3 cc = mix(proPalette(0.54), proPalette(0.18), mod(abs(cid), 2.0));
+  vec3 col = cc * chev * 1.1;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_FLAT_CIRCLE_BURST = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float rays = 20.0;
+  float sid = floor((a + PI) / TAU * rays);
+  float fa = abs(fract((a + PI) / TAU * rays) - 0.5);
+  float radiusOut = 0.25 + 0.55 * (0.5 + 0.5 * sin(t * 2.0 + sid * 1.4));
+  vec2 rayEnd = vec2(cos((sid + 0.5) * TAU / rays - PI), sin((sid + 0.5) * TAU / rays - PI)) * radiusOut;
+  float dBeam = exp(-fa * 30.0) * step(0.12, r) * step(r, radiusOut);
+  float dCircle = abs(length(p - rayEnd) - 0.045);
+  vec3 bc = mix(proPalette(0.16), proPalette(0.52), mod(sid, 2.0));
+  vec3 col = bc * dBeam * 0.72 + renderNeonTube(dCircle, 0.008, bc);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_SNOWFLAKE_VORTEX_PORTAL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec3 cCyn = proPalette(0.52);
+  float arms = 12.0;
+  float swirl = a + log(max(r, 0.05)) * 1.5 - t * 0.85;
+  float blades = pow(max(0.5 + 0.5 * cos(swirl * arms), 0.0001), 3.0);
+  vec3 col = cCyn * blades * smoothstep(0.24, 0.52, r) * exp(-max(r - 0.5, 0.0) * 1.8);
+  // Bright glowing central hexagonal snowflake core
+  float dCore = sdHexagon(p * rot2D(t * 0.25), 0.24);
+  col += vec3(0.95) * flatFill(dCore) * 0.85 + cCyn * exp(-max(dCore, 0.0) * 14.0);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_BOKEH_ORB_SPIRAL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec2 spiral = vec2(a / TAU * 18.0 + log(max(r, 0.04)) * 2.0, log(max(r, 0.04)) * 7.0 - t * 1.8);
+  vec2 cid = floor(spiral);
+  vec2 f = fract(spiral) - 0.5;
+  float orb = flatFill(length(f) - 0.30);
+  vec3 oc = mix(proPalette(0.16), proPalette(0.52), step(0.5, fract(cid.x * 0.35 + cid.y * 0.25)));
+  vec3 col = oc * orb * smoothstep(0.05, 0.32, r) * 1.05;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_GEODESIC_COBWEB_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float z = 0.85 / max(r, 0.05) + t * 1.4;
+  float spokes = 16.0;
+  float web1 = abs(fract(a / TAU * spokes + z * 0.25) - 0.5);
+  float web2 = abs(fract(a / TAU * spokes - z * 0.25) - 0.5);
+  float web3 = abs(fract(z * 1.4) - 0.5);
+  float lineMask = min(min(web1, web2), web3);
+  vec3 col = vec3(0.92, 0.95, 1.0) * exp(-lineMask * mix(22.0, 10.0, uThickness)) * smoothstep(0.04, 0.28, r);
+  col += proPalette(0.54) * exp(-length(vec2(web1, web3)) * 18.0) * 0.75;
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+
+const SHADER_TUN16_NODE_WEB_HYPER_TUNNEL = `${COMMON_GLSL_HEADER}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float z = 0.9 / max(r, 0.06) + t * 1.8;
+  vec2 polar = vec2(a / TAU * 12.0, z * 1.8);
+  vec2 f = abs(fract(polar) - 0.5);
+  float web = min(f.x, f.y);
+  float node = length(f);
+  vec3 cWeb = mix(vec3(0.88, 0.94, 1.0), proPalette(0.54), 0.35);
+  vec3 col = cWeb * exp(-web * 16.0) * 0.65 * smoothstep(0.05, 0.32, r);
+  col += vec3(0.98) * exp(-node * 14.0) * smoothstep(0.05, 0.32, r) * (0.95 + 0.35 * uBeatPulse);
+
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
+`;
+const EXTRA_SHADERS_EQX_TUN = [
+  SHADER_EQX16_BEATEN_CONTRAST,
+  SHADER_EQX16_CUBE_SPLIT_EQ,
+  SHADER_EQX16_CUBIC_EQ_TOWER,
+  SHADER_EQX16_DISCO_EQ_GLOBE,
+  SHADER_EQX16_DISCO_HEX_EQ,
+  SHADER_EQX16_ELECTRIC_BEAT_ARCS,
+  SHADER_EQX16_WIREFRAME_WAVE_EQ,
+  SHADER_EQX16_ENDLESS_PEARL_EQ,
+  SHADER_EQX16_STADIUM_EQ_WALL,
+  SHADER_EQX16_ECHOLINE_HORIZON,
+  SHADER_EQX16_ECHOLINE_TUNNEL,
+  SHADER_EQX16_GLOWING_STARS_BURST,
+  SHADER_EQX16_STAR_RING_CONSTELLATION,
+  SHADER_EQX16_CORE_REACTOR_EQ,
+  SHADER_EQX16_PULSE_SPECTRUM_FAN,
+  SHADER_EQX16_AUDIO_GRID_MATRIX,
+  SHADER_TUN16_PIXEL_TRIP_WARP,
+  SHADER_TUN16_RAINBOW_FABRIC_HOLE,
+  SHADER_TUN16_REFLECTION_DEPTH_SLABS,
+  SHADER_TUN16_SHAPE_CHAMBER_CHEVRON,
+  SHADER_TUN16_TOO_TWISTED_VORTEX,
+  SHADER_TUN16_TRIAGON_BLUE_TUNNEL,
+  SHADER_TUN16_TUBE_STREAKING_WARP,
+  SHADER_TUN16_TUNNEL_BLOCKED_VOXEL,
+  SHADER_TUN16_TUNNEL_CONNEX_PLEXUS,
+  SHADER_TUN16_CIRCUIT_NEON_BEAMS,
+  SHADER_TUN16_CHEVRON_EQ_COLUMNS,
+  SHADER_TUN16_FLAT_CIRCLE_BURST,
+  SHADER_TUN16_SNOWFLAKE_VORTEX_PORTAL,
+  SHADER_TUN16_BOKEH_ORB_SPIRAL,
+  SHADER_TUN16_GEODESIC_COBWEB_TUNNEL,
+  SHADER_TUN16_NODE_WEB_HYPER_TUNNEL
+];
+
+
 // ==================== MODULE: js/shaders/generators.glsl.js ====================
 /**
  * AETHER-VJ: 32 Complete Production-Grade GLSL Fragment Shaders
@@ -30409,7 +33933,13 @@ void main() {
   ...EXTRA_SHADERS_EDG_PLX,
   // MEGA-BANKS OLEADA 8 (632..695) [WHT16, SYN16, DRK16, WRM16]: +64 Loops (Total 696)
   ...EXTRA_SHADERS_WHT_SYN,
-  ...EXTRA_SHADERS_DRK_WRM
+  ...EXTRA_SHADERS_DRK_WRM,
+  // MEGA-BANKS OLEADA 9 (696..759) [GMB16, FRX16, MCH16, SQR16]: +64 Loops (Total 760)
+  ...EXTRA_SHADERS_GMB_FRX,
+  ...EXTRA_SHADERS_MCH_SQR,
+  // MEGA-BANKS OLEADA 10 (760..823) [ORB16, RBG16, EQX16, TUN16]: +64 Loops (Total 824)
+  ...EXTRA_SHADERS_ORB_RBG,
+  ...EXTRA_SHADERS_EQX_TUN
 ];
 
 
@@ -34076,7 +37606,9 @@ function smooth01(t) {
       WIZ_W5_64: Array.from({ length: 64 }, (_, i) => 440 + i),
       WIZ_W6_64: Array.from({ length: 64 }, (_, i) => 504 + i),
       WIZ_W7_64: Array.from({ length: 64 }, (_, i) => 568 + i),
-      WIZ_W8_64: Array.from({ length: 64 }, (_, i) => 632 + i)
+      WIZ_W8_64: Array.from({ length: 64 }, (_, i) => 632 + i),
+      WIZ_W9_64: Array.from({ length: 64 }, (_, i) => 696 + i),
+      WIZ_W10_64: Array.from({ length: 64 }, (_, i) => 760 + i)
     };
     const EXTRA_STUDIO_BANKS = new Set([
       'NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2',
@@ -34087,7 +37619,9 @@ function smooth01(t) {
       'LAS16', 'COS16', 'ARC16', 'HYT16',
       'AUD16', 'SPH16', 'POL16', 'ORG16',
       'DSC16', 'DSP16', 'EDG16', 'PLX16',
-      'WHT16', 'SYN16', 'DRK16', 'WRM16'
+      'WHT16', 'SYN16', 'DRK16', 'WRM16',
+      'GMB16', 'FRX16', 'MCH16', 'SQR16',
+      'ORB16', 'RBG16', 'EQX16', 'TUN16'
     ]);
     if (WIZ_POOLS[bankPool]) return GENERATORS.filter((g) => WIZ_POOLS[bankPool].includes(g.id)).map((g) => g.id);
     if (bankPool === 'PRO_MIX') {
