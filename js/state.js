@@ -1555,9 +1555,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (568 LOOPS PRO)',
+    title: 'TODO EN AUTO (696 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 568 loops en 36 súper-familias (Láser/Piro, Cosmos, Bronce 3D, Hiper-Túneles, Audio/Tesla, Esferas, Cristal, Bio, Mapping 3D, HUD y más) ~9 horas sin repetir.',
+    desc: 'Recorre los 696 loops en 44 súper-familias (Disco, Relieve Mate, Wireframe 3D, Plexus, Mapping Blanco, Cyber, Op-Art B&W, Wormholes, Láser/Piro, Cosmos y más) ~11 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1641,6 +1641,36 @@ export const WIZARD_PRESETS = [
     styleMode: 0,
     startGen: 504,
     palettes: [16, 20, 22, 24, 27, 28]
+  },
+  {
+    id: 'MEGA_PACK_W7_64',
+    icon: '🪩',
+    title: 'OLEADA 7: DISCO, MATE 3D, EDGE & PLEXUS (64)',
+    badge: 'OLEADA 7',
+    desc: '64 estilos únicos x16: DSC16 Discoball Tech, DSP16 Muros Negro Mate 3D, EDG16 Esculturas Möbius/Wire y PLX16 Plexus 3D.',
+    pool: 'WIZ_W7_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 568,
+    palettes: [16, 20, 22, 24, 27, 28]
+  },
+  {
+    id: 'MEGA_PACK_W8_64',
+    icon: '🕳️',
+    title: 'OLEADA 8: BLANCO 3D, SYNTH, OP-ART & TRINCHERA (64)',
+    badge: 'OLEADA 8',
+    desc: '64 estilos únicos x16: WHT16 Mapping Blanco 3D, SYN16 Ciudades/PCB Cyber, DRK16 Op-Art B&W Moiré y WRM16 Wormholes/Trinchera.',
+    pool: 'WIZ_W8_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 632,
+    palettes: [14, 16, 20, 22, 25, 28]
   },
   {
     id: 'PACK_48_LOOPS_248',
@@ -2142,7 +2172,15 @@ export const SUPER_BANKS = [
   { id: 'G_AUD16', label: '🔊 AUD16 SUB/TESLA', title: '🔊 AUD16 SUB/TESLA (16): SUBWOOFERS 3D, VU METERS ANALÓGICOS, ENGRANAJES & TESLA', color: '#ef4444', banks: ['AUD16'] },
   { id: 'G_SPH16', label: '🪩 SPH16 ESFERAS', title: '🪩 SPH16 ESFERAS (16): ESFERAS VIDRIERA, BOLA ESPEJO, RUBIK LED & GEODÉSICAS', color: '#38bdf8', banks: ['SPH16'] },
   { id: 'G_POL16', label: '💎 POL16 CRISTAL 3D', title: '💎 POL16 CRISTAL 3D (16): CUBO PLASMA, GIROSCOPIO, GLITCH X & PENTÁGONOS', color: '#a855f7', banks: ['POL16'] },
-  { id: 'G_ORG16', label: '🧬 ORG16 MICRO/BIO', title: '🧬 ORG16 MICRO/BIO (16): ANÉMONAS BIOLUM, SINAPSIS 3D, CORAL & FILIGRANA', color: '#10b981', banks: ['ORG16'] }
+  { id: 'G_ORG16', label: '🧬 ORG16 MICRO/BIO', title: '🧬 ORG16 MICRO/BIO (16): ANÉMONAS BIOLUM, SINAPSIS 3D, CORAL & FILIGRANA', color: '#10b981', banks: ['ORG16'] },
+  { id: 'G_DSC16', label: '🪩 DSC16 DISCOBALL', title: '🪩 DSC16 DISCOBALL (16): BOLAS DISCO LED, PRISMAS RGB, ANILLOS EQ & RAYOS', color: '#f472b6', banks: ['DSC16'] },
+  { id: 'G_DSP16', label: '⬛ DSP16 RELIEVE MATE', title: '⬛ DSP16 RELIEVE MATE (16): MUROS OBSIDIANA, LADRILLOS, CRUCES & PANAL 3D', color: '#94a3b8', banks: ['DSP16'] },
+  { id: 'G_EDG16', label: '🔺 EDG16 EDGE WIRE', title: '🔺 EDG16 EDGE WIRE (16): MÖBIUS 3D, OJO HORUS, CUBOS LÁSER & WIREFRAME', color: '#f43f5e', banks: ['EDG16'] },
+  { id: 'G_PLX16', label: '🕸️ PLX16 PLEXUS 3D', title: '🕸️ PLX16 PLEXUS 3D (16): REDES NODALES, ICOSAEDROS, CONSTELACIONES & TOROS', color: '#38bdf8', banks: ['PLX16'] },
+  { id: 'G_WHT16', label: '🏛️ WHT16 BLANCO 3D', title: '🏛️ WHT16 BLANCO 3D (16): MAPPING ALABASTRO, ZIGURAT BAUHAUS, ARCOS & ORO', color: '#f8fafc', banks: ['WHT16'] },
+  { id: 'G_SYN16', label: '🏙️ SYN16 CYBER/PCB', title: '🏙️ SYN16 CYBER/PCB (16): VUELO PCB, METRÓPOLIS HOLO, ADN & CONDUCTOS', color: '#22d3ee', banks: ['SYN16'] },
+  { id: 'G_DRK16', label: '🌀 DRK16 DARK ARTS', title: '🌀 DRK16 DARK ARTS (16): MOIRÉ B&W, ESPIRALES ÓPTICAS, DAMERO & ESCHER', color: '#e2e8f0', banks: ['DRK16'] },
+  { id: 'G_WRM16', label: '🕳️ WRM16 WORMHOLE', title: '🕳️ WRM16 WORMHOLE (16): TRINCHERA ESTRELLA MUERTE, EVENT HORIZON & VECTOR HUD', color: '#fb923c', banks: ['WRM16'] }
 ];
 
 export const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];
@@ -2510,7 +2548,7 @@ export function createInitialState() {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
       loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 568)
-      lapTotalLoops: 568,      // Total de loops en la vuelta actual (568 en modo ALL)
+      lapTotalLoops: 696,      // Total de loops en la vuelta actual (696 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
