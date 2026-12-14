@@ -1555,9 +1555,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (952 LOOPS PRO)',
+    title: 'TODO EN AUTO (1016 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 952 loops en 60 súper-familias (Dark Matters, Trazadores 3D, Templos, Seda/Rayos, Blinders/VU, Speed Tunnels, Cuerdas, VJ Toolkit 2, Gimbal, Disco y más) ~15 horas sin repetir.',
+    desc: 'Recorre los 1016 loops en 64 súper-familias (Dark Matters, Trazadores 3D, Templos, Seda/Rayos, Blinders/VU, Speed Tunnels, Cuerdas, VJ Toolkit 2, Liquid 3D, Cosmos/Nebulosas, Radiation/Corazones, Cyber Cubes y más) ~16 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1731,6 +1731,21 @@ export const WIZARD_PRESETS = [
     styleMode: 0,
     startGen: 888,
     palettes: [16, 20, 22, 24, 27, 28]
+  },
+  {
+    id: 'MEGA_PACK_W13_64',
+    icon: '🚀',
+    title: 'OLEADA 13 FINAL: LIQUID, COSMOS, RADIANT & CYBER (64)',
+    badge: 'FINAL 1016',
+    desc: '64 estilos únicos x16: LIQ16 Esculturas Líquidas, CSM16 Galaxias/Nebulosas, RDN16 Radiación/Corazones y CYB16 Cyber Cubes Dark.',
+    pool: 'WIZ_W13_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 952,
+    palettes: [16, 18, 22, 24, 27, 29]
   },
   {
     id: 'PACK_48_LOOPS_248',
@@ -2256,7 +2271,11 @@ export const SUPER_BANKS = [
   { id: 'G_FLX16', label: '🎛️ FLX16 STAGE/CITY EQ', title: '🎛️ FLX16 STAGE/CITY EQ (16): BLINDERS TUNGSTENO, VÚMETROS HARDWARE & CITY EQ', color: '#f59e0b', banks: ['FLX16'] },
   { id: 'G_SPD16', label: '🚀 SPD16 SPEED TUNNEL', title: '🚀 SPD16 SPEED TUNNEL (16): CRISTALES CHRYSALIDS, HEXONYX ORO, DOMO & COPO', color: '#a855f7', banks: ['SPD16'] },
   { id: 'G_LNG16', label: '🎻 LNG16 STRING THEORY', title: '🎻 LNG16 STRING THEORY (16): CURVAS ARMÓNICAS, ARPAS NEÓN, MANIC & TUBOS PLASMA', color: '#4ade80', banks: ['LNG16'] },
-  { id: 'G_VJT16', label: '❄️ VJT16 TOOLKIT 2', title: '❄️ VJT16 TOOLKIT 2 (16): HACES HIELO CIAN, CRIO HEX, MOTOR FUTURO & SAWBLADES', color: '#38bdf8', banks: ['VJT16'] }
+  { id: 'G_VJT16', label: '❄️ VJT16 TOOLKIT 2', title: '❄️ VJT16 TOOLKIT 2 (16): HACES HIELO CIAN, CRIO HEX, MOTOR FUTURO & SAWBLADES', color: '#38bdf8', banks: ['VJT16'] },
+  { id: 'G_LIQ16', label: '💧 LIQ16 LIQUID 3D', title: '💧 LIQ16 LIQUID 3D (16): GEL SUBMARINO, ONDAS NEÓN, MIEL ORO & ESCULTURAS GLOSSY', color: '#22d3ee', banks: ['LIQ16'] },
+  { id: 'G_CSM16', label: '🌌 CSM16 COSMOS NEBULA', title: '🌌 CSM16 COSMOS NEBULA (16): COMETAS, NEBULOSA ÁGUILA/HÉLICE, AGUJEROS NEGROS & HYPERWARP', color: '#a855f7', banks: ['CSM16'] },
+  { id: 'G_RDN16', label: '☢️ RDN16 RADIANT & HEARTS', title: '☢️ RDN16 RADIANT & HEARTS (16): MUROS VERDES RADIACIÓN, BOKEH, CRISTAL BIO & CORAZONES 3D', color: '#84cc16', banks: ['RDN16'] },
+  { id: 'G_CYB16', label: '🖤 CYB16 BLACK CYBER', title: '🖤 CYB16 BLACK CYBER (16): CUBOS NEÓN OBSIDIANA, ANTIMATERIA, MATRIZ & PUZZLE MONOLITOS', color: '#f43f5e', banks: ['CYB16'] }
 ];
 
 export const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];
@@ -2624,7 +2643,7 @@ export function createInitialState() {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
       loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 568)
-      lapTotalLoops: 952,      // Total de loops en la vuelta actual (952 en modo ALL)
+      lapTotalLoops: 1016,      // Total de loops en la vuelta actual (1016 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)

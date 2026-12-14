@@ -954,11 +954,83 @@ export const EXTRA_GENERATORS_200 = [
   { id: 948, bank: 'VJT16', code: 'VJT16-949', name: 'MOTOR FUTURISTA ENGINE', shortName: 'FUTURE ENGINE', category: 'TECH / MOTOR', description: 'Engranaje luminoso verde menta rodeando núcleo violeta.' },
   { id: 949, bank: 'VJT16', code: 'VJT16-950', name: 'OJO CIBERNÉTICO OPEN EYE', shortName: 'OPEN YOUR EYE', category: 'TECH / OJO', description: 'Párpados neón esmeralda enmarcando iris radial violeta.' },
   { id: 950, bank: 'VJT16', code: 'VJT16-951', name: 'SIERRAS ROTATORIAS MECHA', shortName: 'SAWBLADES', category: 'TECH / SIERRA', description: 'Disco dentado rotatorio de alta velocidad violeta/menta.' },
-  { id: 951, bank: 'VJT16', code: 'VJT16-952', name: 'ESTRUCTURA SIMÉTRICA TECH', shortName: 'TECH CROSSING', category: 'TECH / SIMETRÍA', description: 'Vigas diagonales cian y carmesí en simetría arquitectónica.' }
+  { id: 951, bank: 'VJT16', code: 'VJT16-952', name: 'ESTRUCTURA SIMÉTRICA TECH', shortName: 'TECH CROSSING', category: 'TECH / SIMETRÍA', description: 'Vigas diagonales cian y carmesí en simetría arquitectónica.' },
+
+  // --- LIQUID 3D & ESCULTURAS GLOSSY (LIQ16: 952..967) ---
+  { id: 952, bank: 'LIQ16', code: 'LIQ16-953', name: 'GEL SUBMARINO FLUORESCENTE', shortName: 'UNDERWATER GEL', category: 'LIQUID / GEL', description: 'Ondas viscosas abisales con refracción cáustica cian y turquesa.' },
+  { id: 953, bank: 'LIQ16', code: 'LIQ16-954', name: 'MALLA LÍQUIDA AZUL PROFUNDO', shortName: 'WATER MESH', category: 'LIQUID / MALLA', description: 'Retícula oceánica ondulante con nodos luminosos azules.' },
+  { id: 954, bank: 'LIQ16', code: 'LIQ16-955', name: 'REJILLA TOPOGRÁFICA 4D', shortName: '4D TOPO GRID', category: 'LIQUID / TOPO', description: 'Curvas de nivel hiperdimensionales con deformación elástica.' },
+  { id: 955, bank: 'LIQ16', code: 'LIQ16-956', name: 'FLUIDO ELÉCTRICO ALIENÍGENA', shortName: 'ALIEN ELECTRIC', category: 'LIQUID / PLASMA', description: 'Corrientes bioeléctricas verdes y magenta en fluido vivo.' },
+  { id: 956, bank: 'LIQ16', code: 'LIQ16-957', name: 'AJEDREZ LÍQUIDO EN FLUJO', shortName: 'CHECKERED FLOW', category: 'LIQUID / FLOW', description: 'Tablero deformado por ondas sinusoidales con brillo especular.' },
+  { id: 957, bank: 'LIQ16', code: 'LIQ16-958', name: 'FISURA DIMENSIONAL LÍQUIDA', shortName: 'DIMENSIONAL RIFT', category: 'LIQUID / RIFT', description: 'Grieta gravitatoria entre capas de mercurio líquido neón.' },
+  { id: 958, bank: 'LIQ16', code: 'LIQ16-959', name: 'DESTRUCTOR DE REJILLA LÍQUIDA', shortName: 'GRID DESTROYER', category: 'LIQUID / WARP', description: 'Ondas de choque rompiendo una malla geométrica en relieve.' },
+  { id: 959, bank: 'LIQ16', code: 'LIQ16-960', name: 'MIEL DORADA EN DEFORMACIÓN', shortName: 'HONEY WARP', category: 'LIQUID / ORO', description: 'Volutas densas de néctar dorado metálico bajo foco cenital.' },
+  { id: 960, bank: 'LIQ16', code: 'LIQ16-961', name: 'SUEÑO LÍQUIDO NEÓN', shortName: 'LIQUID DREAM', category: 'LIQUID / NEÓN', description: 'Cintas oníricas de neón rosa y cian fundidas en agua.' },
+  { id: 961, bank: 'LIQ16', code: 'LIQ16-962', name: 'REJILLA LÍQUIDA CURVADA', shortName: 'CURVED GRID', category: 'LIQUID / CURVA', description: 'Malla elástica arqueada con tensión superficial iridescente.' },
+  { id: 962, bank: 'LIQ16', code: 'LIQ16-963', name: 'CILIOS DE FUEGO NEÓN', shortName: 'NEON CILIA', category: 'LIQUID / FUEGO', description: 'Filamentos vibrantes incandescentes flotando en corriente térmica.' },
+  { id: 963, bank: 'LIQ16', code: 'LIQ16-964', name: 'BLOQUES CROMO EN EJE', shortName: 'AXIS CHROME', category: 'ESCULTURA / 3D', description: 'Bloques cromados deslizándose sobre eje central con reflejo líquido.' },
+  { id: 964, bank: 'LIQ16', code: 'LIQ16-965', name: 'TONEL DE GEL LÍQUIDO 3D', shortName: 'BARREL GEL', category: 'ESCULTURA / 3D', description: 'Cilindro translúcido giratorio con refracción de gelatina neón.' },
+  { id: 965, bank: 'LIQ16', code: 'LIQ16-966', name: 'CONO PENDULAR PLATA 3D', shortName: 'CONE SWING', category: 'ESCULTURA / 3D', description: 'Conos de plata pulida balanceándose en órbita especular.' },
+  { id: 966, bank: 'LIQ16', code: 'LIQ16-967', name: 'CONCHA RECORTADA VIOLETA', shortName: 'CUTOUT SHELL', category: 'ESCULTURA / 3D', description: 'Cúpula orgánica perforada con luz interior violeta y cromo.' },
+  { id: 967, bank: 'LIQ16', code: 'LIQ16-968', name: 'CUENTAS DE CRISTAL RUBÍ', shortName: 'GLASS BEADS', category: 'ESCULTURA / 3D', description: 'Esferas vítreas color rubí colisionando con brillo cáustico.' },
+
+  // --- COSMOS, NEBULOSAS Y GALAXIAS (CSM16: 968..983) ---
+  { id: 968, bank: 'CSM16', code: 'CSM16-969', name: 'COMETA ARMAGEDÓN ÍGNEO', shortName: 'ARMAGGEDON COMET', category: 'COSMOS / COMETA', description: 'Núcleo meteórico ardiente atravesando lluvia de brasas estelares.' },
+  { id: 969, bank: 'CSM16', code: 'CSM16-970', name: 'ORBE CELESTIAL AZUL 3D', shortName: 'CELESTIAL ORB', category: 'COSMOS / ORBE', description: 'Esfera planetaria atmosférica rodeada de halos azul zafiro.' },
+  { id: 970, bank: 'CSM16', code: 'CSM16-971', name: 'COMETA DE HIELO Y ESTELA', shortName: 'ICE COMET', category: 'COSMOS / COMETA', description: 'Cometa glacial con cola de cristales cian en órbita rápida.' },
+  { id: 971, bank: 'CSM16', code: 'CSM16-972', name: 'LUCIÉRNAGAS CÓSMICAS ENJAMBRE', shortName: 'COSMIC FIREFLIES', category: 'COSMOS / POLVO', description: 'Miríada de esporas doradas y esmeralda flotando en nebulosa.' },
+  { id: 972, bank: 'CSM16', code: 'CSM16-973', name: 'NEBULOSA DEL ÁGUILA DORADA', shortName: 'EAGLE NEBULA', category: 'COSMOS / NEBULOSA', description: 'Pilares cósmicos de gas ámbar y oro iluminados desde el núcleo.' },
+  { id: 973, bank: 'CSM16', code: 'CSM16-974', name: 'POZO GRAVITATORIO GALÁCTICO', shortName: 'GRAVITY WELL', category: 'COSMOS / GALAXIA', description: 'Espiral de acreción curvando el espacio-tiempo hacia el centro.' },
+  { id: 974, bank: 'CSM16', code: 'CSM16-975', name: 'OJO DE LA NEBULOSA HÉLICE', shortName: 'HELIX NEBULA', category: 'COSMOS / NEBULOSA', description: 'Anillo planetario multicolor con iris estelar pulsante.' },
+  { id: 975, bank: 'CSM16', code: 'CSM16-976', name: 'CINTURÓN DE ASTEROIDES NEÓN', shortName: 'ASTEROID BELT', category: 'COSMOS / CAMPO', description: 'Rocas espaciales iluminadas por destellos de plasma orbital.' },
+  { id: 976, bank: 'CSM16', code: 'CSM16-977', name: 'CORRIENTE ASTRAL EN HIPERESPACIO', shortName: 'ASTRAL FLOW', category: 'COSMOS / WARP', description: 'Flujo estelar continuo en perspectiva profunda hacia el infinito.' },
+  { id: 977, bank: 'CSM16', code: 'CSM16-978', name: 'NEBULOSA BIPOLAR GEMELA', shortName: 'BIPOLAR NEBULA', category: 'COSMOS / NEBULOSA', description: 'Doble chorro de plasma ionizado emergiendo de estrella central.' },
+  { id: 978, bank: 'CSM16', code: 'CSM16-979', name: 'LLUVIA DE RAYOS CÓSMICOS', shortName: 'COSMIC RAYS', category: 'COSMOS / RAYOS', description: 'Trazos de partículas de alta energía atravesando el vacío.' },
+  { id: 979, bank: 'CSM16', code: 'CSM16-980', name: 'ANILLO DE MATERIA OSCURA', shortName: 'DARK MATTER RING', category: 'COSMOS / AGUJERO', description: 'Horizonte de sucesos negro rodeado por disco de luz violeta.' },
+  { id: 980, bank: 'CSM16', code: 'CSM16-981', name: 'NÚCLEO GALÁCTICO EN ROTACIÓN', shortName: 'GALAXY SPIN', category: 'COSMOS / GALAXIA', description: 'Brazos espirales de miles de estrellas girando en sincronía.' },
+  { id: 981, bank: 'CSM16', code: 'CSM16-982', name: 'DESTELLO ESTELAR GLITTER BASH', shortName: 'GLITTER BASH', category: 'COSMOS / DESTELLO', description: 'Explosión de estrellas centelleantes con bokeh prismático.' },
+  { id: 982, bank: 'CSM16', code: 'CSM16-983', name: 'HIPERESPACIO INFRARROJO', shortName: 'INFRARED WARP', category: 'COSMOS / WARP', description: 'Salto a velocidad luz en espectro térmico carmesí y ámbar.' },
+  { id: 983, bank: 'CSM16', code: 'CSM16-984', name: 'NÚCLEO DE REACCIÓN SOLAR', shortName: 'SOLAR REACTION', category: 'COSMOS / SOL', description: 'Fusión termonuclear coronal con llamaradas magnéticas en bucle.' },
+
+  // --- RADIACIÓN VERDE Y CORAZONES ESCENARIO (RDN16: 984..999) ---
+  { id: 984, bank: 'RDN16', code: 'RDN16-985', name: 'MURO DE RADIACIÓN PERSECUTOR', shortName: 'CHASER WALL', category: 'RADIACIÓN / LED', description: 'Panel matricial verde ácido con barridos de energía radioactiva.' },
+  { id: 985, bank: 'RDN16', code: 'RDN16-986', name: 'LABERINTO DE ALAMBRE RADIOACTIVO', shortName: 'WIRE MAZE', category: 'RADIACIÓN / MALLA', description: 'Rutas electrónicas verde fósforo en perspectiva ortogonal.' },
+  { id: 986, bank: 'RDN16', code: 'RDN16-987', name: 'ONDA DE ARCO RADIOACTIVO', shortName: 'ARC WAVE', category: 'RADIACIÓN / ONDA', description: 'Arcos voltaicos verde lima expandiéndose por pulso subgrave.' },
+  { id: 987, bank: 'RDN16', code: 'RDN16-988', name: 'ESFERAS BIO-EMISORAS 3D', shortName: 'BIO SPHERES', category: 'RADIACIÓN / 3D', description: 'Burbujas bioluminiscentes flotando en cámara verde neón.' },
+  { id: 988, bank: 'RDN16', code: 'RDN16-989', name: 'CLÚSTER EMISOR 3D RADIOACTIVO', shortName: 'EMITTER CLUSTER', category: 'RADIACIÓN / 3D', description: 'Racimo de nodos cristalinos emitiendo radiación esmeralda.' },
+  { id: 989, bank: 'RDN16', code: 'RDN16-990', name: 'CRISTAL DE RADIACIÓN PURA', shortName: 'RAD CRYSTAL', category: 'RADIACIÓN / CRISTAL', description: 'Prisma octaedro facetado irradiando haces verde tóxico.' },
+  { id: 990, bank: 'RDN16', code: 'RDN16-991', name: 'PARTÍCULAS DE LUZ BOKEH', shortName: 'LIGHT BOKEH', category: 'RADIACIÓN / BOKEH', description: 'Discos luminosos suaves en profundidad de campo verde y oro.' },
+  { id: 991, bank: 'RDN16', code: 'RDN16-992', name: 'ANILLO DE LUZ PENETRANTE', shortName: 'SHINING RING', category: 'RADIACIÓN / ANILLO', description: 'Aro de eclipse atravesado por haces volumétricos brillantes.' },
+  { id: 992, bank: 'RDN16', code: 'RDN16-993', name: 'ESTALLIDO DE ENERGÍA ESTELAR', shortName: 'STAR BURST', category: 'RADIACIÓN / BURST', description: 'Supernova geométrica verde y cian con rayos radiales.' },
+  { id: 993, bank: 'RDN16', code: 'RDN16-994', name: 'RAYOS EN SUPERFICIE DE AGUA', shortName: 'SURFACE RAYS', category: 'RADIACIÓN / CÁUSTICA', description: 'Reflejos líquidos verdes bajo cortina de rayos cenitales.' },
+  { id: 994, bank: 'RDN16', code: 'RDN16-995', name: 'CORAZÓN DE RAYOS DORADOS', shortName: 'GOLD RAY HEART', category: 'CORAZÓN / ORO', description: 'Corazón 3D ceremonial irradiando haces de luz dorada.' },
+  { id: 995, bank: 'RDN16', code: 'RDN16-996', name: 'CORAZÓN DE CUENTAS DE ORO', shortName: 'BEADED HEART', category: 'CORAZÓN / JOYA', description: 'Escultura cardíaca formada por esferas doradas brillantes.' },
+  { id: 996, bank: 'RDN16', code: 'RDN16-997', name: 'CORAZÓN ALADO DE ORO 3D', shortName: 'WINGED HEART', category: 'CORAZÓN / ALAS', description: 'Emblema cardíaco dorado con alas simétricas en relieve.' },
+  { id: 997, bank: 'RDN16', code: 'RDN16-998', name: 'CORAZÓN DE PERLAS ZAFIRO', shortName: 'SAPPHIRE HEART', category: 'CORAZÓN / ZAFIRO', description: 'Corazón facetado azul zafiro rodeado de cuentas cristalinas.' },
+  { id: 998, bank: 'RDN16', code: 'RDN16-999', name: 'MONOLITO CORAZÓN PÚRPURA', shortName: 'PURPLE HEART', category: 'CORAZÓN / NEÓN', description: 'Monolito cardíaco púrpura y magenta con halo escénico.' },
+  { id: 999, bank: 'RDN16', code: 'RDN16-1000', name: 'COLLAGE DE CORAZONES CROMO', shortName: 'CHROME HEARTS', category: 'CORAZÓN / CROMO', description: 'Mosaico rítmico de corazones cromados reflejando focos.' },
+
+  // --- BLACK CUBE XL & CYBER SPACES (CYB16: 1000..1015) ---
+  { id: 1000, bank: 'CYB16', code: 'CYB16-1001', name: 'CUBO APEX CON COSTURAS NEÓN', shortName: 'APEX CUBE', category: 'CYBER / CUBO', description: 'Monolito cúbico negro mate con aristas láser neón afiladas.' },
+  { id: 1001, bank: 'CYB16', code: 'CYB16-1002', name: 'CLÚSTER VÓRTICE APEX 3D', shortName: 'APEX VORTEX', category: 'CYBER / VÓRTICE', description: 'Cúmulo de cubos negros girando en remolino electromagnético.' },
+  { id: 1002, bank: 'CYB16', code: 'CYB16-1003', name: 'PILA DE OBSIDIANA LUMINOSA', shortName: 'OBSIDIAN STACK', category: 'CYBER / MONOLITO', description: 'Estratos de obsidiana oscura con hendiduras de luz cálida.' },
+  { id: 1003, bank: 'CYB16', code: 'CYB16-1004', name: 'CUBO NEGRO CRUZ RGB', shortName: 'CUBE RGB CROSS', category: 'CYBER / CUBO', description: 'Cubo oscuro surcado por cruceta láser tricolor RGB.' },
+  { id: 1004, bank: 'CYB16', code: 'CYB16-1005', name: 'CUBO NEGRO COSTURA LIMA', shortName: 'CUBE LIME SEAM', category: 'CYBER / CUBO', description: 'Bloque negro mate hendido por ranura verde lima quirúrgica.' },
+  { id: 1005, bank: 'CYB16', code: 'CYB16-1006', name: 'CUBO NEGRO X MAGENTA', shortName: 'CUBE MAGENTA X', category: 'CYBER / CUBO', description: 'Cara cúbica obsidiana marcada con aspa luminosa magenta.' },
+  { id: 1006, bank: 'CYB16', code: 'CYB16-1007', name: 'ENJAMBRE VÓXEL CUBO NEGRO', shortName: 'VOXEL SWARM', category: 'CYBER / VÓXEL', description: 'Cientos de micro-cubos oscuros levitando con bordes dorados.' },
+  { id: 1007, bank: 'CYB16', code: 'CYB16-1008', name: 'CÁMARA DE ANTIMATERIA', shortName: 'ANTIMATTER ROOM', category: 'CYBER / SALA', description: 'Recinto futurista oscuro con núcleo de antimateria cian.' },
+  { id: 1008, bank: 'CYB16', code: 'CYB16-1009', name: 'ORBES CYBER AQUATICA AZUL', shortName: 'AQUATICA ORBS', category: 'CYBER / ORBES', description: 'Esferas holográficas azul ártico dentro de bóveda cibernética.' },
+  { id: 1009, bank: 'CYB16', code: 'CYB16-1010', name: 'ESCENARIO MATRIZ CIRCULAR', shortName: 'CIRCULAR MATRIX', category: 'CYBER / STAGE', description: 'Plataforma anular digital con columnas de datos en círculo.' },
+  { id: 1010, bank: 'CYB16', code: 'CYB16-1011', name: 'CINTAS TECH CLÁSICAS 3D', shortName: 'TECH RIBBONS', category: 'CYBER / CINTAS', description: 'Bandas vectoriales metálicas surcando espacio oscuro.' },
+  { id: 1011, bank: 'CYB16', code: 'CYB16-1012', name: 'PORTAL DE FLUJO CINÉTICO', shortName: 'MOTION PORTAL', category: 'CYBER / PORTAL', description: 'Umbral geométrico en movimiento continuo con trazos cian.' },
+  { id: 1012, bank: 'CYB16', code: 'CYB16-1013', name: 'HAZ DE CORAZA OSCURA', shortName: 'DARK SHELL BEAM', category: 'CYBER / LÁSER', description: 'Coraza segmentada negra filtrando potente haz blanco azulado.' },
+  { id: 1013, bank: 'CYB16', code: 'CYB16-1014', name: 'ANILLOS DEREZED NEÓN', shortName: 'DEREZED RINGS', category: 'CYBER / ANILLOS', description: 'Aros digitales desintegrándose en bloques de luz estilo grid.' },
+  { id: 1014, bank: 'CYB16', code: 'CYB16-1015', name: 'MONOLITO PUZZLE BOX', shortName: 'PUZZLE MONOLITH', category: 'CYBER / CUBO', description: 'Cubo rompecabezas mecánico subdividido con juntas doradas.' },
+  { id: 1015, bank: 'CYB16', code: 'CYB16-1016', name: 'CINTAS DE PLATA LUMINOSA', shortName: 'SILVERLIGHT', category: 'CYBER / CINTAS', description: 'Lazos plateados y cromo deslizándose con reflejo quirúrgico.' }
 ];
 
 export const EXTRA_CURATED_LOOKS_200 = {};
-for (let id = 120; id < 952; id++) {
+for (let id = 120; id < 1016; id++) {
   const bankIdx = Math.floor((id - 120) / 8);
   const presetPalettes = [
     [16, 20, 22, 14], // NEO
@@ -1064,7 +1136,15 @@ for (let id = 120; id < 952; id++) {
     [27, 22, 16, 24], // LNG16 A
     [14, 28, 20, 25], // LNG16 B
     [16, 20, 24, 22], // VJT16 A
-    [28, 18, 27, 14]  // VJT16 B
+    [28, 18, 27, 14], // VJT16 B
+    [16, 19, 22, 24], // LIQ16 A
+    [27, 29, 21, 18], // LIQ16 B
+    [18, 25, 22, 16], // CSM16 A
+    [27, 24, 29, 20], // CSM16 B
+    [20, 21, 24, 28], // RDN16 A
+    [18, 29, 22, 27], // RDN16 B
+    [24, 16, 28, 29], // CYB16 A
+    [22, 20, 27, 18]  // CYB16 B
   ];
   EXTRA_CURATED_LOOKS_200[id] = {
     palettes: presetPalettes[bankIdx] || [20, 22, 24, 27],
