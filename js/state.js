@@ -1555,9 +1555,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (824 LOOPS PRO)',
+    title: 'TODO EN AUTO (952 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 824 loops en 52 súper-familias (Gimbal, Fractales C4D, Star War Gates, Squared Off, Esferas LED, Trusses Rubí, EQ 3D, Tunnel Vision, Disco, Mapping y más) ~13 horas sin repetir.',
+    desc: 'Recorre los 952 loops en 60 súper-familias (Dark Matters, Trazadores 3D, Templos, Seda/Rayos, Blinders/VU, Speed Tunnels, Cuerdas, VJ Toolkit 2, Gimbal, Disco y más) ~15 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1701,6 +1701,36 @@ export const WIZARD_PRESETS = [
     styleMode: 0,
     startGen: 760,
     palettes: [14, 16, 20, 22, 25, 28]
+  },
+  {
+    id: 'MEGA_PACK_W11_64',
+    icon: '🕸️',
+    title: 'OLEADA 11: OBSIDIANA, TRAZAS, TEMPLO & SEDA (64)',
+    badge: 'OLEADA 11',
+    desc: '64 estilos únicos x16: DKM16 Obsidiana Mate, TRC16 Fibra Óptica/Nudos, INT16 Templos Sagrados y RAD16 Seda Líquida/Rayos.',
+    pool: 'WIZ_W11_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 824,
+    palettes: [14, 16, 20, 22, 25, 28]
+  },
+  {
+    id: 'MEGA_PACK_W12_64',
+    icon: '⚡',
+    title: 'OLEADA 12: BLINDERS, SPEED, CUERDAS & VJT2 (64)',
+    badge: 'OLEADA 12',
+    desc: '64 estilos únicos x16: FLX16 Blinders/City EQ, SPD16 Speed Tunnels, LNG16 String Theory y VJT16 Láseres Hielo Cian.',
+    pool: 'WIZ_W12_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 888,
+    palettes: [16, 20, 22, 24, 27, 28]
   },
   {
     id: 'PACK_48_LOOPS_248',
@@ -2218,7 +2248,15 @@ export const SUPER_BANKS = [
   { id: 'G_ORB16', label: '✨ ORB16 MATRIZ LED', title: '✨ ORB16 MATRIZ LED (16): ESFERAS LED ESPECULARES, AUTOPISTA VERDE & STAGE CURVO', color: '#34d399', banks: ['ORB16'] },
   { id: 'G_RBG16', label: '❤️ RBG16 TRUSS RUBÍ', title: '❤️ RBG16 TRUSS RUBÍ (16): TRUSSES CRISTAL ROJO, CORAZÓN ECG, SUBWOOFERS & TECHO', color: '#f43f5e', banks: ['RBG16'] },
   { id: 'G_EQX16', label: '📊 EQX16 EQ & ☆', title: '📊 EQX16 EQ & ESTRELLAS (16): ESFERA DISCO EQ, OLA PERLAS ROSA & CONSTELACIONES', color: '#a855f7', banks: ['EQX16'] },
-  { id: 'G_TUN16', label: '🕳 TUN16 TUNNEL 3D', title: '🕳 TUN16 TUNNEL 3D (16): TÚNELES VOXEL CIAN, CIRCUITOS NEÓN & TELARAÑA GEODÉSICA', color: '#22d3ee', banks: ['TUN16'] }
+  { id: 'G_TUN16', label: '🕳 TUN16 TUNNEL 3D', title: '🕳 TUN16 TUNNEL 3D (16): TÚNELES VOXEL CIAN, CIRCUITOS NEÓN & TELARAÑA GEODÉSICA', color: '#22d3ee', banks: ['TUN16'] },
+  { id: 'G_DKM16', label: '🖤 DKM16 DARK MATTERS', title: '🖤 DKM16 DARK MATTERS (16): FIBRA CARBONO, BRUTALISMO VERDE NEÓN & NEO-GLITCH', color: '#94a3b8', banks: ['DKM16'] },
+  { id: 'G_TRC16', label: '〰️ TRC16 TRACERS 3D', title: '〰️ TRC16 TRACERS 3D (16): FIBRA ÓPTICA, CROMO TRENZADO, CHAKRA & NUDOS LISSAJOUS', color: '#f472b6', banks: ['TRC16'] },
+  { id: 'G_INT16', label: '⛩️ INT16 TEMPLOS 3D', title: '⛩️ INT16 TEMPLOS 3D (16): MANDALAS ESMERALDA/RUBÍ, LOTO ORO & CINTAS BOKEH', color: '#fbbf24', banks: ['INT16'] },
+  { id: 'G_RAD16', label: '🌅 RAD16 SEDA/RAYOS', title: '🌅 RAD16 SEDA/RAYOS (16): SEDA LÍQUIDA 3D, HACES ABISALES, CRISSX & LUZ DORADA', color: '#fb923c', banks: ['RAD16'] },
+  { id: 'G_FLX16', label: '🎛️ FLX16 STAGE/CITY EQ', title: '🎛️ FLX16 STAGE/CITY EQ (16): BLINDERS TUNGSTENO, VÚMETROS HARDWARE & CITY EQ', color: '#f59e0b', banks: ['FLX16'] },
+  { id: 'G_SPD16', label: '🚀 SPD16 SPEED TUNNEL', title: '🚀 SPD16 SPEED TUNNEL (16): CRISTALES CHRYSALIDS, HEXONYX ORO, DOMO & COPO', color: '#a855f7', banks: ['SPD16'] },
+  { id: 'G_LNG16', label: '🎻 LNG16 STRING THEORY', title: '🎻 LNG16 STRING THEORY (16): CURVAS ARMÓNICAS, ARPAS NEÓN, MANIC & TUBOS PLASMA', color: '#4ade80', banks: ['LNG16'] },
+  { id: 'G_VJT16', label: '❄️ VJT16 TOOLKIT 2', title: '❄️ VJT16 TOOLKIT 2 (16): HACES HIELO CIAN, CRIO HEX, MOTOR FUTURO & SAWBLADES', color: '#38bdf8', banks: ['VJT16'] }
 ];
 
 export const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];
@@ -2586,7 +2624,7 @@ export function createInitialState() {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
       loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 568)
-      lapTotalLoops: 824,      // Total de loops en la vuelta actual (824 en modo ALL)
+      lapTotalLoops: 952,      // Total de loops en la vuelta actual (952 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
