@@ -153,7 +153,7 @@ void main() {
     vec2 qp = p * rot2D(t * 0.25 + fi * 0.52);
     float dT1 = abs(sdEquilateralTriangle(qp, rad));
     float dT2 = abs(sdEquilateralTriangle(qp * rot2D(PI), rad));
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.84, 1.0, z));
     col += renderNeonTube(min(dT1, dT2), w, proPalette(fract(z * 0.65 + 0.12))) * env * 0.85;
   }
 
@@ -320,7 +320,7 @@ void main() {
     float prog = fract(fi / float(STARS) + t * 0.18);
     float a = prog * TAU * 2.5 + t * 0.4;
     vec2 pos = vec2(cos(a), sin(a)) * prog * 0.85;
-    float env = smoothstep(0.04, 0.22, prog) * smoothstep(1.0, 0.84, prog);
+    float env = smoothstep(0.04, 0.22, prog) * (1.0 - smoothstep(0.84, 1.0, prog));
     vec3 sc = proPalette(fract(prog * 0.75 + 0.15));
     col += sc * exp(-length(p - pos) * 24.0) * env * 1.05;
   }
@@ -559,7 +559,7 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.46;
   float curtain = sin(p.x * 12.0 + snoise2D(vec2(p.x * 3.0, t * 0.6)) * 2.5);
-  float rise = smoothstep(0.85, -0.75, p.y);
+  float rise = (1.0 - smoothstep(-0.75, 0.85, p.y));
   vec3 cFire = mix(vec3(1.0, 0.36, 0.04), proPalette(0.10), 0.30);
   vec3 col = cFire * pow(max(0.5 + 0.5 * curtain, 0.0001), 1.6) * rise * 1.15;
 
@@ -582,7 +582,7 @@ void main() {
     float fi = float(i);
     vec2 pos = vec2(cos(fi * 1.7 + t * 0.35), sin(fi * 2.3 - t * 0.28)) * (0.28 + 0.48 * hash11(fi));
     float d = length(p - pos);
-    col += proPalette(fract(fi * 0.14 + 0.15)) * smoothstep(0.08, 0.02, d) * 0.45;
+    col += proPalette(fract(fi * 0.14 + 0.15)) * (1.0 - smoothstep(0.02, 0.08, d)) * 0.45;
   }
 
   vec3 color = proGrade(col);

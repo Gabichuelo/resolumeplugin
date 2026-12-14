@@ -599,7 +599,7 @@ void main() {
   float a = atan(p.y, p.x);
   float streaks = fract(0.9 / max(r, 0.05) + t * 2.4 + hash11(floor((a + PI) / TAU * 42.0)));
   float fa = abs(fract((a + PI) / TAU * 42.0) - 0.5);
-  float beam = exp(-fa * 16.0) * smoothstep(0.1, 0.35, streaks) * smoothstep(0.9, 0.4, streaks);
+  float beam = exp(-fa * 16.0) * smoothstep(0.1, 0.35, streaks) * (1.0 - smoothstep(0.4, 0.9, streaks));
   vec3 cInfra = mix(vec3(1.0, 0.38, 0.06), proPalette(0.08), 0.28);
   vec3 col = cInfra * beam * smoothstep(0.06, 0.32, r) * 1.25;
 

@@ -95,7 +95,7 @@ void main() {
     qp.x *= 1.0 + 0.35 * sin(t * 0.8 + fi);
     float dRing = abs(length(qp) - rad);
     float seg = smoothstep(0.12, 0.22, fract(atan(qp.y, qp.x) / TAU * 3.0));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     vec3 rc = mix(proPalette(0.84), proPalette(0.52), mod(fi, 2.0));
     col += renderNeonTube(dRing, w * (0.5 + 0.6 * z), rc) * seg * env * 0.92;
   }
@@ -177,7 +177,7 @@ void main() {
     vec2 pR = (p - vec2( xOff, 0.0)) * rot2D(-sin(t * 0.7 + fi) * 0.15);
     float dL = sdRoundedBox(pL, vec2(sc * 0.28, sc * 1.15), 0.015);
     float dR = sdRoundedBox(pR, vec2(sc * 0.28, sc * 1.15), 0.015);
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
     vec3 pc = mix(proPalette(0.84), proPalette(0.52), mod(fi, 2.0));
     col = mix(col, vec3(0.03, 0.035, 0.05), (flatFill(dL) + flatFill(dR)) * env * 0.8);
     col += (renderNeonTube(abs(dL), w, pc) + renderNeonTube(abs(dR), w, pc)) * env * 0.88;
@@ -204,7 +204,7 @@ void main() {
     float rad = 0.065 * exp(z * 3.0) * (0.85 + 0.25 * uScale);
     vec2 qp = p * rot2D(sin(t * 0.45 + z * 1.8) * 0.32);
     float dSq = abs(sdSquare(qp, rad));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     vec3 fc = mix(proPalette(0.84), proPalette(0.52), z);
     col += renderNeonTube(dSq, w * (0.5 + 0.6 * z), fc) * env * 0.85;
   }
@@ -281,7 +281,7 @@ void main() {
     float yOff = (0.5 - z) * 0.45;
     float halfW = 0.22 + z * 0.92;
     float dArch = abs(max(abs(p.x) - halfW, p.y - (yOff + 0.42)));
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.84, 1.0, z));
     vec3 ac = mix(proPalette(0.84), proPalette(0.52), z);
     col += renderNeonTube(dArch, w, ac) * step(-0.55, p.y) * env * 0.90;
   }
@@ -446,7 +446,7 @@ void main() {
     float rad = 0.07 * exp(z * 2.95) * (0.85 + 0.25 * uScale);
     vec2 qp = p * rot2D(sin(t * 0.45 + z * 1.5) * 0.28);
     float dTri = abs(sdEquilateralTriangle(qp, rad));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
     vec3 tc = mix(proPalette(0.84), proPalette(0.52), z);
     col += renderNeonTube(dTri, w * (0.5 + 0.6 * z), tc) * env * 0.88;
   }
@@ -606,7 +606,7 @@ void main() {
     float rad = 0.08 * exp(prog * 2.65);
     float dots = 10.0;
     float spin = t * 0.35 + prog * 1.8;
-    float env = smoothstep(0.05, 0.25, prog) * smoothstep(1.0, 0.82, prog);
+    float env = smoothstep(0.05, 0.25, prog) * (1.0 - smoothstep(0.82, 1.0, prog));
     for (int k = 0; k < 10; k++) {
       float a = float(k) * TAU / dots + spin;
       vec2 center = vec2(cos(a), sin(a)) * rad;
@@ -733,7 +733,7 @@ void main() {
     float dOuter = sdHexagon(qp, sc);
     float dInner = sdHexagon(qp, sc * 0.74);
     float dFrame = max(dOuter, -dInner);
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
     vec3 ac = proPalette(fract(z * 0.65 + fi * 0.08));
     col = mix(col, studioShade3D(vec3(qp * 2.0, 1.0), vec3(0.0, 0.0, -1.0), ac * 0.28, ac, 0.94), flatFill(dFrame) * env);
     col += renderNeonTube(abs(dInner), w, ac) * env * 0.75;
@@ -847,7 +847,7 @@ void main() {
     vec2 qp = p * rot2D(-baseA);
     float waveY = sin(qp.x * 6.5 - t * 2.4 + fi) * 0.08 * smoothstep(0.0, 0.5, qp.x);
     float dArm = abs(qp.y - waveY);
-    float armMask = step(0.04, qp.x) * smoothstep(1.25, 0.15, qp.x);
+    float armMask = step(0.04, qp.x) * (1.0 - smoothstep(0.15, 1.25, qp.x));
     float seg = 0.5 + 0.5 * sin(qp.x * 28.0 - t * 4.0);
     vec3 ac = proPalette(fract(fi / float(ARMS) + 0.15));
     col += ac * exp(-dArm * 38.0) * (0.45 + 0.55 * seg) * armMask;

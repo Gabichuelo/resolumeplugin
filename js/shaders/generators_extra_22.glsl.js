@@ -257,7 +257,7 @@ void main() {
     float z = fract(fi / 9.0 + t * 0.25);
     float rad = 0.07 * exp(z * 2.9);
     float dRing = abs(sdDiamond(p * rot2D(z * 0.8 + t * 0.2), rad));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     col += renderNeonTube(dRing, w * (0.5 + 0.6 * z), proPalette(fract(z * 0.7 + 0.4))) * env * 0.88;
   }
 
@@ -284,7 +284,7 @@ void main() {
     vec2 qp = p - center;
     float dCore = length(qp);
     float flare = exp(-min(abs(qp.x), abs(qp.y)) * 38.0) * exp(-dCore * 7.0);
-    float env = smoothstep(0.05, 0.25, z) * smoothstep(1.0, 0.82, z);
+    float env = smoothstep(0.05, 0.25, z) * (1.0 - smoothstep(0.82, 1.0, z));
     vec3 sc = proPalette(hash11(fi * 2.1));
     col += (sc * exp(-dCore * 22.0) + vec3(0.95) * flare) * env * (0.85 + 0.4 * uBeatPulse);
   }
@@ -420,7 +420,7 @@ void main() {
   float warp = sin(a * 6.0 + r * 8.0 - t * 2.2) * 0.08 + sin(a * 11.0 - r * 5.0 + t * 1.6) * 0.04;
   float folds = exp(-abs(sin((r + warp) * 18.0 - t * 2.4)) * 3.2);
   vec3 cFab = proPalette(fract(a / TAU + r * 0.35 + t * 0.06));
-  vec3 col = cFab * folds * smoothstep(0.14, 0.32, r) * smoothstep(1.35, 0.25, r) * 1.25;
+  vec3 col = cFab * folds * smoothstep(0.14, 0.32, r) * (1.0 - smoothstep(0.25, 1.35, r)) * 1.25;
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -504,7 +504,7 @@ void main() {
     vec2 qp = p * rot2D(z * 0.25 * sin(t * 0.4));
     float dTri = abs(sdEquilateralTriangle(qp, rad));
     float seg = step(0.28, fract(atan(qp.y, qp.x) / TAU * 9.0 + fi * 0.15));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     col += renderNeonTube(dTri, w * (0.5 + 0.6 * z), cBlue) * seg * env * 0.95;
   }
 
@@ -525,7 +525,7 @@ void main() {
   float sid = floor((a + PI) / TAU * rays);
   float fa = abs(fract((a + PI) / TAU * rays) - 0.5);
   float streak = fract(1.2 / max(r, 0.06) + t * 2.2 + hash11(sid));
-  float mask = smoothstep(0.1, 0.3, streak) * smoothstep(0.85, 0.5, streak);
+  float mask = smoothstep(0.1, 0.3, streak) * (1.0 - smoothstep(0.5, 0.85, streak));
   vec3 cEm = proPalette(fract(0.46 + hash11(sid) * 0.14));
   vec3 col = cEm * exp(-fa * 18.0) * mask * smoothstep(0.08, 0.35, r) * 1.15;
 
@@ -571,7 +571,7 @@ void main() {
     float fi = float(i);
     float z = fract(fi / float(RINGS) + t * 0.24);
     float rad = 0.12 * exp(z * 2.6);
-    float env = smoothstep(0.05, 0.22, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.05, 0.22, z) * (1.0 - smoothstep(0.84, 1.0, z));
     for (int k = 0; k < 8; k++) {
       float a1 = float(k) * TAU / 8.0 + t * 0.2 + z * 1.1;
       float a2 = float(k + 1) * TAU / 8.0 + t * 0.2 + z * 1.1;

@@ -20,7 +20,7 @@ void main() {
   float bulbOn = 0.25 + 0.75 * smoothstep(0.3, 0.9, sin(cid.x * 0.8 + t * 2.4) * cos(cid.y * 0.9 - t * 1.8));
   float d = length(f);
   vec3 cWarm = mix(vec3(1.0, 0.82, 0.56), proPalette(0.14), 0.25);
-  vec3 col = cWarm * (exp(-d * 4.5) * 1.15 + smoothstep(0.28, 0.08, d) * 0.85) * bulbOn * (0.85 + 0.35 * uBeatPulse);
+  vec3 col = cWarm * (exp(-d * 4.5) * 1.15 + (1.0 - smoothstep(0.08, 0.28, d)) * 0.85) * bulbOn * (0.85 + 0.35 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -396,7 +396,7 @@ void main() {
   vec2 uv = vec2(a / TAU * 10.0 + r * 1.4, 0.85 / max(r, 0.06) + t * 1.7);
   vec2 cid = floor(uv);
   vec2 f = fract(uv) - 0.5;
-  float facet = smoothstep(0.45, 0.05, abs(f.x) + abs(f.y));
+  float facet = (1.0 - smoothstep(0.05, 0.45, abs(f.x) + abs(f.y)));
   vec3 cIce = mix(vec3(0.42, 0.48, 0.68), proPalette(0.56), 0.35);
   vec3 col = cIce * (0.25 + 0.75 * hash21(cid)) * facet * smoothstep(0.06, 0.35, r);
 
@@ -441,7 +441,7 @@ void main() {
     float dHex = sdHexagon(qp, rad);
     float dIn = sdHexagon(qp, rad * 0.74);
     float dRing = max(dHex, -dIn);
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.84, 1.0, z));
     vec2 grad = vec2(dFdx(dRing), dFdy(dRing));
     col = mix(col, shadeBevelShape(dRing, grad, 0.03, vec3(0.05, 0.05, 0.06), cGold, 0.85), flatFill(dRing) * env);
     col += renderNeonTube(abs(dIn), 0.005, cGold) * env * 0.72;

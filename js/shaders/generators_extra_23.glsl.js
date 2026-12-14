@@ -19,7 +19,7 @@ void main() {
   vec2 cid = floor(cg);
   vec2 cf = fract(cg) - 0.5;
   float weave = mod(cid.x + cid.y, 2.0) < 0.5 ? abs(cf.x) : abs(cf.y);
-  vec3 carbon = vec3(0.035, 0.038, 0.045) * (0.65 + 0.55 * smoothstep(0.45, 0.1, weave));
+  vec3 carbon = vec3(0.035, 0.038, 0.045) * (0.65 + 0.55 * (1.0 - smoothstep(0.1, 0.45, weave)));
 
   float rad = 0.48 + 0.08 * uScale + 0.03 * uBeatPulse;
   float dRing = abs(length(p) - rad);
@@ -191,7 +191,7 @@ void main() {
   float a = atan(p.y, p.x);
   float thorns = 14.0 + floor(uComplexity * 10.0);
   float sector = abs(fract((a + t * 0.18) / TAU * thorns) - 0.5);
-  float spikeR = 0.36 + 0.38 * smoothstep(0.32, 0.0, sector);
+  float spikeR = 0.36 + 0.38 * (1.0 - smoothstep(0.0, 0.32, sector));
   float dThorn = r - spikeR;
   vec3 cRim = proPalette(0.14);
   vec3 col = vec3(0.03, 0.032, 0.04) * flatFill(dThorn) + renderNeonTube(abs(dThorn), mix(0.005, 0.015, uThickness), cRim) * 0.95;

@@ -483,7 +483,7 @@ void main() {
     float fi = float(i);
     float z = fract(fi * 0.2 + t * 0.28);
     float dSq = abs(sdSquare(ap, 0.06 + z * 0.36));
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.84, 1.0, z));
     col += renderNeonTube(dSq, 0.008, cIce) * env * 0.90;
   }
 

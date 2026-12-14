@@ -104,7 +104,7 @@ void main() {
   float dist = length(d);
 
   float sweep = sin(a * (9.0 + floor(uComplexity * 6.0)) + t * 1.6) * 0.5 + 0.5;
-  float sheet = pow(max(sweep, 0.0001), 2.8) * smoothstep(0.05, -0.4, d.y);
+  float sheet = pow(max(sweep, 0.0001), 2.8) * (1.0 - smoothstep(-0.4, 0.05, d.y));
   vec3 cRuby = mix(vec3(0.98, 0.08, 0.14), proPalette(0.90), 0.32);
   vec3 col = cRuby * sheet * exp(-dist * 0.45) * (0.8 + 0.65 * uAudioFFT.x + 0.4 * uBeatPulse);
   col += cRuby * exp(-abs(d.y) * 16.0) * 0.35;
@@ -207,7 +207,7 @@ void main() {
 
   float fine = 26.0 + floor(uScale * 22.0);
   float striation = pow(max(0.5 + 0.5 * cos(a * fine - sin(t * 1.1) * 3.0), 0.0001), 4.0);
-  float cone = smoothstep(1.35, 0.25, abs(a - PI * 0.5));
+  float cone = (1.0 - smoothstep(0.25, 1.35, abs(a - PI * 0.5)));
   vec3 cGreen = mix(vec3(0.14, 1.0, 0.36), proPalette(0.36), 0.35);
   vec3 col = cGreen * (0.28 + 0.95 * striation) * cone * smoothstep(0.0, 0.22, d.y) * exp(-dist * 0.35);
 
@@ -232,7 +232,7 @@ void main() {
     float normY = clamp((p.y + 0.8) / max(hJet * 1.3, 0.2), 0.0, 1.5);
     float turb = snoise2D(vec2(px * 6.5, p.y * 4.0 - t * 6.5) + fj * 3.1) * (0.06 + 0.05 * uChaos);
     float jetW = mix(0.045, 0.11, uThickness) * (1.0 - normY * 0.35);
-    float flame = exp(-abs(px + turb) / max(jetW, 0.015)) * smoothstep(1.25, 0.15, normY) * smoothstep(-0.85, -0.68, p.y);
+    float flame = exp(-abs(px + turb) / max(jetW, 0.015)) * (1.0 - smoothstep(0.15, 1.25, normY)) * smoothstep(-0.85, -0.68, p.y);
     vec3 cFire = mix(vec3(1.0, 0.32, 0.02), vec3(1.0, 0.92, 0.45), clamp(flame, 0.0, 1.0));
     col += mix(cFire, proPalette(0.12), 0.24) * flame * 1.15;
   }
@@ -258,7 +258,7 @@ void main() {
   vec2 worldC = (cid + 0.5) / (cols * 0.5);
 
   float ringD = abs(length(worldC) - (0.36 + 0.08 * sin(t * 1.4)));
-  float ringGate = smoothstep(0.18, 0.02, ringD) + 0.28 * smoothstep(0.25, 0.05, abs(fract(length(worldC) * 3.0 - t * 1.2) - 0.5));
+  float ringGate = (1.0 - smoothstep(0.02, 0.18, ringD)) + 0.28 * (1.0 - smoothstep(0.05, 0.25, abs(fract(length(worldC) * 3.0 - t * 1.2) - 0.5)));
   float floorMask = smoothstep(-0.62, -0.45, p.y);
   float dLed = sdRoundedBox(f, vec2(0.36), 0.06);
 
@@ -283,7 +283,7 @@ void main() {
   vec2 wc = (cid + 0.5) / (dens * 0.5);
 
   float chev = fract((wc.y + abs(wc.x) * 0.85) * 2.2 - t * 1.1);
-  float band = smoothstep(0.05, 0.14, chev) * smoothstep(0.55, 0.42, chev);
+  float band = smoothstep(0.05, 0.14, chev) * (1.0 - smoothstep(0.42, 0.55, chev));
   float dDot = sdCircle(f, mix(0.22, 0.35, uThickness));
 
   vec3 cStage = mix(proPalette(0.84), vec3(0.95, 0.45, 0.98), 0.3);
@@ -443,7 +443,7 @@ void main() {
   float swirl = a + 1.4 / max(r, 0.14) - t * 1.8;
   float gas = fbm2D(vec2(cos(swirl), sin(swirl)) * (1.8 + uScale * 1.4) + r * 2.0);
   float horizon = smoothstep(0.16, 0.34, r);
-  float outerFade = smoothstep(1.15, 0.32, r);
+  float outerFade = (1.0 - smoothstep(0.32, 1.15, r));
   vec3 cHole = mix(proPalette(0.82), proPalette(0.68), gas);
   vec3 col = cHole * (0.4 + 0.9 * gas) * horizon * outerFade * (1.05 + 0.3 * uBeatPulse);
 
@@ -462,7 +462,7 @@ void main() {
   vec2 d = p - head;
   float rHead = 0.24 + 0.08 * uScale;
 
-  float trailMask = smoothstep(0.45, -0.8, p.x) * exp(-abs(p.y) * (3.2 + max(p.x, 0.0) * 4.0));
+  float trailMask = (1.0 - smoothstep(-0.8, 0.45, p.x)) * exp(-abs(p.y) * (3.2 + max(p.x, 0.0) * 4.0));
   float plume = fbm2D(p * 3.5 + vec2(t * 1.4, 0.0));
   float orb = smoothstep(rHead + 0.14, rHead * 0.4, length(d));
 
@@ -532,7 +532,7 @@ void main() {
   float r = length(p);
   float n1 = fbm2D(p * (2.2 + uScale * 1.6) + vec2(t * 0.2, t * 0.15));
   float n2 = fbm2D(p * 3.1 + n1 * 1.4 - vec2(t * 0.25, -t * 0.2));
-  float nova = smoothstep(0.2, 0.95, n2) * smoothstep(1.3, 0.15, r);
+  float nova = smoothstep(0.2, 0.95, n2) * (1.0 - smoothstep(0.15, 1.3, r));
 
   vec3 cSapphire = mix(proPalette(0.48), proPalette(0.80), n1);
   vec3 col = cSapphire * nova * (1.05 + 0.35 * uBeatPulse);
@@ -592,7 +592,7 @@ void main() {
   float petals = a * 3.0 + r * (5.2 + uScale * 2.4) - t * 1.6;
   float fold = 0.5 + 0.5 * sin(petals + fbm2D(p * 3.0 - t * 0.4) * 2.2);
   vec3 cRose = mix(vec3(0.88, 0.18, 0.02), vec3(1.0, 0.72, 0.16), fold);
-  vec3 col = mix(cRose, proPalette(0.12), 0.28) * (0.4 + 0.75 * fold) * smoothstep(1.35, 0.08, r);
+  vec3 col = mix(cRose, proPalette(0.12), 0.28) * (0.4 + 0.75 * fold) * (1.0 - smoothstep(0.08, 1.35, r));
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -689,7 +689,7 @@ void main() {
 
   float seed = hash21(vec2(cIdx, rIdx));
   float dBokeh = length(vec2(fX * 0.65, fY));
-  float orb = smoothstep(0.42, 0.18, dBokeh) * (0.4 + 0.6 * sin(t * 2.0 + seed * TAU));
+  float orb = (1.0 - smoothstep(0.18, 0.42, dBokeh)) * (0.4 + 0.6 * sin(t * 2.0 + seed * TAU));
   float flare = exp(-abs(fY) * 14.0) * 0.25 * seed;
   vec3 cRow = (mod(rIdx, 2.0) < 0.5) ? proPalette(0.48) : proPalette(0.86);
   col += cRow * (orb + flare) * (0.9 + 0.35 * uBeatPulse);

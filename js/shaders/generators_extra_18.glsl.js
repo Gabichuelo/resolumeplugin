@@ -163,7 +163,7 @@ void main() {
     float rad = 0.07 * exp(z * 2.95);
     float blink = step(0.42, fract(t * 1.2 + fi * 0.31)) + 0.35 * uBeatPulse;
     float dRing = abs(sdSquare(p * rot2D(z * 0.45), rad));
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.85, 1.0, z));
     float line = flatStroke(dRing, mix(0.005, 0.024, z * (0.4 + 0.6 * uThickness)));
     col += vec3(0.96) * line * env * clamp(blink, 0.15, 1.15);
   }
@@ -300,7 +300,7 @@ void main() {
   float pat1 = sin((kp.x * 16.0 - t * 1.4) * PI);
   float pat2 = sin((abs(kp.y) * 20.0 + kp.x * 8.0) * PI);
   float bw = smoothstep(-0.15, 0.15, pat1 * pat2);
-  vec3 col = mix(vec3(0.02), vec3(0.95), bw) * smoothstep(1.15, 0.15, r);
+  vec3 col = mix(vec3(0.02), vec3(0.95), bw) * (1.0 - smoothstep(0.15, 1.15, r));
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -395,7 +395,7 @@ void main() {
     vec2 ap = abs(p * rot2D(sin(t * 0.4 + z * 1.6) * 0.25));
     float dBox = max(ap.x - rad, ap.y - rad);
     float cornerMask = step(rad * 0.48, ap.x) + step(rad * 0.48, ap.y);
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     vec3 lc = proPalette(fract(z * 0.65 + fi * 0.08));
     col += renderNeonTube(abs(dBox), w * (0.5 + 0.6 * z), lc) * clamp(cornerMask, 0.0, 1.0) * env * 0.90;
   }
@@ -422,7 +422,7 @@ void main() {
     vec2 qp = p * rot2D(t * 0.28 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) + z * 0.8);
     float dHex = abs(sdHexagon(qp, rad));
     float dIris = abs(sdHexagon(qp * rot2D(0.5236), rad * 0.84));
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.85, 1.0, z));
     vec3 hc = proPalette(fract(z * 0.72 + fi * 0.07));
     col += renderNeonTube(min(dHex, dIris), w * (0.5 + 0.5 * z), hc) * env * 0.78;
   }
@@ -444,7 +444,7 @@ void main() {
   float rWarp = r + 0.04 * sin(a * 4.0 + t * 1.4);
   float stars = step(0.84, hash21(floor(vec2(warpA / TAU * 36.0, rWarp * 18.0 - t * 2.5))));
   float ring = exp(-abs(r - 0.34) * 16.0) * (0.9 + 0.4 * uBeatPulse);
-  float disk = exp(-abs(p.y * 2.8) * 9.0) * smoothstep(0.18, 0.32, r) * smoothstep(0.95, 0.35, r);
+  float disk = exp(-abs(p.y * 2.8) * 9.0) * smoothstep(0.18, 0.32, r) * (1.0 - smoothstep(0.35, 0.95, r));
   vec3 cHorizon = proPalette(0.14);
   vec3 cWarp = proPalette(0.58);
   vec3 col = (cHorizon * ring + cHorizon * disk * 1.2 + cWarp * stars * smoothstep(0.26, 0.65, r));
@@ -500,7 +500,7 @@ void main() {
     float gz = fract(fi * 0.25 + t * 0.42);
     float sc = 0.08 * exp(gz * 2.8);
     float dFrame = abs(max(abs(q.x) - sc * 0.95, abs(q.y) - sc * 0.68));
-    float env = smoothstep(0.05, 0.25, gz) * smoothstep(1.0, 0.85, gz);
+    float env = smoothstep(0.05, 0.25, gz) * (1.0 - smoothstep(0.85, 1.0, gz));
     col += renderNeonTube(dFrame, 0.006, cLaser) * env * 0.72;
   }
 
@@ -525,7 +525,7 @@ void main() {
     float rad = 0.06 * exp(z * 3.0) * (0.85 + 0.28 * uScale);
     vec2 curve = vec2(sin(t * 1.2 + (1.0 - z) * 2.8), cos(t * 0.95 + (1.0 - z) * 2.4)) * 0.46 * (1.0 - z);
     float dRing = abs(sdSquare((p - curve) * rot2D(curve.x * 0.8), rad));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
     col += renderNeonTube(dRing, w * (0.5 + 0.6 * z), proPalette(fract(z * 0.7 + fi * 0.05))) * env * 0.85;
   }
 
@@ -581,7 +581,7 @@ void main() {
   float a = atan(p.y, p.x) + r * 2.6 - t * 0.9;
   float lobes = sin(a * 5.0) * cos(r * 12.0 - t * 2.1);
   float silk = pow(max(0.5 + 0.5 * sin(lobes * 4.0 + r * 6.0), 0.0001), 2.5);
-  vec3 col = proPalette(fract(lobes * 0.35 + a / TAU)) * silk * smoothstep(1.35, 0.12, r) * 1.15;
+  vec3 col = proPalette(fract(lobes * 0.35 + a / TAU)) * silk * (1.0 - smoothstep(0.12, 1.35, r)) * 1.15;
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

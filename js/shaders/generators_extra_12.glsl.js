@@ -50,7 +50,7 @@ void main() {
     float rad = mix(0.16, 0.88, z) * (0.8 + uScale * 0.35);
     float archW = mix(0.025, 0.075, uThickness) * (0.5 + 0.6 * z);
     float dArch = abs(length(vec2(p.x, p.y * 0.85)) - rad) - archW;
-    float fade = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.82, z);
+    float fade = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.82, 1.0, z));
     col += shadeBevelShape(dArch, normalize(p + 0.0001), archW * 0.7, bronze * (0.5 + 0.5 * z), vec3(1.0, 0.88, 0.7), 0.96) * fade;
   }
 
@@ -94,7 +94,7 @@ void main() {
   float ribs = 12.0 + floor(uComplexity * 8.0);
   float ribDist = abs(fract((a + PI) / TAU * ribs + 0.2 * sin(r * 6.0 - t * 1.4)) - 0.5) - 0.18;
   vec3 bronze = mix(vec3(0.74, 0.52, 0.30), proPalette(0.14), 0.35);
-  float blade = smoothstep(0.08, -0.02, ribDist) * smoothstep(0.15, 0.32, r);
+  float blade = (1.0 - smoothstep(-0.02, 0.08, ribDist)) * smoothstep(0.15, 0.32, r);
   float ring = exp(-abs(r - (0.34 + 0.1 * uScale)) * 12.0);
   vec3 col = bronze * blade * (0.55 + 0.45 * cos(r * 14.0 - t * 2.0)) + proPalette(0.16) * ring * 0.85;
   col += proPalette(0.14) * exp(-abs(p.y) * 24.0) * 0.45;
@@ -295,7 +295,7 @@ void main() {
   float stripGlow = exp(-abs(curveY - 0.52) * 18.0);
   vec3 cCyan = mix(vec3(0.18, 0.68, 1.0), proPalette(0.46), 0.35);
 
-  vec3 walls = vec3(0.14, 0.18, 0.26) * flatFill(dPillar) * smoothstep(0.52, 0.42, curveY);
+  vec3 walls = vec3(0.14, 0.18, 0.26) * flatFill(dPillar) * (1.0 - smoothstep(0.42, 0.52, curveY));
   vec3 col = walls + cCyan * stripGlow * (flatFill(dPillar - 0.04) * 1.15 + 0.45) * (0.9 + 0.3 * uBeatPulse);
 
   vec3 color = proGrade(col);
@@ -509,7 +509,7 @@ void main() {
     float s = 0.08 * exp(z * 2.75) * (0.78 + uScale * 0.36);
     float boltJitter = snoise2D(p * 12.0 + vec2(t * 4.0, fi)) * (0.018 + 0.025 * uChaos + 0.02 * uAudioFFT.z);
     float dDia = abs(sdDiamond(p, s) + boltJitter);
-    float fade = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.82, z);
+    float fade = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.82, 1.0, z));
     col += renderNeonTube(dDia, w * (0.45 + 0.7 * z), mix(vec3(0.22, 0.52, 1.0), proPalette(0.48), 0.35)) * fade;
   }
 
@@ -555,8 +555,8 @@ void main() {
     vec2 qp = p * rot2D(z * 1.2 - t * 0.25);
     float dTri = abs(sdEquilateralTriangle(qp, size));
     float a = atan(qp.y, qp.x);
-    float dots = smoothstep(0.28, 0.12, abs(fract(a * 24.0 / TAU) - 0.5));
-    float fade = smoothstep(0.04, 0.2, z) * smoothstep(1.0, 0.84, z);
+    float dots = (1.0 - smoothstep(0.12, 0.28, abs(fract(a * 24.0 / TAU) - 0.5)));
+    float fade = smoothstep(0.04, 0.2, z) * (1.0 - smoothstep(0.84, 1.0, z));
     col += proPalette(0.18 + z * 0.65) * renderNeonTube(dTri, 0.005, proPalette(0.18 + z * 0.65)).r * dots * fade * 1.25;
   }
 
@@ -577,7 +577,7 @@ void main() {
   float sectors = 8.0;
   float sec = abs(fract((a + PI) / TAU * sectors) - 0.5);
   float dSec = sec - 0.42;
-  float panels = smoothstep(0.0, -0.04, dSec) * smoothstep(0.24, 0.36, r);
+  float panels = (1.0 - smoothstep(-0.04, 0.0, dSec)) * smoothstep(0.24, 0.36, r);
   float pulse = 0.65 + 0.35 * sin(floor((a + PI) / TAU * sectors) * 1.7 + t * 4.0);
   vec3 cPanel = mix(vec3(0.96), proPalette(0.76), 0.22);
   vec3 col = cPanel * panels * pulse * (0.9 + 0.3 * uBeatPulse);
@@ -804,7 +804,7 @@ void main() {
   // Outer kinetic tile ring
   float r = length(p);
   float a = atan(p.y, p.x);
-  float tiles = step(0.45, r) * step(r, 0.78) * smoothstep(0.18, 0.04, abs(fract((a + PI) / TAU * 16.0 - t * 0.4) - 0.5));
+  float tiles = step(0.45, r) * step(r, 0.78) * (1.0 - smoothstep(0.04, 0.18, abs(fract((a + PI) / TAU * 16.0 - t * 0.4) - 0.5)));
   col += proPalette(0.56) * tiles * 0.65;
 
   vec3 color = proGrade(col);

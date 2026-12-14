@@ -65,7 +65,7 @@ void main() {
     vec2 qp = (p + vec2(0.0, 0.12 - z * 0.15)) * rot2D(sin(t * 0.6 + fi * 0.4) * 0.22);
     float dBox = sdRoundedBox(qp, vec2(sc * 0.62, sc * 0.78), sc * 0.30);
     float dInner = sdRoundedBox(qp, vec2(sc * 0.48, sc * 0.64), sc * 0.24);
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.85, 1.0, z));
     col *= (1.0 - flatFill(max(dBox, -dInner)) * 0.55 * env);
     col += renderNeonTube(abs(dBox), w * (0.5 + 0.6 * z), mix(c1, c2, z)) * env * 0.85;
     col += renderNeonTube(abs(dInner), w * 0.6, mix(c2, c1, z)) * env * 0.60;
@@ -282,7 +282,7 @@ void main() {
 
   if (hit) {
     vec3 a = abs(qHit);
-    float edgeMask = smoothstep(0.10, 0.005, min(min(a.x, a.y), a.z));
+    float edgeMask = (1.0 - smoothstep(0.005, 0.10, min(min(a.x, a.y), a.z)));
     vec3 n = normalize(sign(qHit));
     col = studioShade3D(n, rd, vec3(0.035, 0.04, 0.06), c2, 0.96);
     col += mix(c1, c2, 0.5 + 0.5 * sin(qHit.y * 4.0 + t)) * edgeMask * 1.25;
@@ -415,7 +415,7 @@ void main() {
     vec2 stepC = vec2(cos(ang), sin(ang)) * rad * 0.35;
     vec2 qp = (p - stepC) * rot2D(-ang);
     float dBox = sdRoundedBox(qp, vec2(0.22 * prog + 0.05, 0.08 * prog + 0.025), 0.01);
-    float env = smoothstep(0.04, 0.18, prog) * smoothstep(1.0, 0.85, prog);
+    float env = smoothstep(0.04, 0.18, prog) * (1.0 - smoothstep(0.85, 1.0, prog));
     col = mix(col, vec3(0.04, 0.045, 0.06), flatFill(dBox) * env * 0.75);
     col += renderNeonTube(abs(dBox), w * (0.5 + 0.6 * prog), proPalette(fract(prog * 0.75 + 0.08))) * env * 0.82;
   }
@@ -471,7 +471,7 @@ void main() {
     vec2 center = vec2(cos(ang), sin(ang)) * (0.10 + z * 0.95);
     vec2 qp = (p - center) * rot2D(ang + t * 1.1);
     float dPoly = sdEquilateralTriangle(qp, 0.06 + z * 0.14);
-    float env = smoothstep(0.05, 0.20, z) * smoothstep(1.0, 0.80, z);
+    float env = smoothstep(0.05, 0.20, z) * (1.0 - smoothstep(0.80, 1.0, z));
     vec3 edgeCol = mix(proPalette(0.08), proPalette(0.56), fract(fi * 0.31));
     col += vec3(0.04, 0.045, 0.06) * flatFill(dPoly) * env;
     col += renderNeonTube(abs(dPoly), w, edgeCol) * env * 0.92;
@@ -549,7 +549,7 @@ void main() {
     vec2 qp = p * rot2D(sin(t * 0.4 + z * 2.5) * 0.25);
     // Trapezoidal keystone silhouette
     float dTrap = max(abs(qp.x) - rad * (0.78 + 0.28 * qp.y / max(rad, 0.1)), abs(qp.y) - rad * 0.68);
-    float env = smoothstep(0.03, 0.20, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.03, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
     vec3 lc = mix(proPalette(0.08), proPalette(0.56), mod(fi, 2.0));
     col += renderNeonTube(abs(dTrap), w * (0.5 + 0.6 * z), lc) * env * 0.85;
   }
@@ -644,7 +644,7 @@ void main() {
         if (j <= i) continue;
         float distPts = length(pts[i] - pts[j]);
         if (distPts < 1.38) {
-          float fade = smoothstep(1.38, 0.35, distPts);
+          float fade = (1.0 - smoothstep(0.35, 1.38, distPts));
           float ds = plx16_segDist(qp, pts[i], pts[j]);
           col += lc * exp(-ds * mix(65.0, 28.0, uThickness)) * fade * (0.52 - fl * 0.16);
         }
@@ -710,7 +710,7 @@ void main() {
       float sep = length(proj[i] - proj[j]);
       if (sep < 0.62) {
         float ds = sdSegment(p, proj[i], proj[j]);
-        float alpha = smoothstep(0.62, 0.18, sep);
+        float alpha = (1.0 - smoothstep(0.18, 0.62, sep));
         col += mix(nc, proPalette(0.55), 0.4) * renderNeonTube(ds, w, nc) * alpha * 0.38;
       }
     }
@@ -749,7 +749,7 @@ void main() {
       if (j <= i) continue;
       float dNodes = length(pts[i] - pts[j]);
       if (dNodes < 1.08) {
-        float snap = smoothstep(1.08, 0.45, dNodes);
+        float snap = (1.0 - smoothstep(0.45, 1.08, dNodes));
         float ds = plx16_segDist(qp, pts[i], pts[j]);
         col += mix(cLink, vec3(0.95), snap * 0.4) * exp(-ds * 42.0) * snap * 0.95;
       }
@@ -818,7 +818,7 @@ void main() {
         if (j <= i) continue;
         float distPts = length(pts[i] - pts[j]);
         if (distPts < 1.32) {
-          float fade = smoothstep(1.32, 0.32, distPts);
+          float fade = (1.0 - smoothstep(0.32, 1.32, distPts));
           float ds = plx16_segDist(qp, pts[i], pts[j]);
           col += lc * exp(-ds * 46.0) * fade * depthGain * 0.52;
         }
@@ -846,7 +846,7 @@ void main() {
     float z = fract(fi / float(RINGS) + t * 0.26);
     float rad = 0.07 * exp(z * 2.95) * (0.85 + 0.3 * uScale);
     float spin = t * 0.25 + z * 1.1;
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.85, 1.0, z));
     vec3 rc = proPalette(fract(z * 0.65 + fi * 0.05));
     for (int k = 0; k < NODES; k++) {
       float a1 = float(k) * TAU / float(NODES) + spin;
@@ -878,7 +878,7 @@ void main() {
   float fieldAng = atan(p.y - poleA.y, p.x - poleA.x) - atan(p.y - poleB.y, p.x - poleB.x);
   float fluxLines = abs(fract(fieldAng / PI * (4.0 + floor(uComplexity * 5.0)) - t * 0.25) - 0.5);
   float potential = length(p - poleA) + length(p - poleB);
-  float nodeGrid = exp(-fluxLines * 24.0) * smoothstep(2.2, 0.6, potential);
+  float nodeGrid = exp(-fluxLines * 24.0) * (1.0 - smoothstep(0.6, 2.2, potential));
   col += mix(cA, cB, smoothstep(-0.6, 0.6, p.x)) * nodeGrid * 0.88;
   float dots = exp(-abs(fract(potential * 4.5 - t * 0.9) - 0.5) * 28.0) * nodeGrid;
   col += vec3(0.95) * dots * 0.85;
@@ -954,7 +954,7 @@ void main() {
       float dPts = length(pts[i] - pts[j]);
       if (dPts < 1.35) {
         float ds = plx16_segDist(qp, pts[i], pts[j]);
-        col += nc * exp(-ds * 42.0) * smoothstep(1.35, 0.35, dPts) * 0.65;
+        col += nc * exp(-ds * 42.0) * (1.0 - smoothstep(0.35, 1.35, dPts)) * 0.65;
       }
     }
   }
@@ -1072,7 +1072,7 @@ void main() {
     float rad = 0.09 * exp(prog * 2.75) * (0.85 + 0.3 * uScale);
     vec2 qp = p * rot2D(sin(t * 0.65 - prog * 2.2) * (0.28 + 0.2 * uChaos));
     float dSq = abs(sdSquare(qp, rad));
-    float env = smoothstep(0.04, 0.20, prog) * smoothstep(1.0, 0.84, prog);
+    float env = smoothstep(0.04, 0.20, prog) * (1.0 - smoothstep(0.84, 1.0, prog));
     vec3 ec = proPalette(fract(prog * 0.72 + fi * 0.06));
     col += renderNeonTube(dSq, w * (0.5 + 0.6 * prog), ec) * env * 0.78;
     // Corner vertex nodes
@@ -1098,7 +1098,7 @@ void main() {
   float dir = (mod(abs(laneY), 2.0) < 0.5) ? 1.0 : -1.0;
   float speedOff = t * (1.2 + 0.8 * hash11(laneY)) * dir + hash11(laneY * 3.7) * 5.0;
   float seg = fract(qp.x * 1.4 - speedOff);
-  float beamLen = smoothstep(0.05, 0.25, seg) * smoothstep(0.85, 0.45, seg);
+  float beamLen = smoothstep(0.05, 0.25, seg) * (1.0 - smoothstep(0.45, 0.85, seg));
   float headNode = exp(-length(vec2(seg - 0.82, localY * 0.25)) * 16.0);
   float lineGlow = exp(-localY * mix(22.0, 9.0, uThickness)) * beamLen;
 

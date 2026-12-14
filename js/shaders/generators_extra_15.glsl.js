@@ -298,7 +298,7 @@ void main() {
   vec2 dome = vec2(a / TAU * 24.0 + t * 0.45, log(max(r, 0.08)) * 5.0 - t * 0.6);
   vec2 dc = floor(dome);
   vec2 df = fract(dome) - 0.5;
-  float dotMask = smoothstep(0.26, 0.05, length(df)) * step(0.55, hash21(dc));
+  float dotMask = (1.0 - smoothstep(0.05, 0.26, length(df))) * step(0.55, hash21(dc));
   vec3 col = proPalette(hash21(dc + 4.1)) * dotMask * smoothstep(R * 0.9, R * 1.4, r) * (0.75 + 0.45 * uBeatPulse);
 
   if (r <= R) {
@@ -308,7 +308,7 @@ void main() {
     float lat = asin(clamp(n.y, -0.999, 0.999));
     vec2 gp = vec2(lon / TAU * 18.0, lat / PI * 9.0);
     vec2 f = fract(gp) - 0.5;
-    float led = smoothstep(0.32, 0.10, length(f));
+    float led = (1.0 - smoothstep(0.10, 0.32, length(f)));
     vec3 cDot = proPalette(hash21(floor(gp)));
     col = studioShade3D(n, vec3(0.0, 0.0, -1.0), vec3(0.10, 0.12, 0.18), cDot, 0.95) + cDot * led * 0.95;
   }
@@ -970,7 +970,7 @@ void main() {
     float dFrame = max(dOuter, -dInner);
     vec2 grad = vec2(dFdx(dFrame), dFdy(dFrame));
     vec3 acc = proPalette(fract(z * 0.6 + fi * 0.08));
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.85, 1.0, z));
     vec3 frameLit = shadeBevelShape(dFrame, grad, max(rad * 0.12, 0.015), vec3(0.05, 0.055, 0.07), acc * 0.75, 0.82);
     col = mix(col, frameLit, flatFill(dFrame) * env);
     col += acc * flatStroke(dInner, 0.005) * env * 0.45;

@@ -196,7 +196,7 @@ void main() {
 
   float shaft = exp(-abs(fx) * 5.0) * (0.45 + 0.55 * sin(cid * 1.7 + t * 2.4));
   vec2 gf = abs(fract(vec2(p.x * 8.0, p.y * 12.0 + t * 1.2)) - 0.5);
-  float gridFloor = flatStroke(min(gf.x, gf.y), 0.04) * smoothstep(0.0, -0.7, p.y);
+  float gridFloor = flatStroke(min(gf.x, gf.y), 0.04) * (1.0 - smoothstep(-0.7, 0.0, p.y));
   vec3 cEmerald = mix(vec3(0.14, 1.0, 0.36), proPalette(0.32), 0.32);
   vec3 col = cEmerald * (shaft * 0.95 + gridFloor * 0.6) * (0.95 + 0.35 * uBeatPulse);
 
@@ -273,7 +273,7 @@ void main() {
       vec2 pos = o + (seed - 0.5) * 0.45 + 0.08 * sin(t + seed * TAU);
       float dC = length(pos - f);
       float ring = abs(fract(dC * 5.0 - t * 0.9) - 0.5);
-      float mask = smoothstep(0.46, 0.32, dC);
+      float mask = (1.0 - smoothstep(0.32, 0.46, dC));
       vec3 cBull = (mod(n.x + float(i) + n.y + float(j), 2.0) < 0.5) ? proPalette(0.46) : proPalette(0.84);
       col += cBull * flatStroke(ring, w * 4.0) * mask * 0.72;
     }
@@ -613,7 +613,7 @@ void main() {
   float rib = pow(max(0.5 + 0.5 * sin(coil), 0.0001), 2.4);
   float sparks = pow(max(hash21(floor(p * 32.0 + vec2(t * 2.0))), 0.0001), 16.0);
   vec3 cFire = mix(vec3(0.98, 0.32, 0.04), vec3(1.0, 0.86, 0.28), rib);
-  vec3 col = mix(cFire, proPalette(0.12), 0.25) * rib * smoothstep(1.2, 0.1, r) + vec3(1.0, 0.8, 0.4) * sparks;
+  vec3 col = mix(cFire, proPalette(0.12), 0.25) * rib * (1.0 - smoothstep(0.1, 1.2, r)) + vec3(1.0, 0.8, 0.4) * sparks;
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -628,7 +628,7 @@ void main() {
   float t = uTime * 0.44;
   vec2 uv = p * (3.2 + uScale * 2.2) + vec2(t * 0.25, -t * 0.18);
   float web = abs(snoise2D(uv) + 0.5 * snoise2D(uv * 2.1 + t * 0.3));
-  float ridge = smoothstep(0.32, 0.04, web);
+  float ridge = (1.0 - smoothstep(0.04, 0.32, web));
   float pores = smoothstep(0.08, 0.28, web);
 
   vec3 cTeal = mix(vec3(0.14, 0.92, 0.72), proPalette(0.84), 0.35 * sin(web * 8.0 + t));
@@ -713,7 +713,7 @@ void main() {
   float t = uTime * 0.48;
   float curve = sin(p.x * 3.2 - t * 1.4) * 0.25;
   float stripe = smoothstep(-0.15, 0.15, sin((p.y - curve) * (14.0 + uScale * 10.0)));
-  vec3 ribbon = mix(vec3(0.06, 0.07, 0.10), vec3(0.92, 0.94, 0.98), stripe) * smoothstep(0.55, 0.12, abs(p.y - curve));
+  vec3 ribbon = mix(vec3(0.06, 0.07, 0.10), vec3(0.92, 0.94, 0.98), stripe) * (1.0 - smoothstep(0.12, 0.55, abs(p.y - curve)));
 
   vec2 flarePos = vec2(-0.22 * cos(t * 0.7), 0.18);
   vec3 flare = mix(vec3(1.0, 0.28, 0.68), proPalette(0.84), 0.35) * exp(-length(p - flarePos) * 4.5) * (0.85 + 0.4 * uBeatPulse);
@@ -818,7 +818,7 @@ void main() {
 
   float ribs = r * (10.0 + uScale * 6.0) - 0.5 * cos(a * 4.0) - t * 1.4;
   float fRib = fract(ribs) - 0.5;
-  float band = smoothstep(0.42, 0.12, abs(fRib));
+  float band = (1.0 - smoothstep(0.12, 0.42, abs(fRib)));
   float shade = 0.5 + 0.5 * sin(a * 12.0 + t * 1.2);
   vec3 cRib = mix(vec3(0.76, 0.80, 0.86), proPalette(0.46), 0.25);
   vec3 col = cRib * band * (0.45 + 0.65 * shade) * smoothstep(0.05, 0.26, r);

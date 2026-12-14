@@ -15,7 +15,7 @@ vec3 wht16_galleryShade(float d, vec2 grad, float bevelW, float aoCrevice, vec3 
   float mask = flatFill(d);
   float bw = max(bevelW, 0.008);
   float edgeT = clamp(-d / bw, 0.0, 1.0);
-  float slope = smoothstep(1.0, 0.0, edgeT);
+  float slope = (1.0 - smoothstep(0.0, 1.0, edgeT));
   vec2 gn = grad / max(length(grad), 0.0001);
   vec3 n = normalize(vec3(gn * (0.20 + slope * 1.15), max(0.35, 1.0 - slope * 0.52)));
   vec3 keyDir = normalize(vec3(-0.55, 0.72, 0.80));
@@ -264,7 +264,7 @@ void main() {
   float coord = yWarp * bands;
   float bid = floor(coord);
   float fy = fract(coord) - 0.5;
-  float bevel = smoothstep(0.48, 0.12, abs(fy));
+  float bevel = (1.0 - smoothstep(0.12, 0.48, abs(fy)));
   float shade = 0.48 + 0.52 * sin(fy * PI + 0.9);
   vec3 col = vec3(0.86, 0.89, 0.94) * shade * bevel + proPalette(0.55) * (1.0 - bevel) * 0.16;
   col *= 0.85 + 0.15 * sin(bid * 0.7 + t);
@@ -314,7 +314,7 @@ void main() {
   float d = length(f) - rCirc;
   vec2 grad = normalize(f + vec2(0.0001));
 
-  vec3 col = wht16_galleryShade(d, grad, 0.11, smoothstep(1.4, 0.1, distAttr), proPalette(0.45));
+  vec3 col = wht16_galleryShade(d, grad, 0.11, (1.0 - smoothstep(0.1, 1.4, distAttr)), proPalette(0.45));
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -430,7 +430,7 @@ void main() {
     float dInner = sdRoundedBox(qp, vec2(rad * 0.72), rad * 0.05);
     float dRing = max(dOuter, -dInner);
     vec2 grad = vec2(dFdx(dRing), dFdy(dRing));
-    float env = smoothstep(0.03, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.03, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     vec3 wallCol = wht16_galleryShade(dRing, grad, max(rad * 0.10, 0.015), z, proPalette(0.48));
     col = mix(col, wallCol, flatFill(dRing) * env);
   }
@@ -590,7 +590,7 @@ void main() {
   float a = atan(dp.y, dp.x) + r * 3.5 * sin(t * 0.4) - t * 0.9;
   float grooves = 0.5 + 0.5 * sin(r * (26.0 + uComplexity * 18.0));
   float spec = pow(max(abs(cos(a * 2.0)), 0.0001), 4.0);
-  float diskMask = smoothstep(0.75, 0.72, r) * smoothstep(0.12, 0.15, r);
+  float diskMask = (1.0 - smoothstep(0.72, 0.75, r)) * smoothstep(0.12, 0.15, r);
   vec3 cDisk = proPalette(0.18 + grooves * 0.35);
   vec3 col = cDisk * (0.28 + 0.52 * grooves + 0.65 * spec) * diskMask;
   col += proPalette(0.65) * flatStroke(r - 0.73, 0.015);
@@ -723,7 +723,7 @@ void main() {
     vec2 pos = vec2(cos(ang), sin(ang)) * rad * (0.25 + z * 1.15);
     vec2 qp = (p - pos) * rot2D(t * 0.8 + fi);
     float dBox = sdRoundedBox(qp, vec2(sc), sc * 0.12);
-    float env = smoothstep(0.05, 0.25, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.05, 0.25, z) * (1.0 - smoothstep(0.85, 1.0, z));
     vec3 cc = proPalette(fract(fi * 0.11 + z * 0.3));
     col = mix(col, studioShade3D(vec3(qp / max(sc, 0.02), 1.0), vec3(0.0, 0.0, -1.0), cc * 0.42, cc, 0.95), flatFill(dBox) * env);
     col += renderNeonTube(abs(dBox), 0.004, cc) * env * 0.72;

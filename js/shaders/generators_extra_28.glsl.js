@@ -42,7 +42,7 @@ void main() {
     float z = fract(fi / 6.0 + t * 0.25);
     float rad = 0.12 * exp(z * 2.55);
     float dBox = abs(sdSquare(p, rad));
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.84, 1.0, z));
     col += renderNeonTube(dBox, w * (0.5 + 0.5 * z), cAcid) * env * 0.92;
   }
 
@@ -89,7 +89,7 @@ void main() {
   vec3 cAcid = mix(vec3(0.45, 0.98, 0.16), proPalette(0.34), 0.28);
   vec3 col = vec3(0.02);
   if (d < 0.06) {
-    float inner = smoothstep(0.0, -0.25, d);
+    float inner = (1.0 - smoothstep(-0.25, 0.0, d));
     col = cAcid * (exp(-max(d, 0.0) * 18.0) * 0.9 + (1.0 - inner) * 0.75 * flatFill(d));
   }
   col *= smoothstep(0.05, 0.30, r);
@@ -167,7 +167,7 @@ void main() {
     vec2 pos = vec2(cos(a), sin(a)) * prog * 1.15;
     float d = length(p - pos);
     float rad = 0.025 + 0.055 * prog;
-    float env = smoothstep(0.05, 0.25, prog) * smoothstep(1.0, 0.82, prog);
+    float env = smoothstep(0.05, 0.25, prog) * (1.0 - smoothstep(0.82, 1.0, prog));
     vec3 dc = mix(proPalette(0.14), proPalette(0.54), hash11(fi * 7.3));
     col += dc * smoothstep(rad, rad * 0.3, d) * env * 0.85;
   }
@@ -275,7 +275,7 @@ void main() {
   float sc = 0.62 + 0.04 * uBeatPulse;
   float dH = rdn16_sdHeart((p + vec2(0.0, 0.38)) / sc) * sc;
   float a = atan(p.y, p.x);
-  float beads = smoothstep(0.038, 0.012, abs(dH) + 0.02 * abs(fract(a / TAU * 28.0) - 0.5));
+  float beads = (1.0 - smoothstep(0.012, 0.038, abs(dH) + 0.02 * abs(fract(a / TAU * 28.0) - 0.5)));
   vec3 cGold = mix(vec3(1.0, 0.68, 0.16), proPalette(0.14), 0.28);
   vec3 col = cGold * (beads * 1.1 + exp(-max(abs(dH), 0.0) * 8.5) * (0.65 + 0.35 * sin(a * 20.0 + t)));
 
@@ -535,7 +535,7 @@ void main() {
   float fx = abs(fract(p.x * pillars) - 0.5);
   float archY = 0.42 + 0.14 * cos(p.x * 1.4);
   float lightBand = exp(-abs(abs(p.y) - archY) * 18.0);
-  float pillarWall = smoothstep(0.45, 0.08, fx) * step(abs(p.y), archY);
+  float pillarWall = (1.0 - smoothstep(0.08, 0.45, fx)) * step(abs(p.y), archY);
   vec3 cIce = mix(vec3(0.18, 0.72, 1.0), proPalette(0.54), 0.28);
   vec3 col = vec3(0.12, 0.14, 0.18) * pillarWall + cIce * lightBand * 1.15;
 
@@ -721,7 +721,7 @@ void main() {
     float fi = float(i);
     float curve = 0.42 * sin(p.x * 2.2 - t * 1.1 + fi * 0.55) + (fi - 2.5) * 0.12;
     float d = abs(p.y - curve) - 0.032;
-    float shade = 0.45 + 0.55 * smoothstep(0.032, -0.032, p.y - curve);
+    float shade = 0.45 + 0.55 * (1.0 - smoothstep(-0.032, 0.032, p.y - curve));
     col = mix(col, cSilver * shade, flatFill(d) * 0.85);
     col += vec3(0.95) * exp(-max(abs(d), 0.0) * 28.0) * 0.35;
   }

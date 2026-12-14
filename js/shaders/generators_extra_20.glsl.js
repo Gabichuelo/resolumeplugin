@@ -74,7 +74,7 @@ void main() {
     float dDoor = max(abs(ap.y) - rad * 0.78, max(ap.x - rad * 0.95, (ap.x + abs(ap.y) * 0.55) - rad * 1.18));
     float dHole = max(abs(ap.y) - rad * 0.58, abs(ap.x) - rad * 0.72);
     float dFrame = max(dDoor, -dHole);
-    float env = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.84, 1.0, z));
     col = mix(col, vec3(0.08, 0.06, 0.03), flatFill(dFrame) * env);
     col += renderNeonTube(abs(dFrame), w, cGold) * env * 0.90;
   }
@@ -129,7 +129,7 @@ void main() {
     float dOct = max(abs(qp.x), abs(qp.y)) - rad;
     dOct = max(dOct, (abs(qp.x) + abs(qp.y)) * 0.7071 - rad * 1.15);
     float notch = step(0.12, abs(qp.x)) * step(0.12, abs(qp.y));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     vec3 vc = proPalette(fract(z * 0.5 + 0.45));
     col += renderNeonTube(abs(dOct), w, vc) * notch * env * 0.85;
   }
@@ -189,7 +189,7 @@ void main() {
   for (int i = 0; i < 4; i++) {
     float z = fract(float(i) * 0.25 + t * 0.35);
     float rr = R + z * 0.75;
-    float env = smoothstep(0.0, 0.15, z) * smoothstep(1.0, 0.7, z);
+    float env = smoothstep(0.0, 0.15, z) * (1.0 - smoothstep(0.7, 1.0, z));
     col += renderNeonTube(abs(r - rr), 0.005, proPalette(0.55)) * env * 0.75;
   }
 
@@ -270,7 +270,7 @@ void main() {
     float sc = 0.08 * exp(z * 2.8);
     vec2 ap = vec2(abs(p.x), p.y);
     float dPod = max(abs(ap.x - sc * 0.82) - sc * 0.25, abs(ap.y) - sc * 0.48);
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
     vec3 pc = proPalette(fract(z * 0.65 + 0.1));
     col = mix(col, vec3(0.05, 0.06, 0.09), flatFill(dPod) * env);
     col += renderNeonTube(abs(dPod), w, pc) * env * 0.90;
@@ -475,7 +475,7 @@ void main() {
   for (int i = 0; i < 5; i++) {
     float fi = float(i);
     float rad = fract(fi * 0.20 + t * 0.22) * 0.95;
-    float env = smoothstep(0.05, 0.25, rad) * smoothstep(0.95, 0.72, rad);
+    float env = smoothstep(0.05, 0.25, rad) * (1.0 - smoothstep(0.72, 0.95, rad));
     col += renderNeonTube(abs(sdDiamond(p, rad)), mix(0.005, 0.015, uThickness), cAmb) * env * 0.92;
   }
 
@@ -500,7 +500,7 @@ void main() {
     float z = fract(fi / float(FRAMES) + t * 0.25);
     float rad = 0.06 * exp(z * 2.95) * (0.85 + 0.25 * uScale);
     float dSq = abs(sdSquare(p, rad));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     col += renderNeonTube(dSq, w * (0.5 + 0.6 * z), cGold) * env * 0.92;
   }
 
@@ -548,7 +548,7 @@ void main() {
     float rad = 0.06 * exp(z * 2.98);
     vec2 qp = p * rot2D(z * 1.15 - t * 0.32);
     float dSq = abs(sdSquare(qp, rad));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     vec3 gc = proPalette(fract(0.14 + z * 0.35));
     col += renderNeonTube(dSq, w * (0.4 + 0.6 * z), gc) * env * 0.88;
   }
@@ -642,7 +642,7 @@ void main() {
     float rad = 0.07 * exp(z * 2.9);
     vec2 qp = p * rot2D(fi * 0.28 + t * 0.28);
     float dSq = abs(sdSquare(qp, rad));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
     vec3 rc = proPalette(fract(z * 0.8 + fi * 0.10));
     col += renderNeonTube(dSq, w * (0.5 + 0.5 * z), rc) * env * 0.90;
   }
@@ -690,7 +690,7 @@ void main() {
     float fi = float(i);
     float yShift = fract(fi / 6.0 - t * 0.30) * 1.8 - 0.9;
     float dChev = abs((abs(p.x) * 0.65 + (p.y - yShift)));
-    col += renderNeonTube(dChev, w, mix(cSapph, vec3(0.95), mod(fi, 2.0) * 0.5)) * smoothstep(0.95, 0.1, abs(p.x)) * 0.90;
+    col += renderNeonTube(dChev, w, mix(cSapph, vec3(0.95), mod(fi, 2.0) * 0.5)) * (1.0 - smoothstep(0.1, 0.95, abs(p.x))) * 0.90;
   }
 
   vec3 color = proGrade(col);
@@ -731,7 +731,7 @@ void main() {
     float z = fract(fi / 10.0 + t * 0.28);
     float rad = 0.06 * exp(z * 2.95) * (0.85 + 0.25 * uScale);
     float dSq = abs(sdSquare(p, rad));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     col += renderNeonTube(dSq, w * (0.5 + 0.6 * z), mix(cSapph, vec3(0.95), 0.35 * mod(fi, 2.0))) * env * 0.90;
   }
 
@@ -756,7 +756,7 @@ void main() {
     float rad = 0.08 * exp(z * 2.8);
     vec2 qp = p * rot2D(PI + sin(t * 0.4 + fi * 0.3) * 0.14);
     float dTri = abs(sdEquilateralTriangle(qp, rad));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
     col += renderNeonTube(dTri, w, cSapph) * env * 0.92;
   }
 

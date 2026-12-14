@@ -288,7 +288,7 @@ void main() {
   vec2 cid = floor(g);
   vec2 f = fract(g) - 0.5;
   float pinch = abs(p.y) * 1.15 + 0.14 - abs(p.x);
-  float curMask = smoothstep(0.35, -0.05, abs(pinch));
+  float curMask = (1.0 - smoothstep(-0.05, 0.35, abs(pinch)));
   vec3 cIce = mix(vec3(0.78, 0.90, 1.0), proPalette(0.55), 0.30);
   vec3 col = orb16_bead(f, 0.33, cIce, 0.25 + 0.75 * curMask);
 
@@ -399,7 +399,7 @@ void main() {
     float dBox = sdRoundedBox(p, vec2(rad * 1.15, rad * 0.85), 0.02);
     float dIn = sdRoundedBox(p, vec2(rad * 0.98, rad * 0.70), 0.015);
     float dTruss = max(dBox, -dIn);
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.85, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.85, 1.0, z));
     col = mix(col, vec3(0.18, 0.015, 0.025), flatFill(dTruss) * env * 0.75);
     col += renderNeonTube(abs(dTruss), w * (0.5 + 0.5 * z), cRuby) * env * 0.90;
   }
@@ -546,7 +546,7 @@ void main() {
     float rad = 0.08 * exp(z * 2.8);
     vec2 qp = p * vec2(0.85, 1.25);
     float dHex = abs(sdHexagon(qp, rad));
-    float env = smoothstep(0.04, 0.20, z) * smoothstep(1.0, 0.84, z);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
     col += renderNeonTube(dHex, w * (0.5 + 0.6 * z), cRuby) * env * 0.92;
   }
 

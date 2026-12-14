@@ -153,11 +153,11 @@ void main() {
   float a = atan(vp.y, vp.x);
   float w = mix(0.004, 0.012, uThickness);
   vec3 cVu = mix(vec3(0.96, 0.18, 0.86), proPalette(0.84), 0.35);
-  vec3 col = cVu * 0.12 * smoothstep(0.95, 0.15, length(p));
+  vec3 col = cVu * 0.12 * (1.0 - smoothstep(0.15, 0.95, length(p)));
 
   // Scale arc & calibrated tick marks
   float arcMask = step(0.85, a) * step(a, 2.29);
-  float ticks = smoothstep(0.18, 0.04, abs(fract((a - 0.85) * 14.0) - 0.5));
+  float ticks = (1.0 - smoothstep(0.04, 0.18, abs(fract((a - 0.85) * 14.0) - 0.5)));
   col += renderNeonTube(abs(r - 0.82), w, cVu) * arcMask;
   col += cVu * ticks * step(0.76, r) * step(r, 0.88) * arcMask * 0.85;
 
@@ -355,7 +355,7 @@ void main() {
   vec2 wc = (cid + 0.5) / (dens * 0.5);
 
   float r = length(wc);
-  float sonar = smoothstep(0.18, 0.03, abs(fract(r * 2.8 - t * 0.65) - 0.5)) + smoothstep(0.04, 0.01, abs(r - 0.32));
+  float sonar = (1.0 - smoothstep(0.03, 0.18, abs(fract(r * 2.8 - t * 0.65) - 0.5))) + (1.0 - smoothstep(0.01, 0.04, abs(r - 0.32)));
   float dDot = sdCircle(f, mix(0.22, 0.34, uThickness));
   vec3 cSonar = mix(vec3(0.75, 0.96, 1.0), proPalette(0.46), 0.35);
   vec3 col = cSonar * flatFill(dDot) * clamp(sonar, 0.0, 1.2) * (0.9 + 0.3 * uBeatPulse);
@@ -791,7 +791,7 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.42;
   // Clean bright white dimpled floor plane in lower half
-  float floorMask = smoothstep(0.08, -0.25, p.y);
+  float floorMask = (1.0 - smoothstep(-0.25, 0.08, p.y));
   vec2 gp = vec2(p.x, p.y - 0.1) / max(0.35 - p.y * 0.65, 0.15);
   vec2 f = fract(gp * 3.0) - 0.5;
   vec3 bgFloor = vec3(0.76, 0.79, 0.84) * (0.8 + 0.2 * flatFill(sdCircle(f, 0.35))) * floorMask + vec3(0.88, 0.90, 0.94) * (1.0 - floorMask);
@@ -823,7 +823,7 @@ void main() {
   float a = atan(p.y, p.x);
 
   // Radial light-bar corona outside sphere
-  float spokes = smoothstep(0.24, 0.08, abs(fract((a + PI) / TAU * 32.0 + t * 0.25) - 0.5));
+  float spokes = (1.0 - smoothstep(0.08, 0.24, abs(fract((a + PI) / TAU * 32.0 + t * 0.25) - 0.5)));
   vec3 col = proPalette(0.46 + a / TAU) * spokes * smoothstep(R, R + 0.08, r) * exp(-max(r - R, 0.0) * 2.5);
 
   if (r <= R) {
@@ -854,7 +854,7 @@ void main() {
     float z = fract(fi / 6.0 + t * 0.18);
     float size = 0.07 * exp(z * 2.75) * (0.8 + uScale * 0.35);
     float dTri = abs(sdEquilateralTriangle(p * rot2D(z * 1.2 + fi * 0.4), size));
-    float fade = smoothstep(0.04, 0.22, z) * smoothstep(1.0, 0.84, z);
+    float fade = smoothstep(0.04, 0.22, z) * (1.0 - smoothstep(0.84, 1.0, z));
     col += renderNeonTube(dTri, 0.005, proPalette(0.14 + fi * 0.15)) * fade;
   }
 

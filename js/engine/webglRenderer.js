@@ -14,11 +14,16 @@ import { PALETTES, interpolatePalette } from '../palettes.js';
 import { renderTextCanvas } from './textLayer.js';
 import { writeCornerPinMatrix } from './outputMapping.js';
 
+const MAX_CACHED_GENERATOR_PROGRAMS = 64;
+const PREWARM_GENERATOR_LIMIT = 24;
+
 // Túneles radiales concéntricos que deben terminar siempre en una pupila de fuga oscura limpia estilo OPT-83
 const TUNNEL_PUPIL_IDS = new Set([
   55, 73, 74, 75, 76, 77, 78, 80, 85, 86, 87, 91, 114, 134, 136, 137, 138, 140,
   179, 184, 195, 208, 209, 210, 212, 213, 214, 262, 264, 265, 266, 267, 268,
-  269, 270, 271, 272, 275, 301, 339, 364, 366, 432
+  269, 270, 271, 272, 275, 301, 339, 364, 366, 432,
+  457, 462, 476, 484, 488, 490, 495, 541, 615, 647, 657, 666, 680, 715, 771,
+  808, 810, 812, 822, 904, 905, 911, 912, 916, 932
 ]);
 
 // 115 generadores auditados con figura central solitaria para forzar relleno panorámico sin huecos negros
@@ -59,6 +64,9 @@ export class WebGLRenderer {
     this.quadBuffer = null;
 
     this.generatorPrograms = [];
+    this._programLru = [];
+    this._activeDeckA = 0;
+    this._activeDeckB = 0;
     this.feedbackProgram = null;
     this.postFxProgram = null;
     this.signageZoneProgram = null;
@@ -218,6 +226,7 @@ export class WebGLRenderer {
     ];
 
     this.generatorPrograms = new Array(GENERATOR_SHADERS.length).fill(null);
+    this._programLru = [];
     this._genUniformNames = genUniformNames;
     if (this._prewarmTimer) {
       clearInterval(this._prewarmTimer);
@@ -599,9 +608,46 @@ export class WebGLRenderer {
     }
   }
 
-  _compileGenerator(idx) {
+  _touchProgramLru(idx) {
+    const pos = this._programLru.indexOf(idx);
+    if (pos !== -1) this._programLru.splice(pos, 1);
+    this._programLru.push(idx);
+  }
+
+  _evictGeneratorProgramsIfNeeded(keepIdx) {
+    while (this._programLru.length >= MAX_CACHED_GENERATOR_PROGRAMS) {
+      let evictPos = -1;
+      for (let i = 0; i < this._programLru.length; i++) {
+        const candidate = this._programLru[i];
+        if (
+          candidate !== 0 &&
+          candidate !== keepIdx &&
+          candidate !== this._activeDeckA &&
+          candidate !== this._activeDeckB
+        ) {
+          evictPos = i;
+          break;
+        }
+      }
+      if (evictPos === -1) break;
+      const [oldIdx] = this._programLru.splice(evictPos, 1);
+      const entry = this.generatorPrograms[oldIdx];
+      if (entry && entry.program) {
+        this.gl.deleteProgram(entry.program);
+      }
+      this.generatorPrograms[oldIdx] = null;
+    }
+  }
+
+  _compileGenerator(idx, skipEvict = false) {
     if (idx < 0 || idx >= GENERATOR_SHADERS.length) return null;
-    if (this.generatorPrograms[idx]) return this.generatorPrograms[idx];
+    if (this.generatorPrograms[idx]) {
+      this._touchProgramLru(idx);
+      return this.generatorPrograms[idx];
+    }
+    if (!skipEvict) {
+      this._evictGeneratorProgramsIfNeeded(idx);
+    }
     try {
       const prog = this._createProgram(VERTEX_SHADER_SRC, GENERATOR_SHADERS[idx], `Generator_${idx + 1}`);
       const obj = {
@@ -609,6 +655,7 @@ export class WebGLRenderer {
         uniforms: this._cacheUniforms(prog, this._genUniformNames)
       };
       this.generatorPrograms[idx] = obj;
+      this._touchProgramLru(idx);
       return obj;
     } catch (err) {
       console.error(`[AETHER-VJ] Failed compiling Generator_${idx + 1}:`, err);
@@ -618,7 +665,12 @@ export class WebGLRenderer {
 
   _getGeneratorProgram(idx) {
     if (idx < 0 || idx >= GENERATOR_SHADERS.length) idx = 0;
-    return this.generatorPrograms[idx] || this._compileGenerator(idx) || this.generatorPrograms[0];
+    const cached = this.generatorPrograms[idx];
+    if (cached) {
+      this._touchProgramLru(idx);
+      return cached;
+    }
+    return this._compileGenerator(idx) || this.generatorPrograms[0];
   }
 
   _startShaderPrewarm() {
@@ -627,12 +679,13 @@ export class WebGLRenderer {
       this._prewarmTimer = null;
     }
     let nextIdx = 0;
+    const limit = Math.min(PREWARM_GENERATOR_LIMIT, GENERATOR_SHADERS.length);
     this._prewarmTimer = setInterval(() => {
       if (this.contextLost) return;
-      while (nextIdx < GENERATOR_SHADERS.length && this.generatorPrograms[nextIdx]) {
+      while (nextIdx < limit && this.generatorPrograms[nextIdx]) {
         nextIdx++;
       }
-      if (nextIdx >= GENERATOR_SHADERS.length) {
+      if (nextIdx >= limit) {
         clearInterval(this._prewarmTimer);
         this._prewarmTimer = null;
         return;
@@ -650,7 +703,7 @@ export class WebGLRenderer {
     let compiled = 0;
     const failed = [];
     for (let i = 0; i < GENERATOR_SHADERS.length; i++) {
-      const ok = this.generatorPrograms[i] || this._compileGenerator(i);
+      const ok = this.generatorPrograms[i] || this._compileGenerator(i, true);
       if (ok) compiled++;
       else failed.push(i);
     }
@@ -758,6 +811,9 @@ export class WebGLRenderer {
     const dtRender = Math.max(0, Math.min(0.1, state.renderTime - this._lastRenderTime));
     this._lastRenderTime = state.renderTime;
     const isSignage = Boolean(state.signage && state.signage.enabled);
+
+    this._activeDeckA = state.deckA;
+    this._activeDeckB = state.deckB;
 
     // PASS 1 & 2: Render Decks (o fondo negro puro en Modo Kiosco Publicidad para ahorrar GPU/CPU)
     if (isSignage) {
