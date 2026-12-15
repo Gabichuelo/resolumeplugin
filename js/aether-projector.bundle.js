@@ -3795,8 +3795,8 @@ for (let id = 120; id < 1016; id++) {
     frameTimeMs: 16.6,
     resolutionScale: 1.0,
     bgMode: 'SOLID',          // 'SOLID' | 'ALPHA' | 'CHROMA'
-    bgFillMode: 0,            // 0: Auto Variado, 1: Colores Reales, 2: Líneas+Degradado, 3: Cuadros, 4: Acuarela/Seda, 5: Negro Puro
-    bgFillAutoResolved: 1,    // Valor efectivo cuando bgFillMode === 0 (rota 1 -> 2 -> 3 -> 4)
+    bgFillMode: 5,            // 0: Auto Variado, 1: Colores Reales, 2: Líneas+Degradado, 3: Cuadros, 4: Acuarela/Seda, 5: Negro Puro LED
+    bgFillAutoResolved: 5,    // Fondo seguro por defecto: Negro Puro LED (sin figuras pegadas detrás)
     lineBeatMode: 0,          // 0: Normal, 1: Líneas Bicolor/Beat (Negro), 2: Fondo Bicolor/Beat, 3: Híbrido Auto
     uiHidden: (typeof window !== 'undefined' && window.location && window.location.search.includes('kiosk=1')),
     simpleUiMode: true,       // Abre por defecto en MODO FÁCIL / INTUITIVO
@@ -4567,7 +4567,7 @@ float bgMorphShapeSDF(vec2 p, vec2 aspectVec, float shapeIdx, float t) {
 vec3 proStageFinish(vec3 fg, vec2 uv) {
   vec2 aspectVec = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
   vec2 pCentered = (uv - 0.5) * 2.0 * aspectVec;
-  int bgMode = (uBgFillMode >= 1 && uBgFillMode <= 5) ? uBgFillMode : 1;
+  int bgMode = (uBgFillMode >= 1 && uBgFillMode <= 5) ? uBgFillMode : 5;
 
   vec3 studioBg = vec3(0.0);
 
@@ -31823,43 +31823,55 @@ const SHADER_PENDULUM_MATRIX = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
 
-  float numRows = floor(3.0 + uScale * 7.0);
-  float rowCoord = p.y * numRows * 0.5;
-  float rowId = floor(rowCoord);
-  float localY = fract(rowCoord) - 0.5;
+  float numRows = floor(3.0 + uScale * 6.0);
+  float rowHeight = 2.0 / numRows;
+  float baseRow = floor(p.y / rowHeight + 0.5);
 
-  float harmonicPhase = uTime * 0.36 + rowId * (0.28 + uComplexity * 0.42);
-  float sweepX = sin(harmonicPhase) * 0.78;
-  float sweepX2 = -sweepX * 0.85;
-
-  float barHalfW = computeDynamicWeight(p, rowId, 0.025, 0.24);
-  float prog = uTime * 0.16 + rowId * 0.45;
-
-  vec2 q1 = vec2(p.x - sweepX, localY * 0.42);
-  vec2 q2 = vec2(p.x - sweepX2, localY * 0.42);
-
-  // Carril oscuro empotrado + pieza 1 (bisel 3D) + pieza 2 contrarrotante
+  vec3 rails = vec3(0.0);
+  vec3 bodies = vec3(0.0);
+  vec3 glows = vec3(0.0);
   const float eps = 0.005;
-  float d1 = sdMorphProg(q1, barHalfW, prog);
-  float d2 = sdMorphProg(q2, barHalfW * 0.72, prog + 1.5);
-  vec2 g1 = vec2(
-    sdMorphProg(q1 + vec2(eps, 0.0), barHalfW, prog) - d1,
-    sdMorphProg(q1 + vec2(0.0, eps), barHalfW, prog) - d1
-  ) / eps;
 
-  float rowMask = flatFill(abs(localY) - 0.39);
-  float railSlot = flatStroke(localY, 0.012) * 0.14;
+  // Evaluación 3x entre filas vecinas para eliminar recortes de sombras y halos en bordes
+  for (int kr = -1; kr <= 1; kr++) {
+    float rowId = baseRow + float(kr);
+    float localY = p.y - rowId * rowHeight;
 
-  vec3 col1 = proPalette(rowId * 0.10 + 0.10);
-  vec3 col2 = proPalette(rowId * 0.10 + 0.55);
+    float harmonicPhase = uTime * 0.36 + rowId * (0.28 + uComplexity * 0.42);
+    float sweepX = sin(harmonicPhase) * 0.78;
+    float sweepX2 = -sweepX * 0.85;
 
-  vec3 color = col1 * railSlot;
-  vec3 pad1 = shadeBevelShape(d1, g1, 0.055, col1 * 0.72, col2, 0.78);
-  color = mix(color, pad1, flatFill(d1));
-  color += renderNeonTube(d1, 0.014, col1) * 0.72;
-  color += renderNeonTube(d2, 0.013, col2) * 0.75;
-  color *= rowMask;
+    float maxW = min(rowHeight * 0.34, 0.14);
+    float barHalfW = computeDynamicWeight(p, rowId, 0.022, maxW);
+    float prog = uTime * 0.16 + rowId * 0.45;
 
+    vec2 q1 = vec2(p.x - sweepX, localY);
+    vec2 q2 = vec2(p.x - sweepX2, localY);
+
+    float d1 = sdMorphProg(q1, barHalfW, prog);
+    float d2 = sdMorphProg(q2, barHalfW * 0.72, prog + 1.5);
+
+    float railSlot = flatStroke(localY, 0.006) * 0.14;
+    vec3 col1 = proPalette(rowId * 0.10 + 0.10);
+    vec3 col2 = proPalette(rowId * 0.10 + 0.55);
+
+    rails += col1 * railSlot;
+
+    float mask1 = flatFill(d1);
+    if (mask1 > 0.001) {
+      vec2 g1 = vec2(
+        sdMorphProg(q1 + vec2(eps, 0.0), barHalfW, prog) - d1,
+        sdMorphProg(q1 + vec2(0.0, eps), barHalfW, prog) - d1
+      ) / eps;
+      vec3 pad1 = shadeBevelShape(d1, g1, min(barHalfW * 0.45, 0.045), col1 * 0.72, col2, 0.78);
+      bodies = mix(bodies, pad1, mask1);
+    }
+
+    glows += renderNeonTube(d1, 0.010, col1) * 0.72;
+    glows += renderNeonTube(d2, 0.009, col2) * 0.75;
+  }
+
+  vec3 color = max(rails, bodies) + glows;
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -42568,13 +42580,12 @@ function smooth01(t) {
       st.sweepMode = 0;
     }
 
-    // Si el Fondo/Relleno está en "Auto Variado" (0), rotar en cada escena entre Colores Reales, Líneas, Cuadros y Acuarela
+    // Si el Fondo/Relleno está en "Auto Variado" (0), rotar limpiamente entre Negro Puro LED (5) y Seda Oscura (4)
     if ((st.bgFillMode || 0) === 0) {
       if ((st.lineBeatMode || 0) === 3) {
         st.bgFillAutoResolved = (st.bgFillAutoResolved === 5) ? 2 : 5;
       } else {
-        const bgChoices = [1, 2, 3, 4].filter((v) => v !== (st.bgFillAutoResolved || 1));
-        st.bgFillAutoResolved = bgChoices[Math.floor(Math.random() * bgChoices.length)] || 1;
+        st.bgFillAutoResolved = (st.bgFillAutoResolved === 5) ? 4 : 5;
       }
     }
 
@@ -45228,6 +45239,10 @@ class SyncBridge {
           st.paletteActive = palIdx;
           st.paletteTarget = palIdx;
           st.paletteMix = 1.0;
+        }
+        if (cmd.bgFillMode !== undefined && cmd.bgFillMode !== null) {
+          st.bgFillMode = clampNum(cmd.bgFillMode, 0, 5, 5) | 0;
+          if (st.bgFillMode === 5) st.bgFillAutoResolved = 5;
         }
         const genObj = GENERATORS[genId];
         if (genObj && genObj.bank) {

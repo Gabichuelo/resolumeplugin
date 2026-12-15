@@ -468,6 +468,10 @@ export class SyncBridge {
           st.paletteTarget = palIdx;
           st.paletteMix = 1.0;
         }
+        if (cmd.bgFillMode !== undefined && cmd.bgFillMode !== null) {
+          st.bgFillMode = clampNum(cmd.bgFillMode, 0, 5, 5) | 0;
+          if (st.bgFillMode === 5) st.bgFillAutoResolved = 5;
+        }
         const genObj = GENERATORS[genId];
         if (genObj && genObj.bank) {
           st.activeBankTab = resolveSuperBankId(genObj.bank);

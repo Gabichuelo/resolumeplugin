@@ -53,6 +53,7 @@ function initReviewStudio() {
     filteredIds: [],
     currentGenId: 0,
     paletteIndex: 10,
+    bgFillMode: 5,
     autoAdvance: true,
     movieAutoPlay: false,
     movieIntervalSec: 4,
@@ -114,6 +115,7 @@ function initReviewStudio() {
     btnMoviePlay: document.getElementById('btn-movie-play'),
     movieSpeedSel: document.getElementById('movie-speed-sel'),
     paletteSelect: document.getElementById('palette-select'),
+    bgFillSelect: document.getElementById('bgfill-select'),
     btnNextPalette: document.getElementById('btn-next-palette'),
     chkAutoAdvance: document.getElementById('chk-auto-advance'),
     ratingBtns: document.querySelectorAll('.rate-btn[data-score]'),
@@ -329,6 +331,8 @@ function initReviewStudio() {
     if (!appState.previewState) {
       appState.previewState = createInitialState();
       appState.previewState.bgMode = 'SOLID';
+      appState.previewState.bgFillMode = appState.bgFillMode;
+      appState.previewState.bgFillAutoResolved = appState.bgFillMode;
       appState.previewState.autopilot.enabled = false;
       appState.previewState.autoRotatePalette = false;
       appState.previewState.paletteActive = appState.paletteIndex;
@@ -374,12 +378,14 @@ function initReviewStudio() {
       appState.previewState.deckA = genId;
       appState.previewState.deckB = genId;
       appState.previewState.crossfade = 0.0;
+      appState.previewState.bgFillMode = appState.bgFillMode;
+      appState.previewState.bgFillAutoResolved = appState.bgFillMode;
       appState.previewState.paletteActive = appState.paletteIndex;
       appState.previewState.paletteTarget = appState.paletteIndex;
       appState.previewState.paletteMix = 1.0;
     }
     if (appState.mode === 'remote' || (appState.mode === 'local' && appState.mirrorToMiniPc)) {
-      sendRemoteCmd('REVIEW_SELECT_GEN', { genId, palette: appState.paletteIndex });
+      sendRemoteCmd('REVIEW_SELECT_GEN', { genId, palette: appState.paletteIndex, bgFillMode: appState.bgFillMode });
     }
   }
 
@@ -685,6 +691,8 @@ function initReviewStudio() {
         st.accumulatedPhase = 2.6;
         st.bpm.beatPhase = 0.15;
         st.bpm.syncPulse = 0.72;
+        st.bgFillMode = appState.bgFillMode;
+        st.bgFillAutoResolved = appState.bgFillMode;
         st.paletteActive = appState.paletteIndex;
         st.paletteTarget = appState.paletteIndex;
         st.paletteMix = 1.0;
@@ -834,6 +842,10 @@ function initReviewStudio() {
   });
   els.paletteSelect?.addEventListener('change', () => {
     appState.paletteIndex = Number(els.paletteSelect.value) || 0;
+    syncPreviewDeck();
+  });
+  els.bgFillSelect?.addEventListener('change', () => {
+    appState.bgFillMode = Number(els.bgFillSelect.value) || 5;
     syncPreviewDeck();
   });
   els.btnNextPalette?.addEventListener('click', () => {

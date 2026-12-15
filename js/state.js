@@ -2368,8 +2368,8 @@ export function createInitialState() {
     frameTimeMs: 16.6,
     resolutionScale: 1.0,
     bgMode: 'SOLID',          // 'SOLID' | 'ALPHA' | 'CHROMA'
-    bgFillMode: 0,            // 0: Auto Variado, 1: Colores Reales, 2: Líneas+Degradado, 3: Cuadros, 4: Acuarela/Seda, 5: Negro Puro
-    bgFillAutoResolved: 1,    // Valor efectivo cuando bgFillMode === 0 (rota 1 -> 2 -> 3 -> 4)
+    bgFillMode: 5,            // 0: Auto Variado, 1: Colores Reales, 2: Líneas+Degradado, 3: Cuadros, 4: Acuarela/Seda, 5: Negro Puro LED
+    bgFillAutoResolved: 5,    // Fondo seguro por defecto: Negro Puro LED (sin figuras pegadas detrás)
     lineBeatMode: 0,          // 0: Normal, 1: Líneas Bicolor/Beat (Negro), 2: Fondo Bicolor/Beat, 3: Híbrido Auto
     uiHidden: (typeof window !== 'undefined' && window.location && window.location.search.includes('kiosk=1')),
     simpleUiMode: true,       // Abre por defecto en MODO FÁCIL / INTUITIVO

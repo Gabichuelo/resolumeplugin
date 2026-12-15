@@ -475,7 +475,7 @@ float bgMorphShapeSDF(vec2 p, vec2 aspectVec, float shapeIdx, float t) {
 vec3 proStageFinish(vec3 fg, vec2 uv) {
   vec2 aspectVec = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
   vec2 pCentered = (uv - 0.5) * 2.0 * aspectVec;
-  int bgMode = (uBgFillMode >= 1 && uBgFillMode <= 5) ? uBgFillMode : 1;
+  int bgMode = (uBgFillMode >= 1 && uBgFillMode <= 5) ? uBgFillMode : 5;
 
   vec3 studioBg = vec3(0.0);
 

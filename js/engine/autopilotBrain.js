@@ -593,13 +593,12 @@ export class AutopilotBrain {
       st.sweepMode = 0;
     }
 
-    // Si el Fondo/Relleno está en "Auto Variado" (0), rotar en cada escena entre Colores Reales, Líneas, Cuadros y Acuarela
+    // Si el Fondo/Relleno está en "Auto Variado" (0), rotar limpiamente entre Negro Puro LED (5) y Seda Oscura (4)
     if ((st.bgFillMode || 0) === 0) {
       if ((st.lineBeatMode || 0) === 3) {
         st.bgFillAutoResolved = (st.bgFillAutoResolved === 5) ? 2 : 5;
       } else {
-        const bgChoices = [1, 2, 3, 4].filter((v) => v !== (st.bgFillAutoResolved || 1));
-        st.bgFillAutoResolved = bgChoices[Math.floor(Math.random() * bgChoices.length)] || 1;
+        st.bgFillAutoResolved = (st.bgFillAutoResolved === 5) ? 4 : 5;
       }
     }
 
