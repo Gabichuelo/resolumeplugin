@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d13" />
+  <title>AETHER-VJ // Modo Cata & Puntuación</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --panel: #141925;
+      --panel-2: #1b2232;
+      --border: #2a344b;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --cyan: #00e5ff;
+      --amber: #ffab00;
+      --green: #00e676;
+      --red: #ff5252;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .shell { max-width: 1220px; margin: 0 auto; padding: 10px 12px 28px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand a {
+      text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px;
+    }
+    .brand a:hover { color: var(--text); border-color: var(--cyan); }
+    .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .seg-group {
+      display: inline-flex; background: #0e131e; border: 1px solid var(--border);
+      border-radius: 10px; padding: 3px; gap: 3px;
+    }
+    .pill-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .pill-btn.active { background: rgba(0,229,255,0.16); color: var(--cyan); border-color: rgba(0,229,255,0.45); }
+    .action-btn {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .action-btn:hover { border-color: var(--cyan); }
+    .action-btn.active { background: rgba(0,230,118,0.16); border-color: var(--green); color: var(--green); }
+    .action-btn.amber { border-color: rgba(255,171,0,0.6); color: var(--amber); }
+
+    .stats-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 10px;
+    }
+    .stats-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .stats-strong { font-weight: 800; color: var(--cyan); }
+    .stats-counts { color: var(--muted); font-size: 12px; }
+    .progress-bar { height: 7px; background: #0d111a; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--amber), var(--green)); transition: width 0.25s; }
+
+    .filter-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .f-pill {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .f-pill.active { background: rgba(255,171,0,0.18); color: var(--amber); border-color: rgba(255,171,0,0.55); }
+    .sel, .txt {
+      background: #0e131e; border: 1px solid var(--border); color: var(--text);
+      padding: 7px 10px; border-radius: 9px; font-size: 13px;
+    }
+    .sel { max-width: 100%; }
+    .toggle-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; }
+
+    .stage-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 58vh;
+      background: #000; border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; margin-bottom: 10px;
+    }
+    #review-canvas { width: 100%; height: 100%; display: block; }
+    .btn-fs {
+      position: absolute; right: 10px; bottom: 10px; z-index: 4;
+      background: rgba(11,13,19,0.78); border: 1px solid rgba(255,255,255,0.22); color: #fff;
+      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .remote-stage-card {
+      width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center;
+      align-items: center; text-align: center; padding: 20px;
+      background: radial-gradient(circle at top, #1d2740, #090c14 75%);
+    }
+    .remote-code { font-size: 14px; font-weight: 800; color: var(--cyan); letter-spacing: 1px; }
+    .remote-name { font-size: clamp(22px, 5vw, 34px); font-weight: 900; margin: 8px 0 6px; }
+    .remote-desc { max-width: 560px; color: var(--muted); font-size: 13px; }
+    .remote-status { margin-top: 14px; font-size: 12px; font-weight: 700; color: var(--green); }
+
+    .ctrl-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    }
+    .loop-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .loop-title-wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .loop-code { font-weight: 900; color: var(--cyan); font-size: 15px; }
+    .loop-bank { font-size: 11px; font-weight: 800; background: var(--panel-2); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; color: var(--purple); }
+    .loop-name { font-size: 16px; font-weight: 800; }
+    .loop-desc { font-size: 12px; color: var(--muted); margin: 4px 0 10px; }
+
+    .nav-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .nav-btn {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .nav-btn:hover { border-color: var(--cyan); }
+
+    .rate-grid {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px;
+    }
+    .rate-btn {
+      padding: 13px 6px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .rate-btn.s0.active, .rate-btn.s0:hover { background: rgba(255,82,82,0.22); border-color: var(--red); color: #ff8a80; }
+    .rate-btn.s1.active, .rate-btn.s2.active, .rate-btn.s3.active { background: rgba(255,171,0,0.22); border-color: var(--amber); color: #ffd54f; }
+    .rate-btn.s4.active { background: rgba(0,229,255,0.22); border-color: var(--cyan); color: var(--cyan); }
+    .rate-btn.s5.active, .rate-btn.s5:hover { background: rgba(0,230,118,0.24); border-color: var(--green); color: #69f0ae; }
+    .rate-btn.clear { color: var(--muted); font-size: 12px; }
+
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tag-chip {
+      background: #101521; border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tag-chip.active { background: rgba(192,132,252,0.22); border-color: var(--purple); color: #e9d5ff; }
+
+    .note-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .note-row .txt { flex: 1; min-width: 200px; }
+    .toast-line { min-height: 18px; font-size: 12px; font-weight: 700; margin-top: 6px; }
+    .kbd-hint { margin-top: 8px; font-size: 11px; color: var(--muted); }
+
+    .grid-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .grid-wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .grid-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 11px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .grid-card.current { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+    .grid-thumb { position: relative; aspect-ratio: 16 / 9; background: #070a10; cursor: pointer; overflow: hidden; }
+    .grid-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .grid-thumb-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--cyan); font-weight: 900; font-size: 14px;
+    }
+    .grid-thumb-placeholder small { color: var(--muted); font-size: 11px; }
+    .badge {
+      position: absolute; top: 6px; right: 6px; padding: 2px 7px; border-radius: 6px;
+      font-size: 11px; font-weight: 800; background: rgba(11,13,19,0.86); border: 1px solid var(--border);
+    }
+    .badge.s0 { color: #ff8a80; border-color: var(--red); }
+    .badge.s4 { color: var(--cyan); border-color: var(--cyan); }
+    .badge.s5 { color: #69f0ae; border-color: var(--green); }
+    .badge.unrated { color: var(--muted); }
+    .grid-meta { padding: 8px 9px 4px; cursor: pointer; flex: 1; }
+    .grid-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .grid-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .grid-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 8px 8px; }
+    .mini-btn {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 0; border-radius: 7px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5,7,11,0.88); z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      width: 100%; max-width: 680px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .modal-box textarea {
+      width: 100%; height: 280px; background: #0a0e16; border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 10px; font-family: monospace; font-size: 12px;
+      margin: 10px 0;
+    }
+
+    @media (max-width: 820px) {
+      .rate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .rate-btn.clear { grid-column: span 3; }
+      .grid-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-box { max-height: 36vh; }
+    }
+  </style>
+</head>
+<body>
+  <div id="pin-overlay" class="modal-backdrop">
+    <div class="modal-box" style="max-width:360px;text-align:center">
+      <h3 style="margin:0 0 8px">🔐 PIN DE TÉCNICO</h3>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">Introduce el PIN para guardar tus puntuaciones y controlar el Mini-PC.</p>
+      <input id="pin-input" type="password" class="txt" style="width:100%;text-align:center;font-size:18px;margin-bottom:10px" placeholder="PIN (ej. 1234)" />
+      <button id="pin-submit" type="button" class="action-btn active" style="width:100%;padding:11px;font-size:14px">ENTRAR EN MODO CATA</button>
+      <div id="pin-err" style="color:var(--red);font-size:12px;margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div id="export-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">📋 Resumen de Cata para Cambios</h3>
+        <button id="btn-close-export" type="button" class="action-btn">✕ Cerrar</button>
+      </div>
+      <textarea id="export-textarea" readonly></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
+        <button id="btn-download-json" type="button" class="action-btn">⬇ Descargar JSON</button>
+        <button id="btn-copy-report" type="button" class="action-btn active">📋 Copiar Resumen</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="review-app" class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span>⭐ AETHER // CATA DE LOOPS</span>
+        <a href="/remote.html">📱 Volver al Mando</a>
+      </div>
+      <div class="top-controls">
+        <div class="seg-group">
+          <button id="btn-mode-local" type="button" class="pill-btn">💻 Vista PC 60fps</button>
+          <button id="btn-mode-remote" type="button" class="pill-btn">📺 Mando Mini-PC</button>
+        </div>
+        <label id="mirror-wrap" class="toggle-lbl" style="padding:0 6px">
+          <input id="chk-mirror-minipc" type="checkbox" />
+          <span>🔗 + Mini-PC</span>
+        </label>
+        <div class="seg-group">
+          <button id="btn-view-hero" type="button" class="pill-btn active">🎯 Uno a uno</button>
+          <button id="btn-view-grid" type="button" class="pill-btn">🧩 Mosaico 16</button>
+        </div>
+        <button id="btn-resume-auto" type="button" class="action-btn amber" title="Volver a activar el Autopilot en el Mini-PC">▶ Reanudar Auto</button>
+        <button id="btn-open-export" type="button" class="action-btn">📋 Exportar</button>
+      </div>
+    </header>
+
+    <section class="stats-card">
+      <div class="stats-top">
+        <span id="stat-progress" class="stats-strong">Revisados 0 / 1016 (0%)</span>
+        <span id="stat-counts" class="stats-counts">🔥 5★: 0 · ⭐ 4★: 0 · 🛠️ Notas: 0 · ❌ Quitar: 0</span>
+        <label class="toggle-lbl">
+          <input id="chk-only-top" type="checkbox" />
+          <span>🔥 Solo 4–5★ en Autopilot</span>
+        </label>
+      </div>
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      <div class="filter-toolbar">
+        <div id="filter-row" class="filter-pills">
+          <button type="button" class="f-pill active" data-filter="unrated">Sin revisar</button>
+          <button type="button" class="f-pill" data-filter="all">Todos</button>
+          <button type="button" class="f-pill" data-filter="top5">🔥 5★ TOP</button>
+          <button type="button" class="f-pill" data-filter="top45">⭐ 4–5★</button>
+          <button type="button" class="f-pill" data-filter="issues">🛠️ Con notas/fallos</button>
+          <button type="button" class="f-pill" data-filter="rejected">❌ Quitar</button>
+        </div>
+        <select id="bank-select" class="sel"></select>
+        <input id="search-input" type="search" class="txt" placeholder="🔍 Código o nombre..." style="min-width:160px;flex:1" />
+      </div>
+    </section>
+
+    <section id="hero-section">
+      <div id="stage-box" class="stage-box">
+        <canvas id="review-canvas"></canvas>
+        <button id="btn-fullscreen" type="button" class="btn-fs">⛶ Pantalla completa (F)</button>
+        <div id="remote-stage-card" class="remote-stage-card">
+          <div id="remote-card-code" class="remote-code">GEO-01</div>
+          <div id="remote-card-name" class="remote-name">CARGANDO...</div>
+          <div id="remote-card-desc" class="remote-desc"></div>
+          <div id="remote-card-status" class="remote-status">🟢 Mando remoto activo</div>
+        </div>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="loop-header">
+          <div class="loop-title-wrap">
+            <span id="loop-code" class="loop-code">GEO-01</span>
+            <span id="loop-bank" class="loop-bank">GEO</span>
+            <span id="loop-name" class="loop-name">...</span>
+          </div>
+          <span id="loop-index-badge" class="stats-counts">1 / 1016</span>
+        </div>
+        <div id="loop-desc" class="loop-desc"></div>
+
+        <div class="nav-bar">
+          <button id="btn-prev" type="button" class="nav-btn">⏮ Anterior (←)</button>
+          <button id="btn-next" type="button" class="nav-btn">Siguiente (→) ⏭</button>
+          <button id="btn-movie-play" type="button" class="action-btn">🎬 Auto-pasar</button>
+          <select id="movie-speed-sel" class="sel" title="Segundos por loop en modo película">
+            <option value="3">3s</option>
+            <option value="4" selected>4s</option>
+            <option value="6">6s</option>
+            <option value="8">8s</option>
+          </select>
+          <select id="palette-select" class="sel"></select>
+          <button id="btn-next-palette" type="button" class="action-btn">🎨 Color (P)</button>
+          <label class="toggle-lbl">
+            <input id="chk-auto-advance" type="checkbox" checked />
+            <span>⚡ Saltar al puntuar</span>
+          </label>
+        </div>
+
+        <div class="rate-grid">
+          <button type="button" class="rate-btn s0" data-score="0">❌ Quitar (X)</button>
+          <button type="button" class="rate-btn s1" data-score="1">⭐ 1</button>
+          <button type="button" class="rate-btn s2" data-score="2">⭐ 2</button>
+          <button type="button" class="rate-btn s3" data-score="3">⭐ 3</button>
+          <button type="button" class="rate-btn s4" data-score="4">⭐ 4</button>
+          <button type="button" class="rate-btn s5" data-score="5">🔥 5 TOP</button>
+          <button id="btn-clear-rating" type="button" class="rate-btn clear">🧹 Borrar nota</button>
+        </div>
+
+        <div id="tags-container" class="tags-wrap"></div>
+
+        <div class="note-row">
+          <input id="note-input" type="text" class="txt" maxlength="240" placeholder="💬 Nota rápida para decirme qué cambiar (Enter guarda)..." />
+          <button id="btn-save-note" type="button" class="action-btn active">💾 Guardar nota</button>
+        </div>
+        <div id="save-toast" class="toast-line"></div>
+        <div class="kbd-hint">⌨️ Atajos PC: <strong>X</strong>/<strong>0</strong> Quitar · <strong>1–5</strong> Estrellas · <strong>←/→</strong> Mover · <strong>Espacio</strong> Auto-pasar · <strong>P</strong> Color · <strong>N</strong> Nota · <strong>F</strong> Completa</div>
+      </div>
+    </section>
+
+    <section id="grid-section" style="display:none">
+      <div class="grid-toolbar">
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="btn-grid-prev" type="button" class="action-btn">◀ Anterior 16</button>
+          <span id="grid-page-info" class="stats-counts">Página 1 / 1</span>
+          <button id="btn-grid-next" type="button" class="action-btn">Siguiente 16 ▶</button>
+        </div>
+        <button id="btn-grid-snap" type="button" class="action-btn amber">📸 Capturar vistas (16)</button>
+      </div>
+      <div id="grid-container" class="grid-wrap"></div>
+    </section>
+  </main>
+
+  <script src="/js/aether-review.bundle.js"></script>
+</body>
+</html>

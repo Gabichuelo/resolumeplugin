@@ -1,6 +1,8 @@
 # Configuración privada local del Mini-PC (PINs, Logos guardados, Calibración)
 aether-config.json
 aether-config.json.tmp
+loop-ratings.json
+loop-ratings.json.tmp
 
 # Vídeos subidos localmente en cada Mini-PC
 media/*

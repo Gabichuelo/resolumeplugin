@@ -3923,6 +3923,10 @@ for (let id = 120; id < 1016; id++) {
     crossfadeElapsed: 0.0,
     crossfadeDuration: 6.5,
 
+    // Valoraciones del Modo Cata (cargadas desde /api/loop-ratings al iniciar)
+    loopRatings: {},
+    onlyTopRatedFilter: false,
+
     // Palette State
     paletteActive: 10,        // GRIDFLOW SILK (Terracota, Carmesí y Oro)
     paletteTarget: 10,
@@ -42240,9 +42244,9 @@ function smooth01(t) {
   }
 
   /**
-   * Devuelve la lista de IDs de loops activos según la familia seleccionada en el Piloto Automático
+   * Devuelve la lista de IDs base de loops según la familia seleccionada en el Piloto Automático
    */
-  _getAllowedGenerators() {
+  _getBaseAllowedGenerators() {
     const bankPool = this.state.autopilotBankPool || 'ALL';
     const WIZ_POOLS = {
       WIZ_TECHNO: [50, 55, 57, 58, 60, 68, 69, 70, 72, 73, 74, 76, 77, 79, 80, 81, 82, 84, 85, 87, 88, 89, 90, 94, 95, 96, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 113, 117, 118, 119, 120, 122, 128, 129, 130, 136, 137, 138, 140, 141, 184, 185, 188, 191, 53, 52, 24, 25, 27, 29, 0, 2, 6, 9, 12, 46, 47],
@@ -42293,6 +42297,24 @@ function smooth01(t) {
     const groupGens = getGeneratorsForBankOrGroup(bankPool);
     if (groupGens.length > 0) return groupGens.map((g) => g.id);
     return GENERATORS.map((g) => g.id);
+  }
+
+  /**
+   * Filtra los loops activos aplicando la cata (excluye los marcados con 0/Quitar y, si está activo, deja solo 4-5 estrellas)
+   */
+  _getAllowedGenerators() {
+    const base = this._getBaseAllowedGenerators();
+    const ratings = this.state.loopRatings || {};
+    const nonRejected = base.filter((id) => ratings[id]?.score !== 0);
+    const activePool = nonRejected.length > 0 ? nonRejected : base;
+    if (this.state.onlyTopRatedFilter) {
+      const topOnly = activePool.filter((id) => {
+        const s = ratings[id]?.score;
+        return typeof s === 'number' && s >= 4;
+      });
+      if (topOnly.length > 0) return topOnly;
+    }
+    return activePool;
   }
 
   /**
@@ -44998,6 +45020,15 @@ class SyncBridge {
       es.onopen = () => {
         this.remoteConnected = true;
         this._pushStatusToRemoteServer();
+        fetch('/api/loop-ratings')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data && data.ok) {
+              this.state.loopRatings = (data.ratings && typeof data.ratings === 'object') ? data.ratings : {};
+              this.state.onlyTopRatedFilter = Boolean(data.onlyTopFilter);
+            }
+          })
+          .catch(() => {});
       };
       es.onmessage = (ev) => {
         try {
@@ -45177,6 +45208,38 @@ class SyncBridge {
     switch (cmd.action) {
       case 'CALM_PRESET':
         if (this.autopilot) this.autopilot.applyCalmStagePreset();
+        break;
+      case 'SYNC_RATINGS':
+        st.loopRatings = (cmd.ratings && typeof cmd.ratings === 'object') ? cmd.ratings : {};
+        st.onlyTopRatedFilter = Boolean(cmd.onlyTopFilter);
+        break;
+      case 'REVIEW_SELECT_GEN': {
+        const genId = clampNum(cmd.genId, 0, Math.max(0, GENERATORS.length - 1), 0) | 0;
+        st.autopilot.enabled = false;
+        st.autoCrossfading = false;
+        st.deckA = genId;
+        st.deckB = genId;
+        st.crossfade = 0.0;
+        st.crossfadeStartVal = 0.0;
+        st.crossfadeTargetVal = 0.0;
+        st.crossfadeElapsed = 0.0;
+        if (cmd.palette !== undefined && cmd.palette !== null) {
+          const palIdx = clampNum(cmd.palette, 0, Math.max(0, PALETTES.length - 1), 0) | 0;
+          st.paletteActive = palIdx;
+          st.paletteTarget = palIdx;
+          st.paletteMix = 1.0;
+        }
+        const genObj = GENERATORS[genId];
+        if (genObj && genObj.bank) {
+          st.activeBankTab = resolveSuperBankId(genObj.bank);
+          if (this.onBankChanged) this.onBankChanged();
+        }
+        this._pushStatusToRemoteServer();
+        break;
+      }
+      case 'REVIEW_RESUME_AUTO':
+        st.autopilot.enabled = true;
+        this._pushStatusToRemoteServer();
         break;
       case 'APPLY_WIZARD_PRESET':
         if (this.autopilot && cmd.presetId) this.autopilot.applyWizardPreset(String(cmd.presetId));

@@ -147,11 +147,14 @@ window.addEventListener('DOMContentLoaded', () => {
 `;
 
 const projectorBundle = sharedCore + projectorBoot;
+const reviewRaw = fs.readFileSync(path.join(__dirname, 'js/reviewApp.js'), 'utf8');
+const reviewBundle = sharedCore + '// ==================== MODULE: js/reviewApp.js ====================\n' + stripImportsExports(reviewRaw) + '\n})();\n';
 
 fs.writeFileSync(path.join(__dirname, 'js/aether-vj.bundle.js'), mainBundle, 'utf8');
 fs.writeFileSync(path.join(__dirname, 'js/aether-projector.bundle.js'), projectorBundle, 'utf8');
+fs.writeFileSync(path.join(__dirname, 'js/aether-review.bundle.js'), reviewBundle, 'utf8');
 
-console.log('[AETHER-VJ] Built js/aether-vj.bundle.js and js/aether-projector.bundle.js successfully.');
+console.log('[AETHER-VJ] Built js/aether-vj.bundle.js, js/aether-projector.bundle.js, and js/aether-review.bundle.js successfully.');
 
 // En el Mini-PC Linux: al actualizar AETHER-VJ desde el botón del móvil/consola,
 // actualizar también automáticamente la App de Luces (/opt/planecreator -> rama 'luces') sin tocar la terminal.

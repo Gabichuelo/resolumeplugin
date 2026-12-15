@@ -4,7 +4,7 @@
  * via BroadcastChannel and direct window reference for zero-latency Resolume / NDI / Spout capture.
  */
 
-import { MACRO_DEFS, TRANSITION_BARS, BAR_STEP_OPTIONS, BAR_STEP_SEQUENCES, defaultCorners, defaultMasks, defaultCustomSlices, CUSTOM_SLICE_PRESETS, resolveSuperBankId, getGeneratorsForBankOrGroup } from '../state.js';
+import { GENERATORS, MACRO_DEFS, TRANSITION_BARS, BAR_STEP_OPTIONS, BAR_STEP_SEQUENCES, defaultCorners, defaultMasks, defaultCustomSlices, CUSTOM_SLICE_PRESETS, resolveSuperBankId, getGeneratorsForBankOrGroup } from '../state.js';
 import { PALETTES } from '../palettes.js';
 import { capturePreset, applyPreset } from './presetManager.js';
 import { processLogoDataUrl } from './logoProcessor.js';
@@ -259,6 +259,15 @@ export class SyncBridge {
       es.onopen = () => {
         this.remoteConnected = true;
         this._pushStatusToRemoteServer();
+        fetch('/api/loop-ratings')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data && data.ok) {
+              this.state.loopRatings = (data.ratings && typeof data.ratings === 'object') ? data.ratings : {};
+              this.state.onlyTopRatedFilter = Boolean(data.onlyTopFilter);
+            }
+          })
+          .catch(() => {});
       };
       es.onmessage = (ev) => {
         try {
@@ -438,6 +447,38 @@ export class SyncBridge {
     switch (cmd.action) {
       case 'CALM_PRESET':
         if (this.autopilot) this.autopilot.applyCalmStagePreset();
+        break;
+      case 'SYNC_RATINGS':
+        st.loopRatings = (cmd.ratings && typeof cmd.ratings === 'object') ? cmd.ratings : {};
+        st.onlyTopRatedFilter = Boolean(cmd.onlyTopFilter);
+        break;
+      case 'REVIEW_SELECT_GEN': {
+        const genId = clampNum(cmd.genId, 0, Math.max(0, GENERATORS.length - 1), 0) | 0;
+        st.autopilot.enabled = false;
+        st.autoCrossfading = false;
+        st.deckA = genId;
+        st.deckB = genId;
+        st.crossfade = 0.0;
+        st.crossfadeStartVal = 0.0;
+        st.crossfadeTargetVal = 0.0;
+        st.crossfadeElapsed = 0.0;
+        if (cmd.palette !== undefined && cmd.palette !== null) {
+          const palIdx = clampNum(cmd.palette, 0, Math.max(0, PALETTES.length - 1), 0) | 0;
+          st.paletteActive = palIdx;
+          st.paletteTarget = palIdx;
+          st.paletteMix = 1.0;
+        }
+        const genObj = GENERATORS[genId];
+        if (genObj && genObj.bank) {
+          st.activeBankTab = resolveSuperBankId(genObj.bank);
+          if (this.onBankChanged) this.onBankChanged();
+        }
+        this._pushStatusToRemoteServer();
+        break;
+      }
+      case 'REVIEW_RESUME_AUTO':
+        st.autopilot.enabled = true;
+        this._pushStatusToRemoteServer();
         break;
       case 'APPLY_WIZARD_PRESET':
         if (this.autopilot && cmd.presetId) this.autopilot.applyWizardPreset(String(cmd.presetId));

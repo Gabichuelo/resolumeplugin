@@ -39,6 +39,8 @@ const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 8080;
 const FRIENDLY_PORT = 80;
 const CONFIG_FILE = path.join(__dirname, 'aether-config.json');
 const CONFIG_TMP_FILE = CONFIG_FILE + '.tmp';
+const RATINGS_FILE = path.join(__dirname, 'loop-ratings.json');
+const RATINGS_TMP_FILE = RATINGS_FILE + '.tmp';
 const MEDIA_DIR = path.join(__dirname, 'media');
 
 const MAX_FAILED_ATTEMPTS = 6;
@@ -80,8 +82,13 @@ const MIME_TYPES = {
   '.apk': 'application/vnd.android.package-archive'
 };
 
-// Ficheros que nunca se sirven por HTTP (contienen PINs y logos privados)
-const BLOCKED_STATIC_FILES = new Set(['aether-config.json', 'aether-config.json.tmp']);
+// Ficheros que nunca se sirven por HTTP (contienen PINs, logos privados y valoraciones locales)
+const BLOCKED_STATIC_FILES = new Set([
+  'aether-config.json',
+  'aether-config.json.tmp',
+  'loop-ratings.json',
+  'loop-ratings.json.tmp'
+]);
 
 // Acciones permitidas para el rol "dj" (su Logo, sus Textos y sus Vídeos/GIF)
 const DJ_ALLOWED_ACTIONS = new Set([
@@ -144,6 +151,80 @@ function scheduleConfigSave() {
       console.warn('[AETHER-VJ] Error guardando aether-config.json:', err.message);
     }
   }, 400);
+}
+
+// ---------------------------------------------------------------------------
+// Persistencia de valoraciones / Modo Cata de loops (loop-ratings.json)
+// ---------------------------------------------------------------------------
+function loadRatingsFromDisk() {
+  try {
+    if (fs.existsSync(RATINGS_FILE)) {
+      const raw = fs.readFileSync(RATINGS_FILE, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        return {
+          version: 1,
+          updatedAt: parsed.updatedAt || null,
+          onlyTopFilter: Boolean(parsed.onlyTopFilter),
+          ratings: (parsed.ratings && typeof parsed.ratings === 'object' && !Array.isArray(parsed.ratings))
+            ? parsed.ratings
+            : {}
+        };
+      }
+    }
+  } catch (err) {
+    console.warn('[AETHER-VJ] No se pudo leer loop-ratings.json:', err.message);
+  }
+  return { version: 1, updatedAt: null, onlyTopFilter: false, ratings: {} };
+}
+
+let ratingsStore = loadRatingsFromDisk();
+
+function saveRatingsToDisk() {
+  try {
+    fs.writeFileSync(RATINGS_TMP_FILE, JSON.stringify(ratingsStore, null, 2), 'utf8');
+    fs.renameSync(RATINGS_TMP_FILE, RATINGS_FILE);
+  } catch (err) {
+    console.warn('[AETHER-VJ] Error guardando loop-ratings.json:', err.message);
+  }
+}
+
+function sanitizeRatingEntry(raw, fallbackCode, fallbackName) {
+  const src = (raw && typeof raw === 'object') ? raw : {};
+  let score = null;
+  if (src.score !== null && src.score !== undefined && src.score !== '') {
+    const n = Math.round(Number(src.score));
+    if (Number.isFinite(n)) score = Math.max(0, Math.min(5, n));
+  }
+  const tags = Array.isArray(src.tags)
+    ? [...new Set(src.tags.map((t) => String(t || '').trim().slice(0, 48)).filter(Boolean))].slice(0, 10)
+    : [];
+  const note = typeof src.note === 'string' ? src.note.trim().slice(0, 240) : '';
+  const code = typeof src.code === 'string' ? src.code.trim().slice(0, 32) : (fallbackCode || '');
+  const name = typeof src.name === 'string' ? src.name.trim().slice(0, 96) : (fallbackName || '');
+  return {
+    score,
+    tags,
+    note,
+    code,
+    name,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function computeRatingsStats(store) {
+  const entries = Object.values((store && store.ratings) || {});
+  const stats = { totalRated: 0, s0: 0, s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, withIssues: 0 };
+  for (const e of entries) {
+    if (!e || typeof e !== 'object') continue;
+    const hasMeta = (Array.isArray(e.tags) && e.tags.length > 0) || Boolean(e.note);
+    if (hasMeta) stats.withIssues++;
+    if (typeof e.score === 'number' && e.score >= 0 && e.score <= 5) {
+      stats.totalRated++;
+      stats['s' + e.score]++;
+    }
+  }
+  return stats;
 }
 
 // ---------------------------------------------------------------------------
@@ -1524,6 +1605,114 @@ const requestHandler = async (req, res) => {
           scheduleConfigSave();
         }
         sendJson(res, 200, { ok: true });
+      } catch (err) {
+        sendJson(res, 400, { ok: false, error: err.message });
+      }
+      return;
+    }
+  }
+
+  // 7b. API de Puntuación y Cata de Loops (GET / POST /api/loop-ratings)
+  if (pathname === '/api/loop-ratings') {
+    if (req.method === 'GET') {
+      const pin = req.headers['x-aether-pin'] || parsedUrl.searchParams.get('pin') || '';
+      const authorized = local || verifyPinRole(pin) === 'admin';
+      if (!authorized) {
+        sendJson(res, 401, { ok: false, error: 'PIN de técnico requerido para leer valoraciones' });
+        return;
+      }
+      sendJson(res, 200, {
+        ok: true,
+        ratings: ratingsStore.ratings,
+        onlyTopFilter: Boolean(ratingsStore.onlyTopFilter),
+        updatedAt: ratingsStore.updatedAt,
+        stats: computeRatingsStats(ratingsStore)
+      });
+      return;
+    }
+
+    if (req.method === 'POST') {
+      if (isLockedOut(ip)) {
+        sendJson(res, 429, { ok: false, error: 'Demasiados intentos. Espera 1 minuto.' });
+        return;
+      }
+      try {
+        const body = await readJsonBody(req, 4 * 1024 * 1024);
+        const pin = body.pin || req.headers['x-aether-pin'] || '';
+        const authorized = local || verifyPinRole(pin) === 'admin';
+        if (!authorized) {
+          registerFailedAttempt(ip);
+          sendJson(res, 401, { ok: false, error: 'PIN de técnico requerido para guardar valoraciones' });
+          return;
+        }
+
+        let updatedEntry = null;
+        if (body.clearId !== undefined && body.clearId !== null) {
+          delete ratingsStore.ratings[String(parseInt(body.clearId, 10))];
+        } else if (body.bulk === true && body.ratings && typeof body.ratings === 'object') {
+          const nextMap = {};
+          for (const [k, v] of Object.entries(body.ratings)) {
+            const numId = parseInt(k, 10);
+            if (!Number.isInteger(numId) || numId < 0 || numId > 2000) continue;
+            const cleaned = sanitizeRatingEntry(v, '', '');
+            if (cleaned.score !== null || cleaned.tags.length > 0 || cleaned.note) {
+              nextMap[String(numId)] = cleaned;
+            }
+          }
+          ratingsStore.ratings = nextMap;
+        } else if (body.id !== undefined && body.id !== null) {
+          const numId = parseInt(body.id, 10);
+          if (!Number.isInteger(numId) || numId < 0 || numId > 2000) {
+            sendJson(res, 400, { ok: false, error: 'ID de loop fuera de rango (0..2000)' });
+            return;
+          }
+          const key = String(numId);
+          const prev = ratingsStore.ratings[key] || {};
+          const mergedRaw = {
+            score: body.score !== undefined ? body.score : prev.score,
+            tags: body.tags !== undefined ? body.tags : prev.tags,
+            note: body.note !== undefined ? body.note : prev.note,
+            code: body.code !== undefined ? body.code : prev.code,
+            name: body.name !== undefined ? body.name : prev.name
+          };
+          const cleaned = sanitizeRatingEntry(mergedRaw, prev.code, prev.name);
+          if (cleaned.score === null && cleaned.tags.length === 0 && !cleaned.note) {
+            delete ratingsStore.ratings[key];
+            updatedEntry = null;
+          } else {
+            ratingsStore.ratings[key] = cleaned;
+            updatedEntry = cleaned;
+          }
+        }
+
+        if (typeof body.onlyTopFilter === 'boolean') {
+          ratingsStore.onlyTopFilter = body.onlyTopFilter;
+        }
+
+        ratingsStore.updatedAt = new Date().toISOString();
+        saveRatingsToDisk();
+
+        const stats = computeRatingsStats(ratingsStore);
+        writeSse(masterClients, {
+          type: 'REMOTE_COMMAND',
+          action: 'SYNC_RATINGS',
+          ratings: ratingsStore.ratings,
+          onlyTopFilter: ratingsStore.onlyTopFilter
+        });
+        writeSse(remoteClients, {
+          type: 'LOOP_RATINGS_UPDATED',
+          stats,
+          onlyTopFilter: ratingsStore.onlyTopFilter,
+          updatedAt: ratingsStore.updatedAt
+        });
+
+        sendJson(res, 200, {
+          ok: true,
+          stats,
+          onlyTopFilter: Boolean(ratingsStore.onlyTopFilter),
+          updatedAt: ratingsStore.updatedAt,
+          entry: updatedEntry
+        });
       } catch (err) {
         sendJson(res, 400, { ok: false, error: err.message });
       }

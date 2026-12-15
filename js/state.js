@@ -2496,6 +2496,10 @@ export function createInitialState() {
     crossfadeElapsed: 0.0,
     crossfadeDuration: 6.5,
 
+    // Valoraciones del Modo Cata (cargadas desde /api/loop-ratings al iniciar)
+    loopRatings: {},
+    onlyTopRatedFilter: false,
+
     // Palette State
     paletteActive: 10,        // GRIDFLOW SILK (Terracota, Carmesí y Oro)
     paletteTarget: 10,

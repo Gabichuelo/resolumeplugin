@@ -749,6 +749,7 @@
       <span id="role-title">AETHER // MÓVIL</span>
     </div>
     <div class="top-right-cluster">
+      <button type="button" id="btn-top-review" class="btn-logout admin-only" style="border-color:rgba(255,213,79,0.7);color:#ffd54f" title="Abrir Cata y Puntuación Rápida de los 1.016 loops">⭐ CATA</button>
       <button type="button" id="btn-top-update" class="btn-logout admin-only" style="border-color:rgba(0,229,255,0.6);color:var(--cyan)" title="Ir directo a Actualizar Mini-PC por USB o Wi-Fi">🔄 ACTUALIZAR</button>
       <button type="button" id="btn-top-luces" class="btn-logout" style="border-color:rgba(255,171,0,0.6);color:var(--amber)" title="Cambiar al mando de luces GrandDas">💡 LUCES</button>
       <div id="live-scene-pill" class="status-pill">CONECTADO</div>
@@ -4814,6 +4815,13 @@
       document.getElementById('btn-m-refresh-sys')?.addEventListener('click', fetchMobileSysStats);
       setInterval(fetchMobileSysStats, 5000);
       setTimeout(fetchMobileSysStats, 1200);
+
+      document.getElementById('btn-top-review')?.addEventListener('click', () => {
+        try {
+          if (sessionPin) sessionStorage.setItem('aether_remote_pin', sessionPin);
+        } catch (_) {}
+        window.location.href = '/review.html?mode=remote';
+      });
 
       document.getElementById('btn-top-update')?.addEventListener('click', () => {
         activateTab('tab-mapping');
