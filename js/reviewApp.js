@@ -45,7 +45,7 @@ function initReviewStudio() {
     view: 'hero', // 'hero' | 'grid'
     pin: '',
     ratings: {},
-    onlyTopFilter: false,
+    minRatingFilter: 0,
     stats: { totalRated: 0, s0: 0, s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, withIssues: 0 },
     filterMode: 'unrated', // unrated | all | top5 | top45 | issues | rejected
     bankFilter: 'ALL',
@@ -91,7 +91,7 @@ function initReviewStudio() {
     statProgress: document.getElementById('stat-progress'),
     statCounts: document.getElementById('stat-counts'),
     progressFill: document.getElementById('progress-fill'),
-    chkOnlyTop: document.getElementById('chk-only-top'),
+    minRatingSelect: document.getElementById('min-rating-select'),
     filterRow: document.getElementById('filter-row'),
     bankSelect: document.getElementById('bank-select'),
     searchInput: document.getElementById('search-input'),
@@ -184,7 +184,7 @@ function initReviewStudio() {
       throw new Error((data && data.error) || 'Error guardando valoración');
     }
     appState.stats = data.stats || appState.stats;
-    appState.onlyTopFilter = Boolean(data.onlyTopFilter);
+    appState.minRatingFilter = Number(data.minRatingFilter) || (data.onlyTopFilter ? 4 : 0);
     return data;
   }
 
@@ -285,8 +285,8 @@ function initReviewStudio() {
     if (els.progressFill) {
       els.progressFill.style.width = `${pct}%`;
     }
-    if (els.chkOnlyTop) {
-      els.chkOnlyTop.checked = Boolean(appState.onlyTopFilter);
+    if (els.minRatingSelect) {
+      els.minRatingSelect.value = String(appState.minRatingFilter || 0);
     }
   }
 
@@ -796,12 +796,12 @@ function initReviewStudio() {
     await sendRemoteCmd('REVIEW_RESUME_AUTO');
     showToast('Autopilot reanudado en el Mini-PC');
   });
-  els.chkOnlyTop?.addEventListener('change', async () => {
-    const val = Boolean(els.chkOnlyTop.checked);
-    appState.onlyTopFilter = val;
+  els.minRatingSelect?.addEventListener('change', async () => {
+    const val = Number(els.minRatingSelect.value) || 0;
+    appState.minRatingFilter = val;
     try {
-      await apiPostRating({ onlyTopFilter: val });
-      showToast(val ? 'Autopilot filtrado a solo 4–5★' : 'Filtro 4–5★ desactivado');
+      await apiPostRating({ minRatingFilter: val });
+      showToast(val >= 3 ? `Autopilot filtrado a solo ${val}–5★` : 'Filtro de estrellas desactivado (todos sin ❌)');
     } catch (_) {
       showToast('Error actualizando filtro', true);
     }
@@ -915,7 +915,7 @@ function initReviewStudio() {
     }
   });
   els.btnDownloadJson?.addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({ updatedAt: new Date().toISOString(), onlyTopFilter: appState.onlyTopFilter, ratings: appState.ratings }, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ updatedAt: new Date().toISOString(), minRatingFilter: appState.minRatingFilter, ratings: appState.ratings }, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -960,7 +960,7 @@ function initReviewStudio() {
       }
       hidePinPrompt();
       appState.ratings = data.ratings || {};
-      appState.onlyTopFilter = Boolean(data.onlyTopFilter);
+      appState.minRatingFilter = Number(data.minRatingFilter) || (data.onlyTopFilter ? 4 : 0);
       appState.stats = data.stats || appState.stats;
       populateSelectors();
       rebuildFilteredList(false);

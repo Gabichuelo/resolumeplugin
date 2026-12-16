@@ -264,7 +264,9 @@ export class SyncBridge {
           .then((data) => {
             if (data && data.ok) {
               this.state.loopRatings = (data.ratings && typeof data.ratings === 'object') ? data.ratings : {};
-              this.state.onlyTopRatedFilter = Boolean(data.onlyTopFilter);
+              const minStar = Number(data.minRatingFilter) || (data.onlyTopFilter ? 4 : 0);
+              this.state.minRatingFilter = minStar;
+              this.state.onlyTopRatedFilter = minStar >= 4;
             }
           })
           .catch(() => {});
@@ -394,6 +396,7 @@ export class SyncBridge {
       bgFillAutoResolved: Number(st.bgFillAutoResolved) || 1,
       lineBeatMode: Number(st.lineBeatMode) || 0,
       fps: Math.round(st.fps),
+      minRatingFilter: Number(st.minRatingFilter) || 0,
       activeWizardPreset: st.activeWizardPreset || '',
       wizardSpeed: st.wizardSpeed || 'normal',
       logo: {
@@ -448,10 +451,37 @@ export class SyncBridge {
       case 'CALM_PRESET':
         if (this.autopilot) this.autopilot.applyCalmStagePreset();
         break;
-      case 'SYNC_RATINGS':
+      case 'SYNC_RATINGS': {
         st.loopRatings = (cmd.ratings && typeof cmd.ratings === 'object') ? cmd.ratings : {};
-        st.onlyTopRatedFilter = Boolean(cmd.onlyTopFilter);
+        const minStar = Number(cmd.minRatingFilter) || (cmd.onlyTopFilter ? 4 : 0);
+        st.minRatingFilter = minStar;
+        st.onlyTopRatedFilter = minStar >= 4;
+        if (st.autoMods && this.autopilot && typeof this.autopilot._getAllowedGenerators === 'function') {
+          const allowed = this.autopilot._getAllowedGenerators();
+          st.autoMods.lapTotalLoops = Math.max(1, allowed.length);
+        }
         break;
+      }
+      case 'SET_MIN_RATING_FILTER': {
+        const raw = Number(cmd.value);
+        const val = [0, 3, 4, 5].includes(raw) ? raw : 0;
+        st.minRatingFilter = val;
+        st.onlyTopRatedFilter = val >= 4;
+        if (this.autopilot && typeof this.autopilot._getAllowedGenerators === 'function') {
+          const allowed = this.autopilot._getAllowedGenerators();
+          if (st.autoMods) {
+            st.autoMods.lapTotalLoops = Math.max(1, allowed.length);
+            st.autoMods.visitedInLap = (st.autoMods.visitedInLap || []).filter((id) => allowed.includes(id));
+            st.autoMods.loopsInCurrentLap = Math.max(1, st.autoMods.visitedInLap.length);
+          }
+          const domGen = st.crossfade >= 0.5 ? st.deckB : st.deckA;
+          if (allowed.length > 0 && !allowed.includes(domGen)) {
+            this.autopilot.triggerNextScene();
+          }
+        }
+        this._pushStatusToRemoteServer();
+        break;
+      }
       case 'REVIEW_SELECT_GEN': {
         const genId = clampNum(cmd.genId, 0, Math.max(0, GENERATORS.length - 1), 0) | 0;
         st.autopilot.enabled = false;

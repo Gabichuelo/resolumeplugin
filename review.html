@@ -250,10 +250,12 @@
       <div class="stats-top">
         <span id="stat-progress" class="stats-strong">Revisados 0 / 1016 (0%)</span>
         <span id="stat-counts" class="stats-counts">🔥 5★: 0 · ⭐ 4★: 0 · 🛠️ Notas: 0 · ❌ Quitar: 0</span>
-        <label class="toggle-lbl">
-          <input id="chk-only-top" type="checkbox" />
-          <span>🔥 Solo 4–5★ en Autopilot</span>
-        </label>
+        <select id="min-rating-select" class="sel" title="Filtro de estrellas activo en Autopilot">
+          <option value="0">🌀 Autopilot: Todos (sin ❌)</option>
+          <option value="3">⭐ Autopilot: Solo 3–5★</option>
+          <option value="4">⭐⭐ Autopilot: Solo 4–5★</option>
+          <option value="5">🔥 Autopilot: Solo 5★ TOP</option>
+        </select>
       </div>
       <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
       <div class="filter-toolbar">

@@ -162,10 +162,14 @@ function loadRatingsFromDisk() {
       const raw = fs.readFileSync(RATINGS_FILE, 'utf8');
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
+        const onlyTop = Boolean(parsed.onlyTopFilter);
+        const rawMin = Number(parsed.minRatingFilter);
+        const minRatingFilter = [0, 3, 4, 5].includes(rawMin) ? rawMin : (onlyTop ? 4 : 0);
         return {
           version: 1,
           updatedAt: parsed.updatedAt || null,
-          onlyTopFilter: Boolean(parsed.onlyTopFilter),
+          onlyTopFilter: minRatingFilter >= 4,
+          minRatingFilter,
           ratings: (parsed.ratings && typeof parsed.ratings === 'object' && !Array.isArray(parsed.ratings))
             ? parsed.ratings
             : {}
@@ -175,7 +179,7 @@ function loadRatingsFromDisk() {
   } catch (err) {
     console.warn('[AETHER-VJ] No se pudo leer loop-ratings.json:', err.message);
   }
-  return { version: 1, updatedAt: null, onlyTopFilter: false, ratings: {} };
+  return { version: 1, updatedAt: null, onlyTopFilter: false, minRatingFilter: 0, ratings: {} };
 }
 
 let ratingsStore = loadRatingsFromDisk();
@@ -1625,6 +1629,7 @@ const requestHandler = async (req, res) => {
         ok: true,
         ratings: ratingsStore.ratings,
         onlyTopFilter: Boolean(ratingsStore.onlyTopFilter),
+        minRatingFilter: Number(ratingsStore.minRatingFilter) || 0,
         updatedAt: ratingsStore.updatedAt,
         stats: computeRatingsStats(ratingsStore)
       });
@@ -1685,8 +1690,14 @@ const requestHandler = async (req, res) => {
           }
         }
 
-        if (typeof body.onlyTopFilter === 'boolean') {
+        if (body.minRatingFilter !== undefined) {
+          const parsedMin = Number(body.minRatingFilter);
+          const normMin = [0, 3, 4, 5].includes(parsedMin) ? parsedMin : 0;
+          ratingsStore.minRatingFilter = normMin;
+          ratingsStore.onlyTopFilter = normMin >= 4;
+        } else if (typeof body.onlyTopFilter === 'boolean') {
           ratingsStore.onlyTopFilter = body.onlyTopFilter;
+          ratingsStore.minRatingFilter = body.onlyTopFilter ? 4 : 0;
         }
 
         ratingsStore.updatedAt = new Date().toISOString();
@@ -1697,12 +1708,14 @@ const requestHandler = async (req, res) => {
           type: 'REMOTE_COMMAND',
           action: 'SYNC_RATINGS',
           ratings: ratingsStore.ratings,
-          onlyTopFilter: ratingsStore.onlyTopFilter
+          onlyTopFilter: ratingsStore.onlyTopFilter,
+          minRatingFilter: Number(ratingsStore.minRatingFilter) || 0
         });
         writeSse(remoteClients, {
           type: 'LOOP_RATINGS_UPDATED',
           stats,
           onlyTopFilter: ratingsStore.onlyTopFilter,
+          minRatingFilter: Number(ratingsStore.minRatingFilter) || 0,
           updatedAt: ratingsStore.updatedAt
         });
 
@@ -1710,6 +1723,7 @@ const requestHandler = async (req, res) => {
           ok: true,
           stats,
           onlyTopFilter: Boolean(ratingsStore.onlyTopFilter),
+          minRatingFilter: Number(ratingsStore.minRatingFilter) || 0,
           updatedAt: ratingsStore.updatedAt,
           entry: updatedEntry
         });

@@ -3926,6 +3926,7 @@ for (let id = 120; id < 1016; id++) {
     // Valoraciones del Modo Cata (cargadas desde /api/loop-ratings al iniciar)
     loopRatings: {},
     onlyTopRatedFilter: false,
+    minRatingFilter: 0,       // 0 = Todos (sin ❌), 3 = Solo 3-5★, 4 = Solo 4-5★, 5 = Solo 5★ TOP
 
     // Palette State
     paletteActive: 10,        // GRIDFLOW SILK (Terracota, Carmesí y Oro)
@@ -42335,19 +42336,20 @@ function smooth01(t) {
   }
 
   /**
-   * Filtra los loops activos aplicando la cata (excluye los marcados con 0/Quitar y, si está activo, deja solo 4-5 estrellas)
+   * Filtra los loops activos aplicando la cata (excluye los marcados con 0/Quitar y, si está activo, filtra por estrellas mínimas 3/4/5)
    */
   _getAllowedGenerators() {
     const base = this._getBaseAllowedGenerators();
     const ratings = this.state.loopRatings || {};
     const nonRejected = base.filter((id) => ratings[id]?.score !== 0);
     const activePool = nonRejected.length > 0 ? nonRejected : base;
-    if (this.state.onlyTopRatedFilter) {
-      const topOnly = activePool.filter((id) => {
+    const minStar = Number(this.state.minRatingFilter) || (this.state.onlyTopRatedFilter ? 4 : 0);
+    if (minStar >= 3) {
+      const filtered = activePool.filter((id) => {
         const s = ratings[id]?.score;
-        return typeof s === 'number' && s >= 4;
+        return typeof s === 'number' && s >= minStar;
       });
-      if (topOnly.length > 0) return topOnly;
+      if (filtered.length > 0) return filtered;
     }
     return activePool;
   }
@@ -45059,7 +45061,9 @@ class SyncBridge {
           .then((data) => {
             if (data && data.ok) {
               this.state.loopRatings = (data.ratings && typeof data.ratings === 'object') ? data.ratings : {};
-              this.state.onlyTopRatedFilter = Boolean(data.onlyTopFilter);
+              const minStar = Number(data.minRatingFilter) || (data.onlyTopFilter ? 4 : 0);
+              this.state.minRatingFilter = minStar;
+              this.state.onlyTopRatedFilter = minStar >= 4;
             }
           })
           .catch(() => {});
@@ -45189,6 +45193,7 @@ class SyncBridge {
       bgFillAutoResolved: Number(st.bgFillAutoResolved) || 1,
       lineBeatMode: Number(st.lineBeatMode) || 0,
       fps: Math.round(st.fps),
+      minRatingFilter: Number(st.minRatingFilter) || 0,
       activeWizardPreset: st.activeWizardPreset || '',
       wizardSpeed: st.wizardSpeed || 'normal',
       logo: {
@@ -45243,10 +45248,37 @@ class SyncBridge {
       case 'CALM_PRESET':
         if (this.autopilot) this.autopilot.applyCalmStagePreset();
         break;
-      case 'SYNC_RATINGS':
+      case 'SYNC_RATINGS': {
         st.loopRatings = (cmd.ratings && typeof cmd.ratings === 'object') ? cmd.ratings : {};
-        st.onlyTopRatedFilter = Boolean(cmd.onlyTopFilter);
+        const minStar = Number(cmd.minRatingFilter) || (cmd.onlyTopFilter ? 4 : 0);
+        st.minRatingFilter = minStar;
+        st.onlyTopRatedFilter = minStar >= 4;
+        if (st.autoMods && this.autopilot && typeof this.autopilot._getAllowedGenerators === 'function') {
+          const allowed = this.autopilot._getAllowedGenerators();
+          st.autoMods.lapTotalLoops = Math.max(1, allowed.length);
+        }
         break;
+      }
+      case 'SET_MIN_RATING_FILTER': {
+        const raw = Number(cmd.value);
+        const val = [0, 3, 4, 5].includes(raw) ? raw : 0;
+        st.minRatingFilter = val;
+        st.onlyTopRatedFilter = val >= 4;
+        if (this.autopilot && typeof this.autopilot._getAllowedGenerators === 'function') {
+          const allowed = this.autopilot._getAllowedGenerators();
+          if (st.autoMods) {
+            st.autoMods.lapTotalLoops = Math.max(1, allowed.length);
+            st.autoMods.visitedInLap = (st.autoMods.visitedInLap || []).filter((id) => allowed.includes(id));
+            st.autoMods.loopsInCurrentLap = Math.max(1, st.autoMods.visitedInLap.length);
+          }
+          const domGen = st.crossfade >= 0.5 ? st.deckB : st.deckA;
+          if (allowed.length > 0 && !allowed.includes(domGen)) {
+            this.autopilot.triggerNextScene();
+          }
+        }
+        this._pushStatusToRemoteServer();
+        break;
+      }
       case 'REVIEW_SELECT_GEN': {
         const genId = clampNum(cmd.genId, 0, Math.max(0, GENERATORS.length - 1), 0) | 0;
         st.autopilot.enabled = false;
@@ -47228,6 +47260,7 @@ class SyncBridge {
       wizardSpeedBtns: Array.from(document.querySelectorAll('.wizard-speed-btn')),
       wizardBarsBtns: Array.from(document.querySelectorAll('.wizard-bars-btn')),
       wizardBgFillBtns: Array.from(document.querySelectorAll('.wizard-bgfill-btn')),
+      wizardRatingBtns: Array.from(document.querySelectorAll('.wizard-rating-btn')),
       bgModeBtns: Array.from(document.querySelectorAll('.btn-bg-mode')),
       resScaleBtns: Array.from(document.querySelectorAll('.btn-res-scale')),
       btnToggleApFamilies: $('btn-toggle-ap-families'),
@@ -47387,6 +47420,32 @@ class SyncBridge {
         if (st.bgFillMode >= 1 && st.bgFillMode <= 4 && domGen >= 48) {
           this.autopilot.triggerNextScene(16);
         }
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
+    });
+    d.wizardRatingBtns?.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const raw = parseInt(btn.getAttribute('data-wiz-minrating'), 10);
+        const val = [0, 3, 4, 5].includes(raw) ? raw : 0;
+        st.minRatingFilter = val;
+        st.onlyTopRatedFilter = val >= 4;
+        this._wizSig = '';
+        d.wizardRatingBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        const allowed = this.autopilot._getAllowedGenerators();
+        if (st.autoMods) {
+          st.autoMods.lapTotalLoops = Math.max(1, allowed.length);
+          st.autoMods.visitedInLap = (st.autoMods.visitedInLap || []).filter((id) => allowed.includes(id));
+          st.autoMods.loopsInCurrentLap = Math.max(1, st.autoMods.visitedInLap.length);
+        }
+        const domGen = st.crossfade >= 0.5 ? st.deckB : st.deckA;
+        if (allowed.length > 0 && !allowed.includes(domGen)) {
+          this.autopilot.triggerNextScene();
+        }
+        fetch('/api/loop-ratings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ minRatingFilter: val })
+        }).catch(() => {});
         this.syncBridge?._pushStatusToRemoteServer?.();
       });
     });
@@ -50398,6 +50457,9 @@ class SyncBridge {
       });
       d.wizardBgFillBtns?.forEach((btn) => {
         btn.classList.toggle('active', parseInt(btn.getAttribute('data-wiz-bgfill'), 10) === (Number(st.bgFillMode) || 0));
+      });
+      d.wizardRatingBtns?.forEach((btn) => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-wiz-minrating'), 10) === (Number(st.minRatingFilter) || 0));
       });
     }
 

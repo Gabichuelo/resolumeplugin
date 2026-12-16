@@ -325,19 +325,20 @@ export class AutopilotBrain {
   }
 
   /**
-   * Filtra los loops activos aplicando la cata (excluye los marcados con 0/Quitar y, si está activo, deja solo 4-5 estrellas)
+   * Filtra los loops activos aplicando la cata (excluye los marcados con 0/Quitar y, si está activo, filtra por estrellas mínimas 3/4/5)
    */
   _getAllowedGenerators() {
     const base = this._getBaseAllowedGenerators();
     const ratings = this.state.loopRatings || {};
     const nonRejected = base.filter((id) => ratings[id]?.score !== 0);
     const activePool = nonRejected.length > 0 ? nonRejected : base;
-    if (this.state.onlyTopRatedFilter) {
-      const topOnly = activePool.filter((id) => {
+    const minStar = Number(this.state.minRatingFilter) || (this.state.onlyTopRatedFilter ? 4 : 0);
+    if (minStar >= 3) {
+      const filtered = activePool.filter((id) => {
         const s = ratings[id]?.score;
-        return typeof s === 'number' && s >= 4;
+        return typeof s === 'number' && s >= minStar;
       });
-      if (topOnly.length > 0) return topOnly;
+      if (filtered.length > 0) return filtered;
     }
     return activePool;
   }

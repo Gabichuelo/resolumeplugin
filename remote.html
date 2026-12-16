@@ -1393,14 +1393,21 @@
         <button type="button" class="btn-pad" data-wiz-bars="32">32c</button>
         <button type="button" class="btn-pad" data-wiz-bars="64">64c</button>
       </div>
+      <div style="font-size:10px;color:var(--amber);font-weight:800;margin-bottom:4px">⭐ FILTRAR POR TUS ESTRELLAS DE CATA:</div>
+      <div class="grid-2" id="m-rating-filter-grid" style="margin-bottom:8px">
+        <button type="button" class="btn-pad active" data-min-rating="0">🌀 Todos (sin ❌)</button>
+        <button type="button" class="btn-pad" data-min-rating="3" style="border-color:rgba(255,213,79,0.55);color:#fde68a">⭐ Solo 3–5★</button>
+        <button type="button" class="btn-pad" data-min-rating="4" style="border-color:rgba(0,229,255,0.55);color:#67e8f9">⭐⭐ Solo 4–5★</button>
+        <button type="button" class="btn-pad" data-min-rating="5" style="border-color:rgba(0,230,118,0.6);color:#86efac">🔥 Solo 5★ TOP</button>
+      </div>
       <div style="font-size:10px;color:var(--muted);font-weight:800;margin-bottom:4px">🎨 FONDO / RELLENO EN LOOPS CLÁSICOS:</div>
       <div class="grid-3" id="m-bgfill-grid">
-        <button type="button" class="btn-pad active" data-bgfill="0">🤖 Auto</button>
+        <button type="button" class="btn-pad" data-bgfill="0">🤖 Auto</button>
         <button type="button" class="btn-pad" data-bgfill="1">🎨 Reales</button>
         <button type="button" class="btn-pad" data-bgfill="2">≡ Líneas</button>
         <button type="button" class="btn-pad" data-bgfill="3">▦ Cuadros</button>
         <button type="button" class="btn-pad" data-bgfill="4">🌊 Seda</button>
-        <button type="button" class="btn-pad" data-bgfill="5">⬛ Negro</button>
+        <button type="button" class="btn-pad active" data-bgfill="5">⬛ Negro</button>
       </div>
     </div>
 
@@ -3532,6 +3539,9 @@
         if (role === 'admin' && typeof window._loadPhoneWifiConfig === 'function') {
           window._loadPhoneWifiConfig();
         }
+        if (role === 'admin' && typeof window._refreshMobileRatingCounts === 'function') {
+          window._refreshMobileRatingCounts();
+        }
       }
 
       async function verifyPinWithServer(pinValue) {
@@ -3840,6 +3850,51 @@
           document.querySelectorAll('#m-bgfill-grid .btn-pad[data-bgfill]').forEach((b) => b.classList.toggle('active', b === btn));
           markTouched(document.getElementById('m-bgfill-grid'));
           sendCommand({ action: 'SET_BG_FILL', value: Number.isFinite(value) ? value : 0 });
+        });
+      });
+
+      function updateMobileRatingLabels(stats, activeMin) {
+        const s = stats || {};
+        const c3 = (s.s3 || 0) + (s.s4 || 0) + (s.s5 || 0);
+        const c4 = (s.s4 || 0) + (s.s5 || 0);
+        const c5 = (s.s5 || 0);
+        const b3 = document.querySelector('#m-rating-filter-grid .btn-pad[data-min-rating="3"]');
+        const b4 = document.querySelector('#m-rating-filter-grid .btn-pad[data-min-rating="4"]');
+        const b5 = document.querySelector('#m-rating-filter-grid .btn-pad[data-min-rating="5"]');
+        if (b3) b3.textContent = c3 > 0 ? `⭐ Solo 3–5★ (${c3})` : '⭐ Solo 3–5★';
+        if (b4) b4.textContent = c4 > 0 ? `⭐⭐ Solo 4–5★ (${c4})` : '⭐⭐ Solo 4–5★';
+        if (b5) b5.textContent = c5 > 0 ? `🔥 Solo 5★ TOP (${c5})` : '🔥 Solo 5★ TOP';
+        if (typeof activeMin === 'number') {
+          reflectChoiceGrid('m-rating-filter-grid', 'data-min-rating', activeMin);
+        }
+      }
+
+      window._refreshMobileRatingCounts = async function () {
+        try {
+          const qs = sessionPin ? `?pin=${encodeURIComponent(sessionPin)}` : '';
+          const r = await fetch(`/api/loop-ratings${qs}`, {
+            headers: sessionPin ? { 'X-Aether-Pin': sessionPin } : {}
+          });
+          if (!r.ok) return;
+          const d = await r.json();
+          if (d && d.ok) updateMobileRatingLabels(d.stats, Number(d.minRatingFilter) || 0);
+        } catch (_) {}
+      };
+
+      document.querySelectorAll('#m-rating-filter-grid .btn-pad[data-min-rating]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const value = parseInt(btn.getAttribute('data-min-rating'), 10);
+          const safeVal = [0, 3, 4, 5].includes(value) ? value : 0;
+          document.querySelectorAll('#m-rating-filter-grid .btn-pad[data-min-rating]').forEach((b) => b.classList.toggle('active', b === btn));
+          markTouched(document.getElementById('m-rating-filter-grid'));
+          sendCommand({ action: 'SET_MIN_RATING_FILTER', value: safeVal });
+          if (window.location.protocol.startsWith('http')) {
+            fetch('/api/loop-ratings', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ pin: sessionPin, minRatingFilter: safeVal })
+            }).catch(() => {});
+          }
         });
       });
 
@@ -6964,6 +7019,9 @@
         if (typeof st.bgFillMode === 'number') {
           reflectChoiceGrid('m-bgfill-grid', 'data-bgfill', st.bgFillMode);
         }
+        if (typeof st.minRatingFilter === 'number') {
+          reflectChoiceGrid('m-rating-filter-grid', 'data-min-rating', st.minRatingFilter);
+        }
         if (typeof st.autopilotMode === 'string') {
           reflectChoiceGrid('m-ap-mode-grid', 'data-apmode', st.autopilotMode);
         }
@@ -7043,6 +7101,10 @@
         es.onmessage = (ev) => {
           try {
             const msg = JSON.parse(ev.data);
+            if (msg && msg.type === 'LOOP_RATINGS_UPDATED') {
+              updateMobileRatingLabels(msg.stats, Number(msg.minRatingFilter) || 0);
+              return;
+            }
             if (msg && msg.type === 'SHARED_NOTES' && typeof msg.notes === 'string') {
               if (termOutput && document.activeElement !== termOutput) {
                 termOutput.value = msg.notes;

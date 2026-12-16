@@ -2499,6 +2499,7 @@ export function createInitialState() {
     // Valoraciones del Modo Cata (cargadas desde /api/loop-ratings al iniciar)
     loopRatings: {},
     onlyTopRatedFilter: false,
+    minRatingFilter: 0,       // 0 = Todos (sin ❌), 3 = Solo 3-5★, 4 = Solo 4-5★, 5 = Solo 5★ TOP
 
     // Palette State
     paletteActive: 10,        // GRIDFLOW SILK (Terracota, Carmesí y Oro)

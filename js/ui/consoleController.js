@@ -1062,6 +1062,7 @@ export class ConsoleController {
       wizardSpeedBtns: Array.from(document.querySelectorAll('.wizard-speed-btn')),
       wizardBarsBtns: Array.from(document.querySelectorAll('.wizard-bars-btn')),
       wizardBgFillBtns: Array.from(document.querySelectorAll('.wizard-bgfill-btn')),
+      wizardRatingBtns: Array.from(document.querySelectorAll('.wizard-rating-btn')),
       bgModeBtns: Array.from(document.querySelectorAll('.btn-bg-mode')),
       resScaleBtns: Array.from(document.querySelectorAll('.btn-res-scale')),
       btnToggleApFamilies: $('btn-toggle-ap-families'),
@@ -1221,6 +1222,32 @@ export class ConsoleController {
         if (st.bgFillMode >= 1 && st.bgFillMode <= 4 && domGen >= 48) {
           this.autopilot.triggerNextScene(16);
         }
+        this.syncBridge?._pushStatusToRemoteServer?.();
+      });
+    });
+    d.wizardRatingBtns?.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const raw = parseInt(btn.getAttribute('data-wiz-minrating'), 10);
+        const val = [0, 3, 4, 5].includes(raw) ? raw : 0;
+        st.minRatingFilter = val;
+        st.onlyTopRatedFilter = val >= 4;
+        this._wizSig = '';
+        d.wizardRatingBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        const allowed = this.autopilot._getAllowedGenerators();
+        if (st.autoMods) {
+          st.autoMods.lapTotalLoops = Math.max(1, allowed.length);
+          st.autoMods.visitedInLap = (st.autoMods.visitedInLap || []).filter((id) => allowed.includes(id));
+          st.autoMods.loopsInCurrentLap = Math.max(1, st.autoMods.visitedInLap.length);
+        }
+        const domGen = st.crossfade >= 0.5 ? st.deckB : st.deckA;
+        if (allowed.length > 0 && !allowed.includes(domGen)) {
+          this.autopilot.triggerNextScene();
+        }
+        fetch('/api/loop-ratings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ minRatingFilter: val })
+        }).catch(() => {});
         this.syncBridge?._pushStatusToRemoteServer?.();
       });
     });
@@ -4232,6 +4259,9 @@ export class ConsoleController {
       });
       d.wizardBgFillBtns?.forEach((btn) => {
         btn.classList.toggle('active', parseInt(btn.getAttribute('data-wiz-bgfill'), 10) === (Number(st.bgFillMode) || 0));
+      });
+      d.wizardRatingBtns?.forEach((btn) => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-wiz-minrating'), 10) === (Number(st.minRatingFilter) || 0));
       });
     }
 
