@@ -176,11 +176,18 @@ if (process.platform === 'linux' && process.env.SKIP_LUCES_SYNC !== '1') {
     try {
       const repo = 'https://github.com/Gabichuelo/resolumeplugin.git';
       const safeGit = 'git -c safe.directory="*"';
+      const liveShowPath = path.join(dir, 'shows', 'ultimo_show.granddas.json');
+      const livePinPath = path.join(dir, 'shows', 'remote_pin.txt');
+      const savedShow = fs.existsSync(liveShowPath) ? fs.readFileSync(liveShowPath, 'utf8') : null;
+      const savedPin = fs.existsSync(livePinPath) ? fs.readFileSync(livePinPath, 'utf8') : null;
       const syncCmd = fs.existsSync(path.join(dir, '.git'))
-        ? `${safeGit} remote set-url origin "${repo}" && ${safeGit} fetch --force origin luces && ${safeGit} reset --hard origin/luces && ${safeGit} clean -fd`
-        : `${safeGit} init -b luces && ${safeGit} remote add origin "${repo}" && ${safeGit} fetch --depth=1 --force origin luces && ${safeGit} reset --hard origin/luces && ${safeGit} clean -fd`;
+        ? `${safeGit} remote set-url origin "${repo}" && ${safeGit} fetch --force origin luces && ${safeGit} reset --hard origin/luces && ${safeGit} clean -fd -e shows/backups`
+        : `${safeGit} init -b luces && ${safeGit} remote add origin "${repo}" && ${safeGit} fetch --depth=1 --force origin luces && ${safeGit} reset --hard origin/luces && ${safeGit} clean -fd -e shows/backups`;
       execSync(syncCmd, { cwd: dir, stdio: 'ignore', timeout: 90000 });
-      console.log(`[AETHER-VJ] App de Luces GrandDas actualizada automáticamente en ${dir} (rama luces).`);
+      fs.mkdirSync(path.join(dir, 'shows'), { recursive: true });
+      if (savedShow !== null) fs.writeFileSync(liveShowPath, savedShow, 'utf8');
+      if (savedPin !== null) fs.writeFileSync(livePinPath, savedPin, 'utf8');
+      console.log(`[AETHER-VJ] App de Luces GrandDas actualizada automáticamente en ${dir} (rama luces, show en vivo preservado).`);
     } catch (e) {
       console.warn(`[AETHER-VJ] Aviso al sincronizar luces en ${dir}:`, e.message);
     }

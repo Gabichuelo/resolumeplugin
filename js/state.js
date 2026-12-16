@@ -2415,6 +2415,7 @@ export function createInitialState() {
     },
     signage: {
       enabled: false,         // true = Modo Kiosco Publicidad (arranca solo al encender el Mini-PC)
+      vjBackground: false,    // false = Fondo Negro puro | true = Loops VJ detrás de PNGs transparentes
       useAllMedia: true,      // true = reproduce todos los vídeos/fotos de /media/ | false = solo playlist
       playlist: [],           // [{ url, kind, name }] cuando useAllMedia=false o para ordenar elementos
       slideSeconds: 8,        // segundos por foto/GIF en el carrusel (2..300)

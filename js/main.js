@@ -105,8 +105,12 @@ class AetherVJApplication {
   _updateAutoQuality(dt) {
     const st = this.state;
     if (!st.autoQuality) return;
-    // En modo Publicidad/Kiosco el gasto GPU es mínimo: mantener siempre 100% de resolución nativa para logos nítidos
-    if ((st.signage && st.signage.enabled) || (st.signage2 && st.signage2.enabled)) {
+    // En modo Publicidad/Kiosco con fondo negro el gasto GPU es mínimo: mantener siempre 100% de resolución nativa para logos nítidos
+    const signagePureBlack = Boolean(
+      (st.signage && st.signage.enabled && !st.signage.vjBackground) ||
+      (st.signage2 && st.signage2.enabled && !(st.signage && st.signage.vjBackground))
+    );
+    if (signagePureBlack) {
       if (st.resolutionScale !== 1.0) st.resolutionScale = 1.0;
       this.autoQualityStepIdx = 0;
       this.lowFpsSeconds = 0;

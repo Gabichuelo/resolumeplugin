@@ -2541,6 +2541,7 @@ export class ConsoleController {
       deskBtnSignagePrev: $('desk-btn-signage-prev'),
       deskBtnSignagePause: $('desk-btn-signage-pause'),
       deskBtnSignageNext: $('desk-btn-signage-next'),
+      deskSignageBgBtns: toBtns('#desk-signage-bg-grid [data-dsbg]', 'data-dsbg', (s) => parseInt(s, 10) === 1 ? 1 : 0),
       deskSignageFiles: $('desk-signage-files'),
       deskBtnSignageUpload: $('desk-btn-signage-upload'),
       deskSignageCleanLogo: $('desk-signage-clean-logo'),
@@ -3452,6 +3453,9 @@ export class ConsoleController {
     [d.deskSignageLedW, d.deskSignageLedH, d.deskSignageLedOx, d.deskSignageLedOy].forEach((inp) => {
       inp?.addEventListener('change', () => this._cmd({ action: 'SET_MAP_PROP', prop: 'ledScalerEnabled', value: true }));
     });
+    d.deskSignageBgBtns?.forEach((b) => {
+      b.el.addEventListener('click', () => this._cmd({ action: 'SET_SIGNAGE_PROP', prop: 'vjBackground', value: b.id === 1 }));
+    });
     d.deskSignageFitBtns?.forEach((b) => {
       b.el.addEventListener('click', () => this._cmd({ action: 'SET_SIGNAGE_PROP', prop: 'fit', value: b.id }));
     });
@@ -4299,6 +4303,7 @@ export class ConsoleController {
     d.deskSignageTransBtns?.forEach((b) => b.el.classList.toggle('primary', b.id === curTrans));
     d.deskSignageFadeBtns?.forEach((b) => b.el.classList.toggle('primary', curTrans > 0 && Math.abs(b.id - nearestFade) < 0.05));
     d.deskSignageFitBtns?.forEach((b) => b.el.classList.toggle('primary', b.id === (sg.fit || 0)));
+    d.deskSignageBgBtns?.forEach((b) => b.el.classList.toggle('primary', (b.id === 1) === Boolean(sg.vjBackground)));
     d.deskSignageScopeBtns?.forEach((b) => b.el.classList.toggle('primary', (b.id === 1) === (sg.useAllMedia !== false)));
     d.deskSignageBannerPresets?.forEach((btn) => {
       const bon = btn.getAttribute('data-bon') === '1';

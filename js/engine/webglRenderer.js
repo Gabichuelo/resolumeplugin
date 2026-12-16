@@ -811,12 +811,13 @@ export class WebGLRenderer {
     const dtRender = Math.max(0, Math.min(0.1, state.renderTime - this._lastRenderTime));
     this._lastRenderTime = state.renderTime;
     const isSignage = Boolean(state.signage && state.signage.enabled);
+    const signageBlackBg = Boolean(isSignage && !state.signage.vjBackground);
 
     this._activeDeckA = state.deckA;
     this._activeDeckB = state.deckB;
 
     // PASS 1 & 2: Render Decks (o fondo negro puro en Modo Kiosco Publicidad para ahorrar GPU/CPU)
-    if (isSignage) {
+    if (signageBlackBg) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fboDeckA.fbo);
       gl.viewport(0, 0, this.width, this.height);
       gl.clearColor(0.0, 0.0, 0.0, 1.0);
@@ -854,10 +855,10 @@ export class WebGLRenderer {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.uniform1i(fbU.uTexPrevFeedback, 2);
 
-    gl.uniform1f(fbU.uCrossfade, isSignage ? 0.0 : state.crossfade);
+    gl.uniform1f(fbU.uCrossfade, signageBlackBg ? 0.0 : state.crossfade);
     gl.uniform1f(fbU.uFeedbackWet, (!isSignage && state.fx.feedback.enabled) ? state.fx.feedback.wet : 0.0);
     gl.uniform1f(fbU.uTime, state.renderTime % 18000.0);
-    gl.uniform1f(fbU.uBeatPulse, isSignage ? 0.0 : state.bpm.syncPulse);
+    gl.uniform1f(fbU.uBeatPulse, signageBlackBg ? 0.0 : state.bpm.syncPulse);
 
     // Relleno panorámico inteligente (solo actúa cuando detecta figura solitaria en el centro)
     if (state.deckA !== this._stageFillLastGenA) {
@@ -870,16 +871,16 @@ export class WebGLRenderer {
     }
     const allowBgFill = (state.bgMode === 'ALPHA' || state.bgMode === 'CHROMA') ? 0 : 1;
     gl.uniform2f(fbU.uResolution, this.width, this.height);
-    gl.uniform1i(fbU.uStageFillEnabled, isSignage ? 0 : 1);
+    gl.uniform1i(fbU.uStageFillEnabled, signageBlackBg ? 0 : 1);
     gl.uniform1i(fbU.uStageFillAllowBg, allowBgFill);
     gl.uniform1i(fbU.uStageFillModeA, this._stageFillModeA);
     gl.uniform1i(fbU.uStageFillModeB, this._stageFillModeB);
-    gl.uniform1f(fbU.uTunnelPupilA, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckA)) ? 1.0 : 0.0);
-    gl.uniform1f(fbU.uTunnelPupilB, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckB)) ? 1.0 : 0.0);
+    gl.uniform1f(fbU.uTunnelPupilA, (!signageBlackBg && TUNNEL_PUPIL_IDS.has(state.deckA)) ? 1.0 : 0.0);
+    gl.uniform1f(fbU.uTunnelPupilB, (!signageBlackBg && TUNNEL_PUPIL_IDS.has(state.deckB)) ? 1.0 : 0.0);
     const fillForceA = STAGE_FILL_EXCLUDE_IDS.has(state.deckA) ? -1.0 : (STAGE_FILL_IDS.has(state.deckA) ? 1.0 : 0.0);
     const fillForceB = STAGE_FILL_EXCLUDE_IDS.has(state.deckB) ? -1.0 : (STAGE_FILL_IDS.has(state.deckB) ? 1.0 : 0.0);
-    gl.uniform1f(fbU.uStageFillForceA, isSignage ? 0.0 : fillForceA);
-    gl.uniform1f(fbU.uStageFillForceB, isSignage ? 0.0 : fillForceB);
+    gl.uniform1f(fbU.uStageFillForceA, signageBlackBg ? 0.0 : fillForceA);
+    gl.uniform1f(fbU.uStageFillForceB, signageBlackBg ? 0.0 : fillForceB);
 
     // Capa de vídeo / GIF / foto / cámara
     this._syncMediaTexture();

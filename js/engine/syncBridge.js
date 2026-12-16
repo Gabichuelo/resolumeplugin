@@ -1016,6 +1016,8 @@ export class SyncBridge {
             }
           } else if (cmd.prop === 'paused') {
             sg.paused = Boolean(cmd.value);
+          } else if (!isZ2 && cmd.prop === 'vjBackground') {
+            sg.vjBackground = Boolean(cmd.value);
           } else if (isZ2 && cmd.prop === 'x') {
             sg.x = Math.round(clampNum(cmd.value, 0, 7680, 512));
           } else if (isZ2 && cmd.prop === 'y') {
@@ -1271,6 +1273,7 @@ export class SyncBridge {
     p.media = st.media;
     p.media2 = st.media2;
     p.signageEnabled = Boolean(st.signage && st.signage.enabled);
+    p.signageVjBackground = Boolean(st.signage && st.signage.vjBackground);
     p.signageTransMode = st.signage ? (st.signage.transModeActive || 0) : 0;
     p.signageTransProg = st.signage ? (st.signage.transProgress || 0.0) : 0.0;
     p.signageTransDir = st.signage ? (st.signage.transDir || 0.0) : 0.0;
@@ -1407,6 +1410,9 @@ export class SyncBridge {
     }
     if (st.signage && typeof p.signageEnabled === 'boolean') {
       st.signage.enabled = p.signageEnabled;
+      if (typeof p.signageVjBackground === 'boolean') {
+        st.signage.vjBackground = p.signageVjBackground;
+      }
       st.signage.transModeActive = p.signageTransMode || 0;
       st.signage.transProgress = p.signageTransProg || 0.0;
       st.signage.transDir = p.signageTransDir || 0.0;

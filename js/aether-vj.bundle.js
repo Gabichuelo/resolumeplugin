@@ -3842,6 +3842,7 @@ for (let id = 120; id < 1016; id++) {
     },
     signage: {
       enabled: false,         // true = Modo Kiosco Publicidad (arranca solo al encender el Mini-PC)
+      vjBackground: false,    // false = Fondo Negro puro | true = Loops VJ detrás de PNGs transparentes
       useAllMedia: true,      // true = reproduce todos los vídeos/fotos de /media/ | false = solo playlist
       playlist: [],           // [{ url, kind, name }] cuando useAllMedia=false o para ordenar elementos
       slideSeconds: 8,        // segundos por foto/GIF en el carrusel (2..300)
@@ -41425,12 +41426,13 @@ class WebGLRenderer {
     const dtRender = Math.max(0, Math.min(0.1, state.renderTime - this._lastRenderTime));
     this._lastRenderTime = state.renderTime;
     const isSignage = Boolean(state.signage && state.signage.enabled);
+    const signageBlackBg = Boolean(isSignage && !state.signage.vjBackground);
 
     this._activeDeckA = state.deckA;
     this._activeDeckB = state.deckB;
 
     // PASS 1 & 2: Render Decks (o fondo negro puro en Modo Kiosco Publicidad para ahorrar GPU/CPU)
-    if (isSignage) {
+    if (signageBlackBg) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fboDeckA.fbo);
       gl.viewport(0, 0, this.width, this.height);
       gl.clearColor(0.0, 0.0, 0.0, 1.0);
@@ -41468,10 +41470,10 @@ class WebGLRenderer {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.uniform1i(fbU.uTexPrevFeedback, 2);
 
-    gl.uniform1f(fbU.uCrossfade, isSignage ? 0.0 : state.crossfade);
+    gl.uniform1f(fbU.uCrossfade, signageBlackBg ? 0.0 : state.crossfade);
     gl.uniform1f(fbU.uFeedbackWet, (!isSignage && state.fx.feedback.enabled) ? state.fx.feedback.wet : 0.0);
     gl.uniform1f(fbU.uTime, state.renderTime % 18000.0);
-    gl.uniform1f(fbU.uBeatPulse, isSignage ? 0.0 : state.bpm.syncPulse);
+    gl.uniform1f(fbU.uBeatPulse, signageBlackBg ? 0.0 : state.bpm.syncPulse);
 
     // Relleno panorámico inteligente (solo actúa cuando detecta figura solitaria en el centro)
     if (state.deckA !== this._stageFillLastGenA) {
@@ -41484,16 +41486,16 @@ class WebGLRenderer {
     }
     const allowBgFill = (state.bgMode === 'ALPHA' || state.bgMode === 'CHROMA') ? 0 : 1;
     gl.uniform2f(fbU.uResolution, this.width, this.height);
-    gl.uniform1i(fbU.uStageFillEnabled, isSignage ? 0 : 1);
+    gl.uniform1i(fbU.uStageFillEnabled, signageBlackBg ? 0 : 1);
     gl.uniform1i(fbU.uStageFillAllowBg, allowBgFill);
     gl.uniform1i(fbU.uStageFillModeA, this._stageFillModeA);
     gl.uniform1i(fbU.uStageFillModeB, this._stageFillModeB);
-    gl.uniform1f(fbU.uTunnelPupilA, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckA)) ? 1.0 : 0.0);
-    gl.uniform1f(fbU.uTunnelPupilB, (!isSignage && TUNNEL_PUPIL_IDS.has(state.deckB)) ? 1.0 : 0.0);
+    gl.uniform1f(fbU.uTunnelPupilA, (!signageBlackBg && TUNNEL_PUPIL_IDS.has(state.deckA)) ? 1.0 : 0.0);
+    gl.uniform1f(fbU.uTunnelPupilB, (!signageBlackBg && TUNNEL_PUPIL_IDS.has(state.deckB)) ? 1.0 : 0.0);
     const fillForceA = STAGE_FILL_EXCLUDE_IDS.has(state.deckA) ? -1.0 : (STAGE_FILL_IDS.has(state.deckA) ? 1.0 : 0.0);
     const fillForceB = STAGE_FILL_EXCLUDE_IDS.has(state.deckB) ? -1.0 : (STAGE_FILL_IDS.has(state.deckB) ? 1.0 : 0.0);
-    gl.uniform1f(fbU.uStageFillForceA, isSignage ? 0.0 : fillForceA);
-    gl.uniform1f(fbU.uStageFillForceB, isSignage ? 0.0 : fillForceB);
+    gl.uniform1f(fbU.uStageFillForceA, signageBlackBg ? 0.0 : fillForceA);
+    gl.uniform1f(fbU.uStageFillForceB, signageBlackBg ? 0.0 : fillForceB);
 
     // Capa de vídeo / GIF / foto / cámara
     this._syncMediaTexture();
@@ -43413,6 +43415,7 @@ class Persistence {
       } : null,
       signage: st.signage ? {
         enabled: Boolean(st.signage.enabled),
+        vjBackground: Boolean(st.signage.vjBackground),
         useAllMedia: st.signage.useAllMedia !== false,
         playlist: Array.isArray(st.signage.playlist) ? st.signage.playlist.slice(0, 200) : [],
         slideSeconds: Math.max(2, Math.min(300, Number(st.signage.slideSeconds) || 8)),
@@ -43497,6 +43500,7 @@ class Persistence {
     if (cfg.signage && typeof cfg.signage === 'object' && st.signage) {
       const sg = cfg.signage;
       st.signage.enabled = Boolean(sg.enabled);
+      st.signage.vjBackground = Boolean(sg.vjBackground);
       st.signage.useAllMedia = sg.useAllMedia !== false;
       st.signage.slideSeconds = Math.max(2, Math.min(300, Number(sg.slideSeconds) || 8));
       st.signage.fit = [0, 1, 2].includes(Number(sg.fit)) ? Number(sg.fit) : 0;
@@ -45813,6 +45817,8 @@ class SyncBridge {
             }
           } else if (cmd.prop === 'paused') {
             sg.paused = Boolean(cmd.value);
+          } else if (!isZ2 && cmd.prop === 'vjBackground') {
+            sg.vjBackground = Boolean(cmd.value);
           } else if (isZ2 && cmd.prop === 'x') {
             sg.x = Math.round(clampNum(cmd.value, 0, 7680, 512));
           } else if (isZ2 && cmd.prop === 'y') {
@@ -46068,6 +46074,7 @@ class SyncBridge {
     p.media = st.media;
     p.media2 = st.media2;
     p.signageEnabled = Boolean(st.signage && st.signage.enabled);
+    p.signageVjBackground = Boolean(st.signage && st.signage.vjBackground);
     p.signageTransMode = st.signage ? (st.signage.transModeActive || 0) : 0;
     p.signageTransProg = st.signage ? (st.signage.transProgress || 0.0) : 0.0;
     p.signageTransDir = st.signage ? (st.signage.transDir || 0.0) : 0.0;
@@ -46204,6 +46211,9 @@ class SyncBridge {
     }
     if (st.signage && typeof p.signageEnabled === 'boolean') {
       st.signage.enabled = p.signageEnabled;
+      if (typeof p.signageVjBackground === 'boolean') {
+        st.signage.vjBackground = p.signageVjBackground;
+      }
       st.signage.transModeActive = p.signageTransMode || 0;
       st.signage.transProgress = p.signageTransProg || 0.0;
       st.signage.transDir = p.signageTransDir || 0.0;
@@ -48739,6 +48749,7 @@ class SyncBridge {
       deskBtnSignagePrev: $('desk-btn-signage-prev'),
       deskBtnSignagePause: $('desk-btn-signage-pause'),
       deskBtnSignageNext: $('desk-btn-signage-next'),
+      deskSignageBgBtns: toBtns('#desk-signage-bg-grid [data-dsbg]', 'data-dsbg', (s) => parseInt(s, 10) === 1 ? 1 : 0),
       deskSignageFiles: $('desk-signage-files'),
       deskBtnSignageUpload: $('desk-btn-signage-upload'),
       deskSignageCleanLogo: $('desk-signage-clean-logo'),
@@ -49650,6 +49661,9 @@ class SyncBridge {
     [d.deskSignageLedW, d.deskSignageLedH, d.deskSignageLedOx, d.deskSignageLedOy].forEach((inp) => {
       inp?.addEventListener('change', () => this._cmd({ action: 'SET_MAP_PROP', prop: 'ledScalerEnabled', value: true }));
     });
+    d.deskSignageBgBtns?.forEach((b) => {
+      b.el.addEventListener('click', () => this._cmd({ action: 'SET_SIGNAGE_PROP', prop: 'vjBackground', value: b.id === 1 }));
+    });
     d.deskSignageFitBtns?.forEach((b) => {
       b.el.addEventListener('click', () => this._cmd({ action: 'SET_SIGNAGE_PROP', prop: 'fit', value: b.id }));
     });
@@ -50497,6 +50511,7 @@ class SyncBridge {
     d.deskSignageTransBtns?.forEach((b) => b.el.classList.toggle('primary', b.id === curTrans));
     d.deskSignageFadeBtns?.forEach((b) => b.el.classList.toggle('primary', curTrans > 0 && Math.abs(b.id - nearestFade) < 0.05));
     d.deskSignageFitBtns?.forEach((b) => b.el.classList.toggle('primary', b.id === (sg.fit || 0)));
+    d.deskSignageBgBtns?.forEach((b) => b.el.classList.toggle('primary', (b.id === 1) === Boolean(sg.vjBackground)));
     d.deskSignageScopeBtns?.forEach((b) => b.el.classList.toggle('primary', (b.id === 1) === (sg.useAllMedia !== false)));
     d.deskSignageBannerPresets?.forEach((btn) => {
       const bon = btn.getAttribute('data-bon') === '1';
@@ -50686,8 +50701,12 @@ class AetherVJApplication {
   _updateAutoQuality(dt) {
     const st = this.state;
     if (!st.autoQuality) return;
-    // En modo Publicidad/Kiosco el gasto GPU es mínimo: mantener siempre 100% de resolución nativa para logos nítidos
-    if ((st.signage && st.signage.enabled) || (st.signage2 && st.signage2.enabled)) {
+    // En modo Publicidad/Kiosco con fondo negro el gasto GPU es mínimo: mantener siempre 100% de resolución nativa para logos nítidos
+    const signagePureBlack = Boolean(
+      (st.signage && st.signage.enabled && !st.signage.vjBackground) ||
+      (st.signage2 && st.signage2.enabled && !(st.signage && st.signage.vjBackground))
+    );
+    if (signagePureBlack) {
       if (st.resolutionScale !== 1.0) st.resolutionScale = 1.0;
       this.autoQualityStepIdx = 0;
       this.lowFpsSeconds = 0;

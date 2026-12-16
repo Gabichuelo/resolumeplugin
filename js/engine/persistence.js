@@ -108,6 +108,7 @@ export class Persistence {
       } : null,
       signage: st.signage ? {
         enabled: Boolean(st.signage.enabled),
+        vjBackground: Boolean(st.signage.vjBackground),
         useAllMedia: st.signage.useAllMedia !== false,
         playlist: Array.isArray(st.signage.playlist) ? st.signage.playlist.slice(0, 200) : [],
         slideSeconds: Math.max(2, Math.min(300, Number(st.signage.slideSeconds) || 8)),
@@ -192,6 +193,7 @@ export class Persistence {
     if (cfg.signage && typeof cfg.signage === 'object' && st.signage) {
       const sg = cfg.signage;
       st.signage.enabled = Boolean(sg.enabled);
+      st.signage.vjBackground = Boolean(sg.vjBackground);
       st.signage.useAllMedia = sg.useAllMedia !== false;
       st.signage.slideSeconds = Math.max(2, Math.min(300, Number(sg.slideSeconds) || 8));
       st.signage.fit = [0, 1, 2].includes(Number(sg.fit)) ? Number(sg.fit) : 0;

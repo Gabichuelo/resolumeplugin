@@ -1108,6 +1108,14 @@
         <button type="button" id="btn-s-pause" class="btn-pad">⏸ Pausar</button>
         <button type="button" id="btn-s-next" class="btn-pad">⏭ Siguiente</button>
       </div>
+      <div class="card-title" style="margin-top:4px;margin-bottom:6px">
+        <span>🎨 FONDO DETRÁS DE PNGs</span>
+        <span id="s-bg-readout" style="color:var(--cyan)">FONDO NEGRO</span>
+      </div>
+      <div class="grid-2" id="s-bg-grid" style="margin-bottom:10px">
+        <button type="button" class="btn-pad active" data-sbg="0">⬛ Fondo Negro</button>
+        <button type="button" class="btn-pad" data-sbg="1">🌈 Fondo Loops VJ</button>
+      </div>
 
       <input type="file" id="s-media-files" multiple accept="video/mp4,video/webm,video/quicktime,video/x-m4v,.mp4,.webm,.mov,.m4v,image/gif,image/png,image/jpeg,image/webp" style="display:none" />
       <button type="button" id="btn-s-upload" class="btn-pad amber-active btn-big btn-full">
@@ -6210,6 +6218,7 @@
       // ==================== KIOSCO PUBLICIDAD / CARTELERÍA LED ====================
       let signageLocal = {
         enabled: false,
+        vjBackground: false,
         useAllMedia: true,
         playlist: [],
         slideSeconds: 8,
@@ -6244,6 +6253,7 @@
       const sBrightSlider = document.getElementById('s-bright-slider');
       const sBrightVal = document.getElementById('s-bright-val');
       const btnSBlackout = document.getElementById('btn-s-blackout');
+      const signageBgReadout = document.getElementById('s-bg-readout');
       const sPlaylistWrap = document.getElementById('s-playlist-wrap');
 
       // Zona 2 independiente
@@ -6325,6 +6335,11 @@
         reflectChoiceGrid('s-trans-grid', 'data-strans', String(curTrans));
         reflectChoiceGrid('s-fade-grid', 'data-sfade', curTrans > 0 ? String(nearFade) : '');
         reflectChoiceGrid('s-fit-grid', 'data-sfit', sg.fit || 0);
+        reflectChoiceGrid('s-bg-grid', 'data-sbg', sg.vjBackground ? '1' : '0');
+        if (signageBgReadout) {
+          signageBgReadout.textContent = sg.vjBackground ? '🌈 LOOPS VJ' : '⬛ FONDO NEGRO';
+          signageBgReadout.style.color = sg.vjBackground ? 'var(--green)' : 'var(--cyan)';
+        }
         reflectChoiceGrid('s-scope-grid', 'data-sall', sg.useAllMedia !== false ? '1' : '0');
         if (btnSTestGrid) {
           btnSTestGrid.classList.toggle('green-live', testGridOn);
@@ -6568,6 +6583,12 @@
         signageLocal.paused = !signageLocal.paused;
         renderSignageUI();
         sendCommand({ action: 'SET_SIGNAGE_PROP', prop: 'paused', value: signageLocal.paused });
+      });
+      bindChoiceGrid('s-bg-grid', 'data-sbg', (v) => {
+        const useLoops = v === '1';
+        signageLocal.vjBackground = useLoops;
+        renderSignageUI();
+        sendCommand({ action: 'SET_SIGNAGE_PROP', prop: 'vjBackground', value: useLoops });
       });
 
       document.getElementById('btn-s-upload')?.addEventListener('click', () => {
