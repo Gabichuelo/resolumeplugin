@@ -595,8 +595,8 @@ void main() {
 
   float dotSize = mix(0.18, 0.36, uThickness) * (0.7 + 0.3 * sin(rIdx - t * 3.0));
   float mask = flatFill(sdCircle(vec2(fR, fA), dotSize));
-  vec3 fg = mix(vec3(0.98), proPalette(0.55), 0.16);
-  vec3 col = fg * mask * (0.92 + 0.25 * uBeatPulse);
+  vec3 fg = mix(proPalette(0.18 + rIdx * 0.08), vec3(0.84, 0.88, 0.94), 0.32) * 0.82;
+  vec3 col = fg * mask * (0.90 + 0.22 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -714,7 +714,8 @@ void main() {
   float rays = 14.0 + floor(uComplexity * 10.0);
   float wave = a * rays + sin(r * (8.0 + uScale * 6.0) - t * 2.6) * 2.2 - t * 1.4;
   float bw = smoothstep(-0.14, 0.14, sin(wave));
-  vec3 col = mix(vec3(0.03), vec3(0.97), bw);
+  vec3 hiCol = mix(proPalette(0.20 + r * 0.18), vec3(0.80, 0.85, 0.92), 0.40) * 0.78;
+  vec3 col = mix(vec3(0.03), hiCol, bw);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

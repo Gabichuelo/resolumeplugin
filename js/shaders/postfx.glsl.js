@@ -216,10 +216,9 @@ vec3 applyGlobalTunnelPupil(vec3 col, vec2 uv, float amount) {
   if (amount <= 0.01) return col;
   vec2 p = (uv - 0.5) * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
   float r = length(p);
-  float pupil = 1.0 - smoothstep(0.055, 0.108, r);
-  vec3 outCol = col * mix(1.0, 1.0 - pupil * 0.93, amount);
-  float rim = exp(-abs(r - 0.102) * 26.0) * (0.24 + 0.16 * uBeatPulse) * (1.0 - pupil * 0.72) * amount;
-  outCol += cosPalette(0.45 + uTime * 0.03) * rim;
+  float microSoft = smoothstep(0.004, 0.028, r);
+  vec3 outCol = col * mix(1.0, 0.25 + 0.75 * microSoft, amount);
+  outCol += cosPalette(0.45 + uTime * 0.03) * exp(-r * 24.0) * (0.14 + 0.10 * uBeatPulse) * amount;
   return outCol;
 }
 

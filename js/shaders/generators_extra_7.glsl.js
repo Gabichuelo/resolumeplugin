@@ -814,26 +814,25 @@ void main() {
   float t = uTime * 0.5;
   vec3 col = vec3(0.0);
 
-  // Twin facing 3D perspective EQ skyscraper walls on left and right
-  float depth = max(abs(p.x), 0.08);
+  // Twin facing 3D perspective EQ skyscraper walls closing cleanly toward center without bottom horizon line
+  float depth = max(abs(p.x), 0.055);
   float side = sign(p.x);
   vec2 wallUV = vec2(0.45 / depth + t * 0.55, p.y / depth);
-  float cols = 8.0 + floor(uComplexity * 8.0);
   vec2 g = vec2(wallUV.x * 4.5, wallUV.y * 12.0);
   vec2 cid = floor(g);
   vec2 f = fract(g) - 0.5;
 
-  float eqAmp = 0.22 + 0.65 * abs(sin(cid.x * 0.85 - t * 2.6 + side * 1.4)) * (0.65 + uAudioFFT.x * 0.7);
+  float eqAmp = 0.24 + 0.66 * abs(sin(cid.x * 0.85 - t * 2.6 + side * 1.4)) * (0.65 + uAudioFFT.x * 0.7);
   float litBar = step(abs(cid.y), eqAmp * 6.0);
   float dLed = sdRoundedBox(f, vec2(0.38, 0.32), 0.05);
-  float fog = smoothstep(0.06, 0.32, abs(p.x)) * exp(-0.18 / depth);
+  float fog = smoothstep(0.03, 0.22, abs(p.x)) * exp(-0.14 / depth);
 
   vec3 cWall = (side < 0.0) ? proPalette(0.22 + cid.x * 0.04) : proPalette(0.72 + cid.x * 0.04);
   col += cWall * flatFill(dLed) * litBar * fog * (0.95 + 0.35 * uBeatPulse);
-  col += cWall * exp(-abs(dLed) * 10.0) * litBar * fog * 0.28;
+  col += cWall * exp(-abs(dLed) * 10.0) * litBar * fog * 0.30;
 
-  // Glowing floor reflection horizon line
-  col += proPalette(0.48) * exp(-abs(p.y + 0.65) * 16.0) * 0.3;
+  // Haz vertical sutil uniendo ambas torres (sin línea roja horizontal debajo)
+  col += mix(proPalette(0.22), proPalette(0.72), 0.5 + 0.5 * sin(t)) * exp(-abs(p.x) * 16.0) * (0.28 + 0.16 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

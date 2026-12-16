@@ -1813,32 +1813,35 @@ const SHADER_AUDIO_GEOMETRY = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
 
-  float zoom = mix(0.7, 2.5, uScale);
+  float zoom = mix(0.7, 2.2, uScale);
   p *= zoom;
 
-  // Desplazamiento de elevación 3D suave sobre el horizonte
+  // Desplazamiento de elevación 3D suave sin quemaduras ni aliasing en el horizonte
   float waveElev = sin(p.x * 2.2 + uTime * 0.65) * (0.04 + uComplexity * 0.14);
-  float horizonDist = abs(p.y - waveElev) + 0.04;
+  float horizonDist = abs(p.y - waveElev) + 0.055;
   float fovZ = 1.15 / horizonDist;
-  vec2 gridUv = vec2(p.x * fovZ * 0.65, fovZ + uTime * 1.2);
+  vec2 gridUv = vec2(p.x * fovZ * 0.65, fovZ + uTime * 1.1);
 
-  float density = mix(1.2, 3.8, uScale);
+  float density = mix(1.2, 3.4, uScale);
   vec2 cell = fract(gridUv * density) - 0.5;
   vec2 cellId = floor(gridUv * density);
 
-  float glowWidth = computeDynamicWeight(p, cellId.x, 0.006, 0.09);
+  float glowWidth = computeDynamicWeight(p, cellId.x, 0.008, 0.075);
   float lineX = renderStrokeOrStyle(cell.x, glowWidth);
   float lineY = renderStrokeOrStyle(cell.y, glowWidth);
 
-  float depthFade = exp(-horizonDist * 0.30) * smoothstep(0.03, 0.22, horizonDist);
+  float depthFade = exp(-horizonDist * 0.38) * smoothstep(0.08, 0.36, horizonDist);
   float gridEnergy = max(lineX, lineY) * depthFade;
 
-  float horizonLaser = renderStrokeOrStyle(p.y - waveElev, glowWidth * 0.45);
+  // Brillo atmosférico limpio en la línea de horizonte (reemplaza el destello quemado)
+  float horizonBand = exp(-abs(p.y - waveElev) * 14.0) * (0.48 + 0.18 * uBeatPulse);
+  float horizonCore = exp(-abs(p.y - waveElev) * 48.0) * 0.36;
 
-  vec3 colGrid = iqPalette(cellId.y * 0.05);
-  vec3 colHorizon = iqPalette(0.60);
+  vec3 colGrid = proPalette(fract(cellId.y * 0.05 + uTime * 0.03));
+  vec3 colHorizon = proPalette(0.62);
 
-  vec3 color = colGrid * gridEnergy * 0.75 + colHorizon * horizonLaser * 0.80;
+  vec3 color = colGrid * gridEnergy * 0.78 + colHorizon * (horizonBand * 0.55 + horizonCore);
+  color = proGrade(color);
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -1935,29 +1938,29 @@ void main() {
   float r = length(p);
   float a = atan(p.y, p.x);
 
-  int numArcs = 3 + int(uScale * 4.0); // 3 a 7 anillos de arco bien separados
-  for (int i = 0; i < 7; i++) {
+  // Grandes arcos panorámicos ocupando todo el 16:9 con giro limpio y halo LED
+  int numArcs = 4 + int(uScale * 4.0);
+  for (int i = 0; i < 8; i++) {
     if (i >= numArcs) break;
     float fi = float(i);
-    float ringR = 0.18 + fi * (0.68 / float(numArcs));
+    float ringR = 0.24 + fi * (1.28 / float(numArcs));
 
     float dir = (mod(fi, 2.0) < 0.5) ? 1.0 : -1.0;
-    float speed = (0.28 + fi * 0.06) * dir;
-    float segCount = 1.0 + floor(mod(fi + uComplexity * 3.0, 3.0)); // 1, 2 o 3 arcos por anillo
+    float speed = (0.34 + fi * 0.07) * dir;
+    float segCount = 1.0 + floor(mod(fi + uComplexity * 3.0, 3.0));
     float anglePhase = fract((a + uTime * speed) / TAU * segCount);
 
-    // Longitud del arco respira suavemente
-    float arcLen = 0.35 + 0.35 * (0.5 + 0.5 * sin(uTime * 0.45 + fi * 1.1));
-    float angularMask = smoothstep(arcLen + 0.02, arcLen - 0.02, anglePhase) * smoothstep(0.0, 0.02, anglePhase);
+    float arcLen = 0.36 + 0.38 * (0.5 + 0.5 * sin(uTime * 0.52 + fi * 1.1));
+    float angularMask = (1.0 - smoothstep(arcLen - 0.02, arcLen + 0.02, anglePhase)) * smoothstep(0.0, 0.02, anglePhase);
 
-    float w = computeDynamicWeight(p, fi, 0.005, 0.048);
+    float w = computeDynamicWeight(p, fi, 0.012, 0.072);
     float ringStroke = renderStrokeOrStyle(r - ringR, w) * angularMask;
-    float haloArc = exp(-abs(r - ringR) * 18.0) * 0.24 * angularMask;
+    float haloArc = exp(-abs(r - ringR) * 14.0) * 0.32 * angularMask;
 
-    vec3 col = proPalette(fi * 0.18 + arcLen * 0.25);
-    color = max(color, col * (ringStroke + haloArc));
+    vec3 col = proPalette(fi * 0.16 + arcLen * 0.25);
+    color = max(color, col * (ringStroke + haloArc) * (0.90 + 0.22 * uBeatPulse));
   }
-  color += proPalette(0.85) * exp(-r * 3.8) * (0.22 + 0.14 * uBeatPulse);
+  color += proPalette(0.85) * exp(-r * 2.8) * (0.28 + 0.18 * uBeatPulse);
 
   color = proStageFinish(color, vUv);
   color = applyGlobalSweep(color);
@@ -2102,43 +2105,51 @@ void main() {
 const SHADER_MIN_DOT_WAVE = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.45;
+  float t = uTime * 0.58;
 
-  float cols = floor(5.0 + uScale * 7.0);
-  vec2 grid = p * cols * 0.5;
+  // Deriva angular suave y doble foco móvil de interferencia para darle dinamismo continuo
+  vec2 pRot = p * rot2D(0.18 * sin(t * 0.35));
+  float cols = floor(5.0 + uScale * 6.0);
+  vec2 grid = pRot * cols * 0.5;
   vec2 cellId = floor(grid + 0.5);
   vec2 f = fract(grid + 0.5) - 0.5;
 
-  float radial = length(cellId);
-  float wave = 0.5 + 0.5 * sin(radial * (0.62 + uComplexity * 0.45) - t * 1.9);
-  float ringMorph = 0.5 + 0.5 * sin(t * 0.75 + radial * 0.42 + dot(cellId, vec2(0.18, 0.22)));
-  float rad = clamp(mix(0.14, 0.36, uThickness * (0.45 + 0.55 * wave) + uAudioFFT.x * 0.14), 0.10, 0.39);
+  vec2 c1 = vec2(sin(t * 0.65) * 2.4, cos(t * 0.52) * 1.6);
+  vec2 c2 = vec2(-cos(t * 0.48) * 2.4, sin(t * 0.68) * 1.6);
+  float radial1 = length(cellId - c1);
+  float radial2 = length(cellId - c2);
+  float diagWave = 0.5 + 0.5 * sin((cellId.x + cellId.y) * 0.45 - t * 2.2);
+  float wave = 0.45 * (0.5 + 0.5 * sin(radial1 * (0.68 + uComplexity * 0.45) - t * 2.4))
+             + 0.35 * (0.5 + 0.5 * sin(radial2 * (0.58 + uComplexity * 0.45) - t * 2.0))
+             + 0.20 * diagWave;
+  float ringMorph = 0.5 + 0.5 * sin(t * 0.95 + radial1 * 0.48 + dot(cellId, vec2(0.22, -0.18)));
+  float rad = clamp(mix(0.14, 0.36, uThickness * (0.38 + 0.62 * wave) + uBeatPulse * 0.14 + uAudioFFT.x * 0.12), 0.10, 0.39);
 
   float dCenter = length(f);
-  float pearlMask = smoothstep(rad + 0.015, rad - 0.015, dCenter);
+  float pearlMask = 1.0 - smoothstep(rad - 0.015, rad + 0.015, dCenter);
 
-  // Normal analítica esférica 1:1 para perlas 3D brillantes sin facetas ni esmeraldas
+  // Normal analítica esférica 1:1 para perlas 3D brillantes
   vec2 uvNorm = f / max(rad, 0.001);
   float r2 = dot(uvNorm, uvNorm);
   float sphereZ = sqrt(max(1.0 - r2, 0.0001));
   vec3 sphN = normalize(vec3(uvNorm.x, uvNorm.y, sphereZ));
   vec3 keyDir = normalize(vec3(-0.48, 0.66, 0.86));
   vec3 halfVec = normalize(keyDir + vec3(0.0, 0.0, 1.0));
-  float diff = 0.24 + 0.76 * max(dot(sphN, keyDir), 0.0);
+  float diff = 0.26 + 0.74 * max(dot(sphN, keyDir), 0.0);
   float spec = pow(max(dot(sphN, halfVec), 0.0001), 36.0) * 0.92;
   float fresnel = pow(max(1.0 - sphN.z, 0.0001), 2.4) * 0.45;
 
-  // Aro neón concéntrico alternante alrededor de cada perla
-  float ringRad = rad * (1.02 + 0.16 * wave);
+  // Aro neón expansivo pulsando al ritmo de la onda
+  float ringRad = rad * (1.04 + 0.22 * wave);
   float dRing = abs(dCenter - ringRad);
-  float neonRing = exp(-dRing * mix(46.0, 26.0, uThickness)) * (0.45 + 0.55 * ringMorph);
-  float pearlWeight = mix(0.28, 1.0, smoothstep(0.25, 0.85, 1.0 - ringMorph * 0.65));
+  float neonRing = exp(-dRing * mix(42.0, 24.0, uThickness)) * (0.48 + 0.52 * ringMorph);
+  float pearlWeight = mix(0.32, 1.0, smoothstep(0.25, 0.85, 1.0 - ringMorph * 0.60));
 
-  vec3 colPearl = proPalette(fract(wave * 0.38 + radial * 0.05 + t * 0.04));
-  vec3 colRim = proPalette(fract(wave * 0.38 + 0.50 + t * 0.04));
+  vec3 colPearl = proPalette(fract(wave * 0.42 + (radial1 - radial2) * 0.04 + t * 0.05));
+  vec3 colRim = proPalette(fract(wave * 0.42 + 0.52 + t * 0.05));
 
-  vec3 sphereCol = (colPearl * diff + mix(colPearl, vec3(1.0), 0.60) * spec + colRim * fresnel) * pearlMask * pearlWeight;
-  vec3 ringCol = colRim * neonRing * 0.88 + colPearl * exp(-dCenter * 5.2) * 0.18 * wave;
+  vec3 sphereCol = (colPearl * diff + mix(colPearl, vec3(1.0), 0.52) * spec + colRim * fresnel) * pearlMask * pearlWeight;
+  vec3 ringCol = colRim * neonRing * (0.90 + 0.20 * uBeatPulse) + colPearl * exp(-dCenter * 5.0) * 0.22 * wave;
   vec3 color = sphereCol + ringCol;
 
   color = proStageFinish(color, vUv);
@@ -2825,14 +2836,14 @@ void main() {
 const SHADER_PRO_CHROME_VORTEX = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.71;
+  float t = uTime * 0.65;
 
   float r = length(p);
   float a = atan(p.y, p.x);
 
-  // Fondo metalico oscuro con reflejo anisótropo suave
+  // Fondo metálico oscuro teñido con la paleta (sin exceso de blanco)
   float envSpec = 0.5 + 0.5 * cos(a * 4.0 + t * 0.5);
-  vec3 color = mix(vec3(0.03, 0.04, 0.06), proPalette(0.10) * 0.18, envSpec * 0.65);
+  vec3 color = mix(vec3(0.03, 0.04, 0.06), proPalette(0.10) * 0.20, envSpec * 0.65);
   color *= smoothstep(0.02, 0.55, r);
 
   float twistAmp = 0.8 + uComplexity * 1.4;
@@ -2849,26 +2860,25 @@ void main() {
       ? sdHexagon(q, 0.62)
       : (uShapeMode == 2 ? sdEquilateralTriangle(q, 0.65) : sdSquare(q, 0.62));
 
-    // Cuerpo metalico cromado ancho + filo laser nitido
     float bodyBand = flatStroke(dPoly, frameThick);
     float rimLaser = flatStroke(abs(dPoly) - frameThick * 0.88, 0.0085);
 
     if (bodyBand > 0.001 || rimLaser > 0.001) {
       float qAng = atan(q.y, q.x);
       float chromeSheen = 0.35 + 0.65 * pow(0.5 + 0.5 * cos(qAng * 2.0 + z * 6.0 - t * 0.9), 2.5);
-      float bevel = smoothstep(frameThick, 0.0, abs(dPoly));
-      vec3 chromeCol = mix(vec3(0.14, 0.16, 0.20), vec3(0.92, 0.95, 1.0), chromeSheen * bevel);
-      vec3 laserCol = proPalette(0.08 + fi * 0.06) * (1.25 + uBeatPulse * 0.30);
+      float bevel = 1.0 - smoothstep(0.0, frameThick, abs(dPoly));
+      vec3 cSteel = mix(proPalette(0.12 + fi * 0.06), vec3(0.68, 0.74, 0.82), 0.34);
+      vec3 chromeCol = mix(vec3(0.10, 0.13, 0.18), cSteel, chromeSheen * bevel);
+      vec3 laserCol = proPalette(0.08 + fi * 0.06) * (1.08 + uBeatPulse * 0.25);
 
-      float depthFade = smoothstep(0.02, 0.26, z) * smoothstep(1.0, 0.82, z);
+      float depthFade = smoothstep(0.02, 0.26, z) * (1.0 - smoothstep(0.82, 1.0, z));
       vec3 ringCol = chromeCol * (0.45 + 0.55 * depthFade);
       color = mix(color, ringCol, bodyBand * depthFade);
       color += laserCol * rimLaser * depthFade;
     }
   }
 
-  // Destello sutil en el nucleo del tunel
-  color += proPalette(0.25) * exp(-r * 6.5) * 0.45;
+  color += proPalette(0.25) * exp(-r * 6.0) * 0.42;
   color = proGrade(color);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -2917,19 +2927,19 @@ void evalCrystalVoronoi(vec2 uv, float t, float wrapX, out float outEdge, out fl
 
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.24;
+  float t = uTime * 0.11;
 
   float r = length(p);
   float ang = atan(p.y, p.x);
 
-  // Coordenadas comprimidas radialmente para generar astillas/cristales que nacen del centro
+  // Coordenadas comprimidas radialmente con flujo lento e hipnótico
   float scaleN = mix(2.2, 4.4, uScale);
-  vec2 radialShardUv = vec2(ang * 2.54647909, log(max(r, 0.045)) * scaleN - t * 0.28);
+  vec2 radialShardUv = vec2(ang * 2.54647909, log(max(r, 0.045)) * scaleN - t * 0.18);
 
   float edge1, id1, edge2, id2;
   vec2 grad1, grad2;
-  evalCrystalVoronoi(radialShardUv, t, 16.0, edge1, id1, grad1);
-  evalCrystalVoronoi(p * (scaleN * 0.72) + vec2(t * 0.09, -t * 0.06), t * 0.55, 0.0, edge2, id2, grad2);
+  evalCrystalVoronoi(radialShardUv, t * 0.75, 16.0, edge1, id1, grad1);
+  evalCrystalVoronoi(p * (scaleN * 0.72) + vec2(t * 0.06, -t * 0.04), t * 0.40, 0.0, edge2, id2, grad2);
 
   // Normal 3D facetada por cada astilla de cristal
   vec3 normal = normalize(vec3(grad1.x * 0.85 + grad2.x * 0.35, grad1.y * 0.85 + grad2.y * 0.35, 0.55));
@@ -2943,14 +2953,13 @@ void main() {
   vec3 colB = proPalette(id2 * 0.85 + 0.52);
   vec3 crystal = mix(colA, colB, 0.32 + 0.25 * uComplexity);
 
-  float ridge = smoothstep(0.08, 0.008, min(edge1, edge2 * 1.2));
+  float ridge = 1.0 - smoothstep(0.008, 0.08, min(edge1, edge2 * 1.2));
   vec3 color = crystal * (0.45 + 0.75 * diff);
-  color += mix(colB, vec3(1.0), 0.65) * spec1 * 0.70;
+  color += mix(colB, vec3(0.95), 0.55) * spec1 * 0.65;
   color += colA * spec2 * 0.40;
-  color += mix(crystal, vec3(1.0), 0.72) * ridge * 0.65;
+  color += mix(crystal, vec3(0.95), 0.62) * ridge * 0.60;
 
-  // Vineteado minimo para profundizar el centro sin perder cobertura de color
-  color *= mix(0.62, 1.08, smoothstep(0.05, 0.95, r));
+  color *= mix(0.68, 1.08, smoothstep(0.05, 0.95, r));
   color = proGrade(color);
 
   color = applyGlobalSweep(color);
@@ -4723,10 +4732,8 @@ void main() {
     color += (cCore * crisp * 0.90 + cGlow * bloom * 0.50) * depthFade * (0.86 + 0.22 * uBeatPulse);
   }
 
-  // Pupila central oscura nítida + halo de fuga estilo OPT-83
-  float pupil = 1.0 - smoothstep(0.055, 0.11, r);
-  color *= (1.0 - pupil * 0.94);
-  color += mix(cCore, cGlow, 0.5) * exp(-abs(r - 0.105) * 28.0) * (1.0 - pupil * 0.70) * (0.35 + 0.18 * uBeatPulse);
+  // Centro de fuga luminoso en profundidad sin círculo negro pegado
+  color += mix(cCore, cGlow, 0.5) * exp(-r * 6.0) * (0.42 + 0.22 * uBeatPulse);
 
   color = proGrade(color);
   color = applyGlobalSweep(color);
@@ -6748,66 +6755,70 @@ void main() {
 const SHADER_SPK_INTERLOCK_ARCS_3D = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.32;
-  float zoom = mix(0.85, 1.55, uScale);
+  float t = uTime * 0.34;
+  float zoom = mix(0.72, 1.15, uScale);
   vec2 q = p * zoom;
 
-  // Fondo plano gris carbón mate con sutil foco cenital de estudio
-  float vign = exp(-dot(q, q) * 0.65);
-  vec3 col = vec3(0.042, 0.046, 0.054) * (0.65 + 0.45 * vign);
-
-  // Fondo oscuro estudio mate + sombras de los 7 anillos proyectadas SOLO sobre el fondo
-  const int RINGS = 7;
+  // Fondo estudio profundo con aura radial de paleta que llena todo el 16:9
   float r = length(q);
-  vec2 sp = q - vec2(0.026, -0.036);
+  float vign = exp(-dot(q, q) * 0.45);
+  vec3 auraCol = mix(proPalette(0.18), proPalette(0.72), 0.5 + 0.5 * sin(t * 0.4 + r * 2.0));
+  vec3 col = vec3(0.036, 0.042, 0.054) * (0.7 + 0.4 * vign) + auraCol * exp(-r * 1.4) * (0.14 + 0.10 * uBeatPulse);
+
+  // 9 arcos toroidales 3D panorámicos con sombras limpias, filo neón y núcleo prismático
+  const int RINGS = 9;
+  vec2 sp = q - vec2(0.024, -0.032);
   float sR = length(sp);
 
   for (int s = 0; s < RINGS; s++) {
     float fs = float(s);
-    float sRad = 0.14 + fs * 0.118;
-    float sHalf = mix(0.028, 0.048, uThickness) * (1.0 + 0.12 * sin(t + fs));
+    float sRad = 0.14 + fs * 0.132;
+    float sHalf = mix(0.024, 0.044, uThickness) * (1.0 + 0.10 * sin(t + fs));
     float sDir = (mod(fs, 2.0) < 0.5) ? 1.0 : -1.0;
-    float sRot = t * (0.55 + fs * 0.14) * sDir + fs * 0.85;
+    float sRot = t * (0.55 + fs * 0.13) * sDir + fs * 0.85;
     float sSeg = (mod(fs, 2.0) < 0.5) ? 2.0 : 3.0;
     float sSpan = 0.34 - uComplexity * 0.06;
     float sAng = fract((atan(sp.y, sp.x) + sRot) * sSeg / TAU);
-    float sArc = smoothstep(0.055, 0.0, abs(sAng - 0.5) - sSpan);
-    float sSh = smoothstep(0.035, -0.01, abs(sR - sRad) - sHalf) * sArc * 0.58;
+    float sArc = 1.0 - smoothstep(0.0, 0.055, abs(sAng - 0.5) - sSpan);
+    float sSh = (1.0 - smoothstep(-0.01, 0.035, abs(sR - sRad) - sHalf)) * sArc * 0.52;
     col *= (1.0 - sSh);
   }
 
   for (int i = 0; i < RINGS; i++) {
     float fi = float(i);
-    float radius = 0.14 + fi * 0.118;
-    float halfThick = mix(0.026, 0.048, uThickness) * (1.0 + 0.12 * sin(t + fi));
+    float radius = 0.14 + fi * 0.132;
+    float halfThick = mix(0.024, 0.044, uThickness) * (1.0 + 0.10 * sin(t + fi));
 
     float dir = (mod(fi, 2.0) < 0.5) ? 1.0 : -1.0;
-    float rotA = t * (0.55 + fi * 0.14) * dir + fi * 0.85;
+    float rotA = t * (0.55 + fi * 0.13) * dir + fi * 0.85;
     float segCount = (mod(fi, 2.0) < 0.5) ? 2.0 : 3.0;
     float arcSpan = 0.34 - uComplexity * 0.06;
 
     float ang = fract((atan(q.y, q.x) + rotA) * segCount / TAU);
     float dRad = abs(r - radius) - halfThick;
     float radMask = flatFill(dRad);
-    float angMask = smoothstep(0.015, 0.0, abs(ang - 0.5) - arcSpan);
+    float angMask = 1.0 - smoothstep(0.0, 0.015, abs(ang - 0.5) - arcSpan);
     float segMask = radMask * angMask;
 
-    // Perfil toroidal 3D real: normal radial + z de tubo redondo + especular de estudio
     float tubeSigned = clamp((r - radius) / max(halfThick, 0.005), -1.0, 1.0);
     float tubeZ = sqrt(max(1.0 - tubeSigned * tubeSigned, 0.0001));
     vec2 rDir = q / max(r, 0.0001);
     vec3 arcN = normalize(vec3(rDir * tubeSigned, tubeZ));
-    float arcDiff = 0.28 + 0.72 * max(dot(arcN, normalize(vec3(-0.52, 0.72, 0.82))), 0.0);
-    float arcSpec = pow(max(dot(arcN, normalize(vec3(-0.32, 0.52, 0.88))), 0.0001), 24.0) * 0.62;
-    float arcFres = pow(max(1.0 - arcN.z, 0.0001), 2.2) * 0.32;
+    float arcDiff = 0.30 + 0.70 * max(dot(arcN, normalize(vec3(-0.52, 0.72, 0.82))), 0.0);
+    float arcSpec = pow(max(dot(arcN, normalize(vec3(-0.32, 0.52, 0.88))), 0.0001), 26.0) * 0.68;
+    float arcFres = pow(max(1.0 - arcN.z, 0.0001), 2.2) * 0.38;
 
     vec3 arcCol = (i == 1)
-      ? vec3(0.72, 0.77, 0.84)
-      : proPalette(fract(fi * 0.16 + 0.05));
-    vec3 arcLit = arcCol * arcDiff + mix(arcCol, vec3(1.0), 0.55) * arcSpec + arcCol * arcFres;
+      ? mix(proPalette(0.45), vec3(0.76, 0.82, 0.88), 0.55)
+      : proPalette(fract(fi * 0.14 + 0.05));
+    vec3 arcLit = arcCol * arcDiff + mix(arcCol, vec3(1.0), 0.52) * arcSpec + arcCol * arcFres;
+    vec3 neonRim = renderNeonTube(dRad, 0.0045, arcCol) * angMask * (0.45 + 0.25 * uBeatPulse);
 
-    col = mix(col, arcLit, segMask * 0.96);
+    col = mix(col, arcLit, segMask * 0.96) + neonRim;
   }
+
+  // Núcleo central luminoso sutil integrando el anillo interior
+  col += proPalette(0.68) * exp(-r * 8.5) * (0.48 + 0.24 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

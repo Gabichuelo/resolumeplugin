@@ -17,10 +17,10 @@ import { writeCornerPinMatrix } from './outputMapping.js';
 const MAX_CACHED_GENERATOR_PROGRAMS = 64;
 const PREWARM_GENERATOR_LIMIT = 24;
 
-// Túneles radiales concéntricos que deben terminar siempre en una pupila de fuga oscura limpia estilo OPT-83
+// Túneles radiales concéntricos con suavizado sutil en el punto de fuga central
 const TUNNEL_PUPIL_IDS = new Set([
-  55, 73, 74, 75, 76, 77, 78, 80, 85, 86, 87, 91, 114, 134, 136, 137, 138, 140,
-  179, 184, 195, 208, 209, 210, 212, 213, 214, 262, 264, 265, 266, 267, 268,
+  55, 73, 74, 75, 76, 77, 78, 85, 86, 87, 114, 134, 136, 137, 138, 140,
+  179, 184, 195, 208, 209, 210, 212, 213, 214, 262, 265, 267, 268,
   269, 270, 271, 272, 275, 301, 339, 364, 366, 432,
   457, 462, 476, 484, 488, 490, 495, 541, 615, 647, 657, 666, 680, 715, 771,
   808, 810, 812, 822, 904, 905, 911, 912, 916, 932

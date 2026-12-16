@@ -673,14 +673,26 @@ void main() {
   wallCol += proPalette(0.62) * exp(-ribs * 22.0) * 0.55;
   col += wallCol * wall;
 
-  // Central circular bulkhead gate with animated hazard stripes
+  // Iris mecánico 3D de 8 palas metálicas respirando al beat sobre núcleo energético
   float gateR = mix(0.28, 0.42, uScale);
   float dGate = sdCircle(p, gateR);
   float gateMask = flatFill(dGate);
-  float hazard = smoothstep(0.1, -0.1, sin((p.x + p.y) * 28.0 - t * 2.5));
-  float barBand = flatFill(abs(p.y) - gateR * 0.28);
-  vec3 cHaz = mix(proPalette(0.14), proPalette(0.78), hazard);
-  col = mix(col, mix(vec3(0.08, 0.10, 0.14), cHaz, barBand * 0.85), gateMask);
+
+  vec3 irisCol = vec3(0.0);
+  float openR = gateR * (0.28 + 0.26 * (0.5 + 0.5 * sin(t * 1.4)) + 0.10 * uBeatPulse);
+  float coreRing = renderNeonTube(abs(r - openR), 0.008, proPalette(0.76)) * (0.85 + 0.3 * uBeatPulse);
+  float coreGlow = exp(-r * 6.5) * 0.65;
+  irisCol += mix(proPalette(0.16), proPalette(0.76), 0.5) * coreGlow + coreRing;
+
+  float bladeAng = fract((a + t * 0.45) * 8.0 / TAU) - 0.5;
+  float bladeEdge = abs(bladeAng) * max(r, 0.05);
+  float inBlades = smoothstep(openR - 0.02, openR + 0.04, r);
+  float bladeRib = 1.0 - smoothstep(0.0, 0.032, bladeEdge);
+  vec3 metalBlade = mix(vec3(0.07, 0.09, 0.13), proPalette(0.22), 0.28 + 0.45 * bladeRib);
+  irisCol = mix(irisCol, metalBlade, inBlades * 0.78);
+  irisCol += proPalette(0.65) * exp(-bladeEdge * 38.0) * inBlades * 0.65;
+
+  col = mix(col, irisCol, gateMask);
   col += renderNeonTube(dGate, mix(0.006, 0.018, uThickness), proPalette(0.65)) * (0.85 + 0.3 * uBeatPulse);
 
   vec3 color = proGrade(col);
@@ -735,9 +747,9 @@ const SHADER_WLP16_ORGANIC_CHROME_TUBE = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.44;
-  vec2 c = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.16 + 0.14 * uChaos);
+  vec2 c = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.03 + 0.04 * uChaos);
   vec2 q = p - c;
-  float r = max(length(q), 0.04);
+  float r = max(length(q), 0.035);
   float a = atan(q.y, q.x);
 
   float ridges = 0.5 + 0.5 * cos(a * (14.0 + floor(uComplexity * 14.0)) + 2.2 / r - t * 2.4);
@@ -745,8 +757,9 @@ void main() {
   float depthRing = 0.5 + 0.5 * sin(1.5 / r * mix(1.0, 2.2, uScale) - t * 2.2);
 
   vec3 bronze = mix(vec3(0.24, 0.16, 0.10), proPalette(0.18 + depthRing * 0.35), 0.55);
-  vec3 highlight = mix(vec3(1.0, 0.9, 0.78), proPalette(0.72), 0.4);
-  vec3 col = (bronze * (0.35 + 0.65 * ridges) + highlight * spec * 0.68) * smoothstep(0.04, 0.25, r);
+  vec3 highlight = mix(vec3(0.95, 0.88, 0.76), proPalette(0.72), 0.45);
+  vec3 col = (bronze * (0.35 + 0.65 * ridges) + highlight * spec * 0.65) * smoothstep(0.02, 0.18, r);
+  col += mix(bronze, highlight, 0.5) * exp(-r * 5.2) * (0.38 + 0.18 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
