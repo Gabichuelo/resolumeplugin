@@ -27,7 +27,7 @@ const discoveredNodes = new Map();
 // Stage Remote Wi-Fi synchronization state
 let latestConsoleState = {
   updatedAt: 0,
-  activeMacroLookId: null,
+  activeMacroLookId: 'cue_rainbow',
   activeColorId: null,
   activePosId: null,
   globalMaster: 1,
@@ -40,10 +40,11 @@ let latestConsoleState = {
   aetherSyncBlackout: true,
   freezeOverride: false,
   hazeBlastActive: false,
-  autoShowRunning: false,
+  autoShowRunning: true,
   highlightedFixtureId: null,
   groupCalibrations: {},
   fixtures: [],
+  profiles: [],
 };
 let remoteCommandQueue = [];
 
@@ -574,6 +575,25 @@ let lastConsoleFrameAt = 0;
 let cachedShowData = null;
 let cachedShowMtime = 0;
 
+function hydrateConsoleStateFromShow(show, forceCalibrations = false) {
+  if (!show || typeof show !== 'object') return;
+  if (Array.isArray(show.fixtures)) {
+    latestConsoleState.fixtures = show.fixtures;
+  }
+  if (Array.isArray(show.profiles)) {
+    latestConsoleState.profiles = show.profiles;
+  }
+  if (
+    show.groupCalibrations &&
+    typeof show.groupCalibrations === 'object' &&
+    (forceCalibrations ||
+      !latestConsoleState.groupCalibrations ||
+      Object.keys(latestConsoleState.groupCalibrations).length === 0)
+  ) {
+    latestConsoleState.groupCalibrations = JSON.parse(JSON.stringify(show.groupCalibrations));
+  }
+}
+
 function getCachedShowData() {
   try {
     if (!fs.existsSync(AUTOSAVE_FILE_PATH)) return null;
@@ -581,12 +601,15 @@ function getCachedShowData() {
     if (!cachedShowData || st.mtimeMs !== cachedShowMtime) {
       cachedShowData = JSON.parse(fs.readFileSync(AUTOSAVE_FILE_PATH, 'utf8'));
       cachedShowMtime = st.mtimeMs;
+      hydrateConsoleStateFromShow(cachedShowData, false);
     }
     return cachedShowData;
   } catch {
     return cachedShowData;
   }
 }
+
+hydrateConsoleStateFromShow(getCachedShowData(), true);
 
 const HEADLESS_COLOR_RGB = {
   white: [255, 255, 255, 255],
@@ -617,11 +640,42 @@ let headlessClockSec = 0;
 let headlessLastTickMs = Date.now();
 const headlessFixtureSmooth = new Map();
 
+function pickNearestColorWheelSlot(colorOverrideId, r, g, b, wheelMap) {
+  if (!wheelMap || typeof wheelMap !== 'object') return 0;
+  if (colorOverrideId && wheelMap[colorOverrideId] !== undefined) {
+    return wheelMap[colorOverrideId];
+  }
+  let bestKey = 'white';
+  let bestDist = Infinity;
+  for (const [k, dmxVal] of Object.entries(wheelMap)) {
+    const rgb = HEADLESS_COLOR_RGB[k];
+    if (!rgb || typeof dmxVal !== 'number') continue;
+    const dr = r - rgb[0];
+    const dg = g - rgb[1];
+    const db = b - rgb[2];
+    const dist = dr * dr + dg * dg + db * db;
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestKey = k;
+    }
+  }
+  return wheelMap[bestKey] ?? wheelMap.white ?? 0;
+}
+
+function writeChannelByte(targetUni, baseAddr, oneBasedCh, val) {
+  if (!oneBasedCh || oneBasedCh < 1) return;
+  const chIdx = baseAddr + oneBasedCh - 1;
+  if (chIdx >= 0 && chIdx < 512) {
+    targetUni[chIdx] = Math.max(0, Math.min(255, Math.round(val)));
+  }
+}
+
 function evaluateAutonomousHeadlessDmx() {
   const show = getCachedShowData();
   if (!show || !Array.isArray(show.fixtures) || !Array.isArray(show.profiles)) {
     return lastUniversesFrame;
   }
+  hydrateConsoleStateFromShow(show, false);
 
   const uniMap = {
     1: new Array(512).fill(0),
@@ -673,23 +727,58 @@ function evaluateAutonomousHeadlessDmx() {
       ? latestConsoleState.groupCalibrations
       : show.groupCalibrations || {};
 
-  const instantSnap = isBlackout || isBlinder || strobeMode !== 'off' || Boolean(latestConsoleState.freezeOverride);
+  const anyGroupSolo = Object.values(cals).some((c) => c && c.soloActive);
+  const anyGroupFlash = Object.values(cals).some((c) => c && c.flashActive);
+  const highlightId = latestConsoleState.highlightedFixtureId || null;
+
+  const instantSnap =
+    isBlackout || isBlinder || anyGroupFlash || Boolean(highlightId) || strobeMode !== 'off' || Boolean(latestConsoleState.freezeOverride);
   const tau = instantSnap ? 0.03 : 0.45;
   const alpha = 1 - Math.exp(-rawDt / tau);
 
-  const totalFix = Math.max(1, show.fixtures.length);
+  // Count fixtures per group so each group has centered left/right symmetry
+  const groupTotals = {};
+  show.fixtures.forEach((f) => {
+    const gKey = f.groupId || 'beams';
+    groupTotals[gKey] = (groupTotals[gKey] || 0) + 1;
+  });
+  const groupSeen = {};
+
   show.fixtures.forEach((fix, idx) => {
     const prof = show.profiles.find((p) => p.id === fix.profileId);
-    if (!prof || !Array.isArray(prof.channels)) return;
+    if (!prof || !prof.channels) return;
+    const isArrayCh = Array.isArray(prof.channels);
+    const chMap = isArrayCh ? {} : prof.channels;
+    const rules = prof.dmxRules || {};
+
+    const grpKey = fix.groupId || 'beams';
+    const grpIdx = groupSeen[grpKey] || 0;
+    groupSeen[grpKey] = grpIdx + 1;
+    const grpTotal = Math.max(1, groupTotals[grpKey] || 1);
+
     const uNum = Math.max(1, Math.min(4, fix.universe || 1));
     hasFixInUni[uNum] = true;
     const targetUni = uniMap[uNum];
     const baseAddr = Math.max(1, Math.min(512, fix.address || 1)) - 1;
-    const half = (totalFix - 1) / 2;
-    const signedOffset = half > 0 ? (idx - half) / half : 0; // -1 .. +1
-    const symIdx = Math.abs(idx - half);
+    const half = (grpTotal - 1) / 2;
+    const signedOffset = half > 0 ? (grpIdx - half) / half : 0; // -1 .. +1 within group
+    const symIdx = Math.abs(grpIdx - half);
     const phase = symIdx * 0.85;
-    const mirrorSign = idx % 2 === 0 ? 1 : -1;
+    const mirrorSign = grpIdx % 2 === 0 ? 1 : -1;
+
+    const grpCal = cals[grpKey] || {};
+    const groupFlash = Boolean(grpCal.flashActive);
+    const groupMuted = Boolean(
+      (grpCal.blackout && !groupFlash) || (anyGroupSolo && !grpCal.soloActive && !groupFlash)
+    );
+    const groupMaster =
+      groupFlash ? 1 : typeof grpCal.masterDimmer === 'number' ? Math.max(0, Math.min(1, grpCal.masterDimmer)) : 1;
+
+    const isHighlighted = Boolean(highlightId && fix.id === highlightId);
+    const mutedByHighlight = Boolean(highlightId && fix.id !== highlightId);
+
+    const isBlinderFix = grpKey === 'blinders' || prof.id === 'cob_blinder_4ch';
+    const isStrobeFix = grpKey === 'strobes' || prof.id === 'strobo_ip65_18ch';
 
     let pan = 128;
     let tilt = 168;
@@ -699,15 +788,35 @@ function evaluateAutonomousHeadlessDmx() {
       w = 0,
       dim = 255;
     let shutterStrobe = 0;
+    let prismActive = false;
+    let tubeDim = 0;
+    let tubeStrobe = 0;
 
-    if (latestConsoleState.worklightActive) {
+    if (isHighlighted) {
+      r = 255;
+      g = 255;
+      b = 255;
+      w = 255;
+      dim = 255;
+      pan = 128;
+      tilt = 150;
+      tubeDim = isStrobeFix ? 255 : 0;
+    } else if (mutedByHighlight || isBlackout || (groupMuted && !isBlinder)) {
+      r = 0;
+      g = 0;
+      b = 0;
+      w = 0;
+      dim = 0;
+      tubeDim = 0;
+    } else if (latestConsoleState.worklightActive) {
       r = 255;
       g = 210;
       b = 145;
       w = 255;
-      dim = 218;
+      dim = isBlinderFix ? 115 : 218;
       pan = 128;
       tilt = 152;
+      tubeDim = isStrobeFix ? 105 : 0;
     } else {
       switch (lookId) {
         case 'cue_intro': {
@@ -721,9 +830,9 @@ function evaluateAutonomousHeadlessDmx() {
           break;
         }
         case 'cue_verse': {
-          pan = 128 + signedOffset * 24 + Math.sin(t * 0.55 + idx * 0.4) * 18;
+          pan = 128 + signedOffset * 24 + Math.sin(t * 0.55 + grpIdx * 0.4) * 18;
           tilt = 172 + Math.cos(t * 0.55 + phase) * 16;
-          if (idx % 2 === 0) {
+          if (grpIdx % 2 === 0) {
             r = 0; g = 220; b = 255; w = 20;
           } else {
             r = 255; g = 185; b = 100; w = 140;
@@ -740,25 +849,34 @@ function evaluateAutonomousHeadlessDmx() {
           b = 255;
           w = Math.round(rise * 160);
           dim = Math.round(130 + rise * 125);
+          if (isStrobeFix && rise > 0.72) {
+            const burst = ((t * (safeStrobeOn ? 2.8 : 7.5) + grpIdx * 0.25) % 1) < 0.38;
+            tubeDim = burst ? 220 : 0;
+          }
           break;
         }
         case 'cue_drop': {
           pan = 128 + Math.sin(t * 2.1 + phase) * 48 * mirrorSign;
           tilt = 165 + Math.cos(t * 4.2 + phase) * 38;
-          const pulse = (Math.sin(t * 7.5 + idx * 1.4) + 1) / 2;
+          const pulse = (Math.sin(t * 7.5 + grpIdx * 1.4) + 1) / 2;
           dim = Math.round(150 + pulse * 105);
-          if (idx % 2 === 0) {
+          prismActive = true;
+          if (grpIdx % 2 === 0) {
             r = 255; g = 90; b = 0; w = 40;
           } else {
             r = 255; g = 0; b = 110; w = 80;
+          }
+          if (isStrobeFix) {
+            const hitSlot = Math.floor(t * (safeStrobeOn ? 2.6 : 6.0) + grpIdx) % grpTotal;
+            if (hitSlot === 0) tubeDim = 255;
           }
           break;
         }
         case 'cue_techno': {
           pan = 128 + Math.sin(t * 1.7 + phase * 1.3) * 44 * mirrorSign;
           tilt = 158 + Math.cos(t * 1.7 + phase) * 32;
-          const gate = ((t * 2.4 + idx * 0.25) % 1) < 0.62 ? 1 : 0.32;
-          if (idx % 3 === 0) {
+          const gate = ((t * 2.4 + grpIdx * 0.25) % 1) < 0.62 ? 1 : 0.32;
+          if (grpIdx % 3 === 0) {
             r = 0; g = 255; b = 125; w = 0;
           } else {
             r = 130; g = 0; b = 255; w = 0;
@@ -770,13 +888,14 @@ function evaluateAutonomousHeadlessDmx() {
           pan = 128 + Math.sin(t * 0.42 + phase) * 32 * mirrorSign;
           tilt = 172 + Math.cos(t * 0.42 + phase) * 14;
           r = 255; g = 195; b = 110; w = 210;
-          dim = 215;
+          dim = isBlinderFix ? 95 : 215;
           break;
         }
         case 'cue_fan_wave': {
           pan = 128 + signedOffset * 48 + Math.sin(t * 0.8 + signedOffset * 1.6) * 20;
           tilt = 166 + Math.sin(t * 1.4 - signedOffset * 2.2) * 34;
-          const hue = (t * 28 + idx * 24) % 360;
+          prismActive = true;
+          const hue = (t * 28 + grpIdx * 24) % 360;
           const hr = (hue * Math.PI) / 180;
           r = Math.round(((Math.sin(hr) + 1) / 2) * 255);
           g = Math.round(((Math.sin(hr + 2.094) + 1) / 2) * 255);
@@ -788,7 +907,7 @@ function evaluateAutonomousHeadlessDmx() {
         case 'cue_beam_cross': {
           pan = 128 - signedOffset * 46 + Math.sin(t * 1.1) * 16 * mirrorSign;
           tilt = 164 + Math.cos(t * 1.1 + symIdx * 0.5) * 26;
-          if (idx % 2 === 0) {
+          if (grpIdx % 2 === 0) {
             r = 0; g = 240; b = 255; w = 80;
           } else {
             r = 255; g = 0; b = 170; w = 80;
@@ -808,7 +927,8 @@ function evaluateAutonomousHeadlessDmx() {
           // cue_rainbow
           pan = 128 + Math.sin(t * 0.95 + phase) * 42 * mirrorSign;
           tilt = 168 + Math.cos(t * 0.95 + phase) * 30;
-          const hue = (t * 35 + idx * 45) % 360;
+          prismActive = true;
+          const hue = (t * 35 + grpIdx * 45) % 360;
           const hRad = (hue * Math.PI) / 180;
           r = Math.round(((Math.sin(hRad) + 1) / 2) * 255);
           g = Math.round(((Math.sin(hRad + 2.094) + 1) / 2) * 255);
@@ -848,7 +968,7 @@ function evaluateAutonomousHeadlessDmx() {
         const bassBoost = Math.max(aetherSyncLive.audioBass || 0, aetherSyncLive.beatPulse || 0);
         dim = Math.min(255, Math.round(dim * (0.78 + bassBoost * 0.32)));
         if (!colorOverrideId) {
-          const palCol = idx % 2 === 0 ? aetherSyncLive.paletteRgbA : aetherSyncLive.paletteRgbB;
+          const palCol = grpIdx % 2 === 0 ? aetherSyncLive.paletteRgbA : aetherSyncLive.paletteRgbB;
           if (Array.isArray(palCol) && palCol.length === 3) {
             r = Number(palCol[0]) || 0;
             g = Number(palCol[1]) || 0;
@@ -863,39 +983,78 @@ function evaluateAutonomousHeadlessDmx() {
         [r, g, b, w] = HEADLESS_COLOR_RGB[colorOverrideId];
       }
 
+      // Group behavior rules for Cegadoras (blinders) & Strobo 2024 plate vs tube:
+      // Cegadoras stay OFF in normal ambient looks so they don't blind the crowd nonstop,
+      // gently warm in cue_warm_break, and pulse slightly on drop peaks.
+      if (isBlinderFix) {
+        if (lookId === 'cue_warm_break') {
+          r = 255; g = 180; b = 80; w = 140; dim = 95;
+        } else if (lookId === 'cue_drop') {
+          const dropAccent = Math.pow(Math.max(0, Math.sin(t * Math.PI * 1.5 + grpIdx * 1.6)), 6);
+          r = 255; g = 210; b = 120; w = 220;
+          dim = dropAccent > 0.55 ? Math.round(dropAccent * 210) : 0;
+        } else {
+          dim = 0;
+        }
+      } else if (isStrobeFix && strobeMode === 'off') {
+        // Keep Strobo RGB plate rich (65%-95% on calm looks, 100% on energetic looks)
+        const plateScale =
+          lookId === 'cue_intro' || lookId === 'cue_verse' || lookId === 'cue_warm_break' ? 0.72 : 0.92;
+        dim = Math.round(dim * plateScale);
+      }
+
       // 6-Mode Strobe Override (honors Safe Strobe <= 3 Hz)
       if (strobeMode && strobeMode !== 'off') {
         const rawHz = strobeMode === 'slow' ? 3 : strobeMode === 'medium' ? 8 : 14;
         const hz = safeStrobeOn ? Math.min(3, rawHz) : rawHz;
         const gateOpen = ((nowMs / 1000) * hz) % 1 < 0.45;
+        prismActive = false;
         if (strobeMode === 'alternate') {
           const slot = Math.floor((nowMs / 1000) * hz * 2) % 2;
-          dim = idx % 2 === slot ? 255 : 0;
+          dim = grpIdx % 2 === slot ? 255 : 0;
+          tubeDim = isStrobeFix && grpIdx % 2 === slot ? 255 : 0;
         } else if (strobeMode === 'random_sparkle') {
-          const slice = Math.floor((nowMs / 1000) * (safeStrobeOn ? 3 : 12) + idx * 1.73);
+          const slice = Math.floor((nowMs / 1000) * (safeStrobeOn ? 3 : 12) + grpIdx * 1.73);
           const hash = Math.sin(slice * 12.9898 + idx * 78.233) * 43758.5453;
           const on = hash - Math.floor(hash) < 0.35;
           dim = on ? 255 : 0;
+          tubeDim = isStrobeFix && on ? 255 : 0;
           if (on) { r = 255; g = 255; b = 255; w = 255; }
         } else if (strobeMode === 'uv_rave') {
-          const slot = Math.floor((nowMs / 1000) * hz * 2 + idx) % 2;
+          const slot = Math.floor((nowMs / 1000) * hz * 2 + grpIdx) % 2;
           dim = gateOpen ? 255 : 0;
+          tubeDim = 0;
           if (slot === 0) { r = 160; g = 0; b = 255; w = 0; }
           else { r = 0; g = 240; b = 255; w = 0; }
         } else {
           if (strobeMode === 'fast') { r = 255; g = 255; b = 255; w = 255; }
           dim = gateOpen ? 255 : 0;
-          shutterStrobe = safeStrobeOn ? 45 : strobeMode === 'slow' ? 50 : strobeMode === 'medium' ? 120 : 210;
+          tubeDim = isStrobeFix && gateOpen ? 255 : 0;
+          shutterStrobe = safeStrobeOn
+            ? (rules.strobeSlow ?? 45)
+            : strobeMode === 'slow'
+              ? (rules.strobeSlow ?? 50)
+              : strobeMode === 'medium'
+                ? (rules.strobeMed ?? 120)
+                : (rules.strobeFast ?? 210);
+          tubeStrobe = strobeMode === 'fast' && !safeStrobeOn ? (rules.strobeFast ?? 242) : (rules.strobeSlow ?? 65);
         }
+      }
+
+      if ((isBlinder || groupFlash) && !isBlackout) {
+        r = 255;
+        g = 255;
+        b = 255;
+        w = 255;
+        dim = 255;
+        tubeDim = isStrobeFix ? 255 : 0;
+        tubeStrobe = 0;
+        shutterStrobe = 0;
+        prismActive = false;
       }
     }
 
-    if (isBlinder && !isBlackout) {
-      r = 255; g = 255; b = 255; w = 255; dim = 255;
-    }
-
     // Clamp Pan/Tilt inside calibrated group safe bounds before offsets
-    const grpCal = cals[fix.groupId];
     if (grpCal) {
       const pMin = Math.min(grpCal.panLeftDmx ?? 0, grpCal.panRightDmx ?? 255);
       const pMax = Math.max(grpCal.panLeftDmx ?? 0, grpCal.panRightDmx ?? 255);
@@ -903,9 +1062,11 @@ function evaluateAutonomousHeadlessDmx() {
       const tMax = Math.max(grpCal.tiltSkyDmx ?? 0, grpCal.tiltFloorDmx ?? 255);
       pan = Math.max(pMin, Math.min(pMax, pan));
       tilt = Math.max(tMin, Math.min(tMax, tilt));
+      if (grpCal.invertPanGroup) pan = 255 - pan;
+      if (grpCal.invertTiltGroup) tilt = 255 - tilt;
     }
 
-    // Apply physical mounting offsets & inversions
+    // Apply physical mounting offsets & per-fixture inversions
     pan += ((fix.panOffsetDegrees || 0) / 540) * 255;
     tilt += ((fix.tiltOffsetDegrees || 0) / 270) * 255;
     if (fix.panInvert) pan = 255 - pan;
@@ -916,7 +1077,9 @@ function evaluateAutonomousHeadlessDmx() {
     // Smooth crossfade / exponential interpolation across looks (~1.5s-2s glide)
     const smoothKey = fix.id || `fix_${idx}`;
     const prevS = headlessFixtureSmooth.get(smoothKey);
-    const targetDim = dim * master;
+    const effectiveMaster = isHighlighted ? 1 : (isBlinder || groupFlash) && !isBlackout ? 1 : master * groupMaster;
+    const targetDim = dim * effectiveMaster;
+    const targetTubeDim = tubeDim * effectiveMaster;
     const sm = prevS
       ? {
           pan: prevS.pan + (pan - prevS.pan) * alpha,
@@ -926,52 +1089,121 @@ function evaluateAutonomousHeadlessDmx() {
           b: prevS.b + (b - prevS.b) * alpha,
           w: prevS.w + (w - prevS.w) * alpha,
           dim: prevS.dim + (targetDim - prevS.dim) * alpha,
+          tubeDim: (prevS.tubeDim ?? targetTubeDim) + (targetTubeDim - (prevS.tubeDim ?? targetTubeDim)) * alpha,
         }
-      : { pan, tilt, r, g, b, w, dim: targetDim };
+      : { pan, tilt, r, g, b, w, dim: targetDim, tubeDim: targetTubeDim };
     headlessFixtureSmooth.set(smoothKey, sm);
 
     const outPan = Math.max(0, Math.min(255, Math.round(sm.pan)));
     const outTilt = Math.max(0, Math.min(255, Math.round(sm.tilt)));
-    const outDim = Math.max(0, Math.min(255, Math.round(sm.dim)));
+    const outDim = isBlackout ? 0 : Math.max(0, Math.min(255, Math.round(sm.dim)));
+    const outTubeDim = isBlackout ? 0 : Math.max(0, Math.min(255, Math.round(sm.tubeDim)));
     const outR = isBlackout ? 0 : Math.max(0, Math.min(255, Math.round(sm.r)));
     const outG = isBlackout ? 0 : Math.max(0, Math.min(255, Math.round(sm.g)));
     const outB = isBlackout ? 0 : Math.max(0, Math.min(255, Math.round(sm.b)));
     const outW = isBlackout ? 0 : Math.max(0, Math.min(255, Math.round(sm.w)));
+    const isDark = outDim === 0;
 
-    prof.channels.forEach((ch) => {
-      const chIdx = baseAddr + (ch.index || 0);
-      if (chIdx < 0 || chIdx >= 512) return;
-      const role = ch.role || '';
-      if (role === 'pan') targetUni[chIdx] = outPan;
-      else if (role === 'tilt') targetUni[chIdx] = outTilt;
-      else if (role === 'dimmer') targetUni[chIdx] = outDim;
-      else if (role === 'shutter')
-        targetUni[chIdx] = isBlackout
-          ? 0
-          : isBlinder
-            ? 240
+    if (isArrayCh) {
+      prof.channels.forEach((ch) => {
+        const chIdx = baseAddr + (ch.index || 0);
+        if (chIdx < 0 || chIdx >= 512) return;
+        const role = ch.role || '';
+        if (role === 'pan') targetUni[chIdx] = outPan;
+        else if (role === 'tilt') targetUni[chIdx] = outTilt;
+        else if (role === 'dimmer') targetUni[chIdx] = outDim;
+        else if (role === 'shutter')
+          targetUni[chIdx] = isDark
+            ? 0
+            : isBlinder || groupFlash || isHighlighted
+              ? (rules.shutterOpen ?? 253)
+              : shutterStrobe > 0
+                ? shutterStrobe
+                : ch.defaultValue || rules.shutterOpen || 255;
+        else if (role === 'red') targetUni[chIdx] = outR;
+        else if (role === 'green') targetUni[chIdx] = outG;
+        else if (role === 'blue') targetUni[chIdx] = outB;
+        else if (role === 'white') targetUni[chIdx] = outW;
+        else if (role === 'color_wheel' && !isBlackout) {
+          targetUni[chIdx] =
+            latestConsoleState.worklightActive || isBlinder || groupFlash || isHighlighted
+              ? (rules.colorWheelMap?.white ?? 0)
+              : pickNearestColorWheelSlot(colorOverrideId, outR, outG, outB, rules.colorWheelMap);
+        } else {
+          targetUni[chIdx] = ch.defaultValue || 0;
+        }
+      });
+    } else {
+      // Object-map channels (1-based indices matching ultimo_show.granddas.json & defaultShowData.ts)
+      const shutterOpenVal = rules.shutterOpen !== undefined ? rules.shutterOpen : 255;
+      const shutterClosedVal = rules.shutterClosed !== undefined ? rules.shutterClosed : 0;
+
+      writeChannelByte(targetUni, baseAddr, chMap.pan, outPan);
+      writeChannelByte(targetUni, baseAddr, chMap.panFine, 0);
+      writeChannelByte(targetUni, baseAddr, chMap.tilt, outTilt);
+      writeChannelByte(targetUni, baseAddr, chMap.tiltFine, 0);
+      writeChannelByte(targetUni, baseAddr, chMap.dimmer, outDim);
+
+      if (chMap.shutter) {
+        const val = isDark
+          ? shutterClosedVal
+          : isBlinder || groupFlash || isHighlighted
+            ? shutterOpenVal
             : shutterStrobe > 0
               ? shutterStrobe
-              : ch.defaultValue || 255;
-      else if (role === 'red') targetUni[chIdx] = outR;
-      else if (role === 'green') targetUni[chIdx] = outG;
-      else if (role === 'blue') targetUni[chIdx] = outB;
-      else if (role === 'white') targetUni[chIdx] = outW;
-      else if (role === 'color_wheel' && !isBlackout) {
-        targetUni[chIdx] =
-          latestConsoleState.worklightActive || isBlinder
-            ? 0
-            : lookId === 'cue_warm_break'
-              ? 25
-              : lookId === 'cue_drop'
-                ? idx % 2 === 0
-                  ? 18
-                  : 52
-                : ((idx * 22 + Math.floor(t * 2) * 18) % 110) + 12;
-      } else {
-        targetUni[chIdx] = ch.defaultValue || 0;
+              : shutterOpenVal;
+        writeChannelByte(targetUni, baseAddr, chMap.shutter, val);
       }
-    });
+      if (chMap.strobe && chMap.strobe !== chMap.shutter) {
+        writeChannelByte(targetUni, baseAddr, chMap.strobe, isDark ? 0 : shutterStrobe);
+      }
+
+      // Color mixing (including COB Blinder warm+cool: CH2 white, CH3 red/warm)
+      writeChannelByte(targetUni, baseAddr, chMap.red, outR);
+      writeChannelByte(targetUni, baseAddr, chMap.green, outG);
+      writeChannelByte(targetUni, baseAddr, chMap.blue, outB);
+      writeChannelByte(targetUni, baseAddr, chMap.white, outW);
+
+      // Moving-head color wheel (Leahua Mini Beam 7R)
+      if (chMap.colorWheel) {
+        const wheelVal =
+          isBlackout || mutedByHighlight || groupMuted
+            ? 0
+            : latestConsoleState.worklightActive || isBlinder || groupFlash || isHighlighted
+              ? (rules.colorWheelMap?.white ?? 0)
+              : pickNearestColorWheelSlot(colorOverrideId, outR, outG, outB, rules.colorWheelMap);
+        writeChannelByte(targetUni, baseAddr, chMap.colorWheel, wheelVal);
+      }
+
+      // Optics: Prism / PrismRot / Focus / Gobo
+      if (chMap.gobo) writeChannelByte(targetUni, baseAddr, chMap.gobo, 0);
+      if (chMap.focus) writeChannelByte(targetUni, baseAddr, chMap.focus, 128);
+      if (chMap.prism) {
+        const usePrism = !isDark && prismActive && !latestConsoleState.worklightActive;
+        writeChannelByte(
+          targetUni,
+          baseAddr,
+          chMap.prism,
+          usePrism ? (rules.prismOn ?? 191) : (rules.prismOff ?? 0)
+        );
+        if (chMap.prismRot) {
+          writeChannelByte(
+            targetUni,
+            baseAddr,
+            chMap.prismRot,
+            usePrism ? (rules.prismRotCw ?? 160) : 0
+          );
+        }
+      }
+
+      // Strobo 2024 White Center Tube
+      if (chMap.whiteTubeDimmer) {
+        writeChannelByte(targetUni, baseAddr, chMap.whiteTubeDimmer, outTubeDim);
+      }
+      if (chMap.whiteTubeStrobe) {
+        writeChannelByte(targetUni, baseAddr, chMap.whiteTubeStrobe, outTubeDim > 0 ? tubeStrobe : 0);
+      }
+    }
   });
 
   // Mirror Universe 1 to any unused universes on the 4-port Hahan SL04 box
@@ -1181,6 +1413,7 @@ const requestHandler = (req, res) => {
   }
 
   if (req.method === 'GET' && parsedUrl.pathname === '/api/remote/state') {
+    hydrateConsoleStateFromShow(getCachedShowData(), false);
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(
       JSON.stringify({
@@ -1197,6 +1430,24 @@ const requestHandler = (req, res) => {
         nodes: Array.from(discoveredNodes.values()),
         aetherSync: aetherSyncLive,
         system: getSystemStatsSnapshot(),
+      })
+    );
+    return;
+  }
+
+  if (req.method === 'GET' && parsedUrl.pathname === '/api/dmx/live') {
+    const uni1 = Array.isArray(lastUniversesFrame?.[1]) ? lastUniversesFrame[1] : [];
+    const activeChannels = [];
+    for (let i = 0; i < uni1.length; i++) {
+      if (uni1[i] > 0) activeChannels.push({ ch: i + 1, val: uni1[i] });
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(
+      JSON.stringify({
+        ok: true,
+        headlessActive: Date.now() - lastFrameReceivedAt > 1200,
+        activeChannels,
+        universe1First160: uni1.slice(0, 160),
       })
     );
     return;
@@ -1305,6 +1556,13 @@ const requestHandler = (req, res) => {
           fs.mkdirSync(LOCAL_SHOWS_DIR, { recursive: true });
         }
         fs.writeFileSync(AUTOSAVE_FILE_PATH, JSON.stringify(parsed, null, 2), 'utf8');
+        cachedShowData = parsed;
+        try {
+          cachedShowMtime = fs.statSync(AUTOSAVE_FILE_PATH).mtimeMs;
+        } catch {
+          cachedShowMtime = Date.now();
+        }
+        hydrateConsoleStateFromShow(parsed, false);
         let backupFile = null;
         if (Date.now() - lastBackupAt >= BACKUP_INTERVAL_MS) {
           backupFile = writeShowBackup(parsed, 'auto');
@@ -1382,6 +1640,66 @@ const requestHandler = (req, res) => {
             latestConsoleState.activePosId = cmd.value;
           } else if (cmd.type === 'highlight_fixture') {
             latestConsoleState.highlightedFixtureId = cmd.fixtureId ?? null;
+          } else if (
+            cmd.type === 'group_dimmer' ||
+            cmd.type === 'group_flash' ||
+            cmd.type === 'group_solo' ||
+            cmd.type === 'group_mute' ||
+            cmd.type === 'calibrate_group'
+          ) {
+            const diskShow = getCachedShowData();
+            hydrateConsoleStateFromShow(diskShow, false);
+            if (!latestConsoleState.groupCalibrations || typeof latestConsoleState.groupCalibrations !== 'object') {
+              latestConsoleState.groupCalibrations = {};
+            }
+            const gId = cmd.groupId;
+            if (gId) {
+              const curCal = latestConsoleState.groupCalibrations[gId] || {
+                groupId: gId,
+                masterDimmer: 1,
+                blackout: false,
+                flashActive: false,
+                soloActive: false,
+                panLeftDmx: 0,
+                panRightDmx: 255,
+                tiltFloorDmx: 0,
+                tiltSkyDmx: 255,
+                invertPanGroup: false,
+                invertTiltGroup: false,
+              };
+              const nextCal = { ...curCal };
+              if (cmd.type === 'group_dimmer' && typeof cmd.value === 'number') {
+                nextCal.masterDimmer = Math.max(0, Math.min(1, cmd.value));
+              } else if (cmd.type === 'group_flash') {
+                nextCal.flashActive = Boolean(cmd.value);
+              } else if (cmd.type === 'group_solo') {
+                nextCal.soloActive = Boolean(cmd.value);
+              } else if (cmd.type === 'group_mute') {
+                nextCal.blackout = Boolean(cmd.value);
+              } else if (cmd.type === 'calibrate_group' && cmd.field) {
+                const f = cmd.field;
+                if (f === 'invertPanGroup' || f === 'invertTiltGroup') {
+                  nextCal[f] = typeof cmd.value === 'boolean' ? cmd.value : !nextCal[f];
+                } else {
+                  const delta = Number(cmd.delta) || 0;
+                  const baseVal = Number(nextCal[f]) || 0;
+                  nextCal[f] = Math.max(0, Math.min(255, Math.round(baseVal + delta)));
+                }
+              }
+              latestConsoleState.groupCalibrations = {
+                ...latestConsoleState.groupCalibrations,
+                [gId]: nextCal,
+              };
+              if (cmd.type !== 'group_flash' && diskShow && typeof diskShow === 'object') {
+                diskShow.groupCalibrations = JSON.parse(JSON.stringify(latestConsoleState.groupCalibrations));
+                diskShow.savedAt = Date.now();
+                try {
+                  fs.writeFileSync(AUTOSAVE_FILE_PATH, JSON.stringify(diskShow, null, 2), 'utf8');
+                  cachedShowData = diskShow;
+                  cachedShowMtime = fs.statSync(AUTOSAVE_FILE_PATH).mtimeMs;
+                } catch {}
+              }
+            }
           } else if (
             cmd.type === 'update_fixture_patch' ||
             cmd.type === 'batch_patch_group' ||
