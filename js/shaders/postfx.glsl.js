@@ -46,6 +46,8 @@ uniform float uTunnelPupilA;
 uniform float uTunnelPupilB;
 uniform float uStageFillForceA;
 uniform float uStageFillForceB;
+uniform vec2 uDeckGradeA;
+uniform vec2 uDeckGradeB;
 
 mat2 rot2D(float a) {
   float s = sin(a), c = cos(a);
@@ -320,6 +322,25 @@ vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode, float tunnelPupil, fl
   return mix(base, framed, lonely);
 }
 
+vec3 applyDeckColorGrade(vec3 c, vec2 grade) {
+  if (grade.x > 0.5) {
+    float l = lumaOf(c);
+    float minC = min(c.r, min(c.g, c.b));
+    float whiteExcess = smoothstep(0.32, 0.92, minC);
+    vec3 tint = cosPalette(0.20 + l * 0.48 + uTime * 0.03);
+    c = mix(c, tint * (0.48 + 0.36 * l), whiteExcess * 0.72);
+    c = c / (1.0 + c * 0.28);
+    c = min(c, vec3(0.84));
+  }
+  if (grade.y > 0.5) {
+    float l2 = lumaOf(c);
+    c = mix(vec3(l2), c, 1.32);
+    c = pow(clamp(c, 0.0, 1.0), vec3(0.94));
+    c = mix(c, c * (0.72 + 0.55 * cosPalette(0.35 + l2 * 0.4 + uTime * 0.025)), 0.22);
+  }
+  return clamp(c, 0.0, 1.0);
+}
+
 void main() {
   // Smooth S-curve power-preserving crossfade between Deck A and Deck B
   float mixVal = smoothstep(0.0, 1.0, uCrossfade);
@@ -328,10 +349,10 @@ void main() {
   vec3 colB = vec3(0.0);
 
   if (mixVal < 0.999) {
-    colA = sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA, uTunnelPupilA, uStageFillForceA);
+    colA = applyDeckColorGrade(sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA, uTunnelPupilA, uStageFillForceA), uDeckGradeA);
   }
   if (mixVal > 0.001) {
-    colB = sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB, uTunnelPupilB, uStageFillForceB);
+    colB = applyDeckColorGrade(sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB, uTunnelPupilB, uStageFillForceB), uDeckGradeB);
   }
 
   // Constant-power crossfade boost at midpoint so brightness never dips during morphs

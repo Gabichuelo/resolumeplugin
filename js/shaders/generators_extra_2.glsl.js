@@ -983,11 +983,12 @@ void main() {
     float rad = (0.14 + fi * 0.11) * mix(0.85, 1.25, uScale);
     vec2 qp = p * rot2D(t * 0.25 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) + fi * 0.35);
     float a = atan(qp.y, qp.x);
-    float gapMask = step(0.18, fract(a * 2.0 / TAU + 0.5));
+    float gGap = fract(a * 2.0 / TAU + 0.5);
+    float gapMask = smoothstep(0.12, 0.22, gGap) * (1.0 - smoothstep(0.90, 0.99, gGap));
     float d = abs(sdSquare(qp, rad));
     col += renderNeonTube(d, mix(0.005, 0.018, uThickness), proPalette(fract(fi * 0.14 + t * 0.05))) * gapMask;
   }
-  vec3 color = proGrade(col);
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -1005,10 +1006,10 @@ void main() {
   float fA = abs(fract((a / TAU + 0.5) * rays) - 0.5);
   float h = hash21(vec2(sec, 3.7));
   float streak = fract(1.0 / max(r, 0.08) * 0.45 - t * (1.2 + h * 1.2));
-  float dash = smoothstep(0.15, 0.4, streak) * smoothstep(0.95, 0.7, streak);
+  float dash = smoothstep(0.15, 0.4, streak) * (1.0 - smoothstep(0.7, 0.95, streak));
   float d = fA * r * (TAU / rays);
   vec3 col = renderNeonTube(d, mix(0.003, 0.012, uThickness), proPalette(fract(h + t * 0.06))) * dash * smoothstep(0.08, 0.25, r);
-  vec3 color = proGrade(col);
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);

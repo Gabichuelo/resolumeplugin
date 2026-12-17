@@ -355,15 +355,17 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.42;
   vec3 col = vec3(0.0);
-  float w = mix(0.006, 0.032, uThickness);
-  for (int i = 0; i < 6; i++) {
+  float w = mix(0.006, 0.028, uThickness);
+  for (int i = 0; i < 8; i++) {
     float fi = float(i);
-    float wave = 0.16 * sin(p.x * (2.5 + fi * 0.4) - t * 1.6 + fi * 0.9) * cos(p.x * 1.4 + t * 0.5);
-    float d = abs(p.y - (wave + (fi - 2.5) * 0.10 * mix(0.4, 1.4, uScale)));
-    vec3 c = proPalette(fract(fi * 0.16 + p.x * 0.12 + t * 0.06));
-    col += renderNeonTube(d, w * 0.55, c) * (0.55 + 0.45 * uBeatPulse);
+    float wave = 0.14 * sin(p.x * (2.2 + fi * 0.35) - t * 1.5 + fi * 0.85) * cos(p.x * 1.2 + t * 0.45);
+    float baseLine = (fi - 3.5) * 0.12 * mix(0.55, 1.35, uScale);
+    float d = abs(p.y - (wave + baseLine));
+    vec3 c = proPalette(fract(fi * 0.13 + p.x * 0.10 + t * 0.05));
+    col += renderNeonTube(d, w * 0.52, c) * (0.48 + 0.42 * uBeatPulse);
   }
-  vec3 color = proGrade(col);
+  col = col / (1.0 + col * 0.38);
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -712,13 +714,14 @@ void main() {
     float fi = float(i);
     float rad = (0.22 + fi * 0.12) * mix(0.8, 1.2, uScale);
     float dir = (mod(fi, 2.0) < 0.5) ? 1.0 : -1.0;
-    float glyph = step(0.32, fract((a * 12.0 / TAU) + t * 0.45 * dir + fi * 0.25));
+    float gSeg = fract((a * 12.0 / TAU) + t * 0.45 * dir + fi * 0.25);
+    float glyph = smoothstep(0.24, 0.36, gSeg) * (1.0 - smoothstep(0.88, 0.98, gSeg));
     float dRing = abs(r - rad);
     vec3 c = proPalette(fract(fi * 0.18 + t * 0.05));
-    col += renderNeonTube(dRing, mix(0.005, 0.018, uThickness), c) * mix(0.35, 1.0, glyph);
+    col += renderNeonTube(dRing, mix(0.005, 0.018, uThickness), c) * mix(0.38, 1.0, glyph);
   }
   col += proPalette(0.62) * exp(-abs(r - 0.16) * 22.0) * (0.45 + 0.35 * uBeatPulse);
-  vec3 color = proGrade(col);
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);

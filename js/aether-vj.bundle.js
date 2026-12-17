@@ -5177,15 +5177,17 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.42;
   vec3 col = vec3(0.0);
-  float w = mix(0.006, 0.032, uThickness);
-  for (int i = 0; i < 6; i++) {
+  float w = mix(0.006, 0.028, uThickness);
+  for (int i = 0; i < 8; i++) {
     float fi = float(i);
-    float wave = 0.16 * sin(p.x * (2.5 + fi * 0.4) - t * 1.6 + fi * 0.9) * cos(p.x * 1.4 + t * 0.5);
-    float d = abs(p.y - (wave + (fi - 2.5) * 0.10 * mix(0.4, 1.4, uScale)));
-    vec3 c = proPalette(fract(fi * 0.16 + p.x * 0.12 + t * 0.06));
-    col += renderNeonTube(d, w * 0.55, c) * (0.55 + 0.45 * uBeatPulse);
+    float wave = 0.14 * sin(p.x * (2.2 + fi * 0.35) - t * 1.5 + fi * 0.85) * cos(p.x * 1.2 + t * 0.45);
+    float baseLine = (fi - 3.5) * 0.12 * mix(0.55, 1.35, uScale);
+    float d = abs(p.y - (wave + baseLine));
+    vec3 c = proPalette(fract(fi * 0.13 + p.x * 0.10 + t * 0.05));
+    col += renderNeonTube(d, w * 0.52, c) * (0.48 + 0.42 * uBeatPulse);
   }
-  vec3 color = proGrade(col);
+  col = col / (1.0 + col * 0.38);
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -5534,13 +5536,14 @@ void main() {
     float fi = float(i);
     float rad = (0.22 + fi * 0.12) * mix(0.8, 1.2, uScale);
     float dir = (mod(fi, 2.0) < 0.5) ? 1.0 : -1.0;
-    float glyph = step(0.32, fract((a * 12.0 / TAU) + t * 0.45 * dir + fi * 0.25));
+    float gSeg = fract((a * 12.0 / TAU) + t * 0.45 * dir + fi * 0.25);
+    float glyph = smoothstep(0.24, 0.36, gSeg) * (1.0 - smoothstep(0.88, 0.98, gSeg));
     float dRing = abs(r - rad);
     vec3 c = proPalette(fract(fi * 0.18 + t * 0.05));
-    col += renderNeonTube(dRing, mix(0.005, 0.018, uThickness), c) * mix(0.35, 1.0, glyph);
+    col += renderNeonTube(dRing, mix(0.005, 0.018, uThickness), c) * mix(0.38, 1.0, glyph);
   }
   col += proPalette(0.62) * exp(-abs(r - 0.16) * 22.0) * (0.45 + 0.35 * uBeatPulse);
-  vec3 color = proGrade(col);
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -7355,11 +7358,12 @@ void main() {
     float rad = (0.14 + fi * 0.11) * mix(0.85, 1.25, uScale);
     vec2 qp = p * rot2D(t * 0.25 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) + fi * 0.35);
     float a = atan(qp.y, qp.x);
-    float gapMask = step(0.18, fract(a * 2.0 / TAU + 0.5));
+    float gGap = fract(a * 2.0 / TAU + 0.5);
+    float gapMask = smoothstep(0.12, 0.22, gGap) * (1.0 - smoothstep(0.90, 0.99, gGap));
     float d = abs(sdSquare(qp, rad));
     col += renderNeonTube(d, mix(0.005, 0.018, uThickness), proPalette(fract(fi * 0.14 + t * 0.05))) * gapMask;
   }
-  vec3 color = proGrade(col);
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -7377,10 +7381,10 @@ void main() {
   float fA = abs(fract((a / TAU + 0.5) * rays) - 0.5);
   float h = hash21(vec2(sec, 3.7));
   float streak = fract(1.0 / max(r, 0.08) * 0.45 - t * (1.2 + h * 1.2));
-  float dash = smoothstep(0.15, 0.4, streak) * smoothstep(0.95, 0.7, streak);
+  float dash = smoothstep(0.15, 0.4, streak) * (1.0 - smoothstep(0.7, 0.95, streak));
   float d = fA * r * (TAU / rays);
   vec3 col = renderNeonTube(d, mix(0.003, 0.012, uThickness), proPalette(fract(h + t * 0.06))) * dash * smoothstep(0.08, 0.25, r);
-  vec3 color = proGrade(col);
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -20488,30 +20492,31 @@ void main() {
   vec3 hitP = vec3(0.0);
   float cellPer = 0.62 - 0.14 * uScale;
 
-  for (int i = 0; i < 44; i++) {
+  for (int i = 0; i < 60; i++) {
     vec3 pos = ro + rd * dist;
-    vec2 cid = floor((pos.xz + vec2(0.0, t * 1.4)) / cellPer);
-    vec2 local = mod(pos.xz + vec2(0.0, t * 1.4), cellPer) - 0.5 * cellPer;
-    float ph = hash21(cid);
-    float colH = 0.45 + 0.65 * sin(t * 1.6 + ph * TAU);
-    float dBox = sdRoundBox3D(vec3(local.x, pos.y - colH, local.y), vec3(cellPer * 0.38, 1.2, cellPer * 0.38), 0.025);
-    if (dBox < 0.006) { hit = true; hitP = pos; break; }
-    dist += max(dBox * 0.65, 0.025);
+    vec2 wp = pos.xz + vec2(0.0, t * 1.4);
+    vec2 cid = floor(wp / cellPer);
+    vec2 local = mod(wp, cellPer) - 0.5 * cellPer;
+    float colH = 0.55 + 0.45 * sin(cid.x * 0.75 + t * 1.1) * cos(cid.y * 0.65 - t * 0.85) + 0.15 * uBeatPulse;
+    float dBox = sdRoundBox3D(vec3(local.x, pos.y - colH, local.y), vec3(cellPer * 0.36, 1.2, cellPer * 0.36), 0.03);
+    if (dBox < 0.005) { hit = true; hitP = pos; break; }
+    dist += clamp(dBox * 0.42, 0.02, 0.085);
     if (dist > 12.0) break;
   }
 
-  vec3 col = vec3(0.015, 0.018, 0.025);
+  vec3 col = vec3(0.0);
   if (hit) {
     vec2 cid = floor((hitP.xz + vec2(0.0, t * 1.4)) / cellPer);
     vec2 local = mod(hitP.xz + vec2(0.0, t * 1.4), cellPer) - 0.5 * cellPer;
-    float bevelEdge = max(abs(local.x), abs(local.y)) / (cellPer * 0.38);
+    float bevelEdge = max(abs(local.x), abs(local.y)) / (cellPer * 0.36);
     vec3 n = normalize(vec3(local.x * 2.0, 1.4, local.y * 2.0));
-    vec3 acc = proPalette(hash21(cid));
-    col = studioShade3D(n, rd, vec3(0.045, 0.05, 0.062), acc * 0.72, exp(-dist * 0.11));
+    vec3 acc = proPalette(fract(cid.x * 0.12 + cid.y * 0.17 + t * 0.04));
+    float fog = exp(-dist * 0.14);
+    col = studioShade3D(n, rd, vec3(0.03, 0.035, 0.045), acc * 0.72, fog);
     col += acc * smoothstep(0.84, 0.99, bevelEdge) * exp(-dist * 0.16) * 0.55;
   }
 
-  vec3 color = proGrade(col);
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -38637,6 +38642,8 @@ uniform float uTunnelPupilA;
 uniform float uTunnelPupilB;
 uniform float uStageFillForceA;
 uniform float uStageFillForceB;
+uniform vec2 uDeckGradeA;
+uniform vec2 uDeckGradeB;
 
 mat2 rot2D(float a) {
   float s = sin(a), c = cos(a);
@@ -38911,6 +38918,25 @@ vec3 sampleDeckFramed(sampler2D tex, vec2 uv, int rawMode, float tunnelPupil, fl
   return mix(base, framed, lonely);
 }
 
+vec3 applyDeckColorGrade(vec3 c, vec2 grade) {
+  if (grade.x > 0.5) {
+    float l = lumaOf(c);
+    float minC = min(c.r, min(c.g, c.b));
+    float whiteExcess = smoothstep(0.32, 0.92, minC);
+    vec3 tint = cosPalette(0.20 + l * 0.48 + uTime * 0.03);
+    c = mix(c, tint * (0.48 + 0.36 * l), whiteExcess * 0.72);
+    c = c / (1.0 + c * 0.28);
+    c = min(c, vec3(0.84));
+  }
+  if (grade.y > 0.5) {
+    float l2 = lumaOf(c);
+    c = mix(vec3(l2), c, 1.32);
+    c = pow(clamp(c, 0.0, 1.0), vec3(0.94));
+    c = mix(c, c * (0.72 + 0.55 * cosPalette(0.35 + l2 * 0.4 + uTime * 0.025)), 0.22);
+  }
+  return clamp(c, 0.0, 1.0);
+}
+
 void main() {
   // Smooth S-curve power-preserving crossfade between Deck A and Deck B
   float mixVal = smoothstep(0.0, 1.0, uCrossfade);
@@ -38919,10 +38945,10 @@ void main() {
   vec3 colB = vec3(0.0);
 
   if (mixVal < 0.999) {
-    colA = sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA, uTunnelPupilA, uStageFillForceA);
+    colA = applyDeckColorGrade(sampleDeckFramed(uTexDeckA, vUv, uStageFillModeA, uTunnelPupilA, uStageFillForceA), uDeckGradeA);
   }
   if (mixVal > 0.001) {
-    colB = sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB, uTunnelPupilB, uStageFillForceB);
+    colB = applyDeckColorGrade(sampleDeckFramed(uTexDeckB, vUv, uStageFillModeB, uTunnelPupilB, uStageFillForceB), uDeckGradeB);
   }
 
   // Constant-power crossfade boost at midpoint so brightness never dips during morphs
@@ -40664,16 +40690,27 @@ const TUNNEL_PUPIL_IDS = new Set([
   808, 810, 812, 822, 904, 905, 911, 912, 916, 932
 ]);
 
-// 115 generadores auditados con figura central solitaria para forzar relleno panorámico sin huecos negros
+// 166 generadores auditados con figura central solitaria o huecos negros para forzar relleno panorámico
 const STAGE_FILL_IDS = new Set([
-  24, 25, 26, 27, 56, 67, 71, 99, 100, 111, 120, 123, 124, 125, 126, 129, 133, 139, 143, 150,
-  152, 156, 158, 163, 167, 174, 176, 177, 178, 180, 192, 204, 206, 207, 216, 218, 223, 226,
+  24, 25, 26, 27, 38, 39, 56, 62, 67, 71, 92, 99, 100, 110, 111, 120, 123, 124, 125, 126, 129, 133, 139, 143, 150,
+  152, 153, 156, 158, 163, 167, 174, 176, 177, 178, 180, 192, 204, 206, 207, 216, 218, 223, 226,
   232, 237, 243, 245, 246, 281, 284, 285, 286, 287, 288, 289, 291, 292, 296, 297, 307, 311,
-  312, 313, 314, 315, 316, 320, 321, 322, 324, 326, 327, 329, 330, 333, 336, 337, 342, 344,
+  312, 313, 314, 315, 316, 320, 321, 322, 324, 326, 327, 329, 330, 332, 333, 336, 337, 342, 344,
   345, 351, 352, 354, 357, 358, 360, 361, 362, 368, 370, 371, 372, 374, 375, 378, 392, 393,
   399, 400, 408, 409, 410, 411, 412, 413, 414, 416, 418, 419, 420, 421, 422, 423, 424,
-  427, 431, 433, 435, 436, 437
+  427, 431, 433, 435, 436, 437, 526, 527, 528, 535, 536, 537, 538, 540, 542, 545, 546, 550, 551,
+  552, 553, 555, 565, 566, 568, 569, 571, 572, 574, 580, 592, 593, 594, 597, 600, 606, 610, 612,
+  614, 616, 617, 620, 622, 626, 628, 631, 648, 658
 ]);
+
+// Loops marcados con "mucho_blanco" -> control anti-deslumbramiento LED y sustitución de blancos quemados por color de paleta
+const ANTI_WHITE_IDS = new Set([
+  50, 69, 107, 365, 385, 388, 396, 397, 424, 426, 427, 429,
+  632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 647
+]);
+
+// Loops marcados con "pulir_colores" -> boost cromático y contraste escénico rico
+const COLOR_POLISH_IDS = new Set([30, 54, 67, 72, 201, 279, 335, 340]);
 
 // Generadores excluidos del espejo automático para conservar su fondo original intacto (ej. STR16-368 ANILLO PERFORADO)
 const STAGE_FILL_EXCLUDE_IDS = new Set([367]);
@@ -40879,6 +40916,7 @@ class WebGLRenderer {
       'uCrossfade', 'uFeedbackWet', 'uTime', 'uBeatPulse',
       'uResolution', 'uStageFillEnabled', 'uStageFillAllowBg', 'uStageFillModeA', 'uStageFillModeB',
       'uTunnelPupilA', 'uTunnelPupilB', 'uStageFillForceA', 'uStageFillForceB',
+      'uDeckGradeA', 'uDeckGradeB',
       'uTexMedia', 'uMediaMix', 'uMediaBlend', 'uMediaFx', 'uMediaUvScale', 'uMediaMirror',
       'uMediaZoom', 'uMediaTexel', 'uMediaAspect', 'uSignageTransMode', 'uSignageTrans', 'uAudioFFT',
       'uPalA', 'uPalB', 'uPalC', 'uPalD'
@@ -41518,6 +41556,16 @@ class WebGLRenderer {
     const fillForceB = STAGE_FILL_EXCLUDE_IDS.has(state.deckB) ? -1.0 : (STAGE_FILL_IDS.has(state.deckB) ? 1.0 : 0.0);
     gl.uniform1f(fbU.uStageFillForceA, signageBlackBg ? 0.0 : fillForceA);
     gl.uniform1f(fbU.uStageFillForceB, signageBlackBg ? 0.0 : fillForceB);
+    gl.uniform2f(
+      fbU.uDeckGradeA,
+      (!signageBlackBg && ANTI_WHITE_IDS.has(state.deckA)) ? 1.0 : 0.0,
+      (!signageBlackBg && COLOR_POLISH_IDS.has(state.deckA)) ? 1.0 : 0.0
+    );
+    gl.uniform2f(
+      fbU.uDeckGradeB,
+      (!signageBlackBg && ANTI_WHITE_IDS.has(state.deckB)) ? 1.0 : 0.0,
+      (!signageBlackBg && COLOR_POLISH_IDS.has(state.deckB)) ? 1.0 : 0.0
+    );
 
     // Capa de vídeo / GIF / foto / cámara
     this._syncMediaTexture();

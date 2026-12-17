@@ -26,16 +26,27 @@ const TUNNEL_PUPIL_IDS = new Set([
   808, 810, 812, 822, 904, 905, 911, 912, 916, 932
 ]);
 
-// 115 generadores auditados con figura central solitaria para forzar relleno panorámico sin huecos negros
+// 166 generadores auditados con figura central solitaria o huecos negros para forzar relleno panorámico
 const STAGE_FILL_IDS = new Set([
-  24, 25, 26, 27, 56, 67, 71, 99, 100, 111, 120, 123, 124, 125, 126, 129, 133, 139, 143, 150,
-  152, 156, 158, 163, 167, 174, 176, 177, 178, 180, 192, 204, 206, 207, 216, 218, 223, 226,
+  24, 25, 26, 27, 38, 39, 56, 62, 67, 71, 92, 99, 100, 110, 111, 120, 123, 124, 125, 126, 129, 133, 139, 143, 150,
+  152, 153, 156, 158, 163, 167, 174, 176, 177, 178, 180, 192, 204, 206, 207, 216, 218, 223, 226,
   232, 237, 243, 245, 246, 281, 284, 285, 286, 287, 288, 289, 291, 292, 296, 297, 307, 311,
-  312, 313, 314, 315, 316, 320, 321, 322, 324, 326, 327, 329, 330, 333, 336, 337, 342, 344,
+  312, 313, 314, 315, 316, 320, 321, 322, 324, 326, 327, 329, 330, 332, 333, 336, 337, 342, 344,
   345, 351, 352, 354, 357, 358, 360, 361, 362, 368, 370, 371, 372, 374, 375, 378, 392, 393,
   399, 400, 408, 409, 410, 411, 412, 413, 414, 416, 418, 419, 420, 421, 422, 423, 424,
-  427, 431, 433, 435, 436, 437
+  427, 431, 433, 435, 436, 437, 526, 527, 528, 535, 536, 537, 538, 540, 542, 545, 546, 550, 551,
+  552, 553, 555, 565, 566, 568, 569, 571, 572, 574, 580, 592, 593, 594, 597, 600, 606, 610, 612,
+  614, 616, 617, 620, 622, 626, 628, 631, 648, 658
 ]);
+
+// Loops marcados con "mucho_blanco" -> control anti-deslumbramiento LED y sustitución de blancos quemados por color de paleta
+const ANTI_WHITE_IDS = new Set([
+  50, 69, 107, 365, 385, 388, 396, 397, 424, 426, 427, 429,
+  632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 647
+]);
+
+// Loops marcados con "pulir_colores" -> boost cromático y contraste escénico rico
+const COLOR_POLISH_IDS = new Set([30, 54, 67, 72, 201, 279, 335, 340]);
 
 // Generadores excluidos del espejo automático para conservar su fondo original intacto (ej. STR16-368 ANILLO PERFORADO)
 const STAGE_FILL_EXCLUDE_IDS = new Set([367]);
@@ -242,6 +253,7 @@ export class WebGLRenderer {
       'uCrossfade', 'uFeedbackWet', 'uTime', 'uBeatPulse',
       'uResolution', 'uStageFillEnabled', 'uStageFillAllowBg', 'uStageFillModeA', 'uStageFillModeB',
       'uTunnelPupilA', 'uTunnelPupilB', 'uStageFillForceA', 'uStageFillForceB',
+      'uDeckGradeA', 'uDeckGradeB',
       'uTexMedia', 'uMediaMix', 'uMediaBlend', 'uMediaFx', 'uMediaUvScale', 'uMediaMirror',
       'uMediaZoom', 'uMediaTexel', 'uMediaAspect', 'uSignageTransMode', 'uSignageTrans', 'uAudioFFT',
       'uPalA', 'uPalB', 'uPalC', 'uPalD'
@@ -881,6 +893,16 @@ export class WebGLRenderer {
     const fillForceB = STAGE_FILL_EXCLUDE_IDS.has(state.deckB) ? -1.0 : (STAGE_FILL_IDS.has(state.deckB) ? 1.0 : 0.0);
     gl.uniform1f(fbU.uStageFillForceA, signageBlackBg ? 0.0 : fillForceA);
     gl.uniform1f(fbU.uStageFillForceB, signageBlackBg ? 0.0 : fillForceB);
+    gl.uniform2f(
+      fbU.uDeckGradeA,
+      (!signageBlackBg && ANTI_WHITE_IDS.has(state.deckA)) ? 1.0 : 0.0,
+      (!signageBlackBg && COLOR_POLISH_IDS.has(state.deckA)) ? 1.0 : 0.0
+    );
+    gl.uniform2f(
+      fbU.uDeckGradeB,
+      (!signageBlackBg && ANTI_WHITE_IDS.has(state.deckB)) ? 1.0 : 0.0,
+      (!signageBlackBg && COLOR_POLISH_IDS.has(state.deckB)) ? 1.0 : 0.0
+    );
 
     // Capa de vídeo / GIF / foto / cámara
     this._syncMediaTexture();

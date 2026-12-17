@@ -825,30 +825,31 @@ void main() {
   vec3 hitP = vec3(0.0);
   float cellPer = 0.62 - 0.14 * uScale;
 
-  for (int i = 0; i < 44; i++) {
+  for (int i = 0; i < 60; i++) {
     vec3 pos = ro + rd * dist;
-    vec2 cid = floor((pos.xz + vec2(0.0, t * 1.4)) / cellPer);
-    vec2 local = mod(pos.xz + vec2(0.0, t * 1.4), cellPer) - 0.5 * cellPer;
-    float ph = hash21(cid);
-    float colH = 0.45 + 0.65 * sin(t * 1.6 + ph * TAU);
-    float dBox = sdRoundBox3D(vec3(local.x, pos.y - colH, local.y), vec3(cellPer * 0.38, 1.2, cellPer * 0.38), 0.025);
-    if (dBox < 0.006) { hit = true; hitP = pos; break; }
-    dist += max(dBox * 0.65, 0.025);
+    vec2 wp = pos.xz + vec2(0.0, t * 1.4);
+    vec2 cid = floor(wp / cellPer);
+    vec2 local = mod(wp, cellPer) - 0.5 * cellPer;
+    float colH = 0.55 + 0.45 * sin(cid.x * 0.75 + t * 1.1) * cos(cid.y * 0.65 - t * 0.85) + 0.15 * uBeatPulse;
+    float dBox = sdRoundBox3D(vec3(local.x, pos.y - colH, local.y), vec3(cellPer * 0.36, 1.2, cellPer * 0.36), 0.03);
+    if (dBox < 0.005) { hit = true; hitP = pos; break; }
+    dist += clamp(dBox * 0.42, 0.02, 0.085);
     if (dist > 12.0) break;
   }
 
-  vec3 col = vec3(0.015, 0.018, 0.025);
+  vec3 col = vec3(0.0);
   if (hit) {
     vec2 cid = floor((hitP.xz + vec2(0.0, t * 1.4)) / cellPer);
     vec2 local = mod(hitP.xz + vec2(0.0, t * 1.4), cellPer) - 0.5 * cellPer;
-    float bevelEdge = max(abs(local.x), abs(local.y)) / (cellPer * 0.38);
+    float bevelEdge = max(abs(local.x), abs(local.y)) / (cellPer * 0.36);
     vec3 n = normalize(vec3(local.x * 2.0, 1.4, local.y * 2.0));
-    vec3 acc = proPalette(hash21(cid));
-    col = studioShade3D(n, rd, vec3(0.045, 0.05, 0.062), acc * 0.72, exp(-dist * 0.11));
+    vec3 acc = proPalette(fract(cid.x * 0.12 + cid.y * 0.17 + t * 0.04));
+    float fog = exp(-dist * 0.14);
+    col = studioShade3D(n, rd, vec3(0.03, 0.035, 0.045), acc * 0.72, fog);
     col += acc * smoothstep(0.84, 0.99, bevelEdge) * exp(-dist * 0.16) * 0.55;
   }
 
-  vec3 color = proGrade(col);
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
