@@ -1,0 +1,5713 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-16T14:38:21.006Z",
+  "onlyTopFilter": false,
+  "minRatingFilter": 3,
+  "ratings": {
+    "0": {
+      "score": 3,
+      "tags": [],
+      "note": "el fondo no queda muy bien, haria algo mas acompasado",
+      "code": "GEO-01",
+      "name": "MARCOS CUADRADOS",
+      "updatedAt": "2026-12-15T15:55:06.151Z"
+    },
+    "1": {
+      "score": 2,
+      "tags": [],
+      "note": "el fondo no queda bien",
+      "code": "GEO-02",
+      "name": "TRIÁNGULOS LIMPIOS",
+      "updatedAt": "2026-12-15T15:55:13.252Z"
+    },
+    "2": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "GEO-03",
+      "name": "LÍNEAS PARALELAS",
+      "updatedAt": "2026-12-15T15:55:17.549Z"
+    },
+    "3": {
+      "score": 2,
+      "tags": [],
+      "note": "el fondo, no tiene mucho que ver con lo demas",
+      "code": "GEO-04",
+      "name": "MOSAICO POLIGONAL",
+      "updatedAt": "2026-12-15T15:55:32.937Z"
+    },
+    "4": {
+      "score": 0,
+      "tags": [],
+      "note": "no tiene mucho sentido el fondo, con la linea, con las formas",
+      "code": "GEO-05",
+      "name": "ESTILO BAUHAUS",
+      "updatedAt": "2026-12-15T15:55:52.581Z"
+    },
+    "5": {
+      "score": 0,
+      "tags": [],
+      "note": "los rombos no hacen nada??? el fondo es feo",
+      "code": "GEO-06",
+      "name": "CUBOS ISOMÉTRICOS",
+      "updatedAt": "2026-12-15T15:56:09.851Z"
+    },
+    "6": {
+      "score": 2,
+      "tags": [],
+      "note": "le falta algo.....",
+      "code": "GEO-07",
+      "name": "CRUCES TÉCNICAS",
+      "updatedAt": "2026-12-15T15:56:23.014Z"
+    },
+    "7": {
+      "score": 0,
+      "tags": [],
+      "note": "el fondo no cuadra",
+      "code": "GEO-08",
+      "name": "BLOQUES CONTRASTE",
+      "updatedAt": "2026-12-15T15:56:34.212Z"
+    },
+    "8": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "KIN-09",
+      "name": "LÍNEAS FINO⟷GRUESO",
+      "updatedAt": "2026-12-15T15:56:36.790Z"
+    },
+    "9": {
+      "score": 0,
+      "tags": [],
+      "note": "no pega nada todo que interviene",
+      "code": "KIN-10",
+      "name": "BARRIDO IZQ➔DER",
+      "updatedAt": "2026-12-15T15:56:51.581Z"
+    },
+    "10": {
+      "score": 0,
+      "tags": [],
+      "note": "las lineas no estan mal, pero el fondo es feo",
+      "code": "KIN-11",
+      "name": "ONDAS ACORDEÓN",
+      "updatedAt": "2026-12-15T15:57:02.601Z"
+    },
+    "11": {
+      "score": 0,
+      "tags": [],
+      "note": "se ven los cortes de las sombras, y no queda muy bien",
+      "code": "KIN-12",
+      "name": "PÉNDULO DE BARRAS",
+      "updatedAt": "2026-12-15T15:57:18.695Z"
+    },
+    "12": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "KIN-13",
+      "name": "PANELES MÓVILES",
+      "updatedAt": "2026-12-15T15:57:25.236Z"
+    },
+    "13": {
+      "score": 0,
+      "tags": [],
+      "note": "las flechas estan bien, pero... el fondo no tiene nada que ver",
+      "code": "KIN-14",
+      "name": "FLECHAS IZQ➔DER",
+      "updatedAt": "2026-12-15T15:57:41.302Z"
+    },
+    "14": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "KIN-15",
+      "name": "ESCÁNER X/Y",
+      "updatedAt": "2026-12-15T15:58:07.021Z"
+    },
+    "15": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "KIN-16",
+      "name": "PISTAS DIGITALES",
+      "updatedAt": "2026-12-15T15:58:09.854Z"
+    },
+    "16": {
+      "score": 0,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "FLT-17",
+      "name": "MARCOS PLANOS",
+      "updatedAt": "2026-12-15T15:58:20.994Z"
+    },
+    "17": {
+      "score": 1,
+      "tags": [
+        "pulir_colores",
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "FLT-18",
+      "name": "BLOQUES MONDRIAN",
+      "updatedAt": "2026-12-15T15:58:32.234Z"
+    },
+    "18": {
+      "score": 0,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "FLT-19",
+      "name": "LÍNEA ⟷ RELLENO",
+      "updatedAt": "2026-12-15T15:58:36.680Z"
+    },
+    "19": {
+      "score": 0,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "FLT-20",
+      "name": "BANDAS PLANAS",
+      "updatedAt": "2026-12-15T15:58:39.680Z"
+    },
+    "20": {
+      "score": 0,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "FLT-21",
+      "name": "CAPAS PLANAS",
+      "updatedAt": "2026-12-15T15:58:46.605Z"
+    },
+    "21": {
+      "score": 0,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FLT-22",
+      "name": "CÁPSULAS PLANAS",
+      "updatedAt": "2026-12-15T15:58:54.188Z"
+    },
+    "22": {
+      "score": 0,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "FLT-23",
+      "name": "UNIÓN DE 2 FORMAS",
+      "updatedAt": "2026-12-15T15:58:57.037Z"
+    },
+    "23": {
+      "score": 0,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "FLT-24",
+      "name": "SÍMBOLOS PLANOS",
+      "updatedAt": "2026-12-15T15:58:59.110Z"
+    },
+    "24": {
+      "score": 1,
+      "tags": [],
+      "note": "fa lla el fondo",
+      "code": "SPC-25",
+      "name": "CUBO / HIPERCUBO 3D",
+      "updatedAt": "2026-12-15T15:59:12.320Z"
+    },
+    "25": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "SPC-26",
+      "name": "OCTAEDRO 3D + ÓRBITAS",
+      "updatedAt": "2026-12-15T16:06:20.021Z"
+    },
+    "26": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "SPC-27",
+      "name": "ESFERA / GLOBO 3D",
+      "updatedAt": "2026-12-15T16:06:22.053Z"
+    },
+    "27": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "SPC-28",
+      "name": "GIROSCOPIO 3D",
+      "updatedAt": "2026-12-15T16:06:23.144Z"
+    },
+    "28": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SPC-29",
+      "name": "ARQUITECTURA 3D",
+      "updatedAt": "2026-12-15T16:06:26.432Z"
+    },
+    "29": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "SPC-30",
+      "name": "PÓRTICOS 3D",
+      "updatedAt": "2026-12-15T16:06:37.143Z"
+    },
+    "30": {
+      "score": 3,
+      "tags": [
+        "pulir_colores"
+      ],
+      "note": "los destellos del final se ven raros,como quemados",
+      "code": "SPC-31",
+      "name": "TERRENO 3D LÁSER",
+      "updatedAt": "2026-12-15T16:07:07.564Z"
+    },
+    "31": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "SPC-32",
+      "name": "PISTONES 3D",
+      "updatedAt": "2026-12-15T16:07:26.530Z"
+    },
+    "32": {
+      "score": 2,
+      "tags": [],
+      "note": "la idea esta bien, pero lo haria mas grande",
+      "code": "MIN-33",
+      "name": "ARCOS PARTIDOS",
+      "updatedAt": "2026-12-15T16:07:55.290Z"
+    },
+    "33": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "MIN-34",
+      "name": "ECLIPSE GEOMÉTRICO",
+      "updatedAt": "2026-12-15T16:08:02.453Z"
+    },
+    "34": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "MIN-35",
+      "name": "METRÓNOMO ESCENA",
+      "updatedAt": "2026-12-15T16:08:11.354Z"
+    },
+    "35": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "MIN-36",
+      "name": "ESCALERA BAUHAUS",
+      "updatedAt": "2026-12-15T16:08:18.954Z"
+    },
+    "36": {
+      "score": 1,
+      "tags": [],
+      "note": "no está mal pero le falta alguna dinamica",
+      "code": "MIN-37",
+      "name": "ONDA DE CÍRCULOS",
+      "updatedAt": "2026-12-15T23:54:50.996Z"
+    },
+    "37": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "MIN-38",
+      "name": "ARCOS MONUMENTALES",
+      "updatedAt": "2026-12-15T23:54:54.033Z"
+    },
+    "38": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MIN-39",
+      "name": "ONDA DE COLUMNAS",
+      "updatedAt": "2026-12-15T23:55:07.868Z"
+    },
+    "39": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MIN-40",
+      "name": "ENGRANAJE MINIMAL",
+      "updatedAt": "2026-12-15T23:55:12.400Z"
+    },
+    "40": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "MOT-41",
+      "name": "CORTINA DE ESCENA",
+      "updatedAt": "2026-12-15T23:55:24.455Z"
+    },
+    "41": {
+      "score": 0,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MOT-42",
+      "name": "MARCO 4 ESQUINAS",
+      "updatedAt": "2026-12-15T23:55:32.187Z"
+    },
+    "42": {
+      "score": 0,
+      "tags": [
+        "sombras_cortes",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MOT-43",
+      "name": "CASCADA VERTICAL",
+      "updatedAt": "2026-12-15T23:55:40.178Z"
+    },
+    "43": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "MOT-44",
+      "name": "DIAMANTE EXPANSIVO",
+      "updatedAt": "2026-12-15T23:55:47.040Z"
+    },
+    "44": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MOT-45",
+      "name": "ESPEJO HORIZONTAL",
+      "updatedAt": "2026-12-15T23:55:52.479Z"
+    },
+    "45": {
+      "score": 0,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros",
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "MOT-46",
+      "name": "CARRUSEL MARCOS",
+      "updatedAt": "2026-12-15T23:55:58.193Z"
+    },
+    "46": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "MOT-47",
+      "name": "CINTAS KINETIC",
+      "updatedAt": "2026-12-15T23:56:02.191Z"
+    },
+    "47": {
+      "score": 0,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MOT-48",
+      "name": "TÓTEM CENTRAL",
+      "updatedAt": "2026-12-15T23:56:09.937Z"
+    },
+    "48": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "PRO-49",
+      "name": "LIQUID SILK 3D",
+      "updatedAt": "2026-12-15T23:56:13.936Z"
+    },
+    "49": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "PRO-50",
+      "name": "CUBE CITY 3D",
+      "updatedAt": "2026-12-15T23:56:17.940Z"
+    },
+    "50": {
+      "score": 4,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "PRO-51",
+      "name": "CHROME VORTEX",
+      "updatedAt": "2026-12-15T23:56:24.570Z"
+    },
+    "51": {
+      "score": 4,
+      "tags": [
+        "muy_rapido"
+      ],
+      "note": "",
+      "code": "PRO-52",
+      "name": "CRYSTAL SHARDS",
+      "updatedAt": "2026-12-15T23:56:36.565Z"
+    },
+    "52": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "PRO-53",
+      "name": "PARTICLE VORTEX",
+      "updatedAt": "2026-12-15T23:56:40.900Z"
+    },
+    "53": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PRO-54",
+      "name": "NEON LED MATRIX",
+      "updatedAt": "2026-12-15T23:56:45.152Z"
+    },
+    "54": {
+      "score": 4,
+      "tags": [
+        "pulir_colores"
+      ],
+      "note": "",
+      "code": "PRO-55",
+      "name": "POP SWIRL 100%",
+      "updatedAt": "2026-12-15T23:56:51.995Z"
+    },
+    "55": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PRO-56",
+      "name": "CYBER CORRIDOR",
+      "updatedAt": "2026-12-15T23:56:56.989Z"
+    },
+    "56": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HOLO-57",
+      "name": "HOLO ADN 3D",
+      "updatedAt": "2026-12-15T23:57:00.506Z"
+    },
+    "57": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "HOLO-58",
+      "name": "AFTERLIFE PORTAL",
+      "updatedAt": "2026-12-15T23:57:06.268Z"
+    },
+    "58": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "HOLO-59",
+      "name": "COLUMNAS 3D",
+      "updatedAt": "2026-12-15T23:57:08.793Z"
+    },
+    "59": {
+      "score": 0,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "HOLO-60",
+      "name": "CYBER BUSTO 3D",
+      "updatedAt": "2026-12-15T23:57:14.228Z"
+    },
+    "60": {
+      "score": 0,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "HOLO-61",
+      "name": "LÁSERES ESTADIO",
+      "updatedAt": "2026-12-15T23:57:18.862Z"
+    },
+    "61": {
+      "score": 0,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "HOLO-62",
+      "name": "AGUJERO NEGRO",
+      "updatedAt": "2026-12-15T23:57:23.180Z"
+    },
+    "62": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "HOLO-63",
+      "name": "SPHERE DOME 3D",
+      "updatedAt": "2026-12-15T23:57:27.949Z"
+    },
+    "63": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HOLO-64",
+      "name": "HOLO CITY 3D",
+      "updatedAt": "2026-12-15T23:57:32.604Z"
+    },
+    "64": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "ART-65",
+      "name": "FILAMENTOS SEDA",
+      "updatedAt": "2026-12-15T23:57:40.889Z"
+    },
+    "65": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "ART-66",
+      "name": "NEBULOSA CÓSMICA",
+      "updatedAt": "2026-12-15T23:57:44.795Z"
+    },
+    "66": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "ART-67",
+      "name": "BURBUJAS CRISTAL",
+      "updatedAt": "2026-12-15T23:58:15.770Z"
+    },
+    "67": {
+      "score": 4,
+      "tags": [
+        "pulir_colores"
+      ],
+      "note": "",
+      "code": "ART-68",
+      "name": "MANDALA VIDRIERA",
+      "updatedAt": "2026-12-15T23:58:24.452Z"
+    },
+    "68": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "ART-69",
+      "name": "REACTOR TRI-HAZ",
+      "updatedAt": "2026-12-15T23:58:27.942Z"
+    },
+    "69": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "ART-70",
+      "name": "BRUTALISMO BLANCO",
+      "updatedAt": "2026-12-15T23:58:35.968Z"
+    },
+    "70": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "ART-71",
+      "name": "CRISTAL & LÁSER",
+      "updatedAt": "2026-12-15T23:58:41.277Z"
+    },
+    "71": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "ART-72",
+      "name": "OP-ART ESTRELLA",
+      "updatedAt": "2026-12-15T23:58:46.299Z"
+    },
+    "72": {
+      "score": 3,
+      "tags": [
+        "pulir_colores"
+      ],
+      "note": "",
+      "code": "TUN-73",
+      "name": "TÚNEL PSICODÉLICO",
+      "updatedAt": "2026-12-15T23:58:51.809Z"
+    },
+    "73": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "TUN-74",
+      "name": "PORTAL INFINITO",
+      "updatedAt": "2026-12-15T23:58:55.090Z"
+    },
+    "74": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "TUN-75",
+      "name": "TÚNEL HEXAGONAL",
+      "updatedAt": "2026-12-15T23:58:56.839Z"
+    },
+    "75": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "TUN-76",
+      "name": "WORMHOLE LÍQUIDO",
+      "updatedAt": "2026-12-15T23:59:00.290Z"
+    },
+    "76": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "TUN-77",
+      "name": "TÚNEL PRISMA △",
+      "updatedAt": "2026-12-15T23:59:09.903Z"
+    },
+    "77": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "el centro se ve negro, en toda serie",
+      "code": "TUN-78",
+      "name": "TÚNEL HIPERWARP",
+      "updatedAt": "2026-12-15T23:59:33.056Z"
+    },
+    "78": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "TUN-79",
+      "name": "TÚNEL OP-ART",
+      "updatedAt": "2026-12-15T23:59:39.070Z"
+    },
+    "79": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "TUN-80",
+      "name": "ANILLOS NEÓN 3D",
+      "updatedAt": "2026-12-15T23:59:42.119Z"
+    },
+    "80": {
+      "score": 3,
+      "tags": [],
+      "note": "se ve negro dentro",
+      "code": "OPT-81",
+      "name": "ESTRELLA HIPNO",
+      "updatedAt": "2026-12-15T23:59:54.015Z"
+    },
+    "81": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "OPT-82",
+      "name": "REJILLA HIPERBÓLICA",
+      "updatedAt": "2026-12-15T23:59:57.560Z"
+    },
+    "82": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "OPT-83",
+      "name": "VÓRTICE POLIGONAL",
+      "updatedAt": "2026-12-16T00:00:00.079Z"
+    },
+    "83": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "OPT-84",
+      "name": "MOIRÉ ESPIRAL",
+      "updatedAt": "2026-12-16T00:00:03.144Z"
+    },
+    "84": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "OPT-85",
+      "name": "ESPIRAL LOG 3D",
+      "updatedAt": "2026-12-16T00:00:05.189Z"
+    },
+    "85": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "OPT-86",
+      "name": "PLACAS ENGRANAJE",
+      "updatedAt": "2026-12-16T00:00:09.840Z"
+    },
+    "86": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "OPT-87",
+      "name": "SUNBURST TÚNEL",
+      "updatedAt": "2026-12-16T00:00:12.925Z"
+    },
+    "87": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "OPT-88",
+      "name": "CIRCUITO OCTOGONAL",
+      "updatedAt": "2026-12-16T00:00:14.272Z"
+    },
+    "88": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FLX-89",
+      "name": "CORCHETES RAYOS",
+      "updatedAt": "2026-12-16T00:00:15.947Z"
+    },
+    "89": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FLX-90",
+      "name": "CORREDOR ACANALADO",
+      "updatedAt": "2026-12-16T00:00:18.581Z"
+    },
+    "90": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FLX-91",
+      "name": "CÁPSULAS WARP",
+      "updatedAt": "2026-12-16T00:00:19.809Z"
+    },
+    "91": {
+      "score": 4,
+      "tags": [],
+      "note": "se ve negro dentro del centro",
+      "code": "FLX-92",
+      "name": "TÚNEL ESFERAS LED",
+      "updatedAt": "2026-12-16T00:00:31.034Z"
+    },
+    "92": {
+      "score": 2,
+      "tags": [
+        "sombras_cortes",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FLX-93",
+      "name": "NUBE BOKEH 3D",
+      "updatedAt": "2026-12-16T00:00:36.526Z"
+    },
+    "93": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "FLX-94",
+      "name": "SEDA CÁUSTICA ◇",
+      "updatedAt": "2026-12-16T00:00:40.442Z"
+    },
+    "94": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "FLX-95",
+      "name": "CUBO LIMINAL 3D",
+      "updatedAt": "2026-12-16T00:00:44.337Z"
+    },
+    "95": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FLX-96",
+      "name": "SALA ESPEJO 4K",
+      "updatedAt": "2026-12-16T00:00:49.110Z"
+    },
+    "96": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "PIX-97",
+      "name": "SYNTHWAVE CAÑÓN",
+      "updatedAt": "2026-12-16T00:00:50.694Z"
+    },
+    "97": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PIX-98",
+      "name": "VORONOI BIO-CROMO",
+      "updatedAt": "2026-12-16T00:00:54.066Z"
+    },
+    "98": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "PIX-99",
+      "name": "TRIÁNGULOS NEÓN",
+      "updatedAt": "2026-12-16T00:00:55.920Z"
+    },
+    "99": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "PIX-100",
+      "name": "MANDELBULB 3D",
+      "updatedAt": "2026-12-16T00:01:01.276Z"
+    },
+    "100": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "PIX-101",
+      "name": "NUDO MARMOLADO",
+      "updatedAt": "2026-12-16T00:01:07.642Z"
+    },
+    "101": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PIX-102",
+      "name": "GALAXIA ORO 3D",
+      "updatedAt": "2026-12-16T00:01:11.322Z"
+    },
+    "102": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "PIX-103",
+      "name": "CRISTAL CATEDRAL",
+      "updatedAt": "2026-12-16T00:01:18.858Z"
+    },
+    "103": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "PIX-104",
+      "name": "PENTÁGONO LÁSER",
+      "updatedAt": "2026-12-16T00:01:24.226Z"
+    },
+    "104": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "RIG-105",
+      "name": "BÓVEDA CHEVRON",
+      "updatedAt": "2026-12-16T00:01:26.264Z"
+    },
+    "105": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "RIG-106",
+      "name": "ROMBO TUBOS LED",
+      "updatedAt": "2026-12-16T00:01:28.058Z"
+    },
+    "106": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "RIG-107",
+      "name": "CORREDOR PERSIANA",
+      "updatedAt": "2026-12-16T00:01:31.897Z"
+    },
+    "107": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "RIG-108",
+      "name": "ALAS & PUENTE LED",
+      "updatedAt": "2026-12-16T00:01:33.851Z"
+    },
+    "108": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "RIG-109",
+      "name": "MULTI-ROMBO LED",
+      "updatedAt": "2026-12-16T00:01:35.506Z"
+    },
+    "109": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RIG-110",
+      "name": "PARRILLA TECHO 3D",
+      "updatedAt": "2026-12-16T00:01:37.586Z"
+    },
+    "110": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RIG-111",
+      "name": "MURO HEX LED",
+      "updatedAt": "2026-12-16T00:01:43.357Z"
+    },
+    "111": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RIG-112",
+      "name": "CRUZ MONOLITO LED",
+      "updatedAt": "2026-12-16T00:01:45.222Z"
+    },
+    "112": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SPK-113",
+      "name": "FIGURAS 3D COLOR",
+      "updatedAt": "2026-12-16T00:01:46.719Z"
+    },
+    "113": {
+      "score": 4,
+      "tags": [],
+      "note": "le falta poco para ser perfecto",
+      "code": "SPK-114",
+      "name": "ARCOS 3D COMBINADOS",
+      "updatedAt": "2026-12-16T00:02:03.241Z"
+    },
+    "114": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "SPK-115",
+      "name": "TÚNEL PUNTOS DISCO",
+      "updatedAt": "2026-12-16T00:02:06.821Z"
+    },
+    "115": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "SPK-116",
+      "name": "PARTÍCULAS DISCO 3D",
+      "updatedAt": "2026-12-16T00:02:11.573Z"
+    },
+    "116": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "SPK-117",
+      "name": "ESPIRAL EMBER RING",
+      "updatedAt": "2026-12-16T00:02:15.036Z"
+    },
+    "117": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SPK-118",
+      "name": "METEORITO V WAVE",
+      "updatedAt": "2026-12-16T00:02:16.603Z"
+    },
+    "118": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SPK-119",
+      "name": "LÍNEAS 3D TRENZADAS",
+      "updatedAt": "2026-12-16T00:02:21.002Z"
+    },
+    "119": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "SPK-120",
+      "name": "FUENTE SPARKS 3D",
+      "updatedAt": "2026-12-16T00:02:24.881Z"
+    },
+    "120": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "NEO-121",
+      "name": "ESPEJO NEÓN",
+      "updatedAt": "2026-12-16T00:02:27.800Z"
+    },
+    "121": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "NEO-122",
+      "name": "ARCOS HÚMEDOS",
+      "updatedAt": "2026-12-16T00:02:30.588Z"
+    },
+    "122": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "NEO-123",
+      "name": "TUBOS CRUZADOS",
+      "updatedAt": "2026-12-16T00:02:33.334Z"
+    },
+    "123": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "NEO-124",
+      "name": "ESPEJO MORPH",
+      "updatedAt": "2026-12-16T00:02:37.520Z"
+    },
+    "124": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "NEO-125",
+      "name": "ESCALERA NEÓN",
+      "updatedAt": "2026-12-16T00:02:40.465Z"
+    },
+    "125": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "NEO-126",
+      "name": "CÚPULA NEÓN",
+      "updatedAt": "2026-12-16T00:02:42.875Z"
+    },
+    "126": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "NEO-127",
+      "name": "DOBLE MARCO BEAT",
+      "updatedAt": "2026-12-16T00:02:46.175Z"
+    },
+    "127": {
+      "score": 2,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "NEO-128",
+      "name": "CINTAS NEÓN",
+      "updatedAt": "2026-12-16T00:02:51.551Z"
+    },
+    "128": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "LAS-129",
+      "name": "ABANICO LÁSER X2",
+      "updatedAt": "2026-12-16T00:02:53.269Z"
+    },
+    "129": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "LAS-130",
+      "name": "PIRÁMIDE LÁSER",
+      "updatedAt": "2026-12-16T00:02:57.437Z"
+    },
+    "130": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LAS-131",
+      "name": "CORTINA LÁSER",
+      "updatedAt": "2026-12-16T00:03:01.471Z"
+    },
+    "131": {
+      "score": 3,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "LAS-132",
+      "name": "LIQUID SKY",
+      "updatedAt": "2026-12-16T00:03:04.511Z"
+    },
+    "132": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "LAS-133",
+      "name": "QUAD LÁSER",
+      "updatedAt": "2026-12-16T00:03:06.330Z"
+    },
+    "133": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "LAS-134",
+      "name": "ESTRELLA LÁSER",
+      "updatedAt": "2026-12-16T00:03:08.458Z"
+    },
+    "134": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "LAS-135",
+      "name": "OCTÁGONO LÁSER",
+      "updatedAt": "2026-12-16T00:03:10.214Z"
+    },
+    "135": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "LAS-136",
+      "name": "RED NODOS LÁSER",
+      "updatedAt": "2026-12-16T00:03:12.121Z"
+    },
+    "136": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "CYB-137",
+      "name": "PASILLO CYBER",
+      "updatedAt": "2026-12-16T00:03:14.388Z"
+    },
+    "137": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "CYB-138",
+      "name": "BÓVEDA TRIÁNGULO",
+      "updatedAt": "2026-12-16T00:03:15.699Z"
+    },
+    "138": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "CYB-139",
+      "name": "PANAL CYBER",
+      "updatedAt": "2026-12-16T00:03:17.481Z"
+    },
+    "139": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "CYB-140",
+      "name": "ANILLOS CROMO",
+      "updatedAt": "2026-12-16T00:03:19.475Z"
+    },
+    "140": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "CYB-141",
+      "name": "PORTAL DOBLE",
+      "updatedAt": "2026-12-16T00:03:21.631Z"
+    },
+    "141": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "CYB-142",
+      "name": "TUBO LÍNEAS BEAT",
+      "updatedAt": "2026-12-16T00:03:22.938Z"
+    },
+    "142": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "CYB-143",
+      "name": "VÓRTICE VENTANAS",
+      "updatedAt": "2026-12-16T00:03:24.689Z"
+    },
+    "143": {
+      "score": 3,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "CYB-144",
+      "name": "STARGATE 3D",
+      "updatedAt": "2026-12-16T00:03:28.014Z"
+    },
+    "144": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "PRZ-145",
+      "name": "CUBOS OLA 3D",
+      "updatedAt": "2026-12-16T00:03:31.557Z"
+    },
+    "145": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "PRZ-146",
+      "name": "PIRÁMIDES 3D",
+      "updatedAt": "2026-12-16T00:03:32.996Z"
+    },
+    "146": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "PRZ-147",
+      "name": "JOYAS CRISTAL",
+      "updatedAt": "2026-12-16T00:03:36.405Z"
+    },
+    "147": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "PRZ-148",
+      "name": "PISTONES MORPH",
+      "updatedAt": "2026-12-16T00:03:38.998Z"
+    },
+    "148": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PRZ-149",
+      "name": "TÓTEMS COLOR",
+      "updatedAt": "2026-12-16T00:03:46.729Z"
+    },
+    "149": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "PRZ-150",
+      "name": "CINTA ISO 3D",
+      "updatedAt": "2026-12-16T00:03:48.545Z"
+    },
+    "150": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PRZ-151",
+      "name": "DIAMANTE JOYA",
+      "updatedAt": "2026-12-16T00:03:50.878Z"
+    },
+    "151": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "PRZ-152",
+      "name": "ORIGAMI 3D",
+      "updatedAt": "2026-12-16T00:03:52.636Z"
+    },
+    "152": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "DOT-153",
+      "name": "ESFERA PUNTOS 3D",
+      "updatedAt": "2026-12-16T00:03:55.749Z"
+    },
+    "153": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DOT-154",
+      "name": "OCÉANO PUNTOS",
+      "updatedAt": "2026-12-16T00:04:03.755Z"
+    },
+    "154": {
+      "score": 0,
+      "tags": [
+        "huecos_negros",
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "DOT-155",
+      "name": "PUNTOS A LÍNEAS",
+      "updatedAt": "2026-12-16T00:04:07.629Z"
+    },
+    "155": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "DOT-156",
+      "name": "CASCADA DISCO",
+      "updatedAt": "2026-12-16T00:04:09.445Z"
+    },
+    "156": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DOT-157",
+      "name": "ESPIRAL PUNTOS",
+      "updatedAt": "2026-12-16T00:04:11.087Z"
+    },
+    "157": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "DOT-158",
+      "name": "ESFERAS CROMO",
+      "updatedAt": "2026-12-16T00:04:16.272Z"
+    },
+    "158": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "DOT-159",
+      "name": "ÓRBITAS PUNTOS",
+      "updatedAt": "2026-12-16T00:04:18.171Z"
+    },
+    "159": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DOT-160",
+      "name": "MATRIZ EQ ESPEJO",
+      "updatedAt": "2026-12-16T00:04:19.820Z"
+    },
+    "160": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "STR-161",
+      "name": "METEORITOS",
+      "updatedAt": "2026-12-16T00:04:21.918Z"
+    },
+    "161": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "STR-162",
+      "name": "ESTALLIDO SPARKS",
+      "updatedAt": "2026-12-16T00:04:27.839Z"
+    },
+    "162": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "STR-163",
+      "name": "BRASAS FLOTANTES",
+      "updatedAt": "2026-12-16T00:04:29.998Z"
+    },
+    "163": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "STR-164",
+      "name": "DOBLE COMETA",
+      "updatedAt": "2026-12-16T00:04:33.868Z"
+    },
+    "164": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "STR-165",
+      "name": "GALAXIA 3D",
+      "updatedAt": "2026-12-16T00:04:35.452Z"
+    },
+    "165": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "STR-166",
+      "name": "CHOQUE SPARKS",
+      "updatedAt": "2026-12-16T00:04:45.487Z"
+    },
+    "166": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "STR-167",
+      "name": "NEBULOSA GLITTER",
+      "updatedAt": "2026-12-16T00:04:48.605Z"
+    },
+    "167": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "STR-168",
+      "name": "ARO DE CHISPAS",
+      "updatedAt": "2026-12-16T00:04:50.537Z"
+    },
+    "168": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WAV-169",
+      "name": "SEDA WIREFRAME",
+      "updatedAt": "2026-12-16T00:04:52.299Z"
+    },
+    "169": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WAV-170",
+      "name": "DOBLE HÉLICE 3D",
+      "updatedAt": "2026-12-16T00:04:53.780Z"
+    },
+    "170": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WAV-171",
+      "name": "BANDAS LÍQUIDAS",
+      "updatedAt": "2026-12-16T00:04:55.060Z"
+    },
+    "171": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WAV-172",
+      "name": "AGUA NEGRA",
+      "updatedAt": "2026-12-16T00:04:56.628Z"
+    },
+    "172": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WAV-173",
+      "name": "ONDAS 3D BEAT",
+      "updatedAt": "2026-12-16T00:04:57.768Z"
+    },
+    "173": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WAV-174",
+      "name": "ESPECTRO 3D",
+      "updatedAt": "2026-12-16T00:05:00.093Z"
+    },
+    "174": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WAV-175",
+      "name": "TOROIDE LÍNEAS",
+      "updatedAt": "2026-12-16T00:05:01.955Z"
+    },
+    "175": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WAV-176",
+      "name": "HORIZONTE RETRO",
+      "updatedAt": "2026-12-16T00:05:03.386Z"
+    },
+    "176": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "KLD-177",
+      "name": "MANDALA NEÓN",
+      "updatedAt": "2026-12-16T00:05:04.953Z"
+    },
+    "177": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "KLD-178",
+      "name": "PRISMA GLASS",
+      "updatedAt": "2026-12-16T00:05:06.507Z"
+    },
+    "178": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "KLD-179",
+      "name": "LOTO DE LUZ",
+      "updatedAt": "2026-12-16T00:05:08.788Z"
+    },
+    "179": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "KLD-180",
+      "name": "ESTRELLAS TÚNEL",
+      "updatedAt": "2026-12-16T00:05:13.589Z"
+    },
+    "180": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "KLD-181",
+      "name": "ROSETÓN VITRAL",
+      "updatedAt": "2026-12-16T00:05:15.180Z"
+    },
+    "181": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "KLD-182",
+      "name": "MOSAICO ROMBO",
+      "updatedAt": "2026-12-16T00:05:17.360Z"
+    },
+    "182": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "KLD-183",
+      "name": "ESPIRAL X8",
+      "updatedAt": "2026-12-16T00:05:19.574Z"
+    },
+    "183": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "KLD-184",
+      "name": "HEX CRISTAL",
+      "updatedAt": "2026-12-16T00:05:20.818Z"
+    },
+    "184": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "ARC-185",
+      "name": "BÓVEDA METAL",
+      "updatedAt": "2026-12-16T00:05:23.115Z"
+    },
+    "185": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "ARC-186",
+      "name": "COLUMNAS LED",
+      "updatedAt": "2026-12-16T00:05:24.720Z"
+    },
+    "186": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "ARC-187",
+      "name": "BLINDERS LED",
+      "updatedAt": "2026-12-16T00:05:26.768Z"
+    },
+    "187": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "ARC-188",
+      "name": "VENTANALES 3D",
+      "updatedAt": "2026-12-16T00:05:28.087Z"
+    },
+    "188": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "ARC-189",
+      "name": "LAMAS VIVAS",
+      "updatedAt": "2026-12-16T00:05:29.600Z"
+    },
+    "189": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "ARC-190",
+      "name": "PUENTE TRUSS",
+      "updatedAt": "2026-12-16T00:05:31.201Z"
+    },
+    "190": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "ARC-191",
+      "name": "AZULEJOS 3D",
+      "updatedAt": "2026-12-16T00:05:32.575Z"
+    },
+    "191": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "ARC-192",
+      "name": "PASARELA ARCOS",
+      "updatedAt": "2026-12-16T00:05:38.371Z"
+    },
+    "192": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "OPT2-193",
+      "name": "PROGRESIÓN 3D",
+      "updatedAt": "2026-12-16T00:05:40.205Z"
+    },
+    "193": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "OPT2-194",
+      "name": "MOIRÉ ANILLOS",
+      "updatedAt": "2026-12-16T00:05:41.697Z"
+    },
+    "194": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "OPT2-195",
+      "name": "ESPIRAL HIPNO",
+      "updatedAt": "2026-12-16T00:05:43.192Z"
+    },
+    "195": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "OPT2-196",
+      "name": "AJEDREZ TÚNEL",
+      "updatedAt": "2026-12-16T00:05:44.235Z"
+    },
+    "196": {
+      "score": 3,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "OPT2-197",
+      "name": "LABERINTO",
+      "updatedAt": "2026-12-16T00:05:47.284Z"
+    },
+    "197": {
+      "score": 3,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "OPT2-198",
+      "name": "WARP LÍNEAS",
+      "updatedAt": "2026-12-16T00:05:51.002Z"
+    },
+    "198": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "OPT2-199",
+      "name": "CUBOS ESCHER",
+      "updatedAt": "2026-12-16T00:05:53.925Z"
+    },
+    "199": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "OPT2-200",
+      "name": "★ FINALE 200",
+      "updatedAt": "2026-12-16T00:05:56.884Z"
+    },
+    "200": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "REL-201",
+      "name": "CUBOS BISEL 3D",
+      "updatedAt": "2026-12-16T00:05:58.664Z"
+    },
+    "201": {
+      "score": 4,
+      "tags": [
+        "pulir_colores"
+      ],
+      "note": "",
+      "code": "REL-202",
+      "name": "HEX MAPPING 3D",
+      "updatedAt": "2026-12-16T00:06:04.343Z"
+    },
+    "202": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "REL-203",
+      "name": "MURO VOXEL 3D",
+      "updatedAt": "2026-12-16T00:06:07.592Z"
+    },
+    "203": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "REL-204",
+      "name": "GIMBAL PIRÁMIDES",
+      "updatedAt": "2026-12-16T00:06:10.883Z"
+    },
+    "204": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "REL-205",
+      "name": "REACTOR CARDÁN",
+      "updatedAt": "2026-12-16T00:06:13.729Z"
+    },
+    "205": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "REL-206",
+      "name": "MONTAÑAS EQ 3D",
+      "updatedAt": "2026-12-16T00:06:16.723Z"
+    },
+    "206": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "REL-207",
+      "name": "CRUCES 3D LED",
+      "updatedAt": "2026-12-16T00:06:18.963Z"
+    },
+    "207": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "REL-208",
+      "name": "MONOLITO X 3D",
+      "updatedAt": "2026-12-16T00:06:20.514Z"
+    },
+    "208": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TNL-209",
+      "name": "HEX RADIOS 3D",
+      "updatedAt": "2026-12-16T00:06:22.137Z"
+    },
+    "209": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TNL-210",
+      "name": "TUBERÍAS NEÓN",
+      "updatedAt": "2026-12-16T00:06:23.717Z"
+    },
+    "210": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TNL-211",
+      "name": "TURBINA HUD",
+      "updatedAt": "2026-12-16T00:06:25.284Z"
+    },
+    "211": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TNL-212",
+      "name": "CAÑÓN CUBOS 3D",
+      "updatedAt": "2026-12-16T00:06:26.920Z"
+    },
+    "212": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TNL-213",
+      "name": "REJILLA LÍQUIDA",
+      "updatedAt": "2026-12-16T00:06:28.372Z"
+    },
+    "213": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TNL-214",
+      "name": "PORTALES + POLVO",
+      "updatedAt": "2026-12-16T00:06:30.471Z"
+    },
+    "214": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "TNL-215",
+      "name": "PANELES MECHA",
+      "updatedAt": "2026-12-16T00:06:32.146Z"
+    },
+    "215": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TNL-216",
+      "name": "REJILLA CÚBICA",
+      "updatedAt": "2026-12-16T00:06:36.493Z"
+    },
+    "216": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FLW-217",
+      "name": "CUERDAS ARMÓNICAS",
+      "updatedAt": "2026-12-16T00:06:38.062Z"
+    },
+    "217": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FLW-218",
+      "name": "CINTAS CRISTAL",
+      "updatedAt": "2026-12-16T00:06:39.305Z"
+    },
+    "218": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "FLW-219",
+      "name": "RED PLEXUS 3D",
+      "updatedAt": "2026-12-16T00:06:40.950Z"
+    },
+    "219": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "FLW-220",
+      "name": "FERROFLUIDO 3D",
+      "updatedAt": "2026-12-16T00:06:44.079Z"
+    },
+    "220": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FLW-221",
+      "name": "TELARAÑA POLAR",
+      "updatedAt": "2026-12-16T00:06:45.616Z"
+    },
+    "221": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FLW-222",
+      "name": "ONDAS CEBRA 3D",
+      "updatedAt": "2026-12-16T00:06:47.260Z"
+    },
+    "222": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FLW-223",
+      "name": "FOTONES ESPIRAL",
+      "updatedAt": "2026-12-16T00:06:50.579Z"
+    },
+    "223": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FLW-224",
+      "name": "MOLECULAR 3D",
+      "updatedAt": "2026-12-16T00:06:59.022Z"
+    },
+    "224": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "STG-225",
+      "name": "LÁSERES SKYWARD",
+      "updatedAt": "2026-12-16T00:07:01.528Z"
+    },
+    "225": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "STG-226",
+      "name": "MOVING HEADS 3D",
+      "updatedAt": "2026-12-16T00:07:04.118Z"
+    },
+    "226": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "STG-227",
+      "name": "ASPA LÁSER X",
+      "updatedAt": "2026-12-16T00:07:05.725Z"
+    },
+    "227": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "STG-228",
+      "name": "CRUZ EQ + RAYS",
+      "updatedAt": "2026-12-16T00:07:07.432Z"
+    },
+    "228": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "STG-229",
+      "name": "MEGAPIXEL LED X",
+      "updatedAt": "2026-12-16T00:07:10.014Z"
+    },
+    "229": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "STG-230",
+      "name": "CIRCUITOS PCB",
+      "updatedAt": "2026-12-16T00:07:12.245Z"
+    },
+    "230": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "STG-231",
+      "name": "COSTILLAS CURVAS",
+      "updatedAt": "2026-12-16T00:07:13.758Z"
+    },
+    "231": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "STG-232",
+      "name": "SKYLINE WIRE 3D",
+      "updatedAt": "2026-12-16T00:07:17.817Z"
+    },
+    "232": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSC-233",
+      "name": "BOLA DISCO LED",
+      "updatedAt": "2026-12-16T00:07:19.760Z"
+    },
+    "233": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSC-234",
+      "name": "ONDAS PUNTOS 3D",
+      "updatedAt": "2026-12-16T00:07:21.343Z"
+    },
+    "234": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DSC-235",
+      "name": "PERLAS HORIZONTE",
+      "updatedAt": "2026-12-16T00:07:22.670Z"
+    },
+    "235": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DSC-236",
+      "name": "PLANOS ANILLOS",
+      "updatedAt": "2026-12-16T00:07:23.736Z"
+    },
+    "236": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DSC-237",
+      "name": "MURO BARRAS LED",
+      "updatedAt": "2026-12-16T00:07:25.069Z"
+    },
+    "237": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSC-238",
+      "name": "NÚCLEO ANILLOS",
+      "updatedAt": "2026-12-16T00:07:27.895Z"
+    },
+    "238": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSC-239",
+      "name": "BOKEH PROFUNDO",
+      "updatedAt": "2026-12-16T00:07:29.619Z"
+    },
+    "239": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "DSC-240",
+      "name": "VARILLAS WARP",
+      "updatedAt": "2026-12-16T00:07:32.299Z"
+    },
+    "240": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "VTX-241",
+      "name": "PLASMA RAYOS",
+      "updatedAt": "2026-12-16T00:07:33.709Z"
+    },
+    "241": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "VTX-242",
+      "name": "JETS PYRO 3D",
+      "updatedAt": "2026-12-16T00:07:36.307Z"
+    },
+    "242": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "VTX-243",
+      "name": "FLARE ANAMÓRFICO",
+      "updatedAt": "2026-12-16T00:07:37.787Z"
+    },
+    "243": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "VTX-244",
+      "name": "FLOR DE LA VIDA",
+      "updatedAt": "2026-12-16T00:07:39.175Z"
+    },
+    "244": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "VTX-245",
+      "name": "MOSAICO HEX PRO",
+      "updatedAt": "2026-12-16T00:07:40.755Z"
+    },
+    "245": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "VTX-246",
+      "name": "GOBO ESCENARIO",
+      "updatedAt": "2026-12-16T00:07:42.163Z"
+    },
+    "246": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "VTX-247",
+      "name": "PENTÁGONOS EQ",
+      "updatedAt": "2026-12-16T00:07:44.758Z"
+    },
+    "247": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "VTX-248",
+      "name": "TURBINA HIPNO",
+      "updatedAt": "2026-12-16T00:07:46.188Z"
+    },
+    "248": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-249",
+      "name": "PISTONES HEX 3D",
+      "updatedAt": "2026-12-16T00:07:49.072Z"
+    },
+    "249": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-250",
+      "name": "MURO ACERO X",
+      "updatedAt": "2026-12-16T00:07:50.523Z"
+    },
+    "250": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-251",
+      "name": "MANDALA CUBOS",
+      "updatedAt": "2026-12-16T00:07:51.960Z"
+    },
+    "251": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-252",
+      "name": "TEMPLO DORADO",
+      "updatedAt": "2026-12-16T00:07:53.475Z"
+    },
+    "252": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-253",
+      "name": "GEO CORRIDOR",
+      "updatedAt": "2026-12-16T00:07:54.943Z"
+    },
+    "253": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-254",
+      "name": "PASILLO ESPEJO",
+      "updatedAt": "2026-12-16T00:07:56.632Z"
+    },
+    "254": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-255",
+      "name": "ORIGAMI HIELO",
+      "updatedAt": "2026-12-16T00:07:58.328Z"
+    },
+    "255": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-256",
+      "name": "CUBOS BRONCE 3D",
+      "updatedAt": "2026-12-16T00:07:59.993Z"
+    },
+    "256": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-257",
+      "name": "CRISTAL LOW-POLY",
+      "updatedAt": "2026-12-16T00:08:01.317Z"
+    },
+    "257": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-258",
+      "name": "POLYFLOW MALLA",
+      "updatedAt": "2026-12-16T00:08:02.490Z"
+    },
+    "258": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-259",
+      "name": "OCTAEDRO RAYADO",
+      "updatedAt": "2026-12-16T00:08:04.135Z"
+    },
+    "259": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-260",
+      "name": "RETÍCULA CUBOS",
+      "updatedAt": "2026-12-16T00:08:05.609Z"
+    },
+    "260": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-261",
+      "name": "ESPIRAL BLOQUES",
+      "updatedAt": "2026-12-16T00:08:07.465Z"
+    },
+    "261": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-262",
+      "name": "TORRE MONOLITO",
+      "updatedAt": "2026-12-16T00:08:09.273Z"
+    },
+    "262": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-263",
+      "name": "CRISTAL OSCURO",
+      "updatedAt": "2026-12-16T00:08:11.066Z"
+    },
+    "263": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HEX16-264",
+      "name": "FRAGMENTOS 3D",
+      "updatedAt": "2026-12-16T00:08:12.869Z"
+    },
+    "264": {
+      "score": 1,
+      "tags": [],
+      "note": "modificar lo que tiene en el medio",
+      "code": "WLP16-265",
+      "name": "COMPUERTA HAZARD",
+      "updatedAt": "2026-12-16T00:08:23.632Z"
+    },
+    "265": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-266",
+      "name": "VORONOI VOLCÁN",
+      "updatedAt": "2026-12-16T00:08:25.561Z"
+    },
+    "266": {
+      "score": 3,
+      "tags": [],
+      "note": "no esta centrado, y tiene algo raro en medio",
+      "code": "WLP16-267",
+      "name": "CROMO ESTRIADO",
+      "updatedAt": "2026-12-16T00:08:44.028Z"
+    },
+    "267": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-268",
+      "name": "WORMHOLE RAYAS",
+      "updatedAt": "2026-12-16T00:08:46.609Z"
+    },
+    "268": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-269",
+      "name": "DOBLE BÓVEDA",
+      "updatedAt": "2026-12-16T00:08:48.720Z"
+    },
+    "269": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-270",
+      "name": "AROS TOROIDES",
+      "updatedAt": "2026-12-16T00:08:50.114Z"
+    },
+    "270": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-271",
+      "name": "TURBINA HIGH-KEY",
+      "updatedAt": "2026-12-16T00:08:51.415Z"
+    },
+    "271": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-272",
+      "name": "COSTILLAS NEÓN",
+      "updatedAt": "2026-12-16T00:08:53.123Z"
+    },
+    "272": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-273",
+      "name": "ESPIRAL RESORTE",
+      "updatedAt": "2026-12-16T00:08:54.588Z"
+    },
+    "273": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-274",
+      "name": "PASILLO CURVADO",
+      "updatedAt": "2026-12-16T00:08:56.059Z"
+    },
+    "274": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-275",
+      "name": "HYPERBOX DATOS",
+      "updatedAt": "2026-12-16T00:08:57.894Z"
+    },
+    "275": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-276",
+      "name": "TÚNEL EQ 3D",
+      "updatedAt": "2026-12-16T00:08:59.279Z"
+    },
+    "276": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-277",
+      "name": "POZO ENERGÍA",
+      "updatedAt": "2026-12-16T00:09:00.853Z"
+    },
+    "277": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-278",
+      "name": "CUBOS KNOCKOUT",
+      "updatedAt": "2026-12-16T00:09:02.779Z"
+    },
+    "278": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "WLP16-279",
+      "name": "TIME WARP",
+      "updatedAt": "2026-12-16T00:09:03.798Z"
+    },
+    "279": {
+      "score": 4,
+      "tags": [
+        "pulir_colores"
+      ],
+      "note": "",
+      "code": "WLP16-280",
+      "name": "CELOSÍA CRISTAL",
+      "updatedAt": "2026-12-16T00:09:10.442Z"
+    },
+    "280": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-281",
+      "name": "LÁSER DIAGONAL",
+      "updatedAt": "2026-12-16T00:09:12.507Z"
+    },
+    "281": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-282",
+      "name": "ROMBOS CHEVRON",
+      "updatedAt": "2026-12-16T00:09:13.802Z"
+    },
+    "282": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-283",
+      "name": "ESTADIO CURVO",
+      "updatedAt": "2026-12-16T00:09:15.264Z"
+    },
+    "283": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "TLK16-284",
+      "name": "TOPO MERCURIO",
+      "updatedAt": "2026-12-16T00:09:21.625Z"
+    },
+    "284": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-285",
+      "name": "CLÚSTER WIRE 3D",
+      "updatedAt": "2026-12-16T00:09:23.160Z"
+    },
+    "285": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-286",
+      "name": "ESCUDO REACTOR",
+      "updatedAt": "2026-12-16T00:09:25.731Z"
+    },
+    "286": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-287",
+      "name": "CUBOS + RAYS",
+      "updatedAt": "2026-12-16T00:09:27.470Z"
+    },
+    "287": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-288",
+      "name": "ESTRELLA CUBOS",
+      "updatedAt": "2026-12-16T00:09:28.758Z"
+    },
+    "288": {
+      "score": 2,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "TLK16-289",
+      "name": "GEODÉSICA ARCOS",
+      "updatedAt": "2026-12-16T00:09:32.249Z"
+    },
+    "289": {
+      "score": 2,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "TLK16-290",
+      "name": "RADAR ANILLOS",
+      "updatedAt": "2026-12-16T00:09:34.256Z"
+    },
+    "290": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-291",
+      "name": "ARCOS HORIZONTE",
+      "updatedAt": "2026-12-16T00:09:35.904Z"
+    },
+    "291": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-292",
+      "name": "ROMBO RADAR",
+      "updatedAt": "2026-12-16T00:09:37.541Z"
+    },
+    "292": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-293",
+      "name": "REACTOR CILINDRO",
+      "updatedAt": "2026-12-16T00:09:38.823Z"
+    },
+    "293": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-294",
+      "name": "MOSAICO BICUBIC",
+      "updatedAt": "2026-12-16T00:09:40.740Z"
+    },
+    "294": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-295",
+      "name": "GRIETAS LÁSER",
+      "updatedAt": "2026-12-16T00:09:42.112Z"
+    },
+    "295": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "TLK16-296",
+      "name": "PILAS NEÓN",
+      "updatedAt": "2026-12-16T00:09:43.687Z"
+    },
+    "296": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-297",
+      "name": "PÉTALES CROMO",
+      "updatedAt": "2026-12-16T00:09:46.102Z"
+    },
+    "297": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-298",
+      "name": "OJO ÓPTICO",
+      "updatedAt": "2026-12-16T00:09:47.688Z"
+    },
+    "298": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-299",
+      "name": "DAMERO HIPNO",
+      "updatedAt": "2026-12-16T00:09:50.856Z"
+    },
+    "299": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-300",
+      "name": "ESPIRAL CUADROS",
+      "updatedAt": "2026-12-16T00:09:53.757Z"
+    },
+    "300": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-301",
+      "name": "OP-ART ESFERAS",
+      "updatedAt": "2026-12-16T00:09:55.262Z"
+    },
+    "301": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-302",
+      "name": "TRAZOS BRUSH",
+      "updatedAt": "2026-12-16T00:09:56.606Z"
+    },
+    "302": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-303",
+      "name": "CASCADA ROMBOS",
+      "updatedAt": "2026-12-16T00:09:58.591Z"
+    },
+    "303": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-304",
+      "name": "FRACTAL LASER",
+      "updatedAt": "2026-12-16T00:09:59.845Z"
+    },
+    "304": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-305",
+      "name": "CUADROS SERRADOS",
+      "updatedAt": "2026-12-16T00:10:01.067Z"
+    },
+    "305": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-306",
+      "name": "TESELAS LED",
+      "updatedAt": "2026-12-16T00:10:02.106Z"
+    },
+    "306": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-307",
+      "name": "ESFERAS CRISTAL",
+      "updatedAt": "2026-12-16T00:10:03.756Z"
+    },
+    "307": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-308",
+      "name": "ESFERAS + PRISMA",
+      "updatedAt": "2026-12-16T00:10:05.253Z"
+    },
+    "308": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-309",
+      "name": "CRISTAL ESPIRAL",
+      "updatedAt": "2026-12-16T00:10:07.078Z"
+    },
+    "309": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-310",
+      "name": "SUNBURST MINIMAL",
+      "updatedAt": "2026-12-16T00:10:09.103Z"
+    },
+    "310": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-311",
+      "name": "PLASMA LÍQUIDO",
+      "updatedAt": "2026-12-16T00:10:10.694Z"
+    },
+    "311": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HYP16-312",
+      "name": "ESPEJO CUÁNTICO",
+      "updatedAt": "2026-12-16T00:10:18.194Z"
+    },
+    "312": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "HUD16-313",
+      "name": "RADAR ORBITAL",
+      "updatedAt": "2026-12-16T00:19:16.422Z"
+    },
+    "313": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HUD16-314",
+      "name": "DIAL REACTOR",
+      "updatedAt": "2026-12-16T00:19:19.589Z"
+    },
+    "314": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "HUD16-315",
+      "name": "ICOSFERA 3D",
+      "updatedAt": "2026-12-16T00:19:35.840Z"
+    },
+    "315": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "HUD16-316",
+      "name": "VISOR HEX 3D",
+      "updatedAt": "2026-12-16T00:19:38.886Z"
+    },
+    "316": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "HUD16-317",
+      "name": "BURBUJA ÓPTICA",
+      "updatedAt": "2026-12-16T00:19:42.237Z"
+    },
+    "317": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "HUD16-318",
+      "name": "ORBE PLASMA",
+      "updatedAt": "2026-12-16T00:19:44.608Z"
+    },
+    "318": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "HUD16-319",
+      "name": "TELEMETRÍA ◇",
+      "updatedAt": "2026-12-16T00:19:47.798Z"
+    },
+    "319": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "HUD16-320",
+      "name": "ESCALERA PIXEL",
+      "updatedAt": "2026-12-16T00:19:55.065Z"
+    },
+    "320": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "HUD16-321",
+      "name": "TURBINA TAGI",
+      "updatedAt": "2026-12-16T00:20:02.310Z"
+    },
+    "321": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "HUD16-322",
+      "name": "MOTOR XRAD",
+      "updatedAt": "2026-12-16T00:20:04.561Z"
+    },
+    "322": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "HUD16-323",
+      "name": "PLATO HUD 3D",
+      "updatedAt": "2026-12-16T00:20:07.842Z"
+    },
+    "323": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HUD16-324",
+      "name": "COLISEO 3D",
+      "updatedAt": "2026-12-16T00:20:10.981Z"
+    },
+    "324": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HUD16-325",
+      "name": "PULSO DATOS",
+      "updatedAt": "2026-12-16T00:20:16.565Z"
+    },
+    "325": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HUD16-326",
+      "name": "MURO DATOS",
+      "updatedAt": "2026-12-16T00:20:18.842Z"
+    },
+    "326": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "HUD16-327",
+      "name": "CIRCUITO RADIAL",
+      "updatedAt": "2026-12-16T00:20:21.112Z"
+    },
+    "327": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "HUD16-328",
+      "name": "ASPAS HEX",
+      "updatedAt": "2026-12-16T00:20:27.260Z"
+    },
+    "328": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-329",
+      "name": "RING EQ",
+      "updatedAt": "2026-12-16T00:20:29.576Z"
+    },
+    "329": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-330",
+      "name": "DIAMANTE RAYO",
+      "updatedAt": "2026-12-16T00:20:31.529Z"
+    },
+    "330": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-331",
+      "name": "SOLAR BURST EQ",
+      "updatedAt": "2026-12-16T00:20:33.430Z"
+    },
+    "331": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-332",
+      "name": "PIRÁMIDE LED EQ",
+      "updatedAt": "2026-12-16T00:20:35.513Z"
+    },
+    "332": {
+      "score": 3,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "Quitar linea roja de debajo",
+      "code": "EQ16-333",
+      "name": "DUELO TORRES",
+      "updatedAt": "2026-12-16T00:21:04.655Z"
+    },
+    "333": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-334",
+      "name": "CÚPULA EQ 3D",
+      "updatedAt": "2026-12-16T00:21:06.832Z"
+    },
+    "334": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-335",
+      "name": "BIT BLASTER",
+      "updatedAt": "2026-12-16T00:21:08.702Z"
+    },
+    "335": {
+      "score": 4,
+      "tags": [
+        "pulir_colores"
+      ],
+      "note": "",
+      "code": "EQ16-336",
+      "name": "CIUDAD OBSIDIANA",
+      "updatedAt": "2026-12-16T00:21:19.141Z"
+    },
+    "336": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-337",
+      "name": "CUBO OBSIDIANA",
+      "updatedAt": "2026-12-16T00:21:21.653Z"
+    },
+    "337": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos",
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "EQ16-338",
+      "name": "CRUZ OBSIDIANA",
+      "updatedAt": "2026-12-16T00:21:29.830Z"
+    },
+    "338": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-339",
+      "name": "TUBOS PLASMA",
+      "updatedAt": "2026-12-16T00:21:33.720Z"
+    },
+    "339": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-340",
+      "name": "TÚNEL CUBOS",
+      "updatedAt": "2026-12-16T00:21:35.664Z"
+    },
+    "340": {
+      "score": 4,
+      "tags": [
+        "pulir_colores"
+      ],
+      "note": "",
+      "code": "EQ16-341",
+      "name": "CORTINA ÁMBAR",
+      "updatedAt": "2026-12-16T00:21:39.996Z"
+    },
+    "341": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-342",
+      "name": "LLUVIA LED",
+      "updatedAt": "2026-12-16T00:21:42.475Z"
+    },
+    "342": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-343",
+      "name": "CUBOS GOD-RAY",
+      "updatedAt": "2026-12-16T00:21:45.653Z"
+    },
+    "343": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "EQ16-344",
+      "name": "OCTAEDRO 3D",
+      "updatedAt": "2026-12-16T00:21:48.172Z"
+    },
+    "344": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-345",
+      "name": "JAULA GIRO 3D",
+      "updatedAt": "2026-12-16T00:21:50.033Z"
+    },
+    "345": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-346",
+      "name": "SACACORCHOS",
+      "updatedAt": "2026-12-16T00:21:51.850Z"
+    },
+    "346": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-347",
+      "name": "CABLES TRENZA",
+      "updatedAt": "2026-12-16T00:21:53.981Z"
+    },
+    "347": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-348",
+      "name": "CORTINA WARP",
+      "updatedAt": "2026-12-16T00:21:55.796Z"
+    },
+    "348": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-349",
+      "name": "RED ELÉCTRICA",
+      "updatedAt": "2026-12-16T00:21:57.563Z"
+    },
+    "349": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-350",
+      "name": "TOPO ONDAS",
+      "updatedAt": "2026-12-16T00:22:02.544Z"
+    },
+    "350": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-351",
+      "name": "CINTAS NEÓN",
+      "updatedAt": "2026-12-16T00:22:09.557Z"
+    },
+    "351": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-352",
+      "name": "MUELLE TORO",
+      "updatedAt": "2026-12-16T00:22:11.495Z"
+    },
+    "352": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-353",
+      "name": "HÉLICE PUNTOS",
+      "updatedAt": "2026-12-16T00:22:13.820Z"
+    },
+    "353": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-354",
+      "name": "TÚNEL BOKEH",
+      "updatedAt": "2026-12-16T00:22:15.428Z"
+    },
+    "354": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-355",
+      "name": "NAUTILUS 3D",
+      "updatedAt": "2026-12-16T00:22:17.225Z"
+    },
+    "355": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-356",
+      "name": "TUBOS CROMO",
+      "updatedAt": "2026-12-16T00:22:28.463Z"
+    },
+    "356": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-357",
+      "name": "ESPIRAL CROMO",
+      "updatedAt": "2026-12-16T00:22:30.454Z"
+    },
+    "357": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "SCU16-358",
+      "name": "ESCALERA 3D",
+      "updatedAt": "2026-12-16T00:22:35.191Z"
+    },
+    "358": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-359",
+      "name": "VÉRTEBRAS 3D",
+      "updatedAt": "2026-12-16T00:22:39.880Z"
+    },
+    "359": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SCU16-360",
+      "name": "HÉLICE RUBÍ",
+      "updatedAt": "2026-12-16T00:22:43.218Z"
+    },
+    "360": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "STR16-361",
+      "name": "ESTRELLA LED",
+      "updatedAt": "2026-12-16T00:22:47.187Z"
+    },
+    "361": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "STR16-362",
+      "name": "EMANACIÓN ☆",
+      "updatedAt": "2026-12-16T00:22:49.001Z"
+    },
+    "362": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "STR16-363",
+      "name": "GLOBO ESTRELLA",
+      "updatedAt": "2026-12-16T00:22:50.694Z"
+    },
+    "363": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "STR16-364",
+      "name": "ESTRELLAS POLVO",
+      "updatedAt": "2026-12-16T00:22:52.508Z"
+    },
+    "364": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "STR16-365",
+      "name": "RAYAS BURTON",
+      "updatedAt": "2026-12-16T00:22:57.844Z"
+    },
+    "365": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "STR16-366",
+      "name": "CUEVA ACERO",
+      "updatedAt": "2026-12-16T00:23:02.167Z"
+    },
+    "366": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "STR16-367",
+      "name": "TÚNEL CALIBRE",
+      "updatedAt": "2026-12-16T00:23:05.080Z"
+    },
+    "367": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "STR16-368",
+      "name": "ANILLO PERFORADO",
+      "updatedAt": "2026-12-16T00:23:11.735Z"
+    },
+    "368": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "STR16-369",
+      "name": "ÓRBITAS LÁSER",
+      "updatedAt": "2026-12-16T00:23:17.003Z"
+    },
+    "369": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "STR16-370",
+      "name": "BARRAS DIAGONAL",
+      "updatedAt": "2026-12-16T00:23:20.753Z"
+    },
+    "370": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "STR16-371",
+      "name": "MARCO DENTADO",
+      "updatedAt": "2026-12-16T00:23:22.600Z"
+    },
+    "371": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "STR16-372",
+      "name": "CUBO CHISPAS",
+      "updatedAt": "2026-12-16T00:23:40.364Z"
+    },
+    "372": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "STR16-373",
+      "name": "ORIGAMI 3D",
+      "updatedAt": "2026-12-16T00:23:43.935Z"
+    },
+    "373": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "STR16-374",
+      "name": "CHEVRON WIRE",
+      "updatedAt": "2026-12-16T00:23:46.691Z"
+    },
+    "374": {
+      "score": 1,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "STR16-375",
+      "name": "FLECHAS CLUB",
+      "updatedAt": "2026-12-16T00:23:50.726Z"
+    },
+    "375": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "STR16-376",
+      "name": "ESPIRAL △",
+      "updatedAt": "2026-12-16T00:23:53.230Z"
+    },
+    "376": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-377",
+      "name": "PISTONES HEX",
+      "updatedAt": "2026-12-16T00:23:55.822Z"
+    },
+    "377": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "MAP16-378",
+      "name": "RELIEVE CRUCES",
+      "updatedAt": "2026-12-16T00:23:59.221Z"
+    },
+    "378": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "MAP16-379",
+      "name": "ESTRELLA MAPPING",
+      "updatedAt": "2026-12-16T00:24:06.524Z"
+    },
+    "379": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-380",
+      "name": "LAMAS BLANCAS",
+      "updatedAt": "2026-12-16T00:24:09.423Z"
+    },
+    "380": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-381",
+      "name": "CUBOS ROTOR",
+      "updatedAt": "2026-12-16T00:24:13.948Z"
+    },
+    "381": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-382",
+      "name": "COLUMNAS CUBO",
+      "updatedAt": "2026-12-16T00:24:15.771Z"
+    },
+    "382": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-383",
+      "name": "ESPIRAL PRISMAS",
+      "updatedAt": "2026-12-16T00:24:19.256Z"
+    },
+    "383": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-384",
+      "name": "ANILLOS BLOQUES",
+      "updatedAt": "2026-12-16T00:24:21.271Z"
+    },
+    "384": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-385",
+      "name": "PRISMAS 3D",
+      "updatedAt": "2026-12-16T00:24:23.064Z"
+    },
+    "385": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "MAP16-386",
+      "name": "ORIGAMI AZUL",
+      "updatedAt": "2026-12-16T00:24:27.354Z"
+    },
+    "386": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-387",
+      "name": "ARISTA FUEGO",
+      "updatedAt": "2026-12-16T00:24:31.439Z"
+    },
+    "387": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-388",
+      "name": "ROMBOS FUEGO",
+      "updatedAt": "2026-12-16T00:24:33.524Z"
+    },
+    "388": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "MAP16-389",
+      "name": "BLANCO FLIP",
+      "updatedAt": "2026-12-16T00:24:36.493Z"
+    },
+    "389": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-390",
+      "name": "ESCÁNER BLOQUE",
+      "updatedAt": "2026-12-16T00:24:38.848Z"
+    },
+    "390": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-391",
+      "name": "OBSIDIANA ORO",
+      "updatedAt": "2026-12-16T00:24:41.295Z"
+    },
+    "391": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "MAP16-392",
+      "name": "HORMIGÓN 3D",
+      "updatedAt": "2026-12-16T00:24:43.012Z"
+    },
+    "392": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FER16-393",
+      "name": "FERRO REACTOR",
+      "updatedAt": "2026-12-16T00:24:54.622Z"
+    },
+    "393": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "FER16-394",
+      "name": "NUDO MERCURIO",
+      "updatedAt": "2026-12-16T00:24:56.904Z"
+    },
+    "394": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "FER16-395",
+      "name": "METAL LÍQUIDO",
+      "updatedAt": "2026-12-16T00:25:06.506Z"
+    },
+    "395": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FER16-396",
+      "name": "PICOS FERRO",
+      "updatedAt": "2026-12-16T00:25:10.045Z"
+    },
+    "396": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "FER16-397",
+      "name": "PLATA LÍQUIDA",
+      "updatedAt": "2026-12-16T00:25:14.924Z"
+    },
+    "397": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "FER16-398",
+      "name": "COSTILLAS CROMO",
+      "updatedAt": "2026-12-16T00:25:18.636Z"
+    },
+    "398": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "FER16-399",
+      "name": "ABISMO BIO",
+      "updatedAt": "2026-12-16T00:25:21.276Z"
+    },
+    "399": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "FER16-400",
+      "name": "FLORES CROMO",
+      "updatedAt": "2026-12-16T00:25:27.273Z"
+    },
+    "400": {
+      "score": 1,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "FER16-401",
+      "name": "ANÉMONA BIO",
+      "updatedAt": "2026-12-16T00:25:31.552Z"
+    },
+    "401": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FER16-402",
+      "name": "TÚNEL ANÉMONA",
+      "updatedAt": "2026-12-16T00:25:37.755Z"
+    },
+    "402": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "FER16-403",
+      "name": "TOPO 4D",
+      "updatedAt": "2026-12-16T00:25:42.169Z"
+    },
+    "403": {
+      "score": 4,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "FER16-404",
+      "name": "ONDAS CIAN",
+      "updatedAt": "2026-12-16T00:25:50.663Z"
+    },
+    "404": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "FER16-405",
+      "name": "GRIETA PLASMA",
+      "updatedAt": "2026-12-16T00:25:53.118Z"
+    },
+    "405": {
+      "score": 4,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "FER16-406",
+      "name": "CÁUSTICAS NEÓN",
+      "updatedAt": "2026-12-16T00:25:58.072Z"
+    },
+    "406": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FER16-407",
+      "name": "MÁRMOL ORO",
+      "updatedAt": "2026-12-16T00:26:02.288Z"
+    },
+    "407": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FER16-408",
+      "name": "LAZOS MAGNÉTICO",
+      "updatedAt": "2026-12-16T00:26:04.180Z"
+    },
+    "408": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-409",
+      "name": "△ ESPIRÓGRAFO",
+      "updatedAt": "2026-12-16T00:26:08.272Z"
+    },
+    "409": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-410",
+      "name": "PENTAGRAMA",
+      "updatedAt": "2026-12-16T00:26:09.969Z"
+    },
+    "410": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-411",
+      "name": "METATRÓN",
+      "updatedAt": "2026-12-16T00:26:11.758Z"
+    },
+    "411": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-412",
+      "name": "HEX NODOS",
+      "updatedAt": "2026-12-16T00:26:13.865Z"
+    },
+    "412": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-413",
+      "name": "TRI-PRISMA",
+      "updatedAt": "2026-12-16T00:26:16.546Z"
+    },
+    "413": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "SAC16-414",
+      "name": "SIERPINSKI 3D",
+      "updatedAt": "2026-12-16T00:26:24.603Z"
+    },
+    "414": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-415",
+      "name": "FLOR VIDA 3D",
+      "updatedAt": "2026-12-16T00:26:27.743Z"
+    },
+    "415": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-416",
+      "name": "COPO FRACTAL",
+      "updatedAt": "2026-12-16T00:26:32.405Z"
+    },
+    "416": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-417",
+      "name": "HIPER-FRACTAL",
+      "updatedAt": "2026-12-16T00:26:36.708Z"
+    },
+    "417": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-418",
+      "name": "MENGER 3D",
+      "updatedAt": "2026-12-16T00:26:41.821Z"
+    },
+    "418": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-419",
+      "name": "MANDELBULB 3D",
+      "updatedAt": "2026-12-16T00:26:46.685Z"
+    },
+    "419": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-420",
+      "name": "ARPA CUERDAS",
+      "updatedAt": "2026-12-16T00:26:54.222Z"
+    },
+    "420": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-421",
+      "name": "JAULA LISSAJOUS",
+      "updatedAt": "2026-12-16T00:26:56.666Z"
+    },
+    "421": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-422",
+      "name": "FLOR ESPIRÓGRAFO",
+      "updatedAt": "2026-12-16T00:26:59.507Z"
+    },
+    "422": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-423",
+      "name": "COPO CIMÁTICO",
+      "updatedAt": "2026-12-16T00:27:01.431Z"
+    },
+    "423": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "SAC16-424",
+      "name": "FLOR ATÓMICA",
+      "updatedAt": "2026-12-16T00:27:03.439Z"
+    },
+    "424": {
+      "score": 5,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "GOB16-425",
+      "name": "GOBO PUNTOS",
+      "updatedAt": "2026-12-16T00:27:08.227Z"
+    },
+    "425": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-426",
+      "name": "ESFERA AJEDREZ",
+      "updatedAt": "2026-12-16T00:27:10.842Z"
+    },
+    "426": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "GOB16-427",
+      "name": "DAMERO SUNBURST",
+      "updatedAt": "2026-12-16T00:27:14.096Z"
+    },
+    "427": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "GOB16-428",
+      "name": "TORO DOBLE",
+      "updatedAt": "2026-12-16T00:27:16.577Z"
+    },
+    "428": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-429",
+      "name": "CELOSÍA GOBO",
+      "updatedAt": "2026-12-16T00:27:20.088Z"
+    },
+    "429": {
+      "score": 4,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "GOB16-430",
+      "name": "RAYOS ONDA B&W",
+      "updatedAt": "2026-12-16T00:27:23.680Z"
+    },
+    "430": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-431",
+      "name": "CORREDOR ◇ OP",
+      "updatedAt": "2026-12-16T00:27:25.750Z"
+    },
+    "431": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-432",
+      "name": "MANDALA GOBO",
+      "updatedAt": "2026-12-16T00:27:27.499Z"
+    },
+    "432": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-433",
+      "name": "CUADROS MINIMAL",
+      "updatedAt": "2026-12-16T00:27:29.821Z"
+    },
+    "433": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-434",
+      "name": "ANILLOS MINIMAL",
+      "updatedAt": "2026-12-16T00:27:31.664Z"
+    },
+    "434": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-435",
+      "name": "OJOS TURQUESA",
+      "updatedAt": "2026-12-16T00:27:33.792Z"
+    },
+    "435": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-436",
+      "name": "HEX MINIMAL",
+      "updatedAt": "2026-12-16T00:27:36.419Z"
+    },
+    "436": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-437",
+      "name": "MARCOS STACK",
+      "updatedAt": "2026-12-16T00:27:39.017Z"
+    },
+    "437": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-438",
+      "name": "DOBLE RUEDA",
+      "updatedAt": "2026-12-16T00:27:42.571Z"
+    },
+    "438": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-439",
+      "name": "PCB COBALTO",
+      "updatedAt": "2026-12-16T00:27:45.410Z"
+    },
+    "439": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "GOB16-440",
+      "name": "PLACA ÁMBAR",
+      "updatedAt": "2026-12-16T00:27:47.398Z"
+    },
+    "440": {
+      "score": 1,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "LAS16-441",
+      "name": "ABANICO LÁSER",
+      "updatedAt": "2026-12-16T00:27:50.935Z"
+    },
+    "441": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-442",
+      "name": "CIELO LÁSER",
+      "updatedAt": "2026-12-16T00:27:52.926Z"
+    },
+    "442": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-443",
+      "name": "HAZ HORIZONTE",
+      "updatedAt": "2026-12-16T00:27:54.839Z"
+    },
+    "443": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-444",
+      "name": "LÁSER CARMESÍ",
+      "updatedAt": "2026-12-16T00:27:57.042Z"
+    },
+    "444": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-445",
+      "name": "CRUCE PRISMA",
+      "updatedAt": "2026-12-16T00:27:59.479Z"
+    },
+    "445": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-446",
+      "name": "CONOS LÁSER",
+      "updatedAt": "2026-12-16T00:28:01.410Z"
+    },
+    "446": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-447",
+      "name": "SKYSCANNER VERDE",
+      "updatedAt": "2026-12-16T00:28:03.304Z"
+    },
+    "447": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-448",
+      "name": "BARRIDO VENECIA",
+      "updatedAt": "2026-12-16T00:28:05.441Z"
+    },
+    "448": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-449",
+      "name": "CHORROS PIRO",
+      "updatedAt": "2026-12-16T00:28:07.981Z"
+    },
+    "449": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-450",
+      "name": "MURO ANILLO LED",
+      "updatedAt": "2026-12-16T00:28:11.116Z"
+    },
+    "450": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-451",
+      "name": "MURO CHEVRON",
+      "updatedAt": "2026-12-16T00:28:12.845Z"
+    },
+    "451": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-452",
+      "name": "OLA PANELES LED",
+      "updatedAt": "2026-12-16T00:28:16.079Z"
+    },
+    "452": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-453",
+      "name": "CUBOS CRISTAL LED",
+      "updatedAt": "2026-12-16T00:28:18.061Z"
+    },
+    "453": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-454",
+      "name": "ESTADIO STROBO",
+      "updatedAt": "2026-12-16T00:28:20.110Z"
+    },
+    "454": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-455",
+      "name": "BOLA FUEGO",
+      "updatedAt": "2026-12-16T00:28:22.673Z"
+    },
+    "455": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LAS16-456",
+      "name": "ONDA SOLAR",
+      "updatedAt": "2026-12-16T00:28:24.774Z"
+    },
+    "456": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "COS16-457",
+      "name": "ECLIPSE SOLAR",
+      "updatedAt": "2026-12-16T00:28:27.377Z"
+    },
+    "457": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "COS16-458",
+      "name": "AGUJERO NEGRO",
+      "updatedAt": "2026-12-16T00:28:29.356Z"
+    },
+    "458": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "COS16-459",
+      "name": "COMETA HIELO",
+      "updatedAt": "2026-12-16T00:28:31.549Z"
+    },
+    "459": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "COS16-460",
+      "name": "PLANETA LAVA",
+      "updatedAt": "2026-12-16T00:28:34.663Z"
+    },
+    "460": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "COS16-461",
+      "name": "NEBULOSA FUEGO",
+      "updatedAt": "2026-12-16T00:28:38.563Z"
+    },
+    "461": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "COS16-462",
+      "name": "SUPERNOVA AZUL",
+      "updatedAt": "2026-12-16T00:28:40.528Z"
+    },
+    "462": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "COS16-463",
+      "name": "SEDA CARMESÍ",
+      "updatedAt": "2026-12-16T00:28:42.440Z"
+    },
+    "463": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "COS16-464",
+      "name": "OBSIDIANA ROJO",
+      "updatedAt": "2026-12-16T00:28:44.140Z"
+    },
+    "464": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "COS16-465",
+      "name": "ROSA FUEGO",
+      "updatedAt": "2026-12-16T00:28:46.165Z"
+    },
+    "465": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "COS16-466",
+      "name": "HUMO ESPECTRAL",
+      "updatedAt": "2026-12-16T00:28:48.234Z"
+    },
+    "466": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "COS16-467",
+      "name": "PRISMA NOVA",
+      "updatedAt": "2026-12-16T00:28:49.934Z"
+    },
+    "467": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "COS16-468",
+      "name": "BOKEH ORO",
+      "updatedAt": "2026-12-16T00:28:52.186Z"
+    },
+    "468": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "COS16-469",
+      "name": "BOKEH FILAS",
+      "updatedAt": "2026-12-16T00:28:54.995Z"
+    },
+    "469": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "COS16-470",
+      "name": "BOKEH PÍXELES",
+      "updatedAt": "2026-12-16T00:28:57.490Z"
+    },
+    "470": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "COS16-471",
+      "name": "ANILLOS BOKEH",
+      "updatedAt": "2026-12-16T00:29:08.955Z"
+    },
+    "471": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "COS16-472",
+      "name": "AURORA BOREAL",
+      "updatedAt": "2026-12-16T00:29:10.709Z"
+    },
+    "472": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-473",
+      "name": "BÓVEDA BRONCE",
+      "updatedAt": "2026-12-16T00:29:14.205Z"
+    },
+    "473": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-474",
+      "name": "ARCOS BRONCE",
+      "updatedAt": "2026-12-16T00:29:16.198Z"
+    },
+    "474": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-475",
+      "name": "ARCOS TITANIO",
+      "updatedAt": "2026-12-16T00:29:17.962Z"
+    },
+    "475": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-476",
+      "name": "IRIS BRONCE",
+      "updatedAt": "2026-12-16T00:29:26.061Z"
+    },
+    "476": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-477",
+      "name": "COSTILLAS ORO",
+      "updatedAt": "2026-12-16T00:29:28.011Z"
+    },
+    "477": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-478",
+      "name": "CÚPULA ORO",
+      "updatedAt": "2026-12-16T00:29:45.479Z"
+    },
+    "478": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-479",
+      "name": "SALÓN COBRE",
+      "updatedAt": "2026-12-16T00:29:48.704Z"
+    },
+    "479": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-480",
+      "name": "CUBO + ARCOS",
+      "updatedAt": "2026-12-16T00:30:11.470Z"
+    },
+    "480": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-481",
+      "name": "PRISMA LÁSER",
+      "updatedAt": "2026-12-16T00:30:13.547Z"
+    },
+    "481": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-482",
+      "name": "TEMPLO NEÓN",
+      "updatedAt": "2026-12-16T00:30:18.893Z"
+    },
+    "482": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-483",
+      "name": "TRIÁNGULOS 3D",
+      "updatedAt": "2026-12-16T00:30:34.731Z"
+    },
+    "483": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-484",
+      "name": "SALA ANTIMATERIA",
+      "updatedAt": "2026-12-16T00:30:37.096Z"
+    },
+    "484": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-485",
+      "name": "TÚNEL AQUATICA",
+      "updatedAt": "2026-12-16T00:30:42.473Z"
+    },
+    "485": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-486",
+      "name": "ARENA MATRIZ",
+      "updatedAt": "2026-12-16T00:30:44.280Z"
+    },
+    "486": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-487",
+      "name": "PIRÁMIDE PORTAL",
+      "updatedAt": "2026-12-16T00:30:48.867Z"
+    },
+    "487": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "ARC16-488",
+      "name": "MONOLITO 3D",
+      "updatedAt": "2026-12-16T00:30:50.871Z"
+    },
+    "488": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-489",
+      "name": "HIPER-ESPIRAL",
+      "updatedAt": "2026-12-16T00:30:53.410Z"
+    },
+    "489": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-490",
+      "name": "MOLINILLO CIAN",
+      "updatedAt": "2026-12-16T00:30:54.798Z"
+    },
+    "490": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-491",
+      "name": "VIDRIERA ◇",
+      "updatedAt": "2026-12-16T00:30:56.459Z"
+    },
+    "491": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-492",
+      "name": "DIAMANTES RAYO",
+      "updatedAt": "2026-12-16T00:30:58.359Z"
+    },
+    "492": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-493",
+      "name": "PLASMA SEDA",
+      "updatedAt": "2026-12-16T00:30:59.976Z"
+    },
+    "493": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-494",
+      "name": "TRIÁNGULO PUNTOS",
+      "updatedAt": "2026-12-16T00:31:02.302Z"
+    },
+    "494": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-495",
+      "name": "CORREDOR STROBO",
+      "updatedAt": "2026-12-16T00:31:04.207Z"
+    },
+    "495": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-496",
+      "name": "VÓRTICE HEX",
+      "updatedAt": "2026-12-16T00:31:07.271Z"
+    },
+    "496": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-497",
+      "name": "PUERTA RADIAL",
+      "updatedAt": "2026-12-16T00:31:09.370Z"
+    },
+    "497": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-498",
+      "name": "TRI-TURBINA",
+      "updatedAt": "2026-12-16T00:31:11.502Z"
+    },
+    "498": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-499",
+      "name": "BLOQUES CIAN 3D",
+      "updatedAt": "2026-12-16T00:31:15.596Z"
+    },
+    "499": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-500",
+      "name": "ANILLO HIPER",
+      "updatedAt": "2026-12-16T00:31:17.157Z"
+    },
+    "500": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-501",
+      "name": "TÚNEL EQ ORO",
+      "updatedAt": "2026-12-16T00:31:25.036Z"
+    },
+    "501": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-502",
+      "name": "CIRCUITO VERDE",
+      "updatedAt": "2026-12-16T00:31:35.441Z"
+    },
+    "502": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-503",
+      "name": "CUBO LÁSER",
+      "updatedAt": "2026-12-16T00:31:39.397Z"
+    },
+    "503": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "HYT16-504",
+      "name": "CYBER 8 PUNTAS",
+      "updatedAt": "2026-12-16T00:31:41.212Z"
+    },
+    "504": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-505",
+      "name": "DODECA SUB",
+      "updatedAt": "2026-12-16T00:31:42.993Z"
+    },
+    "505": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-506",
+      "name": "SUBWOOFER ROJO",
+      "updatedAt": "2026-12-16T00:31:45.036Z"
+    },
+    "506": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-507",
+      "name": "SUBS + ONDA",
+      "updatedAt": "2026-12-16T00:31:47.532Z"
+    },
+    "507": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-508",
+      "name": "ALTAVOZ CROMO",
+      "updatedAt": "2026-12-16T00:31:49.834Z"
+    },
+    "508": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-509",
+      "name": "CONO DORADO",
+      "updatedAt": "2026-12-16T00:31:51.646Z"
+    },
+    "509": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-510",
+      "name": "VU METER NEÓN",
+      "updatedAt": "2026-12-16T00:31:54.072Z"
+    },
+    "510": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-511",
+      "name": "QUAD VU AZUL",
+      "updatedAt": "2026-12-16T00:31:55.964Z"
+    },
+    "511": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-512",
+      "name": "TORRES ALTAVOZ",
+      "updatedAt": "2026-12-16T00:31:57.816Z"
+    },
+    "512": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-513",
+      "name": "ENGRANAJES 3D",
+      "updatedAt": "2026-12-16T00:31:59.864Z"
+    },
+    "513": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-514",
+      "name": "RELOJERÍA ACERO",
+      "updatedAt": "2026-12-16T00:32:01.466Z"
+    },
+    "514": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-515",
+      "name": "BOBINAS TESLA",
+      "updatedAt": "2026-12-16T00:32:03.140Z"
+    },
+    "515": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-516",
+      "name": "CÁMARA TESLA",
+      "updatedAt": "2026-12-16T00:32:06.903Z"
+    },
+    "516": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-517",
+      "name": "SONAR LED",
+      "updatedAt": "2026-12-16T00:32:09.429Z"
+    },
+    "517": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-518",
+      "name": "REJILLA CRT",
+      "updatedAt": "2026-12-16T00:32:11.715Z"
+    },
+    "518": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-519",
+      "name": "TURBINA VIOLETA",
+      "updatedAt": "2026-12-16T00:32:16.208Z"
+    },
+    "519": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "AUD16-520",
+      "name": "PISTÓN PLATA",
+      "updatedAt": "2026-12-16T00:32:18.872Z"
+    },
+    "520": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SPH16-521",
+      "name": "ESFERA VIDRIERA",
+      "updatedAt": "2026-12-16T00:32:20.669Z"
+    },
+    "521": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SPH16-522",
+      "name": "BOLA + MARCOS",
+      "updatedAt": "2026-12-16T00:32:22.748Z"
+    },
+    "522": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SPH16-523",
+      "name": "SUELO DISCO",
+      "updatedAt": "2026-12-16T00:32:24.697Z"
+    },
+    "523": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SPH16-524",
+      "name": "ESFERA PÚAS",
+      "updatedAt": "2026-12-16T00:32:27.052Z"
+    },
+    "524": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SPH16-525",
+      "name": "BOMBILLAS LED",
+      "updatedAt": "2026-12-16T00:32:30.831Z"
+    },
+    "525": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SPH16-526",
+      "name": "ADN BOMBILLAS",
+      "updatedAt": "2026-12-16T00:32:32.829Z"
+    },
+    "526": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "SPH16-527",
+      "name": "CUBO RUBIK LED",
+      "updatedAt": "2026-12-16T12:19:54.900Z"
+    },
+    "527": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "SPH16-528",
+      "name": "VORONOI ESFERA",
+      "updatedAt": "2026-12-16T12:19:58.197Z"
+    },
+    "528": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "SPH16-529",
+      "name": "ESFERAS CEBRA",
+      "updatedAt": "2026-12-16T12:20:00.117Z"
+    },
+    "529": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "SPH16-530",
+      "name": "PANAL PERLAS",
+      "updatedAt": "2026-12-16T12:20:02.740Z"
+    },
+    "530": {
+      "score": 1,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "SPH16-531",
+      "name": "GEODÉSICAS 3D",
+      "updatedAt": "2026-12-16T12:20:08.693Z"
+    },
+    "531": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SPH16-532",
+      "name": "ESFERA CORONA",
+      "updatedAt": "2026-12-16T12:20:15.327Z"
+    },
+    "532": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SPH16-533",
+      "name": "TÚNEL △ DISCO",
+      "updatedAt": "2026-12-16T12:20:17.420Z"
+    },
+    "533": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SPH16-534",
+      "name": "ROMBOS MOSAICO",
+      "updatedAt": "2026-12-16T12:20:20.140Z"
+    },
+    "534": {
+      "score": 1,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "SPH16-535",
+      "name": "ÓRBITA ESMERALDA",
+      "updatedAt": "2026-12-16T12:20:23.204Z"
+    },
+    "535": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "SPH16-536",
+      "name": "GLOBO VIOLETA",
+      "updatedAt": "2026-12-16T12:20:29.084Z"
+    },
+    "536": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "POL16-537",
+      "name": "CUBO PLASMA",
+      "updatedAt": "2026-12-16T12:20:33.556Z"
+    },
+    "537": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "POL16-538",
+      "name": "GEODÉSICA WIRE",
+      "updatedAt": "2026-12-16T12:20:35.670Z"
+    },
+    "538": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "POL16-539",
+      "name": "ESTRELLA ORO",
+      "updatedAt": "2026-12-16T12:20:37.693Z"
+    },
+    "539": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "POL16-540",
+      "name": "DOBLE △ CRISTAL",
+      "updatedAt": "2026-12-16T12:20:40.613Z"
+    },
+    "540": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "POL16-541",
+      "name": "SPLASH NEÓN",
+      "updatedAt": "2026-12-16T12:20:42.677Z"
+    },
+    "541": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "POL16-542",
+      "name": "CAJAS ORO",
+      "updatedAt": "2026-12-16T12:20:46.058Z"
+    },
+    "542": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "POL16-543",
+      "name": "HIPERCUBO CIAN",
+      "updatedAt": "2026-12-16T12:20:48.197Z"
+    },
+    "543": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "POL16-544",
+      "name": "HACES ESMERALDA",
+      "updatedAt": "2026-12-16T12:20:50.781Z"
+    },
+    "544": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "POL16-545",
+      "name": "GIRO CRISTAL",
+      "updatedAt": "2026-12-16T12:20:52.782Z"
+    },
+    "545": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "POL16-546",
+      "name": "DIANAS NEÓN",
+      "updatedAt": "2026-12-16T12:20:56.142Z"
+    },
+    "546": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "POL16-547",
+      "name": "GLITCH X-BEAM",
+      "updatedAt": "2026-12-16T12:20:59.525Z"
+    },
+    "547": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "POL16-548",
+      "name": "PENTÁGONOS 3D",
+      "updatedAt": "2026-12-16T12:21:03.949Z"
+    },
+    "548": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "POL16-549",
+      "name": "BARRAS NEURO",
+      "updatedAt": "2026-12-16T12:21:06.853Z"
+    },
+    "549": {
+      "score": 4,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "la bola central, que no sea tan distinta de los rayos, esta bien, pero le falta algo",
+      "code": "POL16-550",
+      "name": "ESFERA STREAMS",
+      "updatedAt": "2026-12-16T12:21:40.543Z"
+    },
+    "550": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "POL16-551",
+      "name": "△ SUBDIVIDIDO",
+      "updatedAt": "2026-12-16T12:21:43.078Z"
+    },
+    "551": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "POL16-552",
+      "name": "PRISMAS ÁMBAR",
+      "updatedAt": "2026-12-16T12:21:47.141Z"
+    },
+    "552": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "ORG16-553",
+      "name": "PÚAS CROMO",
+      "updatedAt": "2026-12-16T12:21:49.334Z"
+    },
+    "553": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "ORG16-554",
+      "name": "FLOR BIOLUM",
+      "updatedAt": "2026-12-16T12:21:50.997Z"
+    },
+    "554": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORG16-555",
+      "name": "SINAPSIS 3D",
+      "updatedAt": "2026-12-16T12:21:52.789Z"
+    },
+    "555": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "ORG16-556",
+      "name": "AXONES ORO",
+      "updatedAt": "2026-12-16T12:21:56.486Z"
+    },
+    "556": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "ORG16-557",
+      "name": "NÚCLEO CELULAR",
+      "updatedAt": "2026-12-16T12:21:59.225Z"
+    },
+    "557": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "ORG16-558",
+      "name": "CINTAS BLANCAS",
+      "updatedAt": "2026-12-16T12:22:04.293Z"
+    },
+    "558": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "ORG16-559",
+      "name": "TURBINA FUEGO",
+      "updatedAt": "2026-12-16T12:22:08.397Z"
+    },
+    "559": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "ORG16-560",
+      "name": "CORAL BIOLUM",
+      "updatedAt": "2026-12-16T12:22:11.670Z"
+    },
+    "560": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORG16-561",
+      "name": "LABERINTO CROMO",
+      "updatedAt": "2026-12-16T12:22:17.240Z"
+    },
+    "561": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "ORG16-562",
+      "name": "ESPINAS CARMESÍ",
+      "updatedAt": "2026-12-16T12:22:19.685Z"
+    },
+    "562": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORG16-563",
+      "name": "CEBRA DESTELLO",
+      "updatedAt": "2026-12-16T12:22:21.751Z"
+    },
+    "563": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORG16-564",
+      "name": "CUENTAS DORADAS",
+      "updatedAt": "2026-12-16T12:22:23.764Z"
+    },
+    "565": {
+      "score": 3,
+      "tags": [
+        "repetitivo",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "ORG16-566",
+      "name": "RED DIAMANTES",
+      "updatedAt": "2026-12-16T12:22:31.142Z"
+    },
+    "566": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "ORG16-567",
+      "name": "HAZ PÚLSAR",
+      "updatedAt": "2026-12-16T12:22:35.165Z"
+    },
+    "567": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORG16-568",
+      "name": "CONTRACCIONES",
+      "updatedAt": "2026-12-16T12:22:36.951Z"
+    },
+    "568": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSC16-569",
+      "name": "DISCO LLAMA",
+      "updatedAt": "2026-12-16T12:22:40.551Z"
+    },
+    "569": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSC16-570",
+      "name": "DISCO HEX",
+      "updatedAt": "2026-12-16T12:22:42.519Z"
+    },
+    "570": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSC16-571",
+      "name": "DISCO PRISMA",
+      "updatedAt": "2026-12-16T12:22:44.642Z"
+    },
+    "571": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSC16-572",
+      "name": "DISCO EQ RING",
+      "updatedAt": "2026-12-16T12:22:46.758Z"
+    },
+    "572": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSC16-573",
+      "name": "DISCO GIRO EQ",
+      "updatedAt": "2026-12-16T12:22:48.806Z"
+    },
+    "573": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSC16-574",
+      "name": "DISCO MURO EQ",
+      "updatedAt": "2026-12-16T12:22:50.741Z"
+    },
+    "574": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSC16-575",
+      "name": "DISCO HACES",
+      "updatedAt": "2026-12-16T12:22:52.718Z"
+    },
+    "575": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSC16-576",
+      "name": "DISCO PUNTOS",
+      "updatedAt": "2026-12-16T12:22:54.198Z"
+    },
+    "576": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSC16-577",
+      "name": "DISCO COSTILLAS",
+      "updatedAt": "2026-12-16T12:22:55.431Z"
+    },
+    "577": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSC16-578",
+      "name": "DISCO MERIDIANO",
+      "updatedAt": "2026-12-16T12:22:56.747Z"
+    },
+    "578": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSC16-579",
+      "name": "DISCO HALOS",
+      "updatedAt": "2026-12-16T12:22:58.158Z"
+    },
+    "579": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DSC16-580",
+      "name": "DISCO VÓRTICE",
+      "updatedAt": "2026-12-16T12:23:03.559Z"
+    },
+    "580": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSC16-581",
+      "name": "DISCO CORONA",
+      "updatedAt": "2026-12-16T12:23:05.977Z"
+    },
+    "581": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSC16-582",
+      "name": "DISCO GEMELAS",
+      "updatedAt": "2026-12-16T12:23:09.472Z"
+    },
+    "582": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSC16-583",
+      "name": "DISCO JAULA",
+      "updatedAt": "2026-12-16T12:23:11.590Z"
+    },
+    "583": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "DSC16-584",
+      "name": "DISCO NOVA",
+      "updatedAt": "2026-12-16T12:23:13.382Z"
+    },
+    "584": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DSP16-585",
+      "name": "OBSIDIANA OLA",
+      "updatedAt": "2026-12-16T12:23:15.079Z"
+    },
+    "585": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DSP16-586",
+      "name": "MATE PULSO",
+      "updatedAt": "2026-12-16T12:23:16.517Z"
+    },
+    "586": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "DSP16-587",
+      "name": "MATE ESCÁNER",
+      "updatedAt": "2026-12-16T12:23:19.166Z"
+    },
+    "587": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "DSP16-588",
+      "name": "LADRILLOS 3D",
+      "updatedAt": "2026-12-16T12:23:20.927Z"
+    },
+    "588": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "DSP16-589",
+      "name": "CASCADA MATE",
+      "updatedAt": "2026-12-16T12:23:22.463Z"
+    },
+    "589": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DSP16-590",
+      "name": "VORONOI MATE",
+      "updatedAt": "2026-12-16T12:23:25.510Z"
+    },
+    "590": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "DSP16-591",
+      "name": "FACETAS MATE",
+      "updatedAt": "2026-12-16T12:23:27.326Z"
+    },
+    "591": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos",
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "DSP16-592",
+      "name": "PILARES BASALTO",
+      "updatedAt": "2026-12-16T12:26:59.876Z"
+    },
+    "592": {
+      "score": 3,
+      "tags": [
+        "repetitivo",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSP16-593",
+      "name": "CRUCES MATE",
+      "updatedAt": "2026-12-16T12:27:04.832Z"
+    },
+    "593": {
+      "score": 3,
+      "tags": [
+        "repetitivo",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSP16-594",
+      "name": "CRUCES ROTOR",
+      "updatedAt": "2026-12-16T12:27:08.393Z"
+    },
+    "594": {
+      "score": 3,
+      "tags": [
+        "repetitivo",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSP16-595",
+      "name": "MARCOS HUECOS",
+      "updatedAt": "2026-12-16T12:27:10.893Z"
+    },
+    "595": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DSP16-596",
+      "name": "TÚNEL MATE",
+      "updatedAt": "2026-12-16T12:27:12.742Z"
+    },
+    "596": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "DSP16-597",
+      "name": "DESLIZANTE MATE",
+      "updatedAt": "2026-12-16T12:27:19.814Z"
+    },
+    "597": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DSP16-598",
+      "name": "AROS MATE",
+      "updatedAt": "2026-12-16T12:31:37.413Z"
+    },
+    "598": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DSP16-599",
+      "name": "PULSO AROS MATE",
+      "updatedAt": "2026-12-16T12:31:39.957Z"
+    },
+    "599": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "DSP16-600",
+      "name": "PANAL OBSIDIANA",
+      "updatedAt": "2026-12-16T12:31:42.228Z"
+    },
+    "600": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "EDG16-601",
+      "name": "CINTA ARISTAS",
+      "updatedAt": "2026-12-16T12:31:49.596Z"
+    },
+    "601": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EDG16-602",
+      "name": "ARCOS WIRE 3D",
+      "updatedAt": "2026-12-16T12:31:59.308Z"
+    },
+    "602": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "EDG16-603",
+      "name": "PLACAS ARISTAS",
+      "updatedAt": "2026-12-16T12:32:01.108Z"
+    },
+    "603": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "EDG16-604",
+      "name": "CUBOS WIRE 3D",
+      "updatedAt": "2026-12-16T12:32:03.692Z"
+    },
+    "604": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EDG16-605",
+      "name": "COSTILLAS WIRE",
+      "updatedAt": "2026-12-16T12:32:05.429Z"
+    },
+    "605": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "EDG16-606",
+      "name": "CUERDAS HIPER",
+      "updatedAt": "2026-12-16T12:32:07.252Z"
+    },
+    "606": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "EDG16-607",
+      "name": "OJO HORUS",
+      "updatedAt": "2026-12-16T12:32:11.101Z"
+    },
+    "607": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "EDG16-608",
+      "name": "PRISMA WIRE",
+      "updatedAt": "2026-12-16T12:32:13.797Z"
+    },
+    "608": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "EDG16-609",
+      "name": "NUDO TORO 3D",
+      "updatedAt": "2026-12-16T12:32:15.316Z"
+    },
+    "609": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "EDG16-610",
+      "name": "MÖBIUS 3D",
+      "updatedAt": "2026-12-16T12:32:16.588Z"
+    },
+    "610": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "EDG16-611",
+      "name": "ESPIRAL WIRE",
+      "updatedAt": "2026-12-16T12:32:23.900Z"
+    },
+    "611": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "EDG16-612",
+      "name": "PUERTA WIRE",
+      "updatedAt": "2026-12-16T12:32:28.500Z"
+    },
+    "612": {
+      "score": 3,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "EDG16-613",
+      "name": "ESTALLIDO WIRE",
+      "updatedAt": "2026-12-16T12:32:33.709Z"
+    },
+    "613": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EDG16-614",
+      "name": "MALLA POLYGEL",
+      "updatedAt": "2026-12-16T12:32:35.477Z"
+    },
+    "614": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "EDG16-615",
+      "name": "AROS ENCAJE",
+      "updatedAt": "2026-12-16T12:32:37.852Z"
+    },
+    "615": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EDG16-616",
+      "name": "TÚNEL TRAP",
+      "updatedAt": "2026-12-16T12:32:46.718Z"
+    },
+    "616": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "PLX16-617",
+      "name": "TORRE ICOSA",
+      "updatedAt": "2026-12-16T12:32:49.028Z"
+    },
+    "617": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PLX16-618",
+      "name": "RED PLEXUS",
+      "updatedAt": "2026-12-16T12:32:53.204Z"
+    },
+    "618": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "PLX16-619",
+      "name": "POLYFLOW MALLA",
+      "updatedAt": "2026-12-16T12:33:03.061Z"
+    },
+    "619": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "PLX16-620",
+      "name": "CONSTELACIÓN 3D",
+      "updatedAt": "2026-12-16T12:33:05.326Z"
+    },
+    "620": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "PLX16-621",
+      "name": "NODO ELÉCTRICO",
+      "updatedAt": "2026-12-16T12:33:09.020Z"
+    },
+    "621": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "PLX16-622",
+      "name": "CÚPULA NEURO",
+      "updatedAt": "2026-12-16T12:33:11.003Z"
+    },
+    "622": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "PLX16-623",
+      "name": "UNIVERSO PLEXUS",
+      "updatedAt": "2026-12-16T12:33:13.868Z"
+    },
+    "623": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "PLX16-624",
+      "name": "TÚNEL NODOS",
+      "updatedAt": "2026-12-16T12:33:15.700Z"
+    },
+    "624": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PLX16-625",
+      "name": "CAMPO DIPOLO",
+      "updatedAt": "2026-12-16T12:33:20.724Z"
+    },
+    "625": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "PLX16-626",
+      "name": "TORO PLEXUS",
+      "updatedAt": "2026-12-16T12:33:22.677Z"
+    },
+    "626": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PLX16-627",
+      "name": "CHROMA PLEXUS",
+      "updatedAt": "2026-12-16T12:33:27.715Z"
+    },
+    "627": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PLX16-628",
+      "name": "ECHOPLEX RAYOS",
+      "updatedAt": "2026-12-16T12:33:34.451Z"
+    },
+    "628": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "PLX16-629",
+      "name": "MANDALA ◇ PLX",
+      "updatedAt": "2026-12-16T12:33:38.189Z"
+    },
+    "629": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "PLX16-630",
+      "name": "ESFERA PLEXUS",
+      "updatedAt": "2026-12-16T12:33:43.620Z"
+    },
+    "630": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "PLX16-631",
+      "name": "MARCOS ECO",
+      "updatedAt": "2026-12-16T12:33:46.028Z"
+    },
+    "631": {
+      "score": 2,
+      "tags": [
+        "sombras_cortes",
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "PLX16-632",
+      "name": "ESTELAS DATOS",
+      "updatedAt": "2026-12-16T12:33:51.382Z"
+    },
+    "632": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "WHT16-633",
+      "name": "BLANCO 3D MAP",
+      "updatedAt": "2026-12-16T12:34:01.581Z"
+    },
+    "633": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "WHT16-634",
+      "name": "PULSO BLANCO",
+      "updatedAt": "2026-12-16T12:34:03.517Z"
+    },
+    "634": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "WHT16-635",
+      "name": "TESELAS GIRO",
+      "updatedAt": "2026-12-16T12:34:07.100Z"
+    },
+    "635": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco",
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "WHT16-636",
+      "name": "PANAL BLANCO",
+      "updatedAt": "2026-12-16T12:34:09.544Z"
+    },
+    "636": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco",
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "WHT16-637",
+      "name": "ORIGAMI BLANCO",
+      "updatedAt": "2026-12-16T12:34:11.933Z"
+    },
+    "637": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "WHT16-638",
+      "name": "LAMAS MAPPING",
+      "updatedAt": "2026-12-16T12:34:24.477Z"
+    },
+    "638": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "WHT16-639",
+      "name": "FACHADA MORPH",
+      "updatedAt": "2026-12-16T12:34:27.997Z"
+    },
+    "639": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos",
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "WHT16-640",
+      "name": "ARCOS BLANCOS",
+      "updatedAt": "2026-12-16T12:34:32.304Z"
+    },
+    "640": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "WHT16-641",
+      "name": "ZIGURAT BLANCO",
+      "updatedAt": "2026-12-16T12:34:43.197Z"
+    },
+    "641": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "WHT16-642",
+      "name": "SEDA ALABASTRO",
+      "updatedAt": "2026-12-16T12:34:46.660Z"
+    },
+    "642": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "WHT16-643",
+      "name": "BLOQUES SPREAD",
+      "updatedAt": "2026-12-16T12:34:50.918Z"
+    },
+    "643": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "WHT16-644",
+      "name": "ATRACTOR B&W",
+      "updatedAt": "2026-12-16T12:34:52.797Z"
+    },
+    "644": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "WHT16-645",
+      "name": "CIUDAD ESFERA",
+      "updatedAt": "2026-12-16T12:34:56.197Z"
+    },
+    "645": {
+      "score": 3,
+      "tags": [
+        "repetitivo",
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "WHT16-646",
+      "name": "BLANCO & ORO",
+      "updatedAt": "2026-12-16T12:34:59.894Z"
+    },
+    "646": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "WHT16-647",
+      "name": "CUBO + TORO 3D",
+      "updatedAt": "2026-12-16T12:35:02.020Z"
+    },
+    "647": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "WHT16-648",
+      "name": "TÚNEL BLANCO",
+      "updatedAt": "2026-12-16T12:35:05.381Z"
+    },
+    "648": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "SYN16-649",
+      "name": "ALAS CYBER",
+      "updatedAt": "2026-12-16T12:37:15.143Z"
+    },
+    "649": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-650",
+      "name": "OCÉANO PLACAS",
+      "updatedAt": "2026-12-16T12:37:46.254Z"
+    },
+    "650": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-651",
+      "name": "CRISTAL SÓNICO",
+      "updatedAt": "2026-12-16T12:37:49.244Z"
+    },
+    "651": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-652",
+      "name": "TAMBOR ESPACIAL",
+      "updatedAt": "2026-12-16T12:37:51.635Z"
+    },
+    "652": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-653",
+      "name": "VISOR PORTAL",
+      "updatedAt": "2026-12-16T12:37:53.180Z"
+    },
+    "653": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-654",
+      "name": "DISCO TORCIDO",
+      "updatedAt": "2026-12-16T12:37:54.821Z"
+    },
+    "654": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-655",
+      "name": "NÚCLEO ORBITAL",
+      "updatedAt": "2026-12-16T12:38:29.183Z"
+    },
+    "655": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-656",
+      "name": "VUELO PCB",
+      "updatedAt": "2026-12-16T12:38:42.510Z"
+    },
+    "656": {
+      "score": 1,
+      "tags": [
+        "huecos_negros",
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "SYN16-657",
+      "name": "CIRCUITO PULSO",
+      "updatedAt": "2026-12-16T12:39:20.123Z"
+    },
+    "657": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-658",
+      "name": "TÚNEL TUBOS",
+      "updatedAt": "2026-12-16T12:39:21.948Z"
+    },
+    "658": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "SYN16-659",
+      "name": "VUELO CUBOS",
+      "updatedAt": "2026-12-16T12:39:31.498Z"
+    },
+    "659": {
+      "score": 0,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "SYN16-660",
+      "name": "MURO SERVIDOR",
+      "updatedAt": "2026-12-16T12:39:34.002Z"
+    }
+  }
+}

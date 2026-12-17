@@ -355,23 +355,41 @@ void main() {
 const SHADER_POL16_ENERGY_STREAM_SPHERE = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
-  float t = uTime * 0.52;
+  float t = uTime * 0.56;
   float r = length(p);
   float a = atan(p.y, p.x);
 
-  float streaks = pow(max(0.5 + 0.5 * sin(a * 28.0 + r * 6.0 - t * 4.0), 0.0001), 5.0);
-  vec3 col = proPalette(0.48) * streaks * smoothstep(0.2, 0.7, r) * 0.85;
+  float R = 0.25 + 0.08 * uScale + 0.03 * uBeatPulse;
+  // Filamentos continuos unificados desde el nucleo 3D de la esfera hacia los rayos exteriores
+  float rWarp = (r < R) ? (R * asin(clamp(r / R, 0.0, 0.999)) * 0.65) : r;
+  float twist = a * 20.0 + rWarp * 7.5 - t * 4.2;
+  float fineTwist = a * 40.0 - rWarp * 10.0 - t * 6.5;
 
-  float R = 0.26 + 0.08 * uScale + 0.03 * uBeatPulse;
+  float rayMain = pow(0.5 + 0.5 * sin(twist), 4.0);
+  float rayHarmonic = pow(0.5 + 0.5 * sin(fineTwist), 6.0);
+  float outerFade = smoothstep(R * 0.72, R * 1.15, r) * (1.0 - smoothstep(0.95, 1.75, r));
+
+  vec3 colCore = proPalette(fract(0.46 + 0.08 * sin(t * 0.6)));
+  vec3 colRay = proPalette(fract(0.62 + 0.12 * sin(twist * 0.25)));
+  vec3 col = colRay * (rayMain * 0.85 + rayHarmonic * 0.55) * outerFade * (1.0 + 0.45 * uBeatPulse);
+
   if (r <= R) {
     float z = sqrt(max(R * R - r * r, 0.0001));
-    vec3 n = normalize(vec3(p, z));
-    float energy = fbm2D(n.xy * 4.0 + t * 0.6);
-    col = mix(col, proPalette(0.46 + energy * 0.35) * (0.6 + 0.8 * energy), 0.98);
+    float nz = z / R;
+    float fresnel = pow(1.0 - nz, 2.2);
+    float coreStreams = 0.35 + 0.65 * (rayMain * 0.72 + rayHarmonic * 0.45);
+    vec3 surfCol = mix(colCore, colRay, 0.45 + 0.45 * sin(twist * 0.5)) * coreStreams * (0.75 + 0.65 * nz);
+    surfCol += colRay * fresnel * (1.1 + 0.6 * uBeatPulse);
+    col = mix(col, surfCol, 1.0 - smoothstep(R * 0.92, R, r));
   }
-  col += renderNeonTube(abs(r - R), 0.006, vec3(0.95)) * 0.85;
 
-  vec3 color = proGrade(col);
+  // Halo orbital y corona de energia conectada al mismo color de los rayos
+  float orbitR = R * (1.32 + 0.08 * sin(t * 1.8));
+  float orbitSeg = 0.35 + 0.65 * pow(0.5 + 0.5 * cos(a * 6.0 + t * 2.4), 3.0);
+  col += renderNeonTube(abs(r - R), 0.008, mix(colRay, colCore, 0.5)) * (0.75 + 0.55 * uBeatPulse);
+  col += renderNeonTube(abs(r - orbitR), 0.005, colRay) * orbitSeg * 0.55;
+
+  vec3 color = proStageFinish(col, vUv);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
   fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);

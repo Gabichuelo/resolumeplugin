@@ -41,6 +41,7 @@ const CONFIG_FILE = path.join(__dirname, 'aether-config.json');
 const CONFIG_TMP_FILE = CONFIG_FILE + '.tmp';
 const RATINGS_FILE = path.join(__dirname, 'loop-ratings.json');
 const RATINGS_TMP_FILE = RATINGS_FILE + '.tmp';
+const DEFAULT_RATINGS_FILE = path.join(__dirname, 'loop-ratings.default.json');
 const MEDIA_DIR = path.join(__dirname, 'media');
 
 const MAX_FAILED_ATTEMPTS = 6;
@@ -156,30 +157,65 @@ function scheduleConfigSave() {
 // ---------------------------------------------------------------------------
 // Persistencia de valoraciones / Modo Cata de loops (loop-ratings.json)
 // ---------------------------------------------------------------------------
-function loadRatingsFromDisk() {
+function readRatingsFileSafe(filePath, label) {
   try {
-    if (fs.existsSync(RATINGS_FILE)) {
-      const raw = fs.readFileSync(RATINGS_FILE, 'utf8');
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object') {
-        const onlyTop = Boolean(parsed.onlyTopFilter);
-        const rawMin = Number(parsed.minRatingFilter);
-        const minRatingFilter = [0, 3, 4, 5].includes(rawMin) ? rawMin : (onlyTop ? 4 : 0);
-        return {
-          version: 1,
-          updatedAt: parsed.updatedAt || null,
-          onlyTopFilter: minRatingFilter >= 4,
-          minRatingFilter,
-          ratings: (parsed.ratings && typeof parsed.ratings === 'object' && !Array.isArray(parsed.ratings))
-            ? parsed.ratings
-            : {}
-        };
-      }
+    if (!fs.existsSync(filePath)) return null;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      const onlyTop = Boolean(parsed.onlyTopFilter);
+      const rawMin = Number(parsed.minRatingFilter);
+      const minRatingFilter = [0, 3, 4, 5].includes(rawMin) ? rawMin : (onlyTop ? 4 : 0);
+      return {
+        version: 1,
+        updatedAt: parsed.updatedAt || null,
+        onlyTopFilter: minRatingFilter >= 4,
+        minRatingFilter,
+        ratings: (parsed.ratings && typeof parsed.ratings === 'object' && !Array.isArray(parsed.ratings))
+          ? parsed.ratings
+          : {}
+      };
     }
   } catch (err) {
-    console.warn('[AETHER-VJ] No se pudo leer loop-ratings.json:', err.message);
+    console.warn(`[AETHER-VJ] No se pudo leer ${label}:`, err.message);
   }
-  return { version: 1, updatedAt: null, onlyTopFilter: false, minRatingFilter: 0, ratings: {} };
+  return null;
+}
+
+function loadRatingsFromDisk() {
+  const seedStore = readRatingsFileSafe(DEFAULT_RATINGS_FILE, 'loop-ratings.default.json');
+  const localStore = readRatingsFileSafe(RATINGS_FILE, 'loop-ratings.json');
+  const seedRatings = seedStore ? seedStore.ratings : {};
+  const localRatings = localStore ? localStore.ratings : {};
+
+  // Non-destructive merge: seed ratings fill missing IDs, local edits always win
+  const mergedRatings = { ...seedRatings, ...localRatings };
+  let addedFromSeed = 0;
+  for (const key of Object.keys(seedRatings)) {
+    if (!Object.prototype.hasOwnProperty.call(localRatings, key)) {
+      addedFromSeed++;
+    }
+  }
+
+  const base = localStore || seedStore;
+  const result = {
+    version: 1,
+    updatedAt: base ? base.updatedAt : null,
+    onlyTopFilter: base ? base.onlyTopFilter : false,
+    minRatingFilter: base ? base.minRatingFilter : 0,
+    ratings: mergedRatings
+  };
+
+  if (addedFromSeed > 0 || (!localStore && seedStore)) {
+    try {
+      fs.writeFileSync(RATINGS_TMP_FILE, JSON.stringify(result, null, 2), 'utf8');
+      fs.renameSync(RATINGS_TMP_FILE, RATINGS_FILE);
+      console.log(`[AETHER-VJ] Importadas ${addedFromSeed} valoraciones base desde loop-ratings.default.json.`);
+    } catch (err) {
+      console.warn('[AETHER-VJ] Error guardando seed en loop-ratings.json:', err.message);
+    }
+  }
+  return result;
 }
 
 let ratingsStore = loadRatingsFromDisk();
