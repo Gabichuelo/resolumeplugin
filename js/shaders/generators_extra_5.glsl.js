@@ -747,9 +747,9 @@ const SHADER_WLP16_ORGANIC_CHROME_TUBE = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.44;
-  vec2 c = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.03 + 0.04 * uChaos);
+  vec2 c = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.02 + 0.03 * uChaos) * smoothstep(0.14, 0.85, length(p));
   vec2 q = p - c;
-  float r = max(length(q), 0.035);
+  float r = max(length(q), 0.045);
   float a = atan(q.y, q.x);
 
   float ridges = 0.5 + 0.5 * cos(a * (14.0 + floor(uComplexity * 14.0)) + 2.2 / r - t * 2.4);

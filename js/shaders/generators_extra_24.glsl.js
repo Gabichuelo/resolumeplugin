@@ -491,7 +491,7 @@ void main() {
   float a = atan(q.y, q.x);
   float r = length(q);
   float rays = pow(max(0.5 + 0.5 * sin(a * 14.0 + t * 0.8), 0.0001), 2.5);
-  float falloff = exp(-r * 1.35) * step(-0.62, p.y);
+  float falloff = exp(-r * 1.35) * smoothstep(-0.78, -0.35, p.y);
   vec3 cAbyss = mix(vec3(0.14, 0.56, 1.0), proPalette(0.54), 0.32);
   vec3 col = cAbyss * (rays * 0.95 + exp(-r * 2.8) * 0.65) * falloff;
 

@@ -10375,9 +10375,9 @@ const SHADER_WLP16_ORGANIC_CHROME_TUBE = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.44;
-  vec2 c = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.03 + 0.04 * uChaos);
+  vec2 c = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.02 + 0.03 * uChaos) * smoothstep(0.14, 0.85, length(p));
   vec2 q = p - c;
-  float r = max(length(q), 0.035);
+  float r = max(length(q), 0.045);
   float a = atan(q.y, q.x);
 
   float ridges = 0.5 + 0.5 * cos(a * (14.0 + floor(uComplexity * 14.0)) + 2.2 / r - t * 2.4);
@@ -22926,7 +22926,7 @@ void main() {
   float t = uTime * 0.48;
   float r = length(p);
   float a = atan(p.y, p.x);
-  vec2 bend = vec2(sin(t * 0.6 + r * 2.5), cos(t * 0.5 + r * 2.0)) * 0.14;
+  vec2 bend = vec2(sin(t * 0.55 + r * 2.4), cos(t * 0.48 + r * 2.1)) * 0.08 * smoothstep(0.10, 0.85, r);
   float z = 0.85 / max(length(p - bend), 0.06) + t * 1.8;
   float angleCells = (a / TAU) * (12.0 + floor(uComplexity * 8.0));
   float chk = sin(angleCells * PI) * sin(z * PI * 1.5);
@@ -28189,7 +28189,7 @@ void main() {
   float a = atan(q.y, q.x);
   float r = length(q);
   float rays = pow(max(0.5 + 0.5 * sin(a * 14.0 + t * 0.8), 0.0001), 2.5);
-  float falloff = exp(-r * 1.35) * step(-0.62, p.y);
+  float falloff = exp(-r * 1.35) * smoothstep(-0.78, -0.35, p.y);
   vec3 cAbyss = mix(vec3(0.14, 0.56, 1.0), proPalette(0.54), 0.32);
   vec3 col = cAbyss * (rays * 0.95 + exp(-r * 2.8) * 0.65) * falloff;
 
@@ -30199,7 +30199,7 @@ void main() {
   float rHead = length(q);
   vec3 cIce = mix(vec3(0.32, 0.88, 1.0), proPalette(0.52), 0.28);
   float tailN = proFbm(vec2(q.x * 2.5 + t * 1.6, q.y * 4.0));
-  float tail = exp(-abs(q.y) * (5.2 - 2.0 * clamp(-q.x, 0.0, 1.0))) * step(q.x, 0.1) * exp(q.x * 0.85);
+  float tail = exp(-abs(q.y) * (5.2 - 2.0 * clamp(-q.x, 0.0, 1.0))) * (1.0 - smoothstep(-0.08, 0.18, q.x)) * exp(min(q.x, 0.18) * 0.85);
   vec3 col = cIce * (tail * (0.45 + 0.9 * tailN) + exp(-rHead * 6.5) * 1.25);
 
   vec3 color = proGrade(col);
@@ -35799,7 +35799,7 @@ void main() {
     float hSeed = hash11(rayId * 1.37 + fl * 17.3);
     float zCoord = depth * (0.85 + fl * 0.45) + t * (2.6 + fl * 1.1) + hSeed * 9.0;
     float streakCell = fract(zCoord * 0.38);
-    float streakMask = smoothstep(0.0, 0.18, streakCell) * smoothstep(0.92, 0.28, streakCell);
+    float streakMask = smoothstep(0.0, 0.18, streakCell) * (1.0 - smoothstep(0.28, 0.92, streakCell));
 
     float rayWidth = mix(0.22, 0.44, uThickness);
     float beam = exp(-aDist / max(rayWidth * 0.35, 0.04)) * streakMask;
@@ -36470,7 +36470,7 @@ void main() {
   float t = uTime * 0.85;
 
   vec2 curveShift = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.06 + 0.12 * uChaos);
-  vec2 q = p - curveShift * smoothstep(0.95, 0.10, length(p));
+  vec2 q = p - curveShift * (1.0 - smoothstep(0.10, 0.95, length(p)));
   float r = length(q);
   float a = atan(q.y, q.x);
 
@@ -40683,34 +40683,34 @@ const PREWARM_GENERATOR_LIMIT = 24;
 
 // Túneles radiales concéntricos con suavizado sutil en el punto de fuga central
 const TUNNEL_PUPIL_IDS = new Set([
-  55, 73, 74, 75, 76, 77, 78, 85, 86, 87, 114, 134, 136, 137, 138, 140,
-  179, 184, 195, 208, 209, 210, 212, 213, 214, 262, 265, 267, 268,
-  269, 270, 271, 272, 275, 301, 339, 364, 366, 432,
-  457, 462, 476, 484, 488, 490, 495, 541, 615, 647, 657, 666, 680, 715, 771,
-  808, 810, 812, 822, 904, 905, 911, 912, 916, 932
+  55, 85, 86, 87, 114, 134, 136, 137, 138, 140, 179, 184, 195, 208, 209, 210, 212, 213, 214, 262,
+  265, 267, 268, 269, 270, 271, 272, 275, 301, 339, 364, 366, 432, 457, 462, 476, 484, 488, 490, 495,
+  541, 615, 647, 657, 666, 680, 715, 771, 808, 810, 812, 822, 904, 905, 911, 912, 916, 932
 ]);
 
-// 166 generadores auditados con figura central solitaria o huecos negros para forzar relleno panorámico
+// 237 generadores auditados con figura central solitaria o huecos negros para forzar relleno panorámico
 const STAGE_FILL_IDS = new Set([
   24, 25, 26, 27, 38, 39, 56, 62, 67, 71, 92, 99, 100, 110, 111, 120, 123, 124, 125, 126, 129, 133, 139, 143, 150,
-  152, 153, 156, 158, 163, 167, 174, 176, 177, 178, 180, 192, 204, 206, 207, 216, 218, 223, 226,
-  232, 237, 243, 245, 246, 281, 284, 285, 286, 287, 288, 289, 291, 292, 296, 297, 307, 311,
-  312, 313, 314, 315, 316, 320, 321, 322, 324, 326, 327, 329, 330, 332, 333, 336, 337, 342, 344,
-  345, 351, 352, 354, 357, 358, 360, 361, 362, 368, 370, 371, 372, 374, 375, 378, 392, 393,
-  399, 400, 408, 409, 410, 411, 412, 413, 414, 416, 418, 419, 420, 421, 422, 423, 424,
-  427, 431, 433, 435, 436, 437, 526, 527, 528, 535, 536, 537, 538, 540, 542, 545, 546, 550, 551,
-  552, 553, 555, 565, 566, 568, 569, 571, 572, 574, 580, 592, 593, 594, 597, 600, 606, 610, 612,
-  614, 616, 617, 620, 622, 626, 628, 631, 648, 658
+  152, 153, 156, 158, 163, 167, 174, 176, 177, 178, 180, 192, 204, 206, 207, 216, 218, 223, 226, 232, 237, 243, 245, 246, 281,
+  284, 285, 286, 287, 288, 289, 291, 292, 296, 297, 307, 311, 312, 313, 314, 315, 316, 320, 321, 322, 324, 326, 327, 329, 330,
+  332, 333, 336, 337, 342, 344, 345, 351, 352, 354, 357, 358, 360, 361, 362, 368, 370, 371, 372, 374, 375, 378, 392, 393, 399,
+  400, 408, 409, 410, 411, 412, 413, 414, 416, 418, 419, 420, 421, 422, 423, 424, 427, 431, 433, 435, 436, 437, 526, 527, 528,
+  535, 536, 537, 538, 540, 542, 545, 546, 550, 551, 552, 553, 555, 565, 566, 568, 569, 571, 572, 574, 580, 592, 593, 594, 597,
+  600, 606, 610, 612, 614, 616, 617, 620, 622, 626, 628, 631, 648, 658, 697, 704, 712, 713, 714, 716, 725, 727, 735, 736, 739,
+  741, 742, 743, 754, 776, 778, 780, 787, 789, 795, 797, 799, 803, 804, 805, 806, 817, 830, 833, 835, 839, 846, 847, 848, 849,
+  850, 852, 864, 865, 866, 867, 868, 886, 902, 903, 914, 915, 923, 929, 930, 934, 939, 945, 948, 949, 950, 957, 964, 969, 994,
+  995, 996, 997, 998, 999, 1000, 1001, 1003, 1005, 1011, 1012, 1013
 ]);
 
 // Loops marcados con "mucho_blanco" -> control anti-deslumbramiento LED y sustitución de blancos quemados por color de paleta
 const ANTI_WHITE_IDS = new Set([
-  50, 69, 107, 365, 385, 388, 396, 397, 424, 426, 427, 429,
-  632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 647
+  50, 69, 107, 365, 385, 388, 396, 397, 424, 426, 427, 429, 632, 633, 634, 635, 636, 637, 638, 639,
+  640, 641, 642, 643, 644, 645, 647, 665, 667, 668, 669, 670, 673, 674, 675, 677, 678, 679, 719, 772,
+  803, 822, 823, 829, 835, 893, 894, 895, 898, 899, 910, 913, 917, 937, 938, 965, 1015
 ]);
 
 // Loops marcados con "pulir_colores" -> boost cromático y contraste escénico rico
-const COLOR_POLISH_IDS = new Set([30, 54, 67, 72, 201, 279, 335, 340]);
+const COLOR_POLISH_IDS = new Set([30, 54, 67, 72, 201, 279, 335, 340, 674, 777]);
 
 // Generadores excluidos del espejo automático para conservar su fondo original intacto (ej. STR16-368 ANILLO PERFORADO)
 const STAGE_FILL_EXCLUDE_IDS = new Set([367]);

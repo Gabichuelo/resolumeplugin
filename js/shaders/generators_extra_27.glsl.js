@@ -366,7 +366,7 @@ void main() {
   float rHead = length(q);
   vec3 cIce = mix(vec3(0.32, 0.88, 1.0), proPalette(0.52), 0.28);
   float tailN = proFbm(vec2(q.x * 2.5 + t * 1.6, q.y * 4.0));
-  float tail = exp(-abs(q.y) * (5.2 - 2.0 * clamp(-q.x, 0.0, 1.0))) * step(q.x, 0.1) * exp(q.x * 0.85);
+  float tail = exp(-abs(q.y) * (5.2 - 2.0 * clamp(-q.x, 0.0, 1.0))) * (1.0 - smoothstep(-0.08, 0.18, q.x)) * exp(min(q.x, 0.18) * 0.85);
   vec3 col = cIce * (tail * (0.45 + 0.9 * tailN) + exp(-rHead * 6.5) * 1.25);
 
   vec3 color = proGrade(col);

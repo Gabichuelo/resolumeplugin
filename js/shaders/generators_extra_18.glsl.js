@@ -57,7 +57,7 @@ void main() {
   float t = uTime * 0.48;
   float r = length(p);
   float a = atan(p.y, p.x);
-  vec2 bend = vec2(sin(t * 0.6 + r * 2.5), cos(t * 0.5 + r * 2.0)) * 0.14;
+  vec2 bend = vec2(sin(t * 0.55 + r * 2.4), cos(t * 0.48 + r * 2.1)) * 0.08 * smoothstep(0.10, 0.85, r);
   float z = 0.85 / max(length(p - bend), 0.06) + t * 1.8;
   float angleCells = (a / TAU) * (12.0 + floor(uComplexity * 8.0));
   float chk = sin(angleCells * PI) * sin(z * PI * 1.5);

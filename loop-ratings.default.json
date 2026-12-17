@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T14:38:21.006Z",
+  "updatedAt": "2026-12-17T18:43:08.068Z",
   "onlyTopFilter": false,
   "minRatingFilter": 3,
   "ratings": {
@@ -4818,6 +4818,14 @@
       "name": "CUENTAS DORADAS",
       "updatedAt": "2026-12-16T12:22:23.764Z"
     },
+    "564": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "ORG16-565",
+      "name": "FILIGRANA SEDA",
+      "updatedAt": "2026-12-17T18:15:35.091Z"
+    },
     "565": {
       "score": 3,
       "tags": [
@@ -5708,6 +5716,3148 @@
       "code": "SYN16-660",
       "name": "MURO SERVIDOR",
       "updatedAt": "2026-12-16T12:39:34.002Z"
+    },
+    "660": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-661",
+      "name": "KHUFU HORIZONTE",
+      "updatedAt": "2026-12-17T18:15:39.706Z"
+    },
+    "661": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-662",
+      "name": "HÉLICE ADN",
+      "updatedAt": "2026-12-17T18:15:41.467Z"
+    },
+    "662": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-663",
+      "name": "CIUDAD GLOBAL",
+      "updatedAt": "2026-12-17T18:15:43.389Z"
+    },
+    "663": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "SYN16-664",
+      "name": "RED GLOBAL",
+      "updatedAt": "2026-12-17T18:15:45.606Z"
+    },
+    "664": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DRK16-665",
+      "name": "ESPIRAL B&W",
+      "updatedAt": "2026-12-17T18:15:47.572Z"
+    },
+    "665": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco",
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "DRK16-666",
+      "name": "MOIRÉ B&W",
+      "updatedAt": "2026-12-17T18:15:52.594Z"
+    },
+    "666": {
+      "score": 2,
+      "tags": [],
+      "note": "El agujero no está centrado",
+      "code": "DRK16-667",
+      "name": "TÚNEL DAMERO",
+      "updatedAt": "2026-12-17T18:16:08.424Z"
+    },
+    "667": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DRK16-668",
+      "name": "AROS OP-ART",
+      "updatedAt": "2026-12-17T18:16:21.478Z"
+    },
+    "668": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DRK16-669",
+      "name": "ZIGZAG OP-ART",
+      "updatedAt": "2026-12-17T18:16:26.968Z"
+    },
+    "669": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DRK16-670",
+      "name": "DIAMANTE OP-ART",
+      "updatedAt": "2026-12-17T18:16:29.283Z"
+    },
+    "670": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DRK16-671",
+      "name": "LAMAS B&W",
+      "updatedAt": "2026-12-17T18:16:31.542Z"
+    },
+    "671": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DRK16-672",
+      "name": "BLINK TÚNEL",
+      "updatedAt": "2026-12-17T18:16:34.251Z"
+    },
+    "672": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DRK16-673",
+      "name": "BRIGHT BEAT",
+      "updatedAt": "2026-12-17T18:16:36.308Z"
+    },
+    "673": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DRK16-674",
+      "name": "ESFERA LUNARES",
+      "updatedAt": "2026-12-17T18:16:55.792Z"
+    },
+    "674": {
+      "score": 3,
+      "tags": [
+        "pulir_colores",
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DRK16-675",
+      "name": "TUBO ESPIRAL",
+      "updatedAt": "2026-12-17T18:17:17.099Z"
+    },
+    "675": {
+      "score": 3,
+      "tags": [
+        "repetitivo",
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DRK16-676",
+      "name": "ESCHER BEAT",
+      "updatedAt": "2026-12-17T18:17:21.806Z"
+    },
+    "676": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DRK16-677",
+      "name": "PIRÁMIDES B&W",
+      "updatedAt": "2026-12-17T18:17:24.687Z"
+    },
+    "677": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DRK16-678",
+      "name": "COPO B&W",
+      "updatedAt": "2026-12-17T18:17:27.756Z"
+    },
+    "678": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DRK16-679",
+      "name": "SQUARATION",
+      "updatedAt": "2026-12-17T18:17:31.194Z"
+    },
+    "679": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DRK16-680",
+      "name": "LENTE ÓPTICA",
+      "updatedAt": "2026-12-17T18:17:34.211Z"
+    },
+    "680": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-681",
+      "name": "BLOCK HOLE",
+      "updatedAt": "2026-12-17T18:17:36.953Z"
+    },
+    "681": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-682",
+      "name": "ESCUADRAS LED",
+      "updatedAt": "2026-12-17T18:17:38.745Z"
+    },
+    "682": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-683",
+      "name": "ESCLUSA HEX",
+      "updatedAt": "2026-12-17T18:17:40.902Z"
+    },
+    "683": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-684",
+      "name": "EVENT HORIZON",
+      "updatedAt": "2026-12-17T18:17:44.624Z"
+    },
+    "684": {
+      "score": 2,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "WRM16-685",
+      "name": "TRINCHERA 3D",
+      "updatedAt": "2026-12-17T18:17:59.496Z"
+    },
+    "685": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-686",
+      "name": "CURVAS EXTREMA",
+      "updatedAt": "2026-12-17T18:18:02.769Z"
+    },
+    "686": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-687",
+      "name": "BURBUJA RIPPLE",
+      "updatedAt": "2026-12-17T18:18:04.793Z"
+    },
+    "687": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-688",
+      "name": "COSENO TRAVEL",
+      "updatedAt": "2026-12-17T18:18:06.693Z"
+    },
+    "688": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-689",
+      "name": "GLOBULAR SPIN",
+      "updatedAt": "2026-12-17T18:18:08.397Z"
+    },
+    "689": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-690",
+      "name": "ESPIRAL LATERAL",
+      "updatedAt": "2026-12-17T18:18:13.781Z"
+    },
+    "690": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-691",
+      "name": "VECTOR BAUHAUS",
+      "updatedAt": "2026-12-17T18:18:17.921Z"
+    },
+    "691": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-692",
+      "name": "MIRA VECTOR",
+      "updatedAt": "2026-12-17T18:18:22.128Z"
+    },
+    "692": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-693",
+      "name": "BIT BLASTER",
+      "updatedAt": "2026-12-17T18:18:24.286Z"
+    },
+    "693": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-694",
+      "name": "ESTRELLA CALIBRE",
+      "updatedAt": "2026-12-17T18:18:26.119Z"
+    },
+    "694": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-695",
+      "name": "FUEGO Y HIELO",
+      "updatedAt": "2026-12-17T18:18:30.380Z"
+    },
+    "695": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "WRM16-696",
+      "name": "MANIC COLORS",
+      "updatedAt": "2026-12-17T18:18:32.348Z"
+    },
+    "696": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-697",
+      "name": "GIRO GIMBAL",
+      "updatedAt": "2026-12-17T18:18:34.175Z"
+    },
+    "697": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "GMB16-698",
+      "name": "TRIPLE GIRO",
+      "updatedAt": "2026-12-17T18:18:41.658Z"
+    },
+    "698": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-699",
+      "name": "TÚNEL GIMBAL",
+      "updatedAt": "2026-12-17T18:18:45.095Z"
+    },
+    "699": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-700",
+      "name": "PÉNDULO GIRO",
+      "updatedAt": "2026-12-17T18:18:49.264Z"
+    },
+    "700": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-701",
+      "name": "CUBOS GIMBAL",
+      "updatedAt": "2026-12-17T18:18:51.731Z"
+    },
+    "701": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-702",
+      "name": "PILARES GIMBAL",
+      "updatedAt": "2026-12-17T18:18:56.856Z"
+    },
+    "702": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-703",
+      "name": "CORREDOR GIRO",
+      "updatedAt": "2026-12-17T18:18:58.520Z"
+    },
+    "703": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-704",
+      "name": "COSTILLAS 3D",
+      "updatedAt": "2026-12-17T18:19:00.604Z"
+    },
+    "704": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "GMB16-705",
+      "name": "ASPAS GIMBAL",
+      "updatedAt": "2026-12-17T18:19:03.782Z"
+    },
+    "705": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-706",
+      "name": "ARCOS STAGE",
+      "updatedAt": "2026-12-17T18:19:07.035Z"
+    },
+    "706": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-707",
+      "name": "CRUZ SLIDER",
+      "updatedAt": "2026-12-17T18:19:09.320Z"
+    },
+    "707": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-708",
+      "name": "ESFERA CORTES",
+      "updatedAt": "2026-12-17T18:19:12.249Z"
+    },
+    "708": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-709",
+      "name": "CÁSCARAS 3D",
+      "updatedAt": "2026-12-17T18:19:14.412Z"
+    },
+    "709": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-710",
+      "name": "NÚCLEO GIMBAL",
+      "updatedAt": "2026-12-17T18:19:16.263Z"
+    },
+    "710": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-711",
+      "name": "PRISMAS △",
+      "updatedAt": "2026-12-17T18:19:18.269Z"
+    },
+    "711": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "GMB16-712",
+      "name": "TÚNEL △ GIRO",
+      "updatedAt": "2026-12-17T18:19:19.921Z"
+    },
+    "712": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FRX16-713",
+      "name": "NAUTILUS ORO",
+      "updatedAt": "2026-12-17T18:19:23.698Z"
+    },
+    "713": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FRX16-714",
+      "name": "AMMONITE NEÓN",
+      "updatedAt": "2026-12-17T18:19:26.784Z"
+    },
+    "714": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FRX16-715",
+      "name": "HELECHO C4D",
+      "updatedAt": "2026-12-17T18:19:30.833Z"
+    },
+    "715": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FRX16-716",
+      "name": "CARACOLA ACERO",
+      "updatedAt": "2026-12-17T18:19:34.063Z"
+    },
+    "716": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FRX16-717",
+      "name": "ANÉMONA RUBÍ",
+      "updatedAt": "2026-12-17T18:19:38.315Z"
+    },
+    "717": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FRX16-718",
+      "name": "CONCHA ALIEN",
+      "updatedAt": "2026-12-17T18:19:41.440Z"
+    },
+    "718": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "FRX16-719",
+      "name": "ABISMO ESPIRAL",
+      "updatedAt": "2026-12-17T18:19:44.592Z"
+    },
+    "719": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "FRX16-720",
+      "name": "TURBINA CROMO",
+      "updatedAt": "2026-12-17T18:19:47.765Z"
+    },
+    "720": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FRX16-721",
+      "name": "GOTAS ECLIPSE",
+      "updatedAt": "2026-12-17T18:19:50.594Z"
+    },
+    "721": {
+      "score": 4,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "FRX16-722",
+      "name": "SUELO FRACTAL",
+      "updatedAt": "2026-12-17T18:19:54.401Z"
+    },
+    "722": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FRX16-723",
+      "name": "PASILLO HEX",
+      "updatedAt": "2026-12-17T18:20:04.541Z"
+    },
+    "723": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FRX16-724",
+      "name": "TRISCAPE △",
+      "updatedAt": "2026-12-17T18:20:07.399Z"
+    },
+    "724": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FRX16-725",
+      "name": "CIUDADELA 3D",
+      "updatedAt": "2026-12-17T18:20:10.487Z"
+    },
+    "725": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FRX16-726",
+      "name": "ESFERA WEB 3D",
+      "updatedAt": "2026-12-17T18:20:15.180Z"
+    },
+    "726": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FRX16-727",
+      "name": "TENTÁCULOS 3D",
+      "updatedAt": "2026-12-17T18:20:18.330Z"
+    },
+    "727": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FRX16-728",
+      "name": "ENGRANAJE 3D",
+      "updatedAt": "2026-12-17T18:20:21.642Z"
+    },
+    "728": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "MCH16-729",
+      "name": "PISTÓN BASS",
+      "updatedAt": "2026-12-17T18:20:24.166Z"
+    },
+    "729": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "MCH16-730",
+      "name": "TURBINA DIG45",
+      "updatedAt": "2026-12-17T18:20:26.805Z"
+    },
+    "730": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "MCH16-731",
+      "name": "GOLDEN GATE",
+      "updatedAt": "2026-12-17T18:20:35.735Z"
+    },
+    "731": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "MCH16-732",
+      "name": "HARVESTER CORE",
+      "updatedAt": "2026-12-17T18:20:38.346Z"
+    },
+    "732": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "MCH16-733",
+      "name": "BÓVEDA MECHA",
+      "updatedAt": "2026-12-17T18:20:40.141Z"
+    },
+    "733": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "MCH16-734",
+      "name": "STAR WAR GATE",
+      "updatedAt": "2026-12-17T18:20:42.108Z"
+    },
+    "734": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "MCH16-735",
+      "name": "PULSE SPHERE",
+      "updatedAt": "2026-12-17T18:20:44.396Z"
+    },
+    "735": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MCH16-736",
+      "name": "RED PULSAR",
+      "updatedAt": "2026-12-17T18:20:47.938Z"
+    },
+    "736": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MCH16-737",
+      "name": "SPACE STATION",
+      "updatedAt": "2026-12-17T18:20:51.430Z"
+    },
+    "737": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "MCH16-738",
+      "name": "BEAT SHUTTLE",
+      "updatedAt": "2026-12-17T18:20:54.664Z"
+    },
+    "738": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MCH16-739",
+      "name": "SAPPHIRE BLOBS",
+      "updatedAt": "2026-12-17T18:20:57.943Z"
+    },
+    "739": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MCH16-740",
+      "name": "PAN GROW 3D",
+      "updatedAt": "2026-12-17T18:21:00.364Z"
+    },
+    "740": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MCH16-741",
+      "name": "PISTÓN ZOOM",
+      "updatedAt": "2026-12-17T18:21:02.722Z"
+    },
+    "741": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MCH16-742",
+      "name": "SQUARE STEPS",
+      "updatedAt": "2026-12-17T18:21:07.488Z"
+    },
+    "742": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MCH16-743",
+      "name": "ALTERED CARBON",
+      "updatedAt": "2026-12-17T18:21:10.292Z"
+    },
+    "743": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "MCH16-744",
+      "name": "UV TANGO",
+      "updatedAt": "2026-12-17T18:21:14.220Z"
+    },
+    "744": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-745",
+      "name": "MARCO ÁMBAR",
+      "updatedAt": "2026-12-17T18:21:16.307Z"
+    },
+    "745": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-746",
+      "name": "ROMBOS PUNTOS",
+      "updatedAt": "2026-12-17T18:21:18.100Z"
+    },
+    "746": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-747",
+      "name": "POZO CUADROS",
+      "updatedAt": "2026-12-17T18:21:19.623Z"
+    },
+    "747": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-748",
+      "name": "CUBOS WIRE",
+      "updatedAt": "2026-12-17T18:21:21.196Z"
+    },
+    "748": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-749",
+      "name": "TÚNEL DORADO",
+      "updatedAt": "2026-12-17T18:21:23.040Z"
+    },
+    "749": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-750",
+      "name": "ESPIRAL □",
+      "updatedAt": "2026-12-17T18:21:26.254Z"
+    },
+    "750": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-751",
+      "name": "GLITCH □",
+      "updatedAt": "2026-12-17T18:21:30.124Z"
+    },
+    "751": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-752",
+      "name": "HACES ÁMBAR",
+      "updatedAt": "2026-12-17T18:21:36.160Z"
+    },
+    "752": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-753",
+      "name": "RETRO SPIRAL",
+      "updatedAt": "2026-12-17T18:21:38.376Z"
+    },
+    "753": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-754",
+      "name": "RETRO TARGET",
+      "updatedAt": "2026-12-17T18:21:41.233Z"
+    },
+    "754": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "SQR16-755",
+      "name": "ZAFIRO CHEVRON",
+      "updatedAt": "2026-12-17T18:21:44.658Z"
+    },
+    "755": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-756",
+      "name": "ZAFIRO X-BEAM",
+      "updatedAt": "2026-12-17T18:21:46.671Z"
+    },
+    "756": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-757",
+      "name": "TÚNEL ZAFIRO",
+      "updatedAt": "2026-12-17T18:21:48.454Z"
+    },
+    "757": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-758",
+      "name": "△ INVERTIDO",
+      "updatedAt": "2026-12-17T18:21:50.129Z"
+    },
+    "758": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SQR16-759",
+      "name": "OCTAEDRO SYNTH",
+      "updatedAt": "2026-12-17T18:21:52.594Z"
+    },
+    "759": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "SQR16-760",
+      "name": "TRAMA LÁSER",
+      "updatedAt": "2026-12-17T18:21:57.066Z"
+    },
+    "760": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-761",
+      "name": "COLOR TUBE",
+      "updatedAt": "2026-12-17T18:21:58.789Z"
+    },
+    "761": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-762",
+      "name": "DUAL BANDS",
+      "updatedAt": "2026-12-17T18:22:00.370Z"
+    },
+    "762": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-763",
+      "name": "FLASH CUBE",
+      "updatedAt": "2026-12-17T18:22:02.647Z"
+    },
+    "763": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-764",
+      "name": "FRUITLOOP HALO",
+      "updatedAt": "2026-12-17T18:22:04.756Z"
+    },
+    "764": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-765",
+      "name": "GREEN KILO",
+      "updatedAt": "2026-12-17T18:22:06.963Z"
+    },
+    "765": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-766",
+      "name": "LED TRAVELLER",
+      "updatedAt": "2026-12-17T18:22:08.855Z"
+    },
+    "766": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "ORB16-767",
+      "name": "LIGHT ROTATION",
+      "updatedAt": "2026-12-17T18:22:12.150Z"
+    },
+    "767": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-768",
+      "name": "LITE-BRITE",
+      "updatedAt": "2026-12-17T18:22:14.198Z"
+    },
+    "768": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "ORB16-769",
+      "name": "LIVE LITE",
+      "updatedAt": "2026-12-17T18:22:21.343Z"
+    },
+    "769": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "ORB16-770",
+      "name": "ROLLING ALONG",
+      "updatedAt": "2026-12-17T18:22:25.442Z"
+    },
+    "770": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-771",
+      "name": "SIDE FLASHER",
+      "updatedAt": "2026-12-17T18:22:27.447Z"
+    },
+    "771": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-772",
+      "name": "SUN BANDS",
+      "updatedAt": "2026-12-17T18:22:29.086Z"
+    },
+    "772": {
+      "score": 2,
+      "tags": [
+        "repetitivo",
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "ORB16-773",
+      "name": "TUBULAR LIGHTS",
+      "updatedAt": "2026-12-17T18:22:32.857Z"
+    },
+    "773": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-774",
+      "name": "STAGE LED WALL",
+      "updatedAt": "2026-12-17T18:22:36.436Z"
+    },
+    "774": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-775",
+      "name": "CROSS STAGE",
+      "updatedAt": "2026-12-17T18:22:42.319Z"
+    },
+    "775": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "ORB16-776",
+      "name": "RAINBOW KICK",
+      "updatedAt": "2026-12-17T18:22:46.004Z"
+    },
+    "776": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RBG16-777",
+      "name": "TRUSS RUBÍ ADN",
+      "updatedAt": "2026-12-17T18:22:49.870Z"
+    },
+    "777": {
+      "score": 3,
+      "tags": [
+        "pulir_colores"
+      ],
+      "note": "",
+      "code": "RBG16-778",
+      "name": "PASILLO RUBÍ",
+      "updatedAt": "2026-12-17T18:22:55.273Z"
+    },
+    "778": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "RBG16-779",
+      "name": "CORAZÓN ECG",
+      "updatedAt": "2026-12-17T18:23:01.923Z"
+    },
+    "779": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RBG16-780",
+      "name": "HEX RUBÍ",
+      "updatedAt": "2026-12-17T18:23:03.744Z"
+    },
+    "780": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "RBG16-781",
+      "name": "REACTOR RUBÍ",
+      "updatedAt": "2026-12-17T18:23:10.497Z"
+    },
+    "781": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RBG16-782",
+      "name": "POZO RUBÍ",
+      "updatedAt": "2026-12-17T18:23:13.504Z"
+    },
+    "782": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "RBG16-783",
+      "name": "CÚPULAS RUBÍ",
+      "updatedAt": "2026-12-17T18:23:16.271Z"
+    },
+    "783": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RBG16-784",
+      "name": "PORTAL OJO",
+      "updatedAt": "2026-12-17T18:23:19.103Z"
+    },
+    "784": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "RBG16-785",
+      "name": "TÓTEM SUBS",
+      "updatedAt": "2026-12-17T18:23:21.984Z"
+    },
+    "785": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "RBG16-786",
+      "name": "MURO SUBS RUBÍ",
+      "updatedAt": "2026-12-17T18:23:25.147Z"
+    },
+    "786": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RBG16-787",
+      "name": "COSTILLAS RUBÍ",
+      "updatedAt": "2026-12-17T18:23:28.347Z"
+    },
+    "787": {
+      "score": 3,
+      "tags": [
+        "huecos_negros",
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "RBG16-788",
+      "name": "RED RUBÍ",
+      "updatedAt": "2026-12-17T18:23:33.469Z"
+    },
+    "788": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RBG16-789",
+      "name": "TRUSS X NEÓN",
+      "updatedAt": "2026-12-17T18:23:36.385Z"
+    },
+    "789": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RBG16-790",
+      "name": "ARCO TRUSS",
+      "updatedAt": "2026-12-17T18:23:42.675Z"
+    },
+    "790": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RBG16-791",
+      "name": "TECHO NEÓN",
+      "updatedAt": "2026-12-17T18:23:44.623Z"
+    },
+    "791": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RBG16-792",
+      "name": "PORTAL TRUSS",
+      "updatedAt": "2026-12-17T18:23:47.849Z"
+    },
+    "792": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "EQX16-793",
+      "name": "BEATEN EQ",
+      "updatedAt": "2026-12-17T18:23:53.250Z"
+    },
+    "793": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQX16-794",
+      "name": "CUBE SPLIT EQ",
+      "updatedAt": "2026-12-17T18:23:58.941Z"
+    },
+    "794": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQX16-795",
+      "name": "CUBIC EQ",
+      "updatedAt": "2026-12-17T18:24:04.159Z"
+    },
+    "795": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "EQX16-796",
+      "name": "DISCO EQ",
+      "updatedAt": "2026-12-17T18:24:07.631Z"
+    },
+    "796": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQX16-797",
+      "name": "DISCO HEX EQ",
+      "updatedAt": "2026-12-17T18:24:09.493Z"
+    },
+    "797": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "EQX16-798",
+      "name": "ELECTRIC BEAT",
+      "updatedAt": "2026-12-17T18:24:13.998Z"
+    },
+    "798": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQX16-799",
+      "name": "WIRE WAVE EQ",
+      "updatedAt": "2026-12-17T18:24:16.428Z"
+    },
+    "799": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "EQX16-800",
+      "name": "ENDLESS EQ",
+      "updatedAt": "2026-12-17T18:24:21.331Z"
+    },
+    "800": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQX16-801",
+      "name": "EQ WALL LED",
+      "updatedAt": "2026-12-17T18:24:23.288Z"
+    },
+    "801": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "EQX16-802",
+      "name": "ECHOLINE HORIZ",
+      "updatedAt": "2026-12-17T18:24:27.638Z"
+    },
+    "802": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQX16-803",
+      "name": "ECHOLINE TÚNEL",
+      "updatedAt": "2026-12-17T18:24:29.358Z"
+    },
+    "803": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "EQX16-804",
+      "name": "GLOWING STARS",
+      "updatedAt": "2026-12-17T18:24:34.928Z"
+    },
+    "804": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "EQX16-805",
+      "name": "STAR RING",
+      "updatedAt": "2026-12-17T18:24:38.855Z"
+    },
+    "805": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "EQX16-806",
+      "name": "CORE REACTOR",
+      "updatedAt": "2026-12-17T18:24:41.698Z"
+    },
+    "806": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "EQX16-807",
+      "name": "ABANICO EQ",
+      "updatedAt": "2026-12-17T18:24:44.289Z"
+    },
+    "807": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "EQX16-808",
+      "name": "AUDIO MATRIX",
+      "updatedAt": "2026-12-17T18:24:46.102Z"
+    },
+    "808": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-809",
+      "name": "PIXEL TRIP",
+      "updatedAt": "2026-12-17T18:24:50.669Z"
+    },
+    "809": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-810",
+      "name": "RAINBOW FABRIC",
+      "updatedAt": "2026-12-17T18:24:52.408Z"
+    },
+    "810": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-811",
+      "name": "REFLECTION TUN",
+      "updatedAt": "2026-12-17T18:24:54.615Z"
+    },
+    "811": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-812",
+      "name": "SHAPE CHAMBER",
+      "updatedAt": "2026-12-17T18:24:56.245Z"
+    },
+    "812": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-813",
+      "name": "TOO TWISTED",
+      "updatedAt": "2026-12-17T18:24:57.693Z"
+    },
+    "813": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-814",
+      "name": "TRIAGON AZUL",
+      "updatedAt": "2026-12-17T18:25:00.377Z"
+    },
+    "814": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-815",
+      "name": "TUBE STREAKING",
+      "updatedAt": "2026-12-17T18:25:03.226Z"
+    },
+    "815": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-816",
+      "name": "TUNNEL BLOCKED",
+      "updatedAt": "2026-12-17T18:25:04.783Z"
+    },
+    "816": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-817",
+      "name": "TUNNEL CONNEX",
+      "updatedAt": "2026-12-17T18:25:06.809Z"
+    },
+    "817": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "TUN16-818",
+      "name": "BOXES GLITCH",
+      "updatedAt": "2026-12-17T18:25:11.301Z"
+    },
+    "818": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "TUN16-819",
+      "name": "ELEMENT CHEVRON",
+      "updatedAt": "2026-12-17T18:25:15.795Z"
+    },
+    "819": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-820",
+      "name": "FLAT CIRCLE",
+      "updatedAt": "2026-12-17T18:25:18.353Z"
+    },
+    "820": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-821",
+      "name": "SPHERES PORTAL",
+      "updatedAt": "2026-12-17T18:25:25.202Z"
+    },
+    "821": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "TUN16-822",
+      "name": "BOKEH SPIRAL",
+      "updatedAt": "2026-12-17T18:25:26.909Z"
+    },
+    "822": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "TUN16-823",
+      "name": "TELARAÑA 3D",
+      "updatedAt": "2026-12-17T18:25:30.433Z"
+    },
+    "823": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "TUN16-824",
+      "name": "HIPER-RED WIRE",
+      "updatedAt": "2026-12-17T18:25:34.948Z"
+    },
+    "824": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "DKM16-825",
+      "name": "OH CARBONO",
+      "updatedAt": "2026-12-17T18:25:40.273Z"
+    },
+    "825": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DKM16-826",
+      "name": "AURAL SLICE",
+      "updatedAt": "2026-12-17T18:25:45.760Z"
+    },
+    "826": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DKM16-827",
+      "name": "CASCADA DARK",
+      "updatedAt": "2026-12-17T18:25:47.754Z"
+    },
+    "827": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DKM16-828",
+      "name": "EASY FLOW",
+      "updatedAt": "2026-12-17T18:25:49.593Z"
+    },
+    "828": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DKM16-829",
+      "name": "FLUID GRID",
+      "updatedAt": "2026-12-17T18:25:51.181Z"
+    },
+    "829": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DKM16-830",
+      "name": "INVERSIÓN B&W",
+      "updatedAt": "2026-12-17T18:25:58.263Z"
+    },
+    "830": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DKM16-831",
+      "name": "MIRKURIE ORB",
+      "updatedAt": "2026-12-17T18:26:00.505Z"
+    },
+    "831": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "DKM16-832",
+      "name": "PETROL SHEEN",
+      "updatedAt": "2026-12-17T18:26:02.727Z"
+    },
+    "832": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DKM16-833",
+      "name": "SKY CUBISM",
+      "updatedAt": "2026-12-17T18:26:04.499Z"
+    },
+    "833": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "DKM16-834",
+      "name": "SOLAR THORNS",
+      "updatedAt": "2026-12-17T18:26:08.620Z"
+    },
+    "834": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "DKM16-835",
+      "name": "ROLLING DARK",
+      "updatedAt": "2026-12-17T18:26:10.318Z"
+    },
+    "835": {
+      "score": 3,
+      "tags": [
+        "huecos_negros",
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "DKM16-836",
+      "name": "THE INTERWEB",
+      "updatedAt": "2026-12-17T18:26:16.080Z"
+    },
+    "836": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "DKM16-837",
+      "name": "NEO-GLITCH I",
+      "updatedAt": "2026-12-17T18:26:20.194Z"
+    },
+    "837": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos",
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "DKM16-838",
+      "name": "NEO-GLITCH II",
+      "updatedAt": "2026-12-17T18:26:26.085Z"
+    },
+    "838": {
+      "score": 0,
+      "tags": [],
+      "note": "",
+      "code": "DKM16-839",
+      "name": "NEO-GLITCH SCAN",
+      "updatedAt": "2026-12-17T18:26:29.248Z"
+    },
+    "839": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "DKM16-840",
+      "name": "MONOLITO MATE",
+      "updatedAt": "2026-12-17T18:26:35.991Z"
+    },
+    "840": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "TRC16-841",
+      "name": "AETHER PLUME",
+      "updatedAt": "2026-12-17T18:26:39.932Z"
+    },
+    "841": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TRC16-842",
+      "name": "BRAIDED CROMO",
+      "updatedAt": "2026-12-17T18:26:43.225Z"
+    },
+    "842": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "TRC16-843",
+      "name": "CHAKRA RAYOS",
+      "updatedAt": "2026-12-17T18:26:47.933Z"
+    },
+    "843": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TRC16-844",
+      "name": "CLUSTER STRIPS",
+      "updatedAt": "2026-12-17T18:26:51.204Z"
+    },
+    "844": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "TRC16-845",
+      "name": "CUBE TRAILS",
+      "updatedAt": "2026-12-17T18:26:55.160Z"
+    },
+    "845": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "TRC16-846",
+      "name": "ELECTRIC CHASE",
+      "updatedAt": "2026-12-17T18:27:07.286Z"
+    },
+    "846": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "TRC16-847",
+      "name": "ENTANGLED ORO",
+      "updatedAt": "2026-12-17T18:27:11.652Z"
+    },
+    "847": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "TRC16-848",
+      "name": "NUDO EZEE",
+      "updatedAt": "2026-12-17T18:27:14.658Z"
+    },
+    "848": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "TRC16-849",
+      "name": "FLAME TRAILS",
+      "updatedAt": "2026-12-17T18:27:17.707Z"
+    },
+    "849": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "TRC16-850",
+      "name": "FLOURISH SEDA",
+      "updatedAt": "2026-12-17T18:27:19.797Z"
+    },
+    "850": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "TRC16-851",
+      "name": "FLOW SPACE",
+      "updatedAt": "2026-12-17T18:27:22.177Z"
+    },
+    "851": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "TRC16-852",
+      "name": "INFINITE FLOW",
+      "updatedAt": "2026-12-17T18:27:28.669Z"
+    },
+    "852": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "TRC16-853",
+      "name": "LIGHT KNOT",
+      "updatedAt": "2026-12-17T18:27:31.420Z"
+    },
+    "853": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TRC16-854",
+      "name": "ORGANIC FLOW",
+      "updatedAt": "2026-12-17T18:27:33.218Z"
+    },
+    "854": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "TRC16-855",
+      "name": "HELIX STREAMS",
+      "updatedAt": "2026-12-17T18:27:34.844Z"
+    },
+    "855": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "TRC16-856",
+      "name": "COMET WEAVE",
+      "updatedAt": "2026-12-17T18:27:37.484Z"
+    },
+    "856": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-857",
+      "name": "TEMPLO ESMERALDA",
+      "updatedAt": "2026-12-17T18:27:39.684Z"
+    },
+    "857": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-858",
+      "name": "SANCTUM RUBÍ",
+      "updatedAt": "2026-12-17T18:27:41.709Z"
+    },
+    "858": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-859",
+      "name": "GOLDEN LOTUS",
+      "updatedAt": "2026-12-17T18:27:43.333Z"
+    },
+    "859": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-860",
+      "name": "COBALT KALEIDO",
+      "updatedAt": "2026-12-17T18:27:45.388Z"
+    },
+    "860": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-861",
+      "name": "ALTAR OBSIDIANA",
+      "updatedAt": "2026-12-17T18:27:50.358Z"
+    },
+    "861": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-862",
+      "name": "STAR VAULT",
+      "updatedAt": "2026-12-17T18:27:51.837Z"
+    },
+    "862": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-863",
+      "name": "CATEDRAL PRISMA",
+      "updatedAt": "2026-12-17T18:27:53.319Z"
+    },
+    "863": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-864",
+      "name": "ASTROLABIO 3D",
+      "updatedAt": "2026-12-17T18:27:54.853Z"
+    },
+    "864": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "INT16-865",
+      "name": "BOKEH ORO",
+      "updatedAt": "2026-12-17T18:27:58.034Z"
+    },
+    "865": {
+      "score": 2,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "INT16-866",
+      "name": "BOKEH VIOLETA",
+      "updatedAt": "2026-12-17T18:28:15.375Z"
+    },
+    "866": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "INT16-867",
+      "name": "HÉLICE NODOS",
+      "updatedAt": "2026-12-17T18:28:20.845Z"
+    },
+    "867": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "INT16-868",
+      "name": "FALLING SUN",
+      "updatedAt": "2026-12-17T18:28:26.319Z"
+    },
+    "868": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "INT16-869",
+      "name": "CENTER SPIRAL",
+      "updatedAt": "2026-12-17T18:28:32.434Z"
+    },
+    "869": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-870",
+      "name": "DIGIDRIFT",
+      "updatedAt": "2026-12-17T18:28:34.209Z"
+    },
+    "870": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-871",
+      "name": "ASTRO HORIZON",
+      "updatedAt": "2026-12-17T18:28:35.811Z"
+    },
+    "871": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "INT16-872",
+      "name": "PORTAL ASTRO",
+      "updatedAt": "2026-12-17T18:28:37.506Z"
+    },
+    "872": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "RAD16-873",
+      "name": "SEDA SAMILOT",
+      "updatedAt": "2026-12-17T18:28:49.478Z"
+    },
+    "873": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-874",
+      "name": "SEDA PURTIP",
+      "updatedAt": "2026-12-17T18:28:56.107Z"
+    },
+    "874": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-875",
+      "name": "PURPLERAT SEDA",
+      "updatedAt": "2026-12-17T18:28:57.958Z"
+    },
+    "875": {
+      "score": 2,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "RAD16-876",
+      "name": "RADIAL PHOTONS",
+      "updatedAt": "2026-12-17T18:29:01.608Z"
+    },
+    "876": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-877",
+      "name": "SPILLED PALETTE",
+      "updatedAt": "2026-12-17T18:29:04.162Z"
+    },
+    "877": {
+      "score": 3,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "RAD16-878",
+      "name": "ABYSS SHINE",
+      "updatedAt": "2026-12-17T18:29:08.358Z"
+    },
+    "878": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-879",
+      "name": "AQUA HORIZON",
+      "updatedAt": "2026-12-17T18:29:10.514Z"
+    },
+    "879": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-880",
+      "name": "CENTER PT",
+      "updatedAt": "2026-12-17T18:29:12.331Z"
+    },
+    "880": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-881",
+      "name": "DEEP EMISSION",
+      "updatedAt": "2026-12-17T18:29:14.097Z"
+    },
+    "881": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-882",
+      "name": "FLAME CURTAIN",
+      "updatedAt": "2026-12-17T18:29:15.832Z"
+    },
+    "882": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-883",
+      "name": "BOKEH & RAYS",
+      "updatedAt": "2026-12-17T18:29:17.582Z"
+    },
+    "883": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-884",
+      "name": "GOLDEN LIGHT",
+      "updatedAt": "2026-12-17T18:29:19.026Z"
+    },
+    "884": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-885",
+      "name": "MONARCH BEAMS",
+      "updatedAt": "2026-12-17T18:29:21.024Z"
+    },
+    "885": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-886",
+      "name": "CRISSX ORO/AZUL",
+      "updatedAt": "2026-12-17T18:29:22.737Z"
+    },
+    "886": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RAD16-887",
+      "name": "CORNER POSTS",
+      "updatedAt": "2026-12-17T18:29:26.811Z"
+    },
+    "887": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RAD16-888",
+      "name": "SOLRING BANDS",
+      "updatedAt": "2026-12-17T18:29:28.563Z"
+    },
+    "888": {
+      "score": 2,
+      "tags": [
+        "repetitivo",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "FLX16-889",
+      "name": "BLINDER WALL",
+      "updatedAt": "2026-12-17T18:29:34.157Z"
+    },
+    "889": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FLX16-890",
+      "name": "BLINDER CROSS",
+      "updatedAt": "2026-12-17T18:29:36.718Z"
+    },
+    "890": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "FLX16-891",
+      "name": "SPARSE LAMP",
+      "updatedAt": "2026-12-17T18:29:38.654Z"
+    },
+    "891": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "FLX16-892",
+      "name": "MOVING HEADS",
+      "updatedAt": "2026-12-17T18:29:44.543Z"
+    },
+    "892": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "FLX16-893",
+      "name": "DUAL SWEEP",
+      "updatedAt": "2026-12-17T18:29:49.350Z"
+    },
+    "893": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "FLX16-894",
+      "name": "AUDIO FOCUS",
+      "updatedAt": "2026-12-17T18:29:52.658Z"
+    },
+    "894": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "FLX16-895",
+      "name": "BEAT SLICER",
+      "updatedAt": "2026-12-17T18:29:54.596Z"
+    },
+    "895": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "FLX16-896",
+      "name": "GHOST METERS",
+      "updatedAt": "2026-12-17T18:29:56.956Z"
+    },
+    "896": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FLX16-897",
+      "name": "IRIS BEAT",
+      "updatedAt": "2026-12-17T18:29:59.523Z"
+    },
+    "897": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "FLX16-898",
+      "name": "MARCHING BEAT",
+      "updatedAt": "2026-12-17T18:30:05.333Z"
+    },
+    "898": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "FLX16-899",
+      "name": "OSCILLOPSIA",
+      "updatedAt": "2026-12-17T18:30:08.769Z"
+    },
+    "899": {
+      "score": 4,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "FLX16-900",
+      "name": "RISING VOLUME",
+      "updatedAt": "2026-12-17T18:30:13.954Z"
+    },
+    "900": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "FLX16-901",
+      "name": "CITY EQ NEON",
+      "updatedAt": "2026-12-17T18:30:18.029Z"
+    },
+    "901": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "FLX16-902",
+      "name": "SKYLINE PULSE",
+      "updatedAt": "2026-12-17T18:30:21.223Z"
+    },
+    "902": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FLX16-903",
+      "name": "CUBIC EQ 3D",
+      "updatedAt": "2026-12-17T18:30:25.823Z"
+    },
+    "903": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "FLX16-904",
+      "name": "CYLINDER EQ",
+      "updatedAt": "2026-12-17T18:30:30.424Z"
+    },
+    "904": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-905",
+      "name": "CHRYSALIDS",
+      "updatedAt": "2026-12-17T18:30:33.881Z"
+    },
+    "905": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-906",
+      "name": "CODE TUNNEL",
+      "updatedAt": "2026-12-17T18:30:35.533Z"
+    },
+    "906": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-907",
+      "name": "DARK CRYSTAL",
+      "updatedAt": "2026-12-17T18:30:37.203Z"
+    },
+    "907": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-908",
+      "name": "DATURA ROSA",
+      "updatedAt": "2026-12-17T18:30:38.939Z"
+    },
+    "908": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-909",
+      "name": "HEXONYX ORO",
+      "updatedAt": "2026-12-17T18:30:40.593Z"
+    },
+    "909": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-910",
+      "name": "ILIUM RAIL",
+      "updatedAt": "2026-12-17T18:30:42.457Z"
+    },
+    "910": {
+      "score": 4,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "SPD16-911",
+      "name": "MOON HEX",
+      "updatedAt": "2026-12-17T18:30:45.410Z"
+    },
+    "911": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-912",
+      "name": "REVERSION",
+      "updatedAt": "2026-12-17T18:30:47.093Z"
+    },
+    "912": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-913",
+      "name": "SPEED RACER",
+      "updatedAt": "2026-12-17T18:30:49.287Z"
+    },
+    "913": {
+      "score": 4,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "SPD16-914",
+      "name": "STRIPESANITY",
+      "updatedAt": "2026-12-17T18:30:52.059Z"
+    },
+    "914": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "SPD16-915",
+      "name": "TANGLE TUNNEL",
+      "updatedAt": "2026-12-17T18:30:54.776Z"
+    },
+    "915": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "SPD16-916",
+      "name": "ELECTRO DROP",
+      "updatedAt": "2026-12-17T18:30:57.451Z"
+    },
+    "916": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-917",
+      "name": "FIBER OPTIC",
+      "updatedAt": "2026-12-17T18:30:59.466Z"
+    },
+    "917": {
+      "score": 4,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "SPD16-918",
+      "name": "MAGIC SNOW",
+      "updatedAt": "2026-12-17T18:31:01.957Z"
+    },
+    "918": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-919",
+      "name": "REVOLUTION",
+      "updatedAt": "2026-12-17T18:31:04.469Z"
+    },
+    "919": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "SPD16-920",
+      "name": "TESLA TREE",
+      "updatedAt": "2026-12-17T18:31:06.389Z"
+    },
+    "920": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-921",
+      "name": "GENTLE LINES",
+      "updatedAt": "2026-12-17T18:31:09.721Z"
+    },
+    "921": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-922",
+      "name": "GREEN HARP",
+      "updatedAt": "2026-12-17T18:31:11.409Z"
+    },
+    "922": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-923",
+      "name": "INNER STRINGS",
+      "updatedAt": "2026-12-17T18:31:12.899Z"
+    },
+    "923": {
+      "score": 3,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "LNG16-924",
+      "name": "LINE CAGE",
+      "updatedAt": "2026-12-17T18:31:16.389Z"
+    },
+    "924": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-925",
+      "name": "LINE DIVISION",
+      "updatedAt": "2026-12-17T18:31:18.202Z"
+    },
+    "925": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-926",
+      "name": "LINE FUNKTION",
+      "updatedAt": "2026-12-17T18:31:19.659Z"
+    },
+    "926": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-927",
+      "name": "LINE PHAZE",
+      "updatedAt": "2026-12-17T18:31:21.472Z"
+    },
+    "927": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-928",
+      "name": "MANIC YELLOW",
+      "updatedAt": "2026-12-17T18:31:23.108Z"
+    },
+    "928": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-929",
+      "name": "OUTWARD FLOW",
+      "updatedAt": "2026-12-17T18:31:24.655Z"
+    },
+    "929": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "LNG16-930",
+      "name": "RADIAL CURVES",
+      "updatedAt": "2026-12-17T18:31:27.075Z"
+    },
+    "930": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "LNG16-931",
+      "name": "SQUIGGLE LOVE",
+      "updatedAt": "2026-12-17T18:31:29.900Z"
+    },
+    "931": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-932",
+      "name": "BRAIN PULSE",
+      "updatedAt": "2026-12-17T18:31:31.387Z"
+    },
+    "932": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-933",
+      "name": "DISCO CUBES",
+      "updatedAt": "2026-12-17T18:31:33.139Z"
+    },
+    "933": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-934",
+      "name": "ELECTRO STATIC",
+      "updatedAt": "2026-12-17T18:31:37.212Z"
+    },
+    "934": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "LNG16-935",
+      "name": "VACUUM TUBES",
+      "updatedAt": "2026-12-17T18:31:41.991Z"
+    },
+    "935": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LNG16-936",
+      "name": "FLOW MOTION",
+      "updatedAt": "2026-12-17T18:31:43.608Z"
+    },
+    "936": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "VJT16-937",
+      "name": "ICE BEAMS",
+      "updatedAt": "2026-12-17T18:31:45.419Z"
+    },
+    "937": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "VJT16-938",
+      "name": "CROSS BARS",
+      "updatedAt": "2026-12-17T18:31:50.784Z"
+    },
+    "938": {
+      "score": 4,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "VJT16-939",
+      "name": "DIAMOND WALL",
+      "updatedAt": "2026-12-17T18:31:53.276Z"
+    },
+    "939": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "VJT16-940",
+      "name": "X PORTAL",
+      "updatedAt": "2026-12-17T18:31:57.953Z"
+    },
+    "940": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "VJT16-941",
+      "name": "CURVED WARP",
+      "updatedAt": "2026-12-17T18:32:00.885Z"
+    },
+    "941": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "VJT16-942",
+      "name": "CURVE PILLARS",
+      "updatedAt": "2026-12-17T18:32:03.160Z"
+    },
+    "942": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "VJT16-943",
+      "name": "SILVER RIBBON",
+      "updatedAt": "2026-12-17T18:32:05.270Z"
+    },
+    "943": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "VJT16-944",
+      "name": "CORNER BEAMS",
+      "updatedAt": "2026-12-17T18:32:07.524Z"
+    },
+    "944": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "VJT16-945",
+      "name": "HEX WIRE STACK",
+      "updatedAt": "2026-12-17T18:32:10.008Z"
+    },
+    "945": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "VJT16-946",
+      "name": "IRIS RING",
+      "updatedAt": "2026-12-17T18:32:14.458Z"
+    },
+    "946": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "VJT16-947",
+      "name": "CRYO EMBLEM",
+      "updatedAt": "2026-12-17T18:32:18.282Z"
+    },
+    "947": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "VJT16-948",
+      "name": "PULSE HUD",
+      "updatedAt": "2026-12-17T18:32:20.175Z"
+    },
+    "948": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "VJT16-949",
+      "name": "FUTURE ENGINE",
+      "updatedAt": "2026-12-17T18:32:22.959Z"
+    },
+    "949": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "VJT16-950",
+      "name": "OPEN YOUR EYE",
+      "updatedAt": "2026-12-17T18:32:25.924Z"
+    },
+    "950": {
+      "score": 4,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "VJT16-951",
+      "name": "SAWBLADES",
+      "updatedAt": "2026-12-17T18:32:28.171Z"
+    },
+    "951": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "VJT16-952",
+      "name": "TECH CROSSING",
+      "updatedAt": "2026-12-17T18:32:30.124Z"
+    },
+    "952": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-953",
+      "name": "UNDERWATER GEL",
+      "updatedAt": "2026-12-17T18:32:33.145Z"
+    },
+    "953": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-954",
+      "name": "WATER MESH",
+      "updatedAt": "2026-12-17T18:32:35.096Z"
+    },
+    "954": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-955",
+      "name": "4D TOPO GRID",
+      "updatedAt": "2026-12-17T18:32:36.948Z"
+    },
+    "955": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-956",
+      "name": "ALIEN ELECTRIC",
+      "updatedAt": "2026-12-17T18:32:38.435Z"
+    },
+    "956": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-957",
+      "name": "CHECKERED FLOW",
+      "updatedAt": "2026-12-17T18:32:39.952Z"
+    },
+    "957": {
+      "score": 3,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "LIQ16-958",
+      "name": "DIMENSIONAL RIFT",
+      "updatedAt": "2026-12-17T18:32:42.717Z"
+    },
+    "958": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-959",
+      "name": "GRID DESTROYER",
+      "updatedAt": "2026-12-17T18:32:44.176Z"
+    },
+    "959": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-960",
+      "name": "HONEY WARP",
+      "updatedAt": "2026-12-17T18:32:48.783Z"
+    },
+    "960": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-961",
+      "name": "LIQUID DREAM",
+      "updatedAt": "2026-12-17T18:32:50.397Z"
+    },
+    "961": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-962",
+      "name": "CURVED GRID",
+      "updatedAt": "2026-12-17T18:33:13.049Z"
+    },
+    "962": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-963",
+      "name": "NEON CILIA",
+      "updatedAt": "2026-12-17T18:33:14.661Z"
+    },
+    "963": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-964",
+      "name": "AXIS CHROME",
+      "updatedAt": "2026-12-17T18:33:18.225Z"
+    },
+    "964": {
+      "score": 3,
+      "tags": [
+        "huecos_negros",
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "LIQ16-965",
+      "name": "BARREL GEL",
+      "updatedAt": "2026-12-17T18:33:23.938Z"
+    },
+    "965": {
+      "score": 3,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "LIQ16-966",
+      "name": "CONE SWING",
+      "updatedAt": "2026-12-17T18:33:27.332Z"
+    },
+    "966": {
+      "score": 1,
+      "tags": [],
+      "note": "",
+      "code": "LIQ16-967",
+      "name": "CUTOUT SHELL",
+      "updatedAt": "2026-12-17T18:33:29.471Z"
+    },
+    "967": {
+      "score": 3,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "LIQ16-968",
+      "name": "GLASS BEADS",
+      "updatedAt": "2026-12-17T18:33:33.754Z"
+    },
+    "968": {
+      "score": 2,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "CSM16-969",
+      "name": "ARMAGGEDON COMET",
+      "updatedAt": "2026-12-17T18:33:37.546Z"
+    },
+    "969": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "CSM16-970",
+      "name": "CELESTIAL ORB",
+      "updatedAt": "2026-12-17T18:33:40.914Z"
+    },
+    "970": {
+      "score": 3,
+      "tags": [
+        "sombras_cortes"
+      ],
+      "note": "",
+      "code": "CSM16-971",
+      "name": "ICE COMET",
+      "updatedAt": "2026-12-17T18:33:44.505Z"
+    },
+    "971": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-972",
+      "name": "COSMIC FIREFLIES",
+      "updatedAt": "2026-12-17T18:33:46.451Z"
+    },
+    "972": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-973",
+      "name": "EAGLE NEBULA",
+      "updatedAt": "2026-12-17T18:33:48.303Z"
+    },
+    "973": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-974",
+      "name": "GRAVITY WELL",
+      "updatedAt": "2026-12-17T18:33:50.415Z"
+    },
+    "974": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-975",
+      "name": "HELIX NEBULA",
+      "updatedAt": "2026-12-17T18:33:52.920Z"
+    },
+    "975": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-976",
+      "name": "ASTEROID BELT",
+      "updatedAt": "2026-12-17T18:33:55.018Z"
+    },
+    "976": {
+      "score": 5,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-977",
+      "name": "ASTRAL FLOW",
+      "updatedAt": "2026-12-17T18:33:57.772Z"
+    },
+    "977": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-978",
+      "name": "BIPOLAR NEBULA",
+      "updatedAt": "2026-12-17T18:34:02.601Z"
+    },
+    "978": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-979",
+      "name": "COSMIC RAYS",
+      "updatedAt": "2026-12-17T18:34:06.667Z"
+    },
+    "979": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-980",
+      "name": "DARK MATTER RING",
+      "updatedAt": "2026-12-17T18:34:11.212Z"
+    },
+    "980": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-981",
+      "name": "GALAXY SPIN",
+      "updatedAt": "2026-12-17T18:34:13.638Z"
+    },
+    "981": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-982",
+      "name": "GLITTER BASH",
+      "updatedAt": "2026-12-17T18:34:15.457Z"
+    },
+    "982": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-983",
+      "name": "INFRARED WARP",
+      "updatedAt": "2026-12-17T18:34:19.169Z"
+    },
+    "983": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "CSM16-984",
+      "name": "SOLAR REACTION",
+      "updatedAt": "2026-12-17T18:34:20.769Z"
+    },
+    "984": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RDN16-985",
+      "name": "CHASER WALL",
+      "updatedAt": "2026-12-17T18:34:22.473Z"
+    },
+    "985": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RDN16-986",
+      "name": "WIRE MAZE",
+      "updatedAt": "2026-12-17T18:34:25.222Z"
+    },
+    "986": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RDN16-987",
+      "name": "ARC WAVE",
+      "updatedAt": "2026-12-17T18:34:26.929Z"
+    },
+    "987": {
+      "score": 4,
+      "tags": [],
+      "note": "",
+      "code": "RDN16-988",
+      "name": "BIO SPHERES",
+      "updatedAt": "2026-12-17T18:34:29.086Z"
+    },
+    "988": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "RDN16-989",
+      "name": "EMITTER CLUSTER",
+      "updatedAt": "2026-12-17T18:34:32.521Z"
+    },
+    "989": {
+      "score": 1,
+      "tags": [
+        "mejorar_graficos",
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RDN16-990",
+      "name": "RAD CRYSTAL",
+      "updatedAt": "2026-12-17T18:34:51.115Z"
+    },
+    "990": {
+      "score": 1,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RDN16-991",
+      "name": "LIGHT BOKEH",
+      "updatedAt": "2026-12-17T18:34:58.140Z"
+    },
+    "991": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "RDN16-992",
+      "name": "SHINING RING",
+      "updatedAt": "2026-12-17T18:35:02.521Z"
+    },
+    "992": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "RDN16-993",
+      "name": "STAR BURST",
+      "updatedAt": "2026-12-17T18:35:06.411Z"
+    },
+    "993": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "RDN16-994",
+      "name": "SURFACE RAYS",
+      "updatedAt": "2026-12-17T18:35:11.511Z"
+    },
+    "994": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RDN16-995",
+      "name": "GOLD RAY HEART",
+      "updatedAt": "2026-12-17T18:42:02.642Z"
+    },
+    "995": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RDN16-996",
+      "name": "BEADED HEART",
+      "updatedAt": "2026-12-17T18:42:04.715Z"
+    },
+    "996": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RDN16-997",
+      "name": "WINGED HEART",
+      "updatedAt": "2026-12-17T18:42:06.995Z"
+    },
+    "997": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RDN16-998",
+      "name": "SAPPHIRE HEART",
+      "updatedAt": "2026-12-17T18:42:09.208Z"
+    },
+    "998": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RDN16-999",
+      "name": "PURPLE HEART",
+      "updatedAt": "2026-12-17T18:42:11.186Z"
+    },
+    "999": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "RDN16-1000",
+      "name": "CHROME HEARTS",
+      "updatedAt": "2026-12-17T18:42:13.352Z"
+    },
+    "1000": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "CYB16-1001",
+      "name": "APEX CUBE",
+      "updatedAt": "2026-12-17T18:42:20.253Z"
+    },
+    "1001": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "CYB16-1002",
+      "name": "APEX VORTEX",
+      "updatedAt": "2026-12-17T18:42:22.628Z"
+    },
+    "1002": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "CYB16-1003",
+      "name": "OBSIDIAN STACK",
+      "updatedAt": "2026-12-17T18:42:28.345Z"
+    },
+    "1003": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "CYB16-1004",
+      "name": "CUBE RGB CROSS",
+      "updatedAt": "2026-12-17T18:42:31.434Z"
+    },
+    "1004": {
+      "score": 2,
+      "tags": [
+        "repetitivo"
+      ],
+      "note": "",
+      "code": "CYB16-1005",
+      "name": "CUBE LIME SEAM",
+      "updatedAt": "2026-12-17T18:42:41.214Z"
+    },
+    "1005": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "CYB16-1006",
+      "name": "CUBE MAGENTA X",
+      "updatedAt": "2026-12-17T18:42:43.203Z"
+    },
+    "1006": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "CYB16-1007",
+      "name": "VOXEL SWARM",
+      "updatedAt": "2026-12-17T18:42:46.650Z"
+    },
+    "1007": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "CYB16-1008",
+      "name": "ANTIMATTER ROOM",
+      "updatedAt": "2026-12-17T18:42:49.132Z"
+    },
+    "1008": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "CYB16-1009",
+      "name": "AQUATICA ORBS",
+      "updatedAt": "2026-12-17T18:42:51.031Z"
+    },
+    "1009": {
+      "score": 3,
+      "tags": [],
+      "note": "",
+      "code": "CYB16-1010",
+      "name": "CIRCULAR MATRIX",
+      "updatedAt": "2026-12-17T18:42:53.285Z"
+    },
+    "1010": {
+      "score": 2,
+      "tags": [
+        "mejorar_graficos"
+      ],
+      "note": "",
+      "code": "CYB16-1011",
+      "name": "TECH RIBBONS",
+      "updatedAt": "2026-12-17T18:42:55.951Z"
+    },
+    "1011": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "CYB16-1012",
+      "name": "MOTION PORTAL",
+      "updatedAt": "2026-12-17T18:42:58.273Z"
+    },
+    "1012": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "CYB16-1013",
+      "name": "DARK SHELL BEAM",
+      "updatedAt": "2026-12-17T18:43:00.796Z"
+    },
+    "1013": {
+      "score": 2,
+      "tags": [
+        "huecos_negros"
+      ],
+      "note": "",
+      "code": "CYB16-1014",
+      "name": "DEREZED RINGS",
+      "updatedAt": "2026-12-17T18:43:02.868Z"
+    },
+    "1014": {
+      "score": 2,
+      "tags": [],
+      "note": "",
+      "code": "CYB16-1015",
+      "name": "PUZZLE MONOLITH",
+      "updatedAt": "2026-12-17T18:43:05.179Z"
+    },
+    "1015": {
+      "score": 2,
+      "tags": [
+        "mucho_blanco"
+      ],
+      "note": "",
+      "code": "CYB16-1016",
+      "name": "SILVERLIGHT",
+      "updatedAt": "2026-12-17T18:43:08.068Z"
     }
   }
 }

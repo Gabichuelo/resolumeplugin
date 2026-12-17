@@ -4567,7 +4567,7 @@ void main() {
     float hSeed = hash11(rayId * 1.37 + fl * 17.3);
     float zCoord = depth * (0.85 + fl * 0.45) + t * (2.6 + fl * 1.1) + hSeed * 9.0;
     float streakCell = fract(zCoord * 0.38);
-    float streakMask = smoothstep(0.0, 0.18, streakCell) * smoothstep(0.92, 0.28, streakCell);
+    float streakMask = smoothstep(0.0, 0.18, streakCell) * (1.0 - smoothstep(0.28, 0.92, streakCell));
 
     float rayWidth = mix(0.22, 0.44, uThickness);
     float beam = exp(-aDist / max(rayWidth * 0.35, 0.04)) * streakMask;
@@ -5238,7 +5238,7 @@ void main() {
   float t = uTime * 0.85;
 
   vec2 curveShift = vec2(sin(t * 0.45), cos(t * 0.38)) * (0.06 + 0.12 * uChaos);
-  vec2 q = p - curveShift * smoothstep(0.95, 0.10, length(p));
+  vec2 q = p - curveShift * (1.0 - smoothstep(0.10, 0.95, length(p)));
   float r = length(q);
   float a = atan(q.y, q.x);
 
