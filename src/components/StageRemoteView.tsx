@@ -30,6 +30,7 @@ import type {
   FixtureProfile,
   GroupCalibration,
   GroupId,
+  MoveFxOverrideId,
   PatchedFixture,
   PositionPaletteId,
   RigPresetTemplate,
@@ -68,7 +69,10 @@ export interface RemoteCommandPayload {
     | 'batch_patch_group'
     | 'add_fixture'
     | 'delete_fixture'
-    | 'apply_rig_preset';
+    | 'apply_rig_preset'
+    | 'move_fx'
+    | 'move_fx_size'
+    | 'move_fx_speed';
   value?: any;
   groupId?: GroupId;
   field?: 'panLeftDmx' | 'panRightDmx' | 'tiltFloorDmx' | 'tiltSkyDmx';
@@ -90,6 +94,9 @@ interface StageRemoteViewProps {
   activeMacroLookId: string | null;
   activeColorId: Exclude<ColorPaletteId, 'transparent'> | null;
   activePosId: PositionPaletteId;
+  activeMoveFxId?: MoveFxOverrideId;
+  moveFxSize?: number;
+  moveFxSpeed?: number;
   globalMaster: number;
   globalBlackout: boolean;
   worklightActive: boolean;
@@ -148,12 +155,33 @@ const QUICK_COLORS: { id: Exclude<ColorPaletteId, 'transparent'>; label: string;
 
 const QUICK_POSITIONS: { id: PositionPaletteId; label: string }[] = [
   { id: 'transparent', label: '🔄 Auto Escena' },
-  { id: 'downstage', label: '👥 Público' },
-  { id: 'sky_fan', label: '🌌 Cielo' },
-  { id: 'dj_booth', label: '🎧 Centro DJ' },
-  { id: 'x_cross', label: '⚔️ Cruce X' },
+  { id: 'downstage', label: '👥 Delante Rectas' },
+  { id: 'sky_fan', label: '🌌 Arriba Cielo' },
   { id: 'wide_roof', label: '🦅 Abanico' },
+  { id: 'x_cross', label: '⚔️ Cruce X' },
+  { id: 'dj_booth', label: '🎧 Centro DJ' },
   { id: 'floor_wash', label: '⬇️ Suelo' },
+];
+
+const QUICK_MOVE_FX: { id: MoveFxOverrideId; label: string }[] = [
+  { id: 'auto', label: '🔄 Auto' },
+  { id: 'static', label: '⏹ Fija' },
+  { id: 'circle_sym', label: '⭕ Círculo Sim.' },
+  { id: 'tilt_wave', label: '🌊 Ola Tilt' },
+  { id: 'pan_sweep', label: '↔️ Barrido Pan' },
+  { id: 'figure8', label: '♾️ Ocho' },
+];
+
+const MOVE_FX_SIZES: { val: number; label: string }[] = [
+  { val: 0.35, label: 'Pequeño' },
+  { val: 0.65, label: 'Medio' },
+  { val: 1.0, label: 'Grande' },
+];
+
+const MOVE_FX_SPEEDS: { val: number; label: string }[] = [
+  { val: 0.55, label: 'Lento' },
+  { val: 1.0, label: 'Normal' },
+  { val: 1.75, label: 'Rápido' },
 ];
 
 const STROBE_MODES: {
@@ -238,6 +266,9 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
   activeMacroLookId: propMacroLookId,
   activeColorId: propColorId,
   activePosId: propPosId,
+  activeMoveFxId: propMoveFxId,
+  moveFxSize: propMoveFxSize,
+  moveFxSpeed: propMoveFxSpeed,
   globalMaster: propGlobalMaster,
   globalBlackout: propBlackout,
   worklightActive: propWorklight,
@@ -370,6 +401,12 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
         next.safeStrobe = Boolean(cmd.value);
       } else if (cmd.type === 'position') {
         next.activePosId = cmd.value;
+      } else if (cmd.type === 'move_fx') {
+        next.activeMoveFxId = cmd.value;
+      } else if (cmd.type === 'move_fx_size') {
+        next.moveFxSize = cmd.value;
+      } else if (cmd.type === 'move_fx_speed') {
+        next.moveFxSpeed = cmd.value;
       } else if (cmd.type === 'update_fixture_patch' && cmd.fixtureId && cmd.patch && Array.isArray(next.fixtures)) {
         next.fixtures = next.fixtures.map((f: PatchedFixture) =>
           f.id === cmd.fixtureId ? { ...f, ...cmd.patch } : f
@@ -405,6 +442,10 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
   const activeMacroLookId = remoteState?.activeMacroLookId ?? propMacroLookId;
   const activeColorId = remoteState?.activeColorId ?? propColorId;
   const activePosId = remoteState?.activePosId ?? propPosId;
+  const activeMoveFxId: MoveFxOverrideId =
+    remoteState?.activeMoveFxId ?? propMoveFxId ?? 'auto';
+  const moveFxSize: number = remoteState?.moveFxSize ?? propMoveFxSize ?? 0.65;
+  const moveFxSpeed: number = remoteState?.moveFxSpeed ?? propMoveFxSpeed ?? 1.0;
   const globalMaster = remoteState?.globalMaster ?? propGlobalMaster;
   const globalBlackout = remoteState?.globalBlackout ?? propBlackout;
   const worklightActive = remoteState?.worklightActive ?? propWorklight;
@@ -456,6 +497,74 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
       sendCommand({ type: 'strobe_mode', value: 'off' });
     }
   };
+
+  const renderRelativeMoveFxControls = () => (
+    <div className="space-y-2 pt-2 border-t border-slate-800/80">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <span className="text-[10px] font-black uppercase text-emerald-300">
+          🌀 Movimiento Relativo (desde Posición Base)
+        </span>
+        <span className="text-[10px] text-slate-400">
+          Se suma sobre {QUICK_POSITIONS.find((p) => p.id === activePosId)?.label || 'Base'}
+        </span>
+      </div>
+      <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+        {QUICK_MOVE_FX.map((fx) => (
+          <button
+            key={fx.id}
+            onClick={() => sendCommand({ type: 'move_fx', value: fx.id })}
+            className={`px-2 py-2 rounded-xl border text-[11px] font-bold transition cursor-pointer ${
+              activeMoveFxId === fx.id
+                ? 'bg-emerald-400 text-slate-950 border-white font-black shadow'
+                : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600'
+            }`}
+          >
+            {fx.label}
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="flex items-center gap-1 bg-slate-950/90 border border-slate-800 rounded-xl p-1">
+          <span className="text-[9px] font-black uppercase text-slate-400 px-1.5 shrink-0">
+            Tamaño:
+          </span>
+          {MOVE_FX_SIZES.map((sz) => {
+            const active = Math.abs(moveFxSize - sz.val) < 0.12;
+            return (
+              <button
+                key={sz.label}
+                onClick={() => sendCommand({ type: 'move_fx_size', value: sz.val })}
+                className={`flex-1 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
+                  active ? 'bg-cyan-400 text-slate-950 font-black' : 'text-slate-300 hover:bg-slate-800'
+                }`}
+              >
+                {sz.label}
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex items-center gap-1 bg-slate-950/90 border border-slate-800 rounded-xl p-1">
+          <span className="text-[9px] font-black uppercase text-slate-400 px-1.5 shrink-0">
+            Vel:
+          </span>
+          {MOVE_FX_SPEEDS.map((sp) => {
+            const active = Math.abs(moveFxSpeed - sp.val) < 0.25;
+            return (
+              <button
+                key={sp.label}
+                onClick={() => sendCommand({ type: 'move_fx_speed', value: sp.val })}
+                className={`flex-1 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
+                  active ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-300 hover:bg-slate-800'
+                }`}
+              >
+                {sp.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
 
   const renderStrobeDeckCard = () => (
     <div className="bg-slate-900 border border-yellow-500/35 rounded-2xl p-3.5 space-y-2.5 shadow-lg">
@@ -1139,7 +1248,7 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
 
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="text-[10px] font-black uppercase text-slate-400 mr-1">
-                  🎯 Cabezas:
+                  🎯 Posición Base:
                 </span>
                 {QUICK_POSITIONS.map((p) => (
                   <button
@@ -1155,6 +1264,7 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
                   </button>
                 ))}
               </div>
+              {renderRelativeMoveFxControls()}
             </div>
 
             {/* 6-MODE STROBE DECK IN SIMPLE 4-BUTTON VIEW */}
@@ -1411,7 +1521,7 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
 
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
                 <span className="text-xs font-black uppercase text-slate-400 block">
-                  🎯 Posición Escenario (MA2)
+                  🎯 Posición Base (MA2)
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {QUICK_POSITIONS.map((p) => (
@@ -1428,6 +1538,7 @@ export const StageRemoteView: React.FC<StageRemoteViewProps> = ({
                     </button>
                   ))}
                 </div>
+                {renderRelativeMoveFxControls()}
               </div>
             </div>
           </div>

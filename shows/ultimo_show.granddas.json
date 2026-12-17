@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "savedAt": 1793653955455,
+  "savedAt": 1797511115590,
   "profiles": [
     {
       "id": "sharpy_7r_16ch",
@@ -293,8 +293,8 @@
   ],
   "fixtures": [
     {
-      "id": "beams_sharpy_7r_16ch_1_17eb",
-      "name": "Sharpy 7R Beam #1",
+      "id": "beams_sharpy_7r_16ch_1_sl04",
+      "name": "Mini 7R Beam #1",
       "profileId": "sharpy_7r_16ch",
       "groupId": "beams",
       "locationZone": "back_truss",
@@ -305,32 +305,32 @@
       "stageY": 0.16
     },
     {
-      "id": "beams_sharpy_7r_16ch_2_d6eo",
-      "name": "Sharpy 7R Beam #2",
+      "id": "beams_sharpy_7r_16ch_2_sl04",
+      "name": "Mini 7R Beam #2",
       "profileId": "sharpy_7r_16ch",
       "groupId": "beams",
       "locationZone": "back_truss",
       "universe": 1,
       "address": 17,
       "orderInGroup": 1,
-      "stageX": -0.33333333333333337,
+      "stageX": -0.3333,
       "stageY": 0.16
     },
     {
-      "id": "beams_sharpy_7r_16ch_3_devi",
-      "name": "Sharpy 7R Beam #3",
+      "id": "beams_sharpy_7r_16ch_3_sl04",
+      "name": "Mini 7R Beam #3",
       "profileId": "sharpy_7r_16ch",
       "groupId": "beams",
       "locationZone": "back_truss",
       "universe": 1,
       "address": 33,
       "orderInGroup": 2,
-      "stageX": 0.33333333333333326,
+      "stageX": 0.3333,
       "stageY": 0.16
     },
     {
-      "id": "beams_sharpy_7r_16ch_4_84sm",
-      "name": "Sharpy 7R Beam #4",
+      "id": "beams_sharpy_7r_16ch_4_sl04",
+      "name": "Mini 7R Beam #4",
       "profileId": "sharpy_7r_16ch",
       "groupId": "beams",
       "locationZone": "back_truss",
@@ -341,76 +341,76 @@
       "stageY": 0.16
     },
     {
-      "id": "bars_bar_rgbw_4ch_1_6x51",
-      "name": "Barra LED RGBW #1",
-      "profileId": "bar_rgbw_4ch",
-      "groupId": "bars",
-      "locationZone": "floor_totems",
+      "id": "strobes_strobo_ip65_18ch_1_sl04",
+      "name": "Strobo 2024 #1",
+      "profileId": "strobo_ip65_18ch",
+      "groupId": "strobes",
+      "locationZone": "back_truss",
       "universe": 1,
       "address": 65,
       "orderInGroup": 0,
       "stageX": -1,
-      "stageY": 0.9
+      "stageY": 0.32
     },
     {
-      "id": "bars_bar_rgbw_4ch_2_0ivc",
-      "name": "Barra LED RGBW #2",
-      "profileId": "bar_rgbw_4ch",
-      "groupId": "bars",
-      "locationZone": "floor_totems",
+      "id": "strobes_strobo_ip65_18ch_2_sl04",
+      "name": "Strobo 2024 #2",
+      "profileId": "strobo_ip65_18ch",
+      "groupId": "strobes",
+      "locationZone": "back_truss",
       "universe": 1,
-      "address": 69,
+      "address": 83,
       "orderInGroup": 1,
-      "stageX": -0.6,
-      "stageY": 0.9
+      "stageX": -0.3333,
+      "stageY": 0.32
     },
     {
-      "id": "bars_bar_rgbw_4ch_3_b0it",
-      "name": "Barra LED RGBW #3",
-      "profileId": "bar_rgbw_4ch",
-      "groupId": "bars",
-      "locationZone": "floor_totems",
+      "id": "strobes_strobo_ip65_18ch_3_sl04",
+      "name": "Strobo 2024 #3",
+      "profileId": "strobo_ip65_18ch",
+      "groupId": "strobes",
+      "locationZone": "back_truss",
       "universe": 1,
-      "address": 73,
+      "address": 101,
       "orderInGroup": 2,
-      "stageX": -0.19999999999999996,
-      "stageY": 0.9
+      "stageX": 0.3333,
+      "stageY": 0.32
     },
     {
-      "id": "bars_bar_rgbw_4ch_4_ljm3",
-      "name": "Barra LED RGBW #4",
-      "profileId": "bar_rgbw_4ch",
-      "groupId": "bars",
-      "locationZone": "floor_totems",
+      "id": "strobes_strobo_ip65_18ch_4_sl04",
+      "name": "Strobo 2024 #4",
+      "profileId": "strobo_ip65_18ch",
+      "groupId": "strobes",
+      "locationZone": "back_truss",
       "universe": 1,
-      "address": 77,
+      "address": 119,
       "orderInGroup": 3,
-      "stageX": 0.19999999999999996,
-      "stageY": 0.9
-    },
-    {
-      "id": "bars_bar_rgbw_4ch_5_wxg9",
-      "name": "Barra LED RGBW #5",
-      "profileId": "bar_rgbw_4ch",
-      "groupId": "bars",
-      "locationZone": "floor_totems",
-      "universe": 1,
-      "address": 81,
-      "orderInGroup": 4,
-      "stageX": 0.6000000000000001,
-      "stageY": 0.9
-    },
-    {
-      "id": "bars_bar_rgbw_4ch_6_0a4g",
-      "name": "Barra LED RGBW #6",
-      "profileId": "bar_rgbw_4ch",
-      "groupId": "bars",
-      "locationZone": "floor_totems",
-      "universe": 1,
-      "address": 85,
-      "orderInGroup": 5,
       "stageX": 1,
-      "stageY": 0.9
+      "stageY": 0.32
+    },
+    {
+      "id": "blinders_cob_blinder_4ch_1_sl04",
+      "name": "Cegadora COB #1",
+      "profileId": "cob_blinder_4ch",
+      "groupId": "blinders",
+      "locationZone": "front_truss",
+      "universe": 1,
+      "address": 137,
+      "orderInGroup": 0,
+      "stageX": -0.5,
+      "stageY": 0.08
+    },
+    {
+      "id": "blinders_cob_blinder_4ch_2_sl04",
+      "name": "Cegadora COB #2",
+      "profileId": "cob_blinder_4ch",
+      "groupId": "blinders",
+      "locationZone": "front_truss",
+      "universe": 1,
+      "address": 141,
+      "orderInGroup": 1,
+      "stageX": 0.5,
+      "stageY": 0.08
     }
   ],
   "groupCalibrations": {
@@ -2297,7 +2297,135 @@
   "controlBindings": {},
   "bpm": 120,
   "hahanSplitterMode": true,
-  "customRigs": [],
+  "customRigs": [
+    {
+      "id": "rig_sl04_4m7r_4st2024_2ceg",
+      "name": "SL04 · 4 Mini 7R + 4 Strobo 2024 + 2 Cegadoras (U1)",
+      "savedAt": 1797511115590,
+      "fixtures": [
+        {
+          "id": "beams_sharpy_7r_16ch_1_sl04",
+          "name": "Mini 7R Beam #1",
+          "profileId": "sharpy_7r_16ch",
+          "groupId": "beams",
+          "locationZone": "back_truss",
+          "universe": 1,
+          "address": 1,
+          "orderInGroup": 0,
+          "stageX": -1,
+          "stageY": 0.16
+        },
+        {
+          "id": "beams_sharpy_7r_16ch_2_sl04",
+          "name": "Mini 7R Beam #2",
+          "profileId": "sharpy_7r_16ch",
+          "groupId": "beams",
+          "locationZone": "back_truss",
+          "universe": 1,
+          "address": 17,
+          "orderInGroup": 1,
+          "stageX": -0.3333,
+          "stageY": 0.16
+        },
+        {
+          "id": "beams_sharpy_7r_16ch_3_sl04",
+          "name": "Mini 7R Beam #3",
+          "profileId": "sharpy_7r_16ch",
+          "groupId": "beams",
+          "locationZone": "back_truss",
+          "universe": 1,
+          "address": 33,
+          "orderInGroup": 2,
+          "stageX": 0.3333,
+          "stageY": 0.16
+        },
+        {
+          "id": "beams_sharpy_7r_16ch_4_sl04",
+          "name": "Mini 7R Beam #4",
+          "profileId": "sharpy_7r_16ch",
+          "groupId": "beams",
+          "locationZone": "back_truss",
+          "universe": 1,
+          "address": 49,
+          "orderInGroup": 3,
+          "stageX": 1,
+          "stageY": 0.16
+        },
+        {
+          "id": "strobes_strobo_ip65_18ch_1_sl04",
+          "name": "Strobo 2024 #1",
+          "profileId": "strobo_ip65_18ch",
+          "groupId": "strobes",
+          "locationZone": "back_truss",
+          "universe": 1,
+          "address": 65,
+          "orderInGroup": 0,
+          "stageX": -1,
+          "stageY": 0.32
+        },
+        {
+          "id": "strobes_strobo_ip65_18ch_2_sl04",
+          "name": "Strobo 2024 #2",
+          "profileId": "strobo_ip65_18ch",
+          "groupId": "strobes",
+          "locationZone": "back_truss",
+          "universe": 1,
+          "address": 83,
+          "orderInGroup": 1,
+          "stageX": -0.3333,
+          "stageY": 0.32
+        },
+        {
+          "id": "strobes_strobo_ip65_18ch_3_sl04",
+          "name": "Strobo 2024 #3",
+          "profileId": "strobo_ip65_18ch",
+          "groupId": "strobes",
+          "locationZone": "back_truss",
+          "universe": 1,
+          "address": 101,
+          "orderInGroup": 2,
+          "stageX": 0.3333,
+          "stageY": 0.32
+        },
+        {
+          "id": "strobes_strobo_ip65_18ch_4_sl04",
+          "name": "Strobo 2024 #4",
+          "profileId": "strobo_ip65_18ch",
+          "groupId": "strobes",
+          "locationZone": "back_truss",
+          "universe": 1,
+          "address": 119,
+          "orderInGroup": 3,
+          "stageX": 1,
+          "stageY": 0.32
+        },
+        {
+          "id": "blinders_cob_blinder_4ch_1_sl04",
+          "name": "Cegadora COB #1",
+          "profileId": "cob_blinder_4ch",
+          "groupId": "blinders",
+          "locationZone": "front_truss",
+          "universe": 1,
+          "address": 137,
+          "orderInGroup": 0,
+          "stageX": -0.5,
+          "stageY": 0.08
+        },
+        {
+          "id": "blinders_cob_blinder_4ch_2_sl04",
+          "name": "Cegadora COB #2",
+          "profileId": "cob_blinder_4ch",
+          "groupId": "blinders",
+          "locationZone": "front_truss",
+          "universe": 1,
+          "address": 141,
+          "orderInGroup": 1,
+          "stageX": 0.5,
+          "stageY": 0.08
+        }
+      ]
+    }
+  ],
   "songTimeline": {
     "songName": "",
     "markers": []

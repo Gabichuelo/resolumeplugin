@@ -1509,6 +1509,17 @@ export function normalizeGroupOrders(fixtures: PatchedFixture[]): PatchedFixture
 
 export const RIG_PRESETS: RigPresetTemplate[] = [
   {
+    id: 'rig_sl04_4m7r_4st2024_2ceg',
+    name: 'SL04 · 4 Mini 7R + 4 Strobo 2024 + 2 Cegadoras (U1)',
+    subtitle: '4x Mini 7R (1,17,33,49) · 4x Strobo 2024 (65,83,101,119) · 2x Cegadoras COB (137,141) · U1 CH 1-144',
+    badge: '10 Focos · SL04 Default',
+    fixtures: buildPatchedRigFromSpecs([
+      { count: 4, profileId: 'sharpy_7r_16ch', groupId: 'beams', namePrefix: 'Mini 7R Beam', universe: 1, startAddress: 1, locationZone: 'back_truss' },
+      { count: 4, profileId: 'strobo_ip65_18ch', groupId: 'strobes', namePrefix: 'Strobo 2024', universe: 1, startAddress: 65, locationZone: 'back_truss' },
+      { count: 2, profileId: 'cob_blinder_4ch', groupId: 'blinders', namePrefix: 'Cegadora COB', universe: 1, startAddress: 137, locationZone: 'front_truss' },
+    ]),
+  },
+  {
     id: 'rig_puentes_28',
     name: 'Montaje 2 Puentes + Suelo (28 Focos · Sharpy · Robin · TMH-W555 · Strobe 630)',
     subtitle: '12x Sharpy 16CH (6 Trasero + 6 Suelo) · 6x Robin 300 15CH (Trasero) · 4x Strobe 630 12CH · 6x Eurolite TMH-W555 24CH (Delantero) · U1 CH 1-483',
@@ -1579,7 +1590,7 @@ export const RIG_PRESETS: RigPresetTemplate[] = [
 
 /** Montaje por defecto (primer arranque y 'Restaurar de Fábrica'): Festival completo, independiente del orden de la lista */
 export const DEFAULT_RIG_PRESET: RigPresetTemplate =
-  RIG_PRESETS.find((p) => p.id === 'rig_festival_52') || RIG_PRESETS[0];
+  RIG_PRESETS.find((p) => p.id === 'rig_sl04_4m7r_4st2024_2ceg') || RIG_PRESETS[0];
 
 export const DEFAULT_SNAPSHOT_CUES: ShowSnapshotCue[] = [
   {

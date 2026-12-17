@@ -29,7 +29,10 @@ let latestConsoleState = {
   updatedAt: 0,
   activeMacroLookId: 'cue_rainbow',
   activeColorId: null,
-  activePosId: null,
+  activePosId: 'transparent',
+  activeMoveFxId: 'auto',
+  moveFxSize: 0.65,
+  moveFxSpeed: 1.0,
   globalMaster: 1,
   globalBlackout: false,
   worklightActive: false,
@@ -670,6 +673,39 @@ function writeChannelByte(targetUni, baseAddr, oneBasedCh, val) {
   }
 }
 
+const VALID_MOVE_FX_IDS = new Set(['auto', 'static', 'circle_sym', 'tilt_wave', 'pan_sweep', 'figure8']);
+
+function resolveHeadlessBasePositionNorm(posId, signedOffset, positionCalibrations) {
+  if (!posId || posId === 'transparent') {
+    return { panNorm: 0, tiltNorm: 0.15 };
+  }
+  const custom = positionCalibrations && positionCalibrations[posId];
+  if (custom && typeof custom.panOffsetNorm === 'number' && typeof custom.tiltOffsetNorm === 'number') {
+    return {
+      panNorm: custom.panOffsetNorm + signedOffset * (Number(custom.fanFactor) || 0),
+      tiltNorm: custom.tiltOffsetNorm,
+    };
+  }
+  switch (posId) {
+    case 'downstage':
+      return { panNorm: 0, tiltNorm: -0.35 };
+    case 'sky_fan':
+      return { panNorm: signedOffset * 0.45, tiltNorm: 0.65 };
+    case 'wide_roof':
+      return { panNorm: signedOffset * 0.85, tiltNorm: 0.78 };
+    case 'x_cross':
+      return { panNorm: signedOffset < 0 ? 0.55 : -0.55, tiltNorm: 0.15 };
+    case 'dj_booth':
+      return { panNorm: -signedOffset * 0.35, tiltNorm: -0.45 };
+    case 'floor_wash':
+      return { panNorm: 0, tiltNorm: -0.82 };
+    case 'center_focus':
+      return { panNorm: -signedOffset * 0.5, tiltNorm: -0.15 };
+    default:
+      return { panNorm: 0, tiltNorm: 0.15 };
+  }
+}
+
 function evaluateAutonomousHeadlessDmx() {
   const show = getCachedShowData();
   if (!show || !Array.isArray(show.fixtures) || !Array.isArray(show.profiles)) {
@@ -721,6 +757,11 @@ function evaluateAutonomousHeadlessDmx() {
     : latestConsoleState.activeMacroLookId || 'cue_rainbow';
 
   const posId = latestConsoleState.activePosId || 'transparent';
+  const moveFxId = VALID_MOVE_FX_IDS.has(latestConsoleState.activeMoveFxId)
+    ? latestConsoleState.activeMoveFxId
+    : 'auto';
+  const moveFxSize = Math.max(0.15, Math.min(1.0, Number(latestConsoleState.moveFxSize) || 0.65));
+  const moveFxSpeed = Math.max(0.3, Math.min(2.5, Number(latestConsoleState.moveFxSpeed) || 1.0));
   const colorOverrideId = latestConsoleState.activeColorId || null;
   const cals =
     latestConsoleState.groupCalibrations && Object.keys(latestConsoleState.groupCalibrations).length > 0
@@ -780,8 +821,11 @@ function evaluateAutonomousHeadlessDmx() {
     const isBlinderFix = grpKey === 'blinders' || prof.id === 'cob_blinder_4ch';
     const isStrobeFix = grpKey === 'strobes' || prof.id === 'strobo_ip65_18ch';
 
-    let pan = 128;
-    let tilt = 168;
+    let basePanNorm = 0;
+    let baseTiltNorm = 0.15;
+    let lookPanDelta = 0;
+    let lookTiltDelta = 0;
+    let staticAimOverride = null;
     let r = 0,
       g = 220,
       b = 255,
@@ -798,8 +842,7 @@ function evaluateAutonomousHeadlessDmx() {
       b = 255;
       w = 255;
       dim = 255;
-      pan = 128;
-      tilt = 150;
+      staticAimOverride = { pan: 128, tilt: 150 };
       tubeDim = isStrobeFix ? 255 : 0;
     } else if (mutedByHighlight || isBlackout || (groupMuted && !isBlinder)) {
       r = 0;
@@ -814,14 +857,14 @@ function evaluateAutonomousHeadlessDmx() {
       b = 145;
       w = 255;
       dim = isBlinderFix ? 115 : 218;
-      pan = 128;
-      tilt = 152;
+      staticAimOverride = { pan: 128, tilt: 152 };
       tubeDim = isStrobeFix ? 105 : 0;
     } else {
+      const mT = t * moveFxSpeed;
       switch (lookId) {
         case 'cue_intro': {
-          pan = 128 + Math.sin(t * 0.32 + phase) * 26 * mirrorSign;
-          tilt = 186 + Math.cos(t * 0.25 + phase) * 14;
+          lookPanDelta = Math.sin(mT * 0.32 + phase) * 0.35 * mirrorSign;
+          lookTiltDelta = Math.cos(mT * 0.25 + phase) * 0.22;
           r = 20;
           g = 150;
           b = 255;
@@ -830,8 +873,9 @@ function evaluateAutonomousHeadlessDmx() {
           break;
         }
         case 'cue_verse': {
-          pan = 128 + signedOffset * 24 + Math.sin(t * 0.55 + grpIdx * 0.4) * 18;
-          tilt = 172 + Math.cos(t * 0.55 + phase) * 16;
+          basePanNorm = signedOffset * 0.32;
+          lookPanDelta = Math.sin(mT * 0.55 + grpIdx * 0.4) * 0.25;
+          lookTiltDelta = Math.cos(mT * 0.55 + phase) * 0.24;
           if (grpIdx % 2 === 0) {
             r = 0; g = 220; b = 255; w = 20;
           } else {
@@ -841,9 +885,9 @@ function evaluateAutonomousHeadlessDmx() {
           break;
         }
         case 'cue_buildup': {
-          const rise = ((t * 0.35) % 1);
-          pan = 128 + Math.sin(t * 1.4 + phase) * 34 * mirrorSign;
-          tilt = Math.round(148 + rise * 48);
+          const rise = ((mT * 0.35) % 1);
+          lookPanDelta = Math.sin(mT * 1.4 + phase) * 0.46 * mirrorSign;
+          lookTiltDelta = -0.25 + rise * 0.65;
           r = 165;
           g = 40;
           b = 255;
@@ -856,8 +900,8 @@ function evaluateAutonomousHeadlessDmx() {
           break;
         }
         case 'cue_drop': {
-          pan = 128 + Math.sin(t * 2.1 + phase) * 48 * mirrorSign;
-          tilt = 165 + Math.cos(t * 4.2 + phase) * 38;
+          lookPanDelta = Math.sin(mT * 2.1 + phase) * 0.65 * mirrorSign;
+          lookTiltDelta = Math.cos(mT * 4.2 + phase) * 0.52;
           const pulse = (Math.sin(t * 7.5 + grpIdx * 1.4) + 1) / 2;
           dim = Math.round(150 + pulse * 105);
           prismActive = true;
@@ -873,8 +917,8 @@ function evaluateAutonomousHeadlessDmx() {
           break;
         }
         case 'cue_techno': {
-          pan = 128 + Math.sin(t * 1.7 + phase * 1.3) * 44 * mirrorSign;
-          tilt = 158 + Math.cos(t * 1.7 + phase) * 32;
+          lookPanDelta = Math.sin(mT * 1.7 + phase * 1.3) * 0.58 * mirrorSign;
+          lookTiltDelta = Math.cos(mT * 1.7 + phase) * 0.44;
           const gate = ((t * 2.4 + grpIdx * 0.25) % 1) < 0.62 ? 1 : 0.32;
           if (grpIdx % 3 === 0) {
             r = 0; g = 255; b = 125; w = 0;
@@ -885,15 +929,16 @@ function evaluateAutonomousHeadlessDmx() {
           break;
         }
         case 'cue_warm_break': {
-          pan = 128 + Math.sin(t * 0.42 + phase) * 32 * mirrorSign;
-          tilt = 172 + Math.cos(t * 0.42 + phase) * 14;
+          lookPanDelta = Math.sin(mT * 0.42 + phase) * 0.42 * mirrorSign;
+          lookTiltDelta = Math.cos(mT * 0.42 + phase) * 0.2;
           r = 255; g = 195; b = 110; w = 210;
           dim = isBlinderFix ? 95 : 215;
           break;
         }
         case 'cue_fan_wave': {
-          pan = 128 + signedOffset * 48 + Math.sin(t * 0.8 + signedOffset * 1.6) * 20;
-          tilt = 166 + Math.sin(t * 1.4 - signedOffset * 2.2) * 34;
+          basePanNorm = signedOffset * 0.65;
+          lookPanDelta = Math.sin(mT * 0.8 + signedOffset * 1.6) * 0.28;
+          lookTiltDelta = Math.sin(mT * 1.4 - signedOffset * 2.2) * 0.46;
           prismActive = true;
           const hue = (t * 28 + grpIdx * 24) % 360;
           const hr = (hue * Math.PI) / 180;
@@ -905,8 +950,9 @@ function evaluateAutonomousHeadlessDmx() {
           break;
         }
         case 'cue_beam_cross': {
-          pan = 128 - signedOffset * 46 + Math.sin(t * 1.1) * 16 * mirrorSign;
-          tilt = 164 + Math.cos(t * 1.1 + symIdx * 0.5) * 26;
+          basePanNorm = -signedOffset * 0.62;
+          lookPanDelta = Math.sin(mT * 1.1) * 0.22 * mirrorSign;
+          lookTiltDelta = Math.cos(mT * 1.1 + symIdx * 0.5) * 0.36;
           if (grpIdx % 2 === 0) {
             r = 0; g = 240; b = 255; w = 80;
           } else {
@@ -916,8 +962,8 @@ function evaluateAutonomousHeadlessDmx() {
           break;
         }
         case 'cue_club_pulse': {
-          pan = 128 + Math.sin(t * 1.2 + phase) * 36 * mirrorSign;
-          tilt = 168 + Math.cos(t * 1.8 + phase) * 28;
+          lookPanDelta = Math.sin(mT * 1.2 + phase) * 0.48 * mirrorSign;
+          lookTiltDelta = Math.cos(mT * 1.8 + phase) * 0.38;
           const beatEnv = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2)), 2);
           dim = Math.round(125 + beatEnv * 130);
           r = 255; g = 45; b = 140; w = Math.round(beatEnv * 110);
@@ -925,8 +971,8 @@ function evaluateAutonomousHeadlessDmx() {
         }
         default: {
           // cue_rainbow
-          pan = 128 + Math.sin(t * 0.95 + phase) * 42 * mirrorSign;
-          tilt = 168 + Math.cos(t * 0.95 + phase) * 30;
+          lookPanDelta = Math.sin(mT * 0.95 + phase) * 0.56 * mirrorSign;
+          lookTiltDelta = Math.cos(mT * 0.95 + phase) * 0.42;
           prismActive = true;
           const hue = (t * 35 + grpIdx * 45) % 360;
           const hRad = (hue * Math.PI) / 180;
@@ -939,28 +985,15 @@ function evaluateAutonomousHeadlessDmx() {
         }
       }
 
-      // Position Palette override (MA2 stage aim)
+      // Position Palette override (MA2 Base Target) — relative FX runs ON TOP of this base!
       if (posId && posId !== 'transparent') {
-        const sway = Math.sin(t * 0.45 + phase) * 8;
-        if (posId === 'downstage') {
-          pan = 128 + signedOffset * 28 + sway;
-          tilt = 172;
-        } else if (posId === 'sky_fan') {
-          pan = 128 + signedOffset * 50 + sway;
-          tilt = 205;
-        } else if (posId === 'dj_booth') {
-          pan = 128 - signedOffset * 22;
-          tilt = 158;
-        } else if (posId === 'x_cross') {
-          pan = 128 - signedOffset * 52 + sway * 0.5;
-          tilt = 166;
-        } else if (posId === 'wide_roof') {
-          pan = 128 + signedOffset * 62;
-          tilt = 188;
-        } else if (posId === 'floor_wash') {
-          pan = 128 + signedOffset * 32;
-          tilt = 138;
-        }
+        const targetBase = resolveHeadlessBasePositionNorm(
+          posId,
+          signedOffset,
+          show.positionCalibrations
+        );
+        basePanNorm = targetBase.panNorm;
+        baseTiltNorm = targetBase.tiltNorm;
       }
 
       // Live AETHER-VJ Sync (palette + BPM/bass punch) when enabled & no manual color lock
@@ -1054,16 +1087,59 @@ function evaluateAutonomousHeadlessDmx() {
       }
     }
 
-    // Clamp Pan/Tilt inside calibrated group safe bounds before offsets
-    if (grpCal) {
-      const pMin = Math.min(grpCal.panLeftDmx ?? 0, grpCal.panRightDmx ?? 255);
-      const pMax = Math.max(grpCal.panLeftDmx ?? 0, grpCal.panRightDmx ?? 255);
-      const tMin = Math.min(grpCal.tiltSkyDmx ?? 0, grpCal.tiltFloorDmx ?? 255);
-      const tMax = Math.max(grpCal.tiltSkyDmx ?? 0, grpCal.tiltFloorDmx ?? 255);
+    // Combine MA2 Base Position + Relative Movement FX Delta, then map into calibrated DMX bounds
+    let pan = 128;
+    let tilt = 168;
+    if (staticAimOverride) {
+      pan = staticAimOverride.pan;
+      tilt = staticAimOverride.tilt;
+    } else {
+      let fxPanDelta = 0;
+      let fxTiltDelta = 0;
+      const fxAng = t * 1.35 * moveFxSpeed + phase;
+      if (moveFxId === 'static') {
+        fxPanDelta = 0;
+        fxTiltDelta = 0;
+      } else if (moveFxId === 'circle_sym') {
+        fxPanDelta = Math.cos(fxAng) * 0.55 * moveFxSize * mirrorSign;
+        fxTiltDelta = Math.sin(fxAng) * 0.55 * moveFxSize;
+      } else if (moveFxId === 'tilt_wave') {
+        fxPanDelta = 0;
+        fxTiltDelta = Math.sin(t * 1.5 * moveFxSpeed + phase) * 0.65 * moveFxSize;
+      } else if (moveFxId === 'pan_sweep') {
+        fxPanDelta = Math.sin(fxAng) * 0.65 * moveFxSize * mirrorSign;
+        fxTiltDelta = 0;
+      } else if (moveFxId === 'figure8') {
+        const figAng = t * 1.25 * moveFxSpeed + phase;
+        fxPanDelta = Math.sin(figAng) * 0.62 * moveFxSize * mirrorSign;
+        fxTiltDelta = Math.sin(figAng * 2) * 0.48 * moveFxSize;
+      } else {
+        // 'auto': run active look's relative movement scaled by moveFxSize around Base Position!
+        const sizeScale = moveFxSize / 0.65;
+        fxPanDelta = lookPanDelta * sizeScale;
+        fxTiltDelta = lookTiltDelta * sizeScale;
+      }
+
+      const effPanNorm = Math.max(-1, Math.min(1, basePanNorm + fxPanDelta));
+      const effTiltNorm = Math.max(-1, Math.min(1, baseTiltNorm + fxTiltDelta));
+
+      const panLeft = grpCal && typeof grpCal.panLeftDmx === 'number' ? grpCal.panLeftDmx : 0;
+      const panRight = grpCal && typeof grpCal.panRightDmx === 'number' ? grpCal.panRightDmx : 255;
+      const tiltFloor = grpCal && typeof grpCal.tiltFloorDmx === 'number' ? grpCal.tiltFloorDmx : 0;
+      const tiltSky = grpCal && typeof grpCal.tiltSkyDmx === 'number' ? grpCal.tiltSkyDmx : 255;
+
+      const rawP = grpCal && grpCal.invertPanGroup ? -effPanNorm : effPanNorm;
+      const rawT = grpCal && grpCal.invertTiltGroup ? -effTiltNorm : effTiltNorm;
+
+      pan = panLeft + ((rawP + 1) * 0.5) * (panRight - panLeft);
+      tilt = tiltFloor + ((rawT + 1) * 0.5) * (tiltSky - tiltFloor);
+
+      const pMin = Math.min(panLeft, panRight);
+      const pMax = Math.max(panLeft, panRight);
+      const tMin = Math.min(tiltFloor, tiltSky);
+      const tMax = Math.max(tiltFloor, tiltSky);
       pan = Math.max(pMin, Math.min(pMax, pan));
       tilt = Math.max(tMin, Math.min(tMax, tilt));
-      if (grpCal.invertPanGroup) pan = 255 - pan;
-      if (grpCal.invertTiltGroup) tilt = 255 - tilt;
     }
 
     // Apply physical mounting offsets & per-fixture inversions
@@ -1638,6 +1714,14 @@ const requestHandler = (req, res) => {
             latestConsoleState.activeColorId = cmd.value ?? null;
           } else if (cmd.type === 'position') {
             latestConsoleState.activePosId = cmd.value;
+          } else if (cmd.type === 'move_fx') {
+            if (VALID_MOVE_FX_IDS.has(cmd.value)) {
+              latestConsoleState.activeMoveFxId = cmd.value;
+            }
+          } else if (cmd.type === 'move_fx_size' && typeof cmd.value === 'number') {
+            latestConsoleState.moveFxSize = Math.max(0.15, Math.min(1.0, cmd.value));
+          } else if (cmd.type === 'move_fx_speed' && typeof cmd.value === 'number') {
+            latestConsoleState.moveFxSpeed = Math.max(0.3, Math.min(2.5, cmd.value));
           } else if (cmd.type === 'highlight_fixture') {
             latestConsoleState.highlightedFixtureId = cmd.fixtureId ?? null;
           } else if (

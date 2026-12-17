@@ -33,6 +33,14 @@ export type PositionPaletteId =
   | 'dj_booth'
   | 'wide_roof';
 
+export type MoveFxOverrideId =
+  | 'auto'
+  | 'static'
+  | 'circle_sym'
+  | 'tilt_wave'
+  | 'pan_sweep'
+  | 'figure8';
+
 export type FxWaveformId =
   | 'none'
   | 'dimmer_chase'

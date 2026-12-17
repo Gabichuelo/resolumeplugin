@@ -94,6 +94,7 @@ import type {
   GroupId,
   GroupProgrammerState,
   ManualXYOverride,
+  MoveFxOverrideId,
   PatchedFixture,
   PositionPaletteCalibration,
   PositionPaletteId,
@@ -340,6 +341,8 @@ export function App() {
   // MA2 Position Presets Override + Venue Calibration + Manual 512 DMX Tester Overrides
   const [globalPositionOverride, setGlobalPositionOverride] =
     useState<PositionPaletteId>('transparent');
+  const [globalMoveFx, setGlobalMoveFx] = useState<MoveFxOverrideId>('auto');
+  const [globalMoveFxSize, setGlobalMoveFxSize] = useState<number>(0.65);
   const [positionCalibrations, setPositionCalibrations] = useState<
     Record<Exclude<PositionPaletteId, 'transparent'>, PositionPaletteCalibration>
   >(DEFAULT_POSITION_CALIBRATIONS);
@@ -501,6 +504,22 @@ export function App() {
       }
       case 'position': {
         if (cmd.value) setGlobalPositionOverride(cmd.value);
+        break;
+      }
+      case 'move_fx': {
+        if (cmd.value) setGlobalMoveFx(cmd.value as MoveFxOverrideId);
+        break;
+      }
+      case 'move_fx_size': {
+        if (typeof cmd.value === 'number') {
+          setGlobalMoveFxSize(Math.max(0.15, Math.min(1.0, cmd.value)));
+        }
+        break;
+      }
+      case 'move_fx_speed': {
+        if (typeof cmd.value === 'number') {
+          setMoveFxSpeed(Math.max(0.3, Math.min(2.5, cmd.value)));
+        }
         break;
       }
       case 'worklight': {
@@ -1424,6 +1443,8 @@ export function App() {
             : buildUpActive
               ? 'sky_fan'
               : globalPositionOverride,
+          globalMoveFx,
+          globalMoveFxSize,
           positionCalibrations,
           manualDmxOverrides,
           globalColorTheme: selectedTheme
@@ -1626,6 +1647,9 @@ export function App() {
                 activeMacroLookId: activeSnapshotId,
                 activeColorId: tempColorBump,
                 activePosId: globalPositionOverride,
+                activeMoveFxId: globalMoveFx,
+                moveFxSize: globalMoveFxSize,
+                moveFxSpeed,
                 globalMaster,
                 globalBlackout,
                 worklightActive,
@@ -1694,6 +1718,8 @@ export function App() {
     autoHazeEnabled,
     hazeDmxChannel,
     globalPositionOverride,
+    globalMoveFx,
+    globalMoveFxSize,
     positionCalibrations,
     manualDmxOverrides,
     freezeDmx,
@@ -4555,6 +4581,9 @@ export function App() {
           activeMacroLookId={activeSnapshotId}
           activeColorId={tempColorBump}
           activePosId={globalPositionOverride}
+          activeMoveFxId={globalMoveFx}
+          moveFxSize={globalMoveFxSize}
+          moveFxSpeed={moveFxSpeed}
           globalMaster={globalMaster}
           globalBlackout={globalBlackout}
           worklightActive={worklightActive}

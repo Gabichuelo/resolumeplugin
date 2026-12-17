@@ -7,6 +7,7 @@ import type {
   GroupId,
   GroupProgrammerState,
   ManualXYOverride,
+  MoveFxOverrideId,
   PatchedFixture,
   PositionPaletteCalibration,
   PositionPaletteId,
@@ -38,6 +39,8 @@ export interface EngineEvaluationInput {
   moveFxSpeed?: number;     // Independent Speed Master for Pan/Tilt movements
   chaseFxSpeed?: number;    // Independent Speed Master for Dimmer/Color/2D Chasers
   globalPositionOverride?: PositionPaletteId;
+  globalMoveFx?: MoveFxOverrideId;
+  globalMoveFxSize?: number;
   positionCalibrations?: Record<Exclude<PositionPaletteId, 'transparent'>, PositionPaletteCalibration>;
   manualDmxOverrides?: Record<string, number>; // key: `${universe}:${channel1Based}` -> 0..255
   globalColorTheme?: {
@@ -291,6 +294,8 @@ export function evaluateDmxEngine(input: EngineEvaluationInput): EngineEvaluatio
     moveFxSpeed,
     chaseFxSpeed,
     globalPositionOverride = 'transparent',
+    globalMoveFx = 'auto',
+    globalMoveFxSize = 0.65,
     positionCalibrations,
     manualDmxOverrides,
     globalColorTheme = null,
@@ -743,14 +748,70 @@ export function evaluateDmxEngine(input: EngineEvaluationInput): EngineEvaluatio
 
     // Global Position Palette Override (GrandMA2 Position Preset Center Target)
     // Preserves active movement FX delta so heads move around the selected MA2 target!
+    let curBasePan = basePanNorm;
+    let curBaseTilt = baseTiltNorm;
+    if (prog?.active && prog.positionPalette !== 'transparent') {
+      const progPos = resolvePositionPaletteNorm(
+        prog.positionPalette,
+        fix.stageX,
+        positionCalibrations
+      );
+      curBasePan = progPos.panNorm;
+      curBaseTilt = progPos.tiltNorm;
+    }
     if (globalPositionOverride && globalPositionOverride !== 'transparent') {
       const overridePos = resolvePositionPaletteNorm(
         globalPositionOverride,
         fix.stageX,
         positionCalibrations
       );
-      panNorm = overridePos.panNorm + fxPanDelta;
-      tiltNorm = overridePos.tiltNorm + fxTiltDelta;
+      curBasePan = overridePos.panNorm;
+      curBaseTilt = overridePos.tiltNorm;
+      panNorm = curBasePan + fxPanDelta;
+      tiltNorm = curBaseTilt + fxTiltDelta;
+    }
+
+    // Relative Movement FX Override (grandMA2 style: ALWAYS adds relative to Base Position!)
+    if (globalMoveFx && globalMoveFx !== 'auto' && !stompMovement) {
+      const relSize = Math.max(0.15, Math.min(1.0, globalMoveFxSize));
+      const relSym = computeSymmetricPhase(
+        fix.orderInGroup,
+        groupTotal,
+        {
+          waveform: 'circle_pt',
+          wings: 2,
+          wingDirection: 'outside_in',
+          blocks: 1,
+          interleave: 1,
+          phaseSpread: 360,
+          size: relSize,
+          bpmDivision: 1,
+          dutyCycle: 0.5,
+        },
+        fix.stageX,
+        fix.stageY
+      );
+      const relCycle = (beatsElapsed * effMoveSpeed * 0.25 - relSym.phaseOffset) % 1;
+      const relNorm = relCycle < 0 ? relCycle + 1 : relCycle;
+      const relAng = relNorm * Math.PI * 2;
+      let relPan = 0;
+      let relTilt = 0;
+      if (globalMoveFx === 'static') {
+        relPan = 0;
+        relTilt = 0;
+      } else if (globalMoveFx === 'circle_sym') {
+        relPan = Math.cos(relAng) * relSize * 0.55 * relSym.mirrorPanSign;
+        relTilt = Math.sin(relAng) * relSize * 0.55;
+      } else if (globalMoveFx === 'tilt_wave') {
+        relTilt = Math.sin(relAng) * relSize * 0.65;
+      } else if (globalMoveFx === 'pan_sweep') {
+        relPan = Math.sin(relAng) * relSize * 0.65 * relSym.mirrorPanSign;
+      } else if (globalMoveFx === 'figure8') {
+        relPan = Math.sin(relAng) * relSize * 0.62 * relSym.mirrorPanSign;
+        relTilt = Math.sin(relAng * 2) * relSize * 0.48;
+      }
+      panNorm = curBasePan + relPan;
+      tiltNorm = curBaseTilt + relTilt;
     }
 
     // Live Symmetrical Fanning (GrandMA2 Align <> Fan Spread: -1.0 Cross X .. +1.0 Wide Fan Out)
