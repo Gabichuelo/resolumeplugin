@@ -387,6 +387,7 @@ export function App() {
   const tapTimesRef = useRef<number[]>([]);
   const startTimeRef = useRef<number>(performance.now());
   const lastArtnetPostRef = useRef<number>(0);
+  const artnetPostInFlightRef = useRef<boolean>(false);
   const lastUiCommitRef = useRef<number>(0);
 
   // Audio-to-Light Real FFT Spectrum (Bass / Mid / High) + Kick Beat Trigger + Auto-Drop Mode
@@ -1609,7 +1610,7 @@ export function App() {
           setUniverses(evaluated.universes);
         }
 
-        if (windowMode !== 'console' && windowMode !== 'remote') return;
+        if (windowMode !== 'console') return;
 
         // Broadcast live frame to 2nd-Screen 3D Visualizer and Mobile Remote
         if (windowMode === 'console') {
@@ -1629,9 +1630,10 @@ export function App() {
           });
         }
 
-        // Send UDP Art-Net frame at ~35Hz if backend bridge is running
-        if (artnetConnected && nowMs - lastArtnetPostRef.current >= 22) {
+        // Send UDP Art-Net frame at ~30Hz if backend bridge is running (never queue overlapping POSTs over Wi-Fi)
+        if (windowMode === 'console' && artnetConnected && !artnetPostInFlightRef.current && nowMs - lastArtnetPostRef.current >= 33) {
           lastArtnetPostRef.current = nowMs;
+          artnetPostInFlightRef.current = true;
           remoteFetch('/api/artnet/frame', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1681,7 +1683,10 @@ export function App() {
                 );
               }
             })
-            .catch(() => {});
+            .catch(() => {})
+            .finally(() => {
+              artnetPostInFlightRef.current = false;
+            });
         }
       }
 

@@ -1912,9 +1912,8 @@ const requestHandler = (req, res) => {
         const isRemoteSource = payload.source === 'remote';
         const desktopConsoleIsActive = now - lastConsoleFrameAt < 1200;
 
-        // If a desktop console is actively running, ignore frames sent from mobile 'remote'
-        // so they don't fight; if NO desktop console is open (headless Mini PC), mobile 'remote' drives the lights!
-        if (isRemoteSource && desktopConsoleIsActive) {
+        // Never let mobile 'remote' clients overwrite the 30Hz headless Mini PC DMX engine or stale blackout state
+        if (isRemoteSource) {
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(
             JSON.stringify({
