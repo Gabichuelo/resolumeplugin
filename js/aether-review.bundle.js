@@ -1497,6 +1497,309 @@ for (let id = 120; id < 1016; id++) {
 }
 
 
+// ==================== MODULE: js/replaced_01_meta.js ====================
+/**
+ * AETHER-VJ: Single Source of Truth Metadata for the 161 Replaced 0–1★ Loops
+ * Preserves all array indices 0..1015 so the 855 existing 2–5★ ratings & presets remain 100% intact.
+ * Zero dependencies so it can be imported by ESM modules, server-remote.js, and bundled cleanly.
+ */
+const REPLACED_01_VERSION = 1;
+const REPLACED_01_IDS = [
+  2, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+  24, 31, 34, 35, 36, 37, 41, 42, 44, 45, 47, 57, 59, 60, 61, 65, 100, 124,
+  125, 128, 129, 132, 133, 150, 154, 160, 161, 163, 165, 166, 167, 185, 186,
+  187, 188, 189, 190, 191, 198, 202, 218, 225, 253, 264, 290, 317, 318, 321,
+  326, 327, 344, 345, 358, 359, 362, 368, 369, 370, 372, 374, 394, 398, 399,
+  400, 402, 408, 409, 410, 412, 415, 417, 440, 442, 444, 445, 460, 464, 465,
+  466, 467, 468, 469, 480, 481, 486, 487, 509, 510, 511, 512, 513, 514, 515,
+  518, 519, 520, 521, 523, 524, 525, 530, 533, 534, 539, 543, 544, 556, 557,
+  558, 559, 581, 582, 587, 588, 608, 609, 619, 625, 629, 646, 650, 652, 653,
+  654, 655, 656, 659, 690, 691, 692, 733, 738, 740, 819, 838, 840, 844, 891,
+  966, 989, 990
+];
+
+const R01_FAMILIES = [
+  {
+    family: 'polyPortalTunnel',
+    variants: [
+      { name: '★ TÚNEL HEXAGONAL NEÓN LED', shape: 0, rings: 10, twist: 0.42, speed: 0.24, palA: 0.14, palB: 0.62, spokes: 6, dotFreq: 6.0, zoom: 2.85, coreGlow: 0.55 },
+      { name: '★ TÚNEL ROMBO DIAMANTE LÁSER', shape: 1, rings: 11, twist: -0.35, speed: 0.27, palA: 0.08, palB: 0.56, spokes: 4, dotFreq: 7.0, zoom: 2.90, coreGlow: 0.62 },
+      { name: '★ TÚNEL CUADRADO INFINITO ORO', shape: 2, rings: 10, twist: 0.22, speed: 0.22, palA: 0.12, palB: 0.72, spokes: 8, dotFreq: 5.0, zoom: 2.75, coreGlow: 0.48 },
+      { name: '★ TÚNEL TRIÁNGULO PRISMA CYBER', shape: 3, rings: 9, twist: 0.58, speed: 0.29, palA: 0.48, palB: 0.88, spokes: 6, dotFreq: 6.0, zoom: 2.95, coreGlow: 0.66 },
+      { name: '★ TÚNEL CÁPSULA TITANIO 3D', shape: 4, rings: 11, twist: -0.26, speed: 0.25, palA: 0.54, palB: 0.16, spokes: 8, dotFreq: 8.0, zoom: 2.80, coreGlow: 0.52 },
+      { name: '★ TÚNEL ANILLOS TURBINA AZUL', shape: 5, rings: 12, twist: 0.18, speed: 0.30, palA: 0.58, palB: 0.92, spokes: 10, dotFreq: 9.0, zoom: 2.88, coreGlow: 0.60 },
+      { name: '★ TÚNEL HEXA VÓRTICE RUBÍ', shape: 0, rings: 12, twist: -0.64, speed: 0.28, palA: 0.02, palB: 0.48, spokes: 6, dotFreq: 7.0, zoom: 3.00, coreGlow: 0.64 },
+      { name: '★ TÚNEL MARCO BISELADO ESMERALDA', shape: 4, rings: 10, twist: 0.34, speed: 0.23, palA: 0.38, palB: 0.78, spokes: 4, dotFreq: 6.0, zoom: 2.78, coreGlow: 0.50 },
+      { name: '★ TÚNEL PENTAPORTAL ESPECTRAL', shape: 1, rings: 12, twist: 0.76, speed: 0.26, palA: 0.24, palB: 0.82, spokes: 8, dotFreq: 8.0, zoom: 2.92, coreGlow: 0.58 }
+    ]
+  },
+  {
+    family: 'chevronTrussVault',
+    variants: [
+      { name: '★ BÓVEDA CHEVRON TITANIO', mode: 0, slope: 1.12, ribFreq: 14.0, bayScale: 1.45, speed: 0.56, palA: 0.18, palB: 0.64, dir: 1.0 },
+      { name: '★ BÓVEDA A-FRAME ÁMBAR LED', mode: 0, slope: 0.88, ribFreq: 18.0, bayScale: 1.70, speed: 0.62, palA: 0.08, palB: 0.54, dir: -1.0 },
+      { name: '★ CELOSÍA ROMBO ESCENARIO X4', mode: 1, slope: 1.25, ribFreq: 12.0, bayScale: 1.35, speed: 0.52, palA: 0.56, palB: 0.86, dir: 1.0 },
+      { name: '★ BÓVEDA CRUZADA CROMO NEÓN', mode: 1, slope: 0.96, ribFreq: 16.0, bayScale: 1.60, speed: 0.66, palA: 0.42, palB: 0.12, dir: -1.0 },
+      { name: '★ PASARELA CHEVRON VÉRTIGO', mode: 2, slope: 1.40, ribFreq: 15.0, bayScale: 1.55, speed: 0.70, palA: 0.76, palB: 0.22, dir: 1.0 },
+      { name: '★ CÚPULA COSTILLAS PLATINO', mode: 2, slope: 0.78, ribFreq: 20.0, bayScale: 1.85, speed: 0.48, palA: 0.62, palB: 0.06, dir: -1.0 },
+      { name: '★ TECHO TRUSS ESTADIO LED', mode: 0, slope: 1.52, ribFreq: 13.0, bayScale: 1.30, speed: 0.58, palA: 0.30, palB: 0.78, dir: 1.0 },
+      { name: '★ ARCO DIAGONAL FUSIÓN LÁSER', mode: 1, slope: 1.08, ribFreq: 22.0, bayScale: 1.90, speed: 0.64, palA: 0.88, palB: 0.46, dir: -1.0 }
+    ]
+  },
+  {
+    family: 'stainedGlassTunnel',
+    variants: [
+      { name: '★ VIDRIERA DIAMANTE IRLANDESA', metric: 0, tilesU: 16.0, tilesV: 2.2, twist: 0.0, speed: 1.25, palA: 0.14, palB: 0.72, bevel: 0.11, shape: 0 },
+      { name: '★ TÚNEL CRISTAL ZAFIRO 3D', metric: 1, tilesU: 14.0, tilesV: 2.6, twist: 0.42, speed: 1.45, palA: 0.56, palB: 0.84, bevel: 0.10, shape: 1 },
+      { name: '★ CATEDRAL VITRAL RUBÍ ORO', metric: 2, tilesU: 12.0, tilesV: 1.9, twist: -0.35, speed: 1.15, palA: 0.04, palB: 0.52, bevel: 0.12, shape: 0 },
+      { name: '★ TÚNEL FACETAS ESMERALDA', metric: 0, tilesU: 18.0, tilesV: 2.4, twist: 0.65, speed: 1.55, palA: 0.34, palB: 0.78, bevel: 0.09, shape: 2 },
+      { name: '★ POZO CRISTAL AMATISTA', metric: 1, tilesU: 10.0, tilesV: 2.0, twist: -0.55, speed: 1.35, palA: 0.76, palB: 0.24, bevel: 0.13, shape: 1 },
+      { name: '★ BÓVEDA PRISMA CROMÁTICO', metric: 2, tilesU: 20.0, tilesV: 2.8, twist: 0.28, speed: 1.60, palA: 0.46, palB: 0.92, bevel: 0.08, shape: 2 },
+      { name: '★ MOSAICO CÚPULA TORCIDA', metric: 1, tilesU: 15.0, tilesV: 2.1, twist: 0.88, speed: 1.30, palA: 0.18, palB: 0.66, bevel: 0.11, shape: 0 },
+      { name: '★ VIDRIERA HIPERCUBO NEÓN', metric: 2, tilesU: 16.0, tilesV: 2.5, twist: -0.72, speed: 1.50, palA: 0.62, palB: 0.12, bevel: 0.10, shape: 1 }
+    ]
+  },
+  {
+    family: 'fracturedKaleido3D',
+    variants: [
+      { name: '★ CALEIDOSCOPIO CRISTAL X6', folds: 6.0, scale: 2.8, shape: 0, spin: 0.18, drift: 0.55, palA: 0.10, palB: 0.62, bevel: 0.11 },
+      { name: '★ CALEIDOSCOPIO ROMBO X8', folds: 8.0, scale: 3.2, shape: 1, spin: -0.22, drift: 0.48, palA: 0.54, palB: 0.88, bevel: 0.10 },
+      { name: '★ CALEIDOSCOPIO HEXA X6', folds: 6.0, scale: 2.5, shape: 2, spin: 0.14, drift: 0.62, palA: 0.36, palB: 0.14, bevel: 0.12 },
+      { name: '★ CALEIDOSCOPIO ESTRELLA X10', folds: 10.0, scale: 3.6, shape: 1, spin: -0.16, drift: 0.50, palA: 0.78, palB: 0.32, bevel: 0.09 },
+      { name: '★ CALEIDOSCOPIO PRISMA X4', folds: 4.0, scale: 2.4, shape: 0, spin: 0.25, drift: 0.70, palA: 0.04, palB: 0.58, bevel: 0.13 },
+      { name: '★ CALEIDOSCOPIO DIAMANTE X12', folds: 12.0, scale: 4.0, shape: 2, spin: 0.12, drift: 0.42, palA: 0.62, palB: 0.18, bevel: 0.08 },
+      { name: '★ CALEIDOSCOPIO VÓRTICE X5', folds: 5.0, scale: 3.0, shape: 1, spin: -0.28, drift: 0.66, palA: 0.22, palB: 0.74, bevel: 0.11 },
+      { name: '★ CALEIDOSCOPIO JOYA X8', folds: 8.0, scale: 2.7, shape: 0, spin: 0.20, drift: 0.58, palA: 0.86, palB: 0.42, bevel: 0.12 }
+    ]
+  },
+  {
+    family: 'voxelHyperboxCanyon',
+    variants: [
+      { name: '★ CAÑÓN VOXEL BRUTALISTA CIAN', mode: 0, cols: 8.0, depthSpd: 1.9, twist: 0.0, palA: 0.54, palB: 0.12, glow: 0.88, round: 0.05 },
+      { name: '★ TÚNEL HYPERBOX DATOS ORO', mode: 1, cols: 10.0, depthSpd: 2.2, twist: 0.25, palA: 0.12, palB: 0.62, glow: 0.92, round: 0.04 },
+      { name: '★ CORREDOR MONOLITOS OBSIDIANA', mode: 2, cols: 6.0, depthSpd: 1.6, twist: -0.18, palA: 0.76, palB: 0.52, glow: 0.82, round: 0.07 },
+      { name: '★ TÚNEL CUBOS KNOCKOUT NEÓN', mode: 0, cols: 12.0, depthSpd: 2.4, twist: 0.38, palA: 0.88, palB: 0.42, glow: 0.95, round: 0.03 },
+      { name: '★ CAÑÓN BLOQUES ESMERALDA 3D', mode: 1, cols: 9.0, depthSpd: 1.8, twist: -0.32, palA: 0.36, palB: 0.74, glow: 0.85, round: 0.06 },
+      { name: '★ TÚNEL ARISTA LÁSER RUBÍ', mode: 2, cols: 11.0, depthSpd: 2.5, twist: 0.44, palA: 0.04, palB: 0.56, glow: 0.94, round: 0.04 },
+      { name: '★ POZO VOXEL CÚBICO ULTRA', mode: 0, cols: 14.0, depthSpd: 2.1, twist: -0.12, palA: 0.62, palB: 0.18, glow: 0.90, round: 0.05 },
+      { name: '★ GALERÍA PILARES PLATINO 3D', mode: 1, cols: 7.0, depthSpd: 1.7, twist: 0.15, palA: 0.22, palB: 0.68, glow: 0.84, round: 0.08 }
+    ]
+  },
+  {
+    family: 'hyperwarpVortex',
+    variants: [
+      { name: '★ HIPERWARP VÓRTICE ROMBO', streaks: 18.0, gates: 6, speed: 0.30, twist: 0.55, palA: 0.24, palB: 0.72, gateShape: 0 },
+      { name: '★ SPEED RACER TÚNEL HEXA', streaks: 24.0, gates: 7, speed: 0.36, twist: -0.42, palA: 0.56, palB: 0.10, gateShape: 1 },
+      { name: '★ ESTELAS HIPERVELOCIDAD ORO', streaks: 20.0, gates: 5, speed: 0.40, twist: 0.18, palA: 0.10, palB: 0.58, gateShape: 2 },
+      { name: '★ VÓRTICE HIPERTORCIDO AZUL', streaks: 16.0, gates: 8, speed: 0.32, twist: 0.95, palA: 0.60, palB: 0.88, gateShape: 0 },
+      { name: '★ WARP TRIÁNGULO MAGENTA', streaks: 22.0, gates: 6, speed: 0.38, twist: -0.78, palA: 0.84, palB: 0.46, gateShape: 3 },
+      { name: '★ CORRIENTE LÁSER VERDE NEÓN', streaks: 28.0, gates: 7, speed: 0.34, twist: 0.35, palA: 0.36, palB: 0.78, gateShape: 1 },
+      { name: '★ SALTO ESPACIAL CÁPSULAS', streaks: 26.0, gates: 6, speed: 0.42, twist: -0.60, palA: 0.70, palB: 0.16, gateShape: 2 },
+      { name: '★ TÚNEL TORBELLINO RUBÍ', streaks: 19.0, gates: 8, speed: 0.35, twist: 1.15, palA: 0.02, palB: 0.52, gateShape: 3 }
+    ]
+  },
+  {
+    family: 'turbineIrisTunnel',
+    variants: [
+      { name: '★ TURBINA PLACAS REFLECTANTES', slabs: 14.0, spin: 0.35, speed: 1.9, wave: 1.6, palA: 0.72, palB: 0.16, blades: 0 },
+      { name: '★ CÁMARA CHEVRONS ESMERALDA', slabs: 12.0, spin: -0.42, speed: 2.1, wave: 2.1, palA: 0.38, palB: 0.82, blades: 1 },
+      { name: '★ TÚNEL IRIS REVERSIÓN MAGENTA', slabs: 16.0, spin: 0.52, speed: 2.3, wave: 1.8, palA: 0.84, palB: 0.52, blades: 0 },
+      { name: '★ ROTOR TITANIO 3D COBALTO', slabs: 10.0, spin: -0.28, speed: 1.6, wave: 2.4, palA: 0.58, palB: 0.12, blades: 1 },
+      { name: '★ HÉLICE LÁSER ÁMBAR', slabs: 18.0, spin: 0.46, speed: 2.2, wave: 1.5, palA: 0.10, palB: 0.64, blades: 0 },
+      { name: '★ TURBINA HUD POLIGONAL', slabs: 20.0, spin: -0.38, speed: 2.0, wave: 2.2, palA: 0.48, palB: 0.90, blades: 1 },
+      { name: '★ CORONA REFLEJOS VIOLETA', slabs: 15.0, spin: 0.62, speed: 2.4, wave: 1.9, palA: 0.78, palB: 0.28, blades: 0 },
+      { name: '★ CILINDRO ASPAS PLATINO', slabs: 13.0, spin: -0.55, speed: 1.8, wave: 2.6, palA: 0.22, palB: 0.66, blades: 1 }
+    ]
+  },
+  {
+    family: 'cymaticMandala3D',
+    variants: [
+      { name: '★ COPO CIMÁTICO CRISTAL X8', petals: 8.0, ringFreq: 9.0, twist: 0.35, layers: 4, palA: 0.54, palB: 0.14 },
+      { name: '★ FILIGRANA ELÉCTRICA SAGRADA', petals: 12.0, ringFreq: 11.0, twist: -0.28, layers: 5, palA: 0.78, palB: 0.42 },
+      { name: '★ ESPIRAL SAGRADA LATERALUS', petals: 7.0, ringFreq: 8.0, twist: 0.62, layers: 4, palA: 0.12, palB: 0.64 },
+      { name: '★ MANDALA RESONANCIA ORO', petals: 6.0, ringFreq: 12.0, twist: -0.45, layers: 5, palA: 0.16, palB: 0.72 },
+      { name: '★ ESTRELLA ARMÓNICA ESMERALDA', petals: 10.0, ringFreq: 10.0, twist: 0.22, layers: 4, palA: 0.36, palB: 0.84 },
+      { name: '★ ROSA CIMÁTICA MAGENTA', petals: 9.0, ringFreq: 13.0, twist: -0.54, layers: 5, palA: 0.86, palB: 0.48 },
+      { name: '★ GEOMETRÍA PLASMA X16', petals: 16.0, ringFreq: 9.5, twist: 0.40, layers: 4, palA: 0.60, palB: 0.08 },
+      { name: '★ FLOR DE LUZ RUBÍ 3D', petals: 14.0, ringFreq: 10.5, twist: -0.32, layers: 5, palA: 0.04, palB: 0.56 }
+    ]
+  },
+  {
+    family: 'liquidChromeRelief',
+    variants: [
+      { name: '★ CROMO LÍQUIDO ARCOÍRIS 3D', scale: 1.5, folds: 7.5, warp: 1.35, speed: 0.42, palA: 0.82, palB: 0.18, spec: 24.0 },
+      { name: '★ SEDA MERCURIO COBALTO', scale: 1.8, folds: 9.0, warp: 1.60, speed: 0.38, palA: 0.56, palB: 0.12, spec: 30.0 },
+      { name: '★ ONDAS ORO FUNDIDO 3D', scale: 1.3, folds: 6.5, warp: 1.20, speed: 0.35, palA: 0.10, palB: 0.62, spec: 26.0 },
+      { name: '★ PLASMA SEDA ESMERALDA', scale: 2.0, folds: 8.5, warp: 1.50, speed: 0.44, palA: 0.36, palB: 0.78, spec: 22.0 },
+      { name: '★ TORRENTE CROMO RUBÍ', scale: 1.6, folds: 10.0, warp: 1.45, speed: 0.46, palA: 0.02, palB: 0.54, spec: 28.0 },
+      { name: '★ SATÉN LÍQUIDO AMATISTA', scale: 1.4, folds: 7.0, warp: 1.70, speed: 0.40, palA: 0.74, palB: 0.32, spec: 20.0 },
+      { name: '★ RELIEVE TITANIO IRIDISCENTE', scale: 2.2, folds: 11.0, warp: 1.30, speed: 0.36, palA: 0.46, palB: 0.90, spec: 32.0 },
+      { name: '★ OLEAJE COSENO NEÓN 3D', scale: 1.7, folds: 8.0, warp: 1.55, speed: 0.48, palA: 0.24, palB: 0.68, spec: 25.0 }
+    ]
+  },
+  {
+    family: 'equalizerMountain3D',
+    variants: [
+      { name: '★ MONTAÑAS ECUALIZADOR CIAN', mode: 0, freq: 1.6, speed: 1.8, amp: 0.85, palA: 0.54, palB: 0.14 },
+      { name: '★ HORIZONTE CIRCUITO ORO 3D', mode: 1, freq: 1.35, speed: 2.0, amp: 0.90, palA: 0.12, palB: 0.58 },
+      { name: '★ CORDILLERA SINTWAVE RUBÍ', mode: 0, freq: 2.1, speed: 2.2, amp: 0.80, palA: 0.04, palB: 0.66 },
+      { name: '★ LLANURA FRACTAL ESMERALDA', mode: 1, freq: 1.5, speed: 1.7, amp: 0.88, palA: 0.36, palB: 0.76 },
+      { name: '★ CAÑÓN EQ MAGENTA ESPEJO', mode: 0, freq: 1.9, speed: 2.4, amp: 0.92, palA: 0.84, palB: 0.46 },
+      { name: '★ AUTOPISTA PCB COBALTO', mode: 1, freq: 1.7, speed: 2.1, amp: 0.86, palA: 0.58, palB: 0.88 },
+      { name: '★ CRESTA PULSO ÁMBAR 3D', mode: 0, freq: 1.4, speed: 1.9, amp: 0.84, palA: 0.08, palB: 0.52 },
+      { name: '★ PISTA DATOS VIOLETA ESPEJO', mode: 1, freq: 2.0, speed: 2.3, amp: 0.90, palA: 0.74, palB: 0.22 }
+    ]
+  },
+  {
+    family: 'nestedGimbal3D',
+    variants: [
+      { name: '★ CUBOS ANIDADOS GIMBAL ORO', count: 7, shape: 0, spin: 0.34, scale: 1.0, palA: 0.12, palB: 0.58 },
+      { name: '★ GIMBAL ROMBO CIAN LÁSER', count: 8, shape: 1, spin: -0.40, scale: 1.05, palA: 0.54, palB: 0.86 },
+      { name: '★ JAULA HEXAGONAL GIMBAL', count: 7, shape: 2, spin: 0.28, scale: 0.98, palA: 0.36, palB: 0.78 },
+      { name: '★ GIROSCOPIO ANILLOS NEÓN', count: 8, shape: 3, spin: -0.36, scale: 1.08, palA: 0.76, palB: 0.18 },
+      { name: '★ REACTOR MARCOS MAGENTA', count: 9, shape: 0, spin: 0.44, scale: 1.02, palA: 0.86, palB: 0.44 },
+      { name: '★ ÓRBITA CRISTAL DIAMANTE', count: 7, shape: 1, spin: -0.30, scale: 1.06, palA: 0.46, palB: 0.92 },
+      { name: '★ BÓVEDA ANILLOS PLATINO', count: 8, shape: 3, spin: 0.38, scale: 0.96, palA: 0.62, palB: 0.10 },
+      { name: '★ GIMBAL TRIÁNGULO RUBÍ', count: 8, shape: 2, spin: -0.46, scale: 1.04, palA: 0.04, palB: 0.56 }
+    ]
+  },
+  {
+    family: 'cyberMatrixCorridor',
+    variants: [
+      { name: '★ CÓDIGO MATRIX VERDE 3D', cols: 14.0, speed: 2.0, palA: 0.36, palB: 0.54, mode: 0 },
+      { name: '★ CIRCUITO PCB COBALTO 3D', cols: 10.0, speed: 1.7, palA: 0.58, palB: 0.14, mode: 1 },
+      { name: '★ RIELES TÉCNICOS ILIUM', cols: 12.0, speed: 2.3, palA: 0.48, palB: 0.86, mode: 0 },
+      { name: '★ CORREDOR DATOS ÁMBAR', cols: 16.0, speed: 1.9, palA: 0.10, palB: 0.62, mode: 1 },
+      { name: '★ TÚNEL MATRIX CIAN NEÓN', cols: 18.0, speed: 2.5, palA: 0.52, palB: 0.84, mode: 0 },
+      { name: '★ CONDUCTO PCB RUBÍ 3D', cols: 11.0, speed: 1.8, palA: 0.04, palB: 0.56, mode: 1 },
+      { name: '★ FLUJO BINARIO VIOLETA', cols: 15.0, speed: 2.2, palA: 0.76, palB: 0.24, mode: 0 },
+      { name: '★ TRAZAS ORO CIBERNÉTICO', cols: 13.0, speed: 2.1, palA: 0.14, palB: 0.68, mode: 1 }
+    ]
+  },
+  {
+    family: 'galacticGravityWell',
+    variants: [
+      { name: '★ POZO GRAVITATORIO ORO', arms: 3.0, tight: 3.8, speed: 0.85, palA: 0.08, palB: 0.18, rings: 3 },
+      { name: '★ GALAXIA ESPIRAL CIAN', arms: 4.0, tight: 4.4, speed: -0.92, palA: 0.54, palB: 0.76, rings: 4 },
+      { name: '★ AGUJERO NEGRO MAGENTA', arms: 2.0, tight: 5.2, speed: 1.05, palA: 0.84, palB: 0.14, rings: 4 },
+      { name: '★ ESPIRAL BOKEH ESMERALDA', arms: 5.0, tight: 3.4, speed: -0.78, palA: 0.36, palB: 0.58, rings: 3 },
+      { name: '★ NEBULOSA VÓRTICE RUBÍ', arms: 3.0, tight: 4.8, speed: 0.96, palA: 0.02, palB: 0.82, rings: 4 },
+      { name: '★ SINGULARIDAD PLATINO 3D', arms: 6.0, tight: 4.0, speed: -0.88, palA: 0.62, palB: 0.12, rings: 3 },
+      { name: '★ CORRIENTE ASTRAL VIOLETA', arms: 4.0, tight: 5.0, speed: 1.10, palA: 0.74, palB: 0.46, rings: 4 },
+      { name: '★ DISCO ACRECIÓN ÁMBAR', arms: 2.0, tight: 3.6, speed: -0.82, palA: 0.12, palB: 0.54, rings: 3 }
+    ]
+  },
+  {
+    family: 'kineticMonolithWall',
+    variants: [
+      { name: '★ MURO HEXÁGONOS 3D RELIEVE', shape: 0, dens: 5.2, waveSpd: 2.2, palA: 0.54, palB: 0.14, bevel: 0.12 },
+      { name: '★ PANELES OP-ART BISELADOS', shape: 1, dens: 6.0, waveSpd: 2.6, palA: 0.12, palB: 0.62, bevel: 0.11 },
+      { name: '★ BLOQUES 3D ESCÁNER COLOR', shape: 2, dens: 4.8, waveSpd: 1.9, palA: 0.84, palB: 0.48, bevel: 0.13 },
+      { name: '★ ROMBOS CINÉTICOS ESMERALDA', shape: 3, dens: 5.6, waveSpd: 2.4, palA: 0.36, palB: 0.78, bevel: 0.10 },
+      { name: '★ TECLAS LED PULSO RUBÍ', shape: 1, dens: 7.0, waveSpd: 2.8, palA: 0.04, palB: 0.56, bevel: 0.09 },
+      { name: '★ MONOLITOS DIAMANTE ORO', shape: 3, dens: 4.4, waveSpd: 2.0, palA: 0.16, palB: 0.68, bevel: 0.13 },
+      { name: '★ BALDOSAS CROMO AMATISTA', shape: 2, dens: 6.4, waveSpd: 2.3, palA: 0.76, palB: 0.24, bevel: 0.10 },
+      { name: '★ PANEL HEXA TURBINA CIAN', shape: 0, dens: 6.2, waveSpd: 2.5, palA: 0.58, palB: 0.90, bevel: 0.11 }
+    ]
+  },
+  {
+    family: 'stadiumLaserTruss',
+    variants: [
+      { name: '★ HACES DIAGONALES ÁMBAR 3D', beams: 10, originMode: 0, speed: 0.65, palA: 0.12, palB: 0.56 },
+      { name: '★ ABANICO LÁSER ESTADIO CIAN', beams: 12, originMode: 1, speed: 0.72, palA: 0.54, palB: 0.86 },
+      { name: '★ CRUCE PRISMAS MAGENTA', beams: 10, originMode: 2, speed: 0.60, palA: 0.84, palB: 0.46 },
+      { name: '★ RAYOS CATEDRAL ESMERALDA', beams: 14, originMode: 0, speed: 0.78, palA: 0.36, palB: 0.78 },
+      { name: '★ TRUSS LÁSER ESCENARIO RUBÍ', beams: 12, originMode: 1, speed: 0.68, palA: 0.04, palB: 0.58 },
+      { name: '★ VELO LÁSER VIOLETA 3D', beams: 11, originMode: 2, speed: 0.74, palA: 0.76, palB: 0.18 },
+      { name: '★ SINFONÍA HAZ PLATINO', beams: 13, originMode: 0, speed: 0.62, palA: 0.22, palB: 0.64 },
+      { name: '★ ABANICO DOBLE ORO COBALTO', beams: 12, originMode: 1, speed: 0.80, palA: 0.14, palB: 0.60 }
+    ]
+  },
+  {
+    family: 'voronoiCrystalCathedral',
+    variants: [
+      { name: '★ CRISTALES VORONOI ACUA 3D', scale: 3.4, speed: 0.48, palA: 0.48, palB: 0.72, ridge: 4.5 },
+      { name: '★ CATEDRAL CÁUSTICA ORO', scale: 2.9, speed: 0.42, palA: 0.12, palB: 0.58, ridge: 5.0 },
+      { name: '★ RED BIOLUMINISCENTE VIOLETA', scale: 4.0, speed: 0.54, palA: 0.76, palB: 0.44, ridge: 4.2 },
+      { name: '★ GEODA ESMERALDA LÍQUIDA', scale: 3.2, speed: 0.45, palA: 0.36, palB: 0.68, ridge: 4.8 },
+      { name: '★ VIDRIO VORONOI RUBÍ NEÓN', scale: 3.8, speed: 0.52, palA: 0.04, palB: 0.54, ridge: 4.6 },
+      { name: '★ MARMOL CÁUSTICO COBALTO', scale: 2.7, speed: 0.40, palA: 0.60, palB: 0.16, ridge: 5.2 },
+      { name: '★ TEJIDO CRISTAL MAGENTA', scale: 4.2, speed: 0.56, palA: 0.84, palB: 0.52, ridge: 4.0 },
+      { name: '★ PRISMA VORONOI ÁMBAR 3D', scale: 3.5, speed: 0.46, palA: 0.16, palB: 0.64, ridge: 4.7 }
+    ]
+  },
+  {
+    family: 'spiralRibbedAbyss',
+    variants: [
+      { name: '★ COSTILLAS ABISMO ESPIRAL', ribs: 12.0, twist: 2.6, speed: 1.5, palA: 0.58, palB: 0.14 },
+      { name: '★ TÚNEL REJILLA LÍQUIDA ORO', ribs: 10.0, twist: -2.2, speed: 1.8, palA: 0.12, palB: 0.64 },
+      { name: '★ GARGANTA NEÓN MAGENTA', ribs: 14.0, twist: 3.2, speed: 1.6, palA: 0.84, palB: 0.46 },
+      { name: '★ TOROIDE ESPIRAL ESMERALDA', ribs: 11.0, twist: -2.8, speed: 1.9, palA: 0.36, palB: 0.78 },
+      { name: '★ ABISMO ANILLOS RUBÍ 3D', ribs: 16.0, twist: 2.4, speed: 2.0, palA: 0.04, palB: 0.54 },
+      { name: '★ WORMHOLE COSTILLAS CIAN', ribs: 9.0, twist: -3.5, speed: 1.7, palA: 0.52, palB: 0.88 },
+      { name: '★ TÚNEL ESPIRAL AMATISTA', ribs: 13.0, twist: 2.9, speed: 1.65, palA: 0.74, palB: 0.22 },
+      { name: '★ VÓRTICE TORCIDO PLATINO', ribs: 15.0, twist: -2.5, speed: 2.1, palA: 0.22, palB: 0.68 }
+    ]
+  },
+  {
+    family: 'cylinderEqualizerTunnel',
+    variants: [
+      { name: '★ ECUALIZADOR CILINDRO CIAN', cols: 16.0, speed: 2.0, palA: 0.54, palB: 0.14, twist: 0.35 },
+      { name: '★ TAMBOR ESPACIAL ORO LED', cols: 14.0, speed: 1.8, palA: 0.12, palB: 0.60, twist: -0.25 },
+      { name: '★ TÚNEL ESPECTRO MAGENTA', cols: 20.0, speed: 2.2, palA: 0.84, palB: 0.48, twist: 0.42 },
+      { name: '★ CILINDRO RITMO ESMERALDA', cols: 18.0, speed: 1.9, palA: 0.36, palB: 0.78, twist: -0.38 },
+      { name: '★ TUBO AUDIO RUBÍ 3D', cols: 12.0, speed: 2.4, palA: 0.04, palB: 0.56, twist: 0.20 },
+      { name: '★ CÁMARA EQ VIOLETA', cols: 22.0, speed: 2.1, palA: 0.76, palB: 0.24, twist: -0.46 },
+      { name: '★ TAMBOR NEÓN COBALTO', cols: 16.0, speed: 2.3, palA: 0.60, palB: 0.12, twist: 0.52 },
+      { name: '★ ECUALIZADOR 360° ÁMBAR', cols: 24.0, speed: 1.95, palA: 0.10, palB: 0.66, twist: -0.30 }
+    ]
+  },
+  {
+    family: 'discoCubeBokehTube',
+    variants: [
+      { name: '★ TUBO ESFERAS COLOR 3D', mode: 0, count: 10.0, speed: 1.7, twist: 0.55, palA: 0.16, palB: 0.64 },
+      { name: '★ TÚNEL CUBOS ELECTRO DISCO', mode: 1, count: 10.0, speed: 1.9, twist: -0.42, palA: 0.56, palB: 0.88 },
+      { name: '★ ESPIRAL PERLAS BOKEH ORO', mode: 0, count: 12.0, speed: 1.5, twist: 0.78, palA: 0.10, palB: 0.52 },
+      { name: '★ CORREDOR DADOS MAGENTA', mode: 1, count: 12.0, speed: 2.1, twist: -0.62, palA: 0.84, palB: 0.44 },
+      { name: '★ TUBO ORBES ESMERALDA', mode: 0, count: 9.0, speed: 1.8, twist: 0.45, palA: 0.36, palB: 0.78 },
+      { name: '★ TÚNEL CUBOS RUBÍ CROMO', mode: 1, count: 11.0, speed: 2.0, twist: -0.35, palA: 0.04, palB: 0.58 },
+      { name: '★ ESPIRAL ESFERAS AMATISTA', mode: 0, count: 11.0, speed: 1.6, twist: 0.88, palA: 0.76, palB: 0.22 },
+      { name: '★ TUBO DISCO PLATINO NEÓN', mode: 1, count: 13.0, speed: 2.2, twist: -0.50, palA: 0.48, palB: 0.90 }
+    ]
+  },
+  {
+    family: 'prismaticMirrorHall',
+    variants: [
+      { name: '★ SALÓN PANORÁMICO COBRE', arches: 9, shape: 0, speed: 0.28, palA: 0.08, palB: 0.56 },
+      { name: '★ GALERÍA ESPEJOS CIAN 3D', arches: 10, shape: 1, speed: 0.32, palA: 0.54, palB: 0.86 },
+      { name: '★ PÓRTICOS INFINITOS ORO', arches: 8, shape: 2, speed: 0.26, palA: 0.14, palB: 0.68 },
+      { name: '★ SALA PRISMA MAGENTA', arches: 10, shape: 0, speed: 0.34, palA: 0.84, palB: 0.48 },
+      { name: '★ ARCOS REFLEJO ESMERALDA', arches: 9, shape: 1, speed: 0.30, palA: 0.36, palB: 0.78 },
+      { name: '★ PASILLO CUADROS MINIMAL 3D', arches: 11, shape: 2, speed: 0.29, palA: 0.60, palB: 0.12 },
+      { name: '★ BÓVEDA ESPEJO RUBÍ LÁSER', arches: 9, shape: 0, speed: 0.36, palA: 0.04, palB: 0.54 },
+      { name: '★ ATRIO CRISTAL VIOLETA', arches: 10, shape: 1, speed: 0.27, palA: 0.76, palB: 0.22 }
+    ]
+  }
+];
+const REPLACED_01_SPECS = (() => {
+  const specs = [];
+  let cursor = 0;
+  for (const group of R01_FAMILIES) {
+    for (const v of group.variants) {
+      specs.push({
+        id: REPLACED_01_IDS[cursor++],
+        family: group.family,
+        ...v
+      });
+    }
+  }
+  return specs;
+})();
+const REPLACED_01_NAMES = Object.fromEntries(
+  REPLACED_01_SPECS.map((s) => [s.id, s.name])
+);
+
+
 // ==================== MODULE: js/state.js ====================
 /**
  * AETHER-VJ: Central Reactive State & Metadata Store (Edición Evento Elegante & Intuitiva)
@@ -2841,6 +3144,13 @@ for (let id = 120; id < 1016; id++) {
   },
   ...EXTRA_GENERATORS_200
 ];
+
+// Update display names for the 161 replaced 0–1★ loops in-place (preserving id/bank/code)
+for (const gen of GENERATORS) {
+  if (REPLACED_01_NAMES[gen.id]) {
+    gen.name = REPLACED_01_NAMES[gen.id];
+  }
+}
 
 /**
  * Curated Art-Director looks pairing each flagship loop with flattering designer palettes
@@ -31597,6 +31907,633 @@ void main() {
 ];
 
 
+// ==================== MODULE: js/shaders/generators_replacements_01.glsl.js ====================
+/**
+ * AETHER-VJ: 161 5★-Caliber Replacement Shaders (for former 0–1★ slots)
+ * 20 distinct full-screen 3D / volumetric / architectural shader factories modeled after the 52 5★ favorites.
+ * Strictly GLSL ES 3.00 compliant: zero inverted smoothstep, guarded pow/div, zero hard pixel cuts.
+ * All top-level identifiers are prefixed r01_/R01_ to avoid collisions inside the concatenated IIFE bundle.
+ */
+
+
+const r01_f = (n) => Number(n).toFixed(4);
+const r01_wrap = (body) => `${COMMON_GLSL_HEADER}\n${body}\n`;
+const r01_tail = `
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+`;
+
+const r01_shapeExpr = (shape, varName, radExpr) => {
+  if (shape === 0) return `sdHexagon(${varName}, ${radExpr})`;
+  if (shape === 1) return `sdDiamond(${varName}, ${radExpr})`;
+  if (shape === 2) return `sdSquare(${varName}, ${radExpr})`;
+  if (shape === 3) return `sdEquilateralTriangle(${varName}, ${radExpr} * 1.12)`;
+  if (shape === 4) return `sdRoundedBox(${varName}, vec2(${radExpr} * 0.92), ${radExpr} * 0.24)`;
+  return `sdCircle(${varName}, ${radExpr})`;
+};
+
+const R01_FACTORIES = {
+  // 1. 3D Polygon Portal Tunnels (like #208, #103, #748)
+  polyPortalTunnel: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * ${r01_f(0.46 + s.speed * 0.45)};
+  float rLen = length(p);
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  vec3 col = mix(cB, cA, exp(-rLen * 1.6)) * (0.06 + ${r01_f(s.coreGlow * 0.48)} * exp(-rLen * 3.1) * (0.85 + 0.35 * uBeatPulse));
+
+  const int RINGS = ${s.rings};
+  for (int i = 0; i < RINGS; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(RINGS) + t * ${r01_f(s.speed)});
+    float rad = 0.08 * exp(z * ${r01_f(s.zoom)}) * mix(0.80, 1.22, uScale);
+    float rot = (1.0 - z) * ${r01_f(s.twist)} + sin(t * 0.32) * 0.14;
+    vec2 qp = p * rot2D(rot);
+
+    float dOuter = ${r01_shapeExpr(s.shape, 'qp', 'rad')};
+    float dInner = ${r01_shapeExpr(s.shape, 'qp', 'rad * 0.87')};
+    float panelBand = max(dOuter, -dInner);
+    float panelMask = flatFill(panelBand);
+
+    vec2 cellP = qp * (${r01_f(s.dotFreq)} / max(rad, 0.08));
+    float ledDot = (1.0 - smoothstep(0.10, 0.28, length(fract(cellP) - 0.5))) * panelMask;
+
+    float spokeMask = 0.0;
+    if (mod(fi, 2.0) < 0.5) {
+      float ang = atan(qp.y, qp.x);
+      float sec = abs(mod(ang, TAU / ${r01_f(s.spokes)}) - PI / ${r01_f(s.spokes)});
+      float rDist = length(qp);
+      float dSpoke = rDist * sin(sec);
+      spokeMask = flatStroke(dSpoke, 0.008 * mix(0.65, 1.45, uThickness) * z) * (1.0 - smoothstep(rad * 0.85, rad * 0.96, rDist));
+    }
+
+    float fade = smoothstep(0.04, 0.24, z) * (1.0 - smoothstep(0.84, 1.0, z));
+    vec3 metal = mix(cA, vec3(0.08, 0.10, 0.16), 0.72) * panelMask;
+    vec3 dots = mix(cB, cA, z * 0.5) * ledDot * (0.52 + 0.38 * uComplexity);
+    vec3 frame = renderNeonTube(abs(dOuter), 0.004 * z + 0.0025, mix(cB, cA, fi / float(RINGS)));
+    vec3 spokes = mix(cB, vec3(0.96), 0.28) * spokeMask * (0.72 + 0.35 * uBeatPulse);
+    col += (metal + dots + frame * 0.65 + spokes) * fade;
+  }
+
+  col += mix(cA, vec3(0.98), 0.36) * exp(-rLen * 9.5) * ${r01_f(s.coreGlow)} * (0.78 + 0.38 * uBeatPulse);
+${r01_tail}}`),
+
+  // 2. Architectural LED Chevron & Truss Stage Vaults (like #104, #105, #108)
+  chevronTrussVault: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * ${r01_f(s.speed)};
+  float bass = clamp(uAudioFFT.x * 0.45 + uBeatPulse * 0.55, 0.0, 1.0);
+  vec3 cA = mix(vec3(0.92, 0.95, 1.0), proPalette(${r01_f(s.palA)}), 0.58);
+  vec3 cB = proPalette(${r01_f(s.palB)});
+
+  float ax = abs(p.x);
+  float dir = ${r01_f(s.dir)};
+  float vaultCoord = (${s.mode === 0 ? 'p.y + ax * ' + r01_f(s.slope) : s.mode === 1 ? 'abs(p.y) + ax * ' + r01_f(s.slope) : 'length(vec2(ax * ' + r01_f(s.slope) + ', p.y))'}) * (${r01_f(s.bayScale)} + uScale * 0.65) + t * 0.55 * dir;
+  float bayId = floor(vaultCoord);
+  float bayF = fract(vaultCoord);
+  float trussDist = min(bayF, 1.0 - bayF);
+
+  float ribFreq = ${r01_f(s.ribFreq)} + uComplexity * 8.0;
+  float ribCoord = (ax - p.y * 0.62) * ribFreq * 0.5 - t * 1.45 * dir;
+  float ribId = floor(ribCoord);
+  float ribF = abs(fract(ribCoord) - 0.5);
+
+  float tubeW = 0.05 + uThickness * 0.075;
+  float slatSheen = 0.08 + 0.14 * sin(ribF * PI * 2.0);
+  float ribLED = (1.0 - smoothstep(tubeW * 0.35, tubeW * 1.35, ribF)) + exp(-ribF * 18.0) * 0.38;
+  float chase = 0.48 + 0.52 * sin(ribId * 0.45 - t * 2.6 + bayId * 0.9);
+
+  float trussW = 0.052 + uThickness * 0.028;
+  float onTruss = 1.0 - smoothstep(trussW, trussW + 0.018, trussDist);
+  float trussRim = exp(-abs(trussDist - trussW) * 42.0) + (1.0 - smoothstep(0.008, 0.024, abs(trussDist - trussW))) * 0.72;
+
+  vec3 gunmetal = vec3(0.045, 0.052, 0.075) * (0.75 + 0.65 * slatSheen);
+  vec3 bayCol = gunmetal + mix(cA, cB, 0.5 + 0.5 * sin(bayId * 0.8)) * ribLED * (0.42 + 0.52 * chase + 0.25 * bass);
+  vec3 col = mix(bayCol, vec3(0.025, 0.028, 0.042), onTruss * 0.82);
+  col += cB * trussRim * (0.64 + 0.32 * bass);
+  col += cA * exp(-ax * 8.0) * 0.18;
+  col *= 0.72 + 0.28 * smoothstep(0.0, 0.06, ax);
+${r01_tail}}`),
+
+  // 3. 3D Beveled Stained-Glass & Crystal Facet Tunnels (like #490, #904, #262)
+  stainedGlassTunnel: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  float metric = ${s.metric === 0 ? 'abs(p.x) + abs(p.y)' : s.metric === 1 ? 'max(abs(p.x), abs(p.y))' : 'r'};
+  float d = max(metric, 0.055);
+  float z = 0.76 / d + t * ${r01_f(s.speed)};
+  float a = atan(p.y, p.x) + sin(z * 0.35) * ${r01_f(s.twist * 0.45)} + z * ${r01_f(s.twist * 0.12)};
+
+  vec2 g = vec2(z * ${r01_f(s.tilesV)}, (a + PI) / TAU * ${r01_f(s.tilesU)});
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  float dTile = ${s.shape === 0 ? 'sdDiamond(f * rot2D(0.18 * sin(t + hash21(cid) * 6.0)), 0.38)' : s.shape === 1 ? 'sdRoundedBox(f, vec2(0.41), 0.06)' : 'sdHexagon(f, 0.39)'};
+  vec2 grad = vec2(dFdx(dTile), dFdy(dTile));
+  float hue = fract(${r01_f(s.palA)} + hash21(cid) * 0.42 + z * 0.04);
+  vec3 cGlass = mix(proPalette(hue), proPalette(${r01_f(s.palB)}), 0.35 * sin(cid.x * 0.5 + t));
+  float depthFade = smoothstep(0.055, 0.28, d);
+  float pulse = 0.78 + 0.22 * sin(cid.x * 0.6 - t * 2.4 + hash21(cid) * 6.0);
+  vec3 col = shadeBevelShape(dTile, grad, ${r01_f(s.bevel)}, cGlass * pulse, vec3(0.96), 0.92) * depthFade;
+  col += cGlass * flatStroke(dTile, 0.018) * 0.48 * depthFade;
+  col += mix(proPalette(${r01_f(s.palA)}), vec3(0.98), 0.38) * exp(-d * 6.2) * (0.65 + 0.35 * uBeatPulse);
+${r01_tail}}`),
+
+  // 4. Fractured 3D Crystal Kaleidoscopes (like #177, #182, #183, #112)
+  fracturedKaleido3D: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.32;
+  float r = length(p);
+  float a = atan(p.y, p.x) + t * ${r01_f(s.spin)};
+  float sec = TAU / ${r01_f(s.folds)};
+  float fa = abs(mod(a, sec) - sec * 0.5);
+  vec2 kp = vec2(cos(fa), sin(fa)) * r * mix(0.78, 1.25, uScale) * ${r01_f(s.scale)};
+  vec2 gp = kp + vec2(t * ${r01_f(s.drift)}, sin(t * 0.45) * 0.35);
+  vec2 cid = floor(gp);
+  vec2 f = fract(gp) - 0.5;
+
+  float dTile = ${s.shape === 0 ? 'sdRoundedBox(f, vec2(0.41), 0.06)' : s.shape === 1 ? 'sdDiamond(f, 0.41)' : 'sdHexagon(f, 0.40)'};
+  float h = hash21(cid);
+  vec3 cBase = proPalette(fract(${r01_f(s.palA)} + h * 0.46 + t * 0.07));
+  vec3 cAcc = proPalette(fract(${r01_f(s.palB)} + h * 0.38 - t * 0.05));
+  vec2 grad = sign(f) * smoothstep(0.0, 0.18, abs(f));
+  vec3 col = shadeBevelShape(dTile, grad, ${r01_f(s.bevel)}, cBase, cAcc, 0.92);
+  col += cAcc * (flatStroke(dTile, 0.012) * 0.58 + exp(-abs(dTile) * 20.0) * 0.25) * (0.85 + 0.32 * uBeatPulse);
+  col += mix(cBase, cAcc, 0.5) * exp(-r * 3.8) * 0.26;
+${r01_tail}}`),
+
+  // 5. Brutalist 3D Voxel & Hyperbox Tunnels (like #211, #274, #277, #680, #815)
+  voxelHyperboxCanyon: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float r = length(p);
+  float m = max(abs(p.x), abs(p.y));
+  float z = 0.80 / max(m, 0.055);
+  float ang = atan(p.y, p.x) + z * ${r01_f(s.twist * 0.08)};
+  vec2 uv = ${s.mode === 0
+    ? `vec2((ang + PI) / TAU * ${r01_f(s.cols)}, z * 0.55 + t * ${r01_f(s.depthSpd)})`
+    : s.mode === 1
+      ? `vec2((abs(p.x) > abs(p.y) ? p.y : p.x) * z * 1.15, z * 0.58 + t * ${r01_f(s.depthSpd)})`
+      : `vec2(p.x * z * 0.85 + sin(t * 0.3), z * 0.62 + t * ${r01_f(s.depthSpd)})`};
+  vec2 cid = floor(uv);
+  vec2 f = fract(uv) - 0.5;
+  float h = hash21(cid);
+  float dBox = sdRoundedBox(f, vec2(0.32 + 0.11 * h), ${r01_f(s.round)});
+  vec2 grad = vec2(dFdx(dBox), dFdy(dBox));
+  float fog = exp(-z * 0.082) * smoothstep(0.055, 0.28, m);
+
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  vec3 cEdge = mix(cA, cB, smoothstep(0.2, 0.8, h));
+  vec3 block = shadeBevelShape(dBox, grad, 0.09, vec3(0.05, 0.06, 0.10) + cEdge * 0.24 * h, cEdge, 0.92);
+  float pulse = 0.55 + 0.45 * sin(cid.y * 0.7 - t * 2.8 + h * 4.0);
+  vec3 col = (block + cEdge * exp(-abs(dBox) * 20.0) * ${r01_f(s.glow * 0.65)} * pulse) * fog;
+  col += mix(cA, cB, 0.5) * exp(-m * 5.2) * (0.62 + 0.38 * uBeatPulse);
+  col += cB * 0.04 * (1.0 - fog);
+${r01_tail}}`),
+
+  // 6. Speed-Racer Hyperwarp Vortices (like #278, #812, #814, #912, #976)
+  hyperwarpVortex: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.56;
+  float r = max(length(p), 0.032);
+  float a = atan(p.y, p.x) + log(r) * ${r01_f(s.twist * 0.28)} + t * 0.18;
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+
+  float streaks = abs(fract(a * (${r01_f(s.streaks)} + floor(uComplexity * 10.0)) / TAU) - 0.5);
+  float streakBeam = exp(-streaks * mix(22.0, 11.0, uThickness)) * smoothstep(0.04, 0.30, r);
+  float speedWave = fract(1.25 / r + t * ${r01_f(s.speed * 7.5)});
+  vec3 col = cA * streakBeam * (0.45 + 0.68 * speedWave) * (0.85 + 0.35 * uBeatPulse);
+  col += cB * exp(-r * 3.6) * 0.42;
+
+  const int GATES = ${s.gates};
+  for (int i = 0; i < GATES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(GATES) + t * ${r01_f(s.speed)});
+    float sz = 0.06 * exp(z * 2.95) * mix(0.82, 1.22, uScale);
+    vec2 qp = p * rot2D(z * ${r01_f(s.twist * 0.45)});
+    float dGate = abs(${r01_shapeExpr(s.gateShape === 0 ? 1 : s.gateShape === 1 ? 0 : s.gateShape === 2 ? 4 : 3, 'qp', 'sz')});
+    float fade = smoothstep(0.05, 0.22, z) * (1.0 - smoothstep(0.84, 1.0, z));
+    col += renderNeonTube(dGate, mix(0.004, 0.013, uThickness) * z + 0.0015, mix(cB, cA, fi / float(GATES))) * fade * 0.92;
+  }
+
+  col += mix(cB, vec3(0.98), 0.45) * exp(-r * 10.0) * (0.72 + 0.38 * uBeatPulse);
+${r01_tail}}`),
+
+  // 7. Reflective Slab & Turbine Iris Tunnels (like #210, #810, #811, #911)
+  turbineIrisTunnel: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float r = length(p);
+  float a = atan(p.y, p.x) + t * ${r01_f(s.spin)} + ${s.blades === 1 ? 'sin(r * 4.0 - t) * 0.32' : '0.28 / max(r, 0.12)'};
+  float slabs = ${r01_f(s.slabs)} + floor(uComplexity * 6.0);
+  float u = (a + PI) / TAU * slabs;
+  float sid = floor(u);
+  float fa = abs(fract(u) - 0.5);
+  float z = 0.85 / max(r, 0.075) + t * ${r01_f(s.speed)} + hash11(sid) * 4.0;
+  float slabGlow = 0.42 + 0.58 * sin(z * ${r01_f(s.wave)});
+  float inSlab = 1.0 - smoothstep(0.28, 0.38, fa);
+  float rim = exp(-abs(fa - 0.32) * 28.0);
+  float depthFade = smoothstep(0.14, 0.46, r);
+  vec3 sc = mix(proPalette(fract(sid / slabs + ${r01_f(s.palA)})), proPalette(${r01_f(s.palB)}), 0.38 * sin(z * 0.5));
+  vec3 col = sc * (slabGlow * inSlab * (0.45 + 0.65 * depthFade) + rim * 0.52) * depthFade;
+
+  // Iris rings pulsing toward the camera
+  for (int i = 0; i < 4; i++) {
+    float iz = fract(float(i) * 0.25 + t * 0.32);
+    float ir = 0.10 * exp(iz * 2.5);
+    float iFade = smoothstep(0.06, 0.25, iz) * (1.0 - smoothstep(0.82, 1.0, iz));
+    col += renderNeonTube(abs(r - ir), 0.006 * iz + 0.002, proPalette(${r01_f(s.palB)})) * iFade * 0.65;
+  }
+  col += mix(proPalette(${r01_f(s.palB)}), vec3(0.98), 0.38) * exp(-r * 7.5) * (0.58 + 0.35 * uBeatPulse);
+${r01_tail}}`),
+
+  // 8. Sacred Cymatic Crystals & Electric Filigree (like #422, #564, #689)
+  cymaticMandala3D: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.38;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  vec3 col = mix(cB, cA, exp(-r * 1.4)) * (0.06 + 0.22 * exp(-r * 2.8));
+
+  const int LAYERS = ${s.layers};
+  for (int i = 0; i < LAYERS; i++) {
+    float fi = float(i);
+    float rot = t * (0.28 + fi * 0.10) * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0);
+    float ang = a + rot + r * ${r01_f(s.twist)};
+    float wave = cos(ang * ${r01_f(s.petals)}) * sin(r * (${r01_f(s.ringFreq)} + fi * 2.2) - t * (1.4 + fi * 0.25));
+    float dIso = abs(wave);
+    float line = exp(-dIso * mix(18.0, 8.5, uThickness));
+    float sheen = exp(-dIso * 4.5) * 0.22;
+    vec3 lc = mix(cA, cB, fi / max(float(LAYERS - 1), 1.0));
+    col += lc * (line * 0.78 + sheen) * (0.82 + 0.28 * uBeatPulse) / (1.0 + fi * 0.18);
+  }
+
+  col += mix(cA, vec3(0.98), 0.42) * exp(-r * 8.5) * (0.62 + 0.35 * uBeatPulse);
+${r01_tail}}`),
+
+  // 9. 3D Liquid Chrome & Iridescent Silk Relief (like #687)
+  liquidChromeRelief: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * ${r01_f(s.speed)};
+  float sc = ${r01_f(s.scale)} * mix(0.85, 1.35, uScale);
+  vec2 q = p * sc;
+  vec2 w = vec2(proFbm(q + vec2(t * 0.25, -t * 0.18)), proFbm(q + vec2(-t * 0.20, t * 0.22) + 4.3));
+  float eps = 0.022;
+  float hC = sin((proFbm(q + w * ${r01_f(s.warp)}) * ${r01_f(s.folds)}) - t * 1.15);
+  float hX = sin((proFbm(q + vec2(eps, 0.0) + w * ${r01_f(s.warp)}) * ${r01_f(s.folds)}) - t * 1.15);
+  float hY = sin((proFbm(q + vec2(0.0, eps) + w * ${r01_f(s.warp)}) * ${r01_f(s.folds)}) - t * 1.15);
+
+  vec3 n = normalize(vec3((hC - hX) * 14.0, (hC - hY) * 14.0, 1.0));
+  vec3 lDir = normalize(vec3(0.45, 0.62, 0.68));
+  float diff = 0.24 + 0.76 * max(dot(n, lDir), 0.0);
+  float spec = pow(max(dot(n, normalize(lDir + vec3(0.0, 0.0, 1.0))), 0.0001), ${r01_f(s.spec)}) * 0.94;
+  float fres = pow(max(1.0 - max(n.z, 0.0), 0.0001), 2.3);
+
+  vec3 cA = proPalette(fract(${r01_f(s.palA)} + hC * 0.22 + t * 0.04));
+  vec3 cB = proPalette(fract(${r01_f(s.palB)} - hC * 0.18));
+  vec3 base = mix(cA, cB, 0.5 + 0.5 * hC);
+  vec3 col = base * diff * (0.42 + 0.58 * (0.5 + 0.5 * hC)) + cB * fres * 0.68 + mix(cA, vec3(0.98), 0.58) * spec * (0.88 + 0.30 * uBeatPulse);
+${r01_tail}}`),
+
+  // 10. 3D Equalizer Mountains & Cyber Circuit Plains (like #205, #721)
+  equalizerMountain3D: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float py = abs(p.y) + 0.055;
+  float z = 0.85 / py;
+  vec2 uv = vec2(p.x * z, z + t * ${r01_f(s.speed)});
+  float fog = exp(-z * 0.09) * smoothstep(0.055, 0.26, py);
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+
+  vec3 col = vec3(0.04, 0.05, 0.09) * fog;
+  ${s.mode === 0 ? `
+  vec2 g = uv * ${r01_f(s.freq)};
+  vec2 f = abs(fract(g) - 0.5);
+  float elev = proFbm(vec2(uv.x * 0.35, uv.y * 0.28)) * ${r01_f(s.amp)} * (0.8 + 0.35 * uAudioFFT.x);
+  float gridLine = exp(-min(f.x, f.y) * 18.0);
+  float ridge = exp(-abs(fract(elev * 5.0 - t * 0.8) - 0.5) * 16.0);
+  col += (cA * gridLine * 0.92 + cB * ridge * 0.68) * fog;
+  ` : `
+  vec2 g = uv * ${r01_f(s.freq)};
+  for (int i = 0; i < 3; i++) {
+    g = abs(fract(g) - 0.5) * 2.0;
+  }
+  float trace = min(g.x, g.y);
+  float packet = exp(-abs(fract(uv.y * 0.24 - t * 0.9) - 0.5) * 16.0);
+  col += (cA * exp(-trace * 9.5) * 1.05 + mix(cA, vec3(0.98), 0.48) * packet * exp(-trace * 11.0)) * fog * (0.88 + 0.30 * uBeatPulse);
+  `}
+
+  float mist = exp(-abs(p.y) * 5.4);
+  col += mix(cA, cB, 0.5 + 0.2 * sin(t * 0.7)) * mist * (0.48 + 0.24 * uBeatPulse);
+${r01_tail}}`),
+
+  // 11. Nested 3D Gimbal Frames & Gyroscope Cages (like #700, #760)
+  nestedGimbal3D: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  vec3 col = mix(cB, cA, exp(-r * 1.6)) * (0.05 + 0.28 * exp(-r * 3.0));
+  col += mix(cA, vec3(0.98), 0.40) * exp(-r * 9.0) * (0.68 + 0.35 * uBeatPulse);
+
+  const int COUNT = ${s.count};
+  for (int i = 0; i < COUNT; i++) {
+    float fi = float(i);
+    float rad = (0.16 + fi * 0.13) * mix(0.84, 1.16, uScale) * ${r01_f(s.scale)};
+    float spin = t * ${r01_f(s.spin)} * (1.0 + fi * 0.16) * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0);
+    vec2 qp = p * rot2D(spin);
+    float dShape = abs(${s.shape === 0 ? 'sdRoundedBox(qp, vec2(rad), rad * 0.14)' : s.shape === 1 ? 'sdDiamond(qp, rad)' : s.shape === 2 ? 'sdHexagon(qp, rad)' : 'sdCircle(qp, rad)'});
+    vec3 fc = mix(cA, cB, fi / max(float(COUNT - 1), 1.0));
+    float pulse = 0.72 + 0.28 * sin(t * 2.2 - fi * 0.65);
+    col += (renderNeonTube(dShape, mix(0.006, 0.018, uThickness), fc) * 0.85 + fc * exp(-dShape * 16.0) * 0.22) * pulse;
+    // Orbiting energy node on each frame
+    float na = spin * 2.2 + fi * 1.5;
+    vec2 nPos = vec2(cos(na), sin(na)) * rad;
+    col += mix(fc, vec3(0.98), 0.58) * exp(-length(p - nPos) * 20.0) * 0.62;
+  }
+${r01_tail}}`),
+
+  // 12. Cobalt PCB & Matrix Data Corridors (like #438, #905, #909)
+  cyberMatrixCorridor: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.50;
+  float m = max(abs(p.x) * 0.85, abs(p.y));
+  float z = 0.78 / max(m, 0.055);
+  float isSide = smoothstep(-0.04, 0.04, abs(p.x) * 0.85 - abs(p.y));
+  vec2 uvSide = vec2(z * 0.6 + t * ${r01_f(s.speed)}, p.y * z * 0.9);
+  vec2 uvFloor = vec2(p.x * z * 0.9, z * 0.6 + t * ${r01_f(s.speed)});
+  vec2 uv = mix(uvFloor, uvSide, isSide);
+  vec2 g = uv * ${r01_f(s.cols * 0.24)};
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  float h = hash21(cid);
+  float fog = exp(-z * 0.088) * smoothstep(0.055, 0.26, m);
+
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  vec3 col = vec3(0.03, 0.045, 0.085) * fog;
+  ${s.mode === 0 ? `
+  float stream = fract(uv.y * 0.45 - t * (1.2 + h * 1.4) + h * 6.0);
+  float head = exp(-abs(stream - 0.82) * 14.0);
+  float glyph = (1.0 - smoothstep(0.28, 0.44, max(abs(f.x), abs(f.y)))) * smoothstep(0.22, 0.78, sin(f.y * 14.0 + h * 12.0));
+  col += (cA * glyph * (0.35 + 0.85 * stream) + mix(cA, vec3(0.98), 0.55) * head * 0.75) * fog;
+  ` : `
+  float edge = min(0.5 - abs(f.x), 0.5 - abs(f.y));
+  float pad = 1.0 - smoothstep(0.08, 0.16, length(f));
+  float track = exp(-edge * 22.0);
+  float pulse = exp(-abs(fract(z * 0.35 - t * 1.2 + h) - 0.5) * 14.0);
+  col += (cA * (track * 0.85 + pad * 0.72 * smoothstep(0.5, 0.85, h)) + cB * pulse * track * 0.92) * fog;
+  `}
+  col += mix(cA, cB, 0.45) * exp(-m * 5.6) * (0.58 + 0.35 * uBeatPulse);
+${r01_tail}}`),
+
+  // 13. Galactic Gravity Wells & Bokeh Spirals (like #973, #821)
+  galacticGravityWell: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float spiral = a + ${r01_f(s.tight)} * log(max(r, 0.045)) - t * ${r01_f(s.speed)};
+  float arms = pow(max(0.5 + 0.5 * cos(spiral * ${r01_f(s.arms)}), 0.0001), 2.3);
+  vec2 sp = vec2(spiral * 6.0, r * 22.0);
+  float star = smoothstep(0.72, 0.96, hash21(floor(sp))) * exp(-length(fract(sp) - 0.5) * 7.5);
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  vec3 col = mix(cB, cA, arms) * arms * exp(-r * 1.35) * (0.58 + 0.85 * star);
+  col += cB * 0.05 + mix(cA, vec3(0.98), 0.48) * exp(-r * 5.2) * (0.85 + 0.35 * uBeatPulse);
+
+  const int RINGS = ${s.rings};
+  for (int i = 0; i < RINGS; i++) {
+    float fi = float(i);
+    float rad = 0.24 + fi * 0.22 + 0.03 * sin(t + fi * 1.5);
+    col += renderNeonTube(abs(r - rad), 0.005, mix(cA, cB, fi / max(float(RINGS), 1.0))) * 0.42;
+  }
+${r01_tail}}`),
+
+  // 14. Full-Screen 3D Beveled Kinetic Monolith & Op-Art Walls (like #424, #260, #337)
+  kineticMonolithWall: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.44;
+  vec2 gp = p * (${r01_f(s.dens)} * mix(0.82, 1.25, uScale)) + vec2(t * 0.22, -t * 0.16);
+  vec2 cid = floor(gp);
+  vec2 f = fract(gp) - 0.5;
+  float wave = 0.5 + 0.5 * sin(length(cid) * 0.65 - t * ${r01_f(s.waveSpd)} + 0.45 * uBeatPulse);
+  float sz = mix(0.32, 0.44, wave * 0.7 + uThickness * 0.3);
+  float dTile = ${s.shape === 0 ? 'sdHexagon(f, sz)' : s.shape === 1 ? 'sdRoundedBox(f, vec2(sz), 0.07)' : s.shape === 2 ? 'sdSquare(f, sz * 0.92)' : 'sdDiamond(f, sz * 1.02)'};
+  vec2 grad = vec2(dFdx(dTile), dFdy(dTile));
+  vec3 cA = proPalette(fract(${r01_f(s.palA)} + wave * 0.26 + hash21(cid) * 0.12));
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  vec3 bg = cB * 0.08 + cA * exp(-abs(dTile) * 18.0) * 0.45 * wave;
+  vec3 tile = shadeBevelShape(dTile, grad, ${r01_f(s.bevel)}, mix(vec3(0.06, 0.07, 0.12), cA, 0.35 + 0.65 * wave), cB, 0.94);
+  vec3 col = mix(bg, tile, 1.0 - smoothstep(-0.008, 0.012, dTile));
+${r01_tail}}`),
+
+  // 15. Stadium Laser Fans & Volumetric Prism Beams (like #751, #103)
+  stadiumLaserTruss: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * ${r01_f(s.speed)};
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  vec3 col = mix(cB, cA, smoothstep(-1.0, 1.0, -p.y)) * (0.06 + 0.18 * exp(-length(p) * 2.1));
+
+  float acc = 0.0;
+  const int BEAMS = ${s.beams};
+  for (int i = 0; i < BEAMS; i++) {
+    float fi = float(i);
+    float frac = fi / max(float(BEAMS - 1), 1.0) - 0.5;
+    vec2 orig = ${s.originMode === 0
+      ? 'vec2(frac * 2.4, -1.15)'
+      : s.originMode === 1
+        ? 'vec2(mod(fi, 2.0) < 0.5 ? -1.45 : 1.45, 0.85)'
+        : 'vec2(0.0, 1.15)'};
+    float ang = ${s.originMode === 0
+      ? '1.5708 + frac * 0.85 + 0.25 * sin(t * 0.9 + fi * 0.6)'
+      : s.originMode === 1
+        ? '(mod(fi, 2.0) < 0.5 ? -0.45 : -2.69) + frac * 0.72 + 0.22 * sin(t * 1.1 + fi)'
+        : '-1.5708 + frac * 1.65 + 0.28 * cos(t * 0.85 + fi * 0.5)'};
+    vec2 dir = vec2(cos(ang), sin(ang));
+    float dLine = abs(dot(p - orig, vec2(-dir.y, dir.x)));
+    float core = exp(-dLine * mix(34.0, 14.0, uThickness));
+    float haze = exp(-dLine * 8.0) * 0.28;
+    float pulse = 0.55 + 0.45 * sin(t * 2.2 + fi * 0.85);
+    vec3 bc = mix(cA, cB, fi / max(float(BEAMS - 1), 1.0));
+    col += bc * (core * 0.72 + haze) * pulse * (0.65 + 0.35 * uBeatPulse);
+    acc += core * pulse;
+  }
+
+  col += mix(vec3(0.98), cA, 0.35) * pow(max(acc * 0.35, 0.0001), 2.1) * 0.48;
+${r01_tail}}`),
+
+  // 16. Bioluminescent Voronoi Crystal & Caustic Webs (like #405)
+  voronoiCrystalCathedral: (s) => r01_wrap(`
+float r01_voronoi(vec2 x, float t) {
+  vec2 n = floor(x);
+  vec2 f = fract(x);
+  float m1 = 8.0, m2 = 8.0;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec2 g = vec2(float(i), float(j));
+      vec2 o = hash22(n + g);
+      o = 0.5 + 0.42 * sin(t * 1.35 + TAU * o);
+      vec2 r = g + o - f;
+      float d = dot(r, r);
+      if (d < m1) { m2 = m1; m1 = d; }
+      else if (d < m2) { m2 = d; }
+    }
+  }
+  return sqrt(max(m2, 0.0001)) - sqrt(max(m1, 0.0001));
+}
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * ${r01_f(s.speed)};
+  float sc = ${r01_f(s.scale)} * mix(0.85, 1.32, uScale);
+  float e1 = r01_voronoi(p * sc + vec2(t * 0.14, -t * 0.10), t);
+  float e2 = r01_voronoi(p * sc * 0.62 - vec2(t * 0.11, t * 0.09) + 3.1, t * 0.72);
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  float sss = exp(-e1 * 3.8);
+  float ridge = pow(max(1.0 - clamp(e1 * 2.5, 0.0, 1.0), 0.0001), ${r01_f(s.ridge)});
+  vec3 col = cB * (0.14 + 0.42 * exp(-e2 * 3.2)) + cA * (exp(-e2 * 8.5) * 0.28 + sss * 0.44);
+  col += renderNeonTube(e1, mix(0.020, 0.058, uThickness), cA) * (0.85 + 0.30 * uBeatPulse);
+  col += mix(cA, vec3(0.98), 0.56) * ridge * (0.68 + 0.32 * uBeatPulse);
+${r01_tail}}`),
+
+  // 17. Twisted Ribbed Abyss & Torus Wormholes (like #718, #212)
+  spiralRibbedAbyss: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float r = max(length(p), 0.04);
+  float a = atan(p.y, p.x);
+  float depth = 0.82 / r + t * ${r01_f(s.speed)};
+  float twist = a + log(r) * ${r01_f(s.twist)} + sin(depth * 0.55) * 0.24;
+  float ribs = sin(twist * ${r01_f(s.ribs)} + depth * 0.9);
+  float seam = abs(ribs);
+  float depthFade = smoothstep(0.05, 0.36, r);
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  float bodyShade = 0.35 + 0.65 * (0.5 + 0.5 * ribs);
+  float neon = exp(-seam * mix(16.0, 7.5, uThickness));
+  vec3 col = mix(cB * 0.25, cA, bodyShade) * (0.42 * bodyShade + neon * 0.95) * depthFade;
+  col += mix(cA, cB, 0.5) * exp(-abs(fract(depth * 0.65) - 0.5) * 14.0) * 0.42 * depthFade;
+  col += mix(cA, vec3(0.98), 0.42) * exp(-r * 6.8) * (0.72 + 0.35 * uBeatPulse);
+${r01_tail}}`),
+
+  // 18. 360° Cylindrical LED Equalizer Tunnels (like #275, #651)
+  cylinderEqualizerTunnel: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = max(length(p), 0.045);
+  float a = atan(p.y, p.x) + (0.28 / r) * ${r01_f(s.twist)};
+  float cols = ${r01_f(s.cols)} + floor(uComplexity * 8.0);
+  float u = (a + PI) / TAU * cols;
+  float cid = floor(u);
+  float fu = abs(fract(u) - 0.5);
+  float z = 0.84 / r + t * ${r01_f(s.speed)};
+  float barAmp = 0.28 + 0.56 * pow(max(0.5 + 0.5 * sin(cid * 0.85 - t * 2.8), 0.0001), 1.5) * (0.85 + 0.35 * uAudioFFT.x);
+  float seg = abs(fract(z * 1.6) - 0.5);
+  float barMask = (1.0 - smoothstep(0.24, 0.36, fu)) * (1.0 - smoothstep(barAmp * 0.36, barAmp * 0.48, seg));
+  float depthFade = smoothstep(0.06, 0.34, r);
+  vec3 cA = proPalette(fract(${r01_f(s.palA)} + cid / cols * 0.45));
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  vec3 col = mix(cA, cB, 0.32 * sin(z * 0.8)) * (barMask * 0.95 + exp(-fu * 14.0) * 0.22) * depthFade;
+  col += cB * exp(-abs(fract(z * 0.4) - 0.5) * 18.0) * 0.48 * depthFade;
+  col += mix(cA, vec3(0.98), 0.38) * exp(-r * 6.6) * (0.68 + 0.35 * uBeatPulse);
+${r01_tail}}`),
+
+  // 19. Electro Disco Cube & Chrome Sphere Tubes (like #760, #932, #821)
+  discoCubeBokehTube: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.48;
+  float r = max(length(p), 0.05);
+  float a = atan(p.y, p.x) + log(r) * ${r01_f(s.twist)};
+  vec2 uv = vec2((a + PI) / TAU * ${r01_f(s.count)}, 0.86 / r + t * ${r01_f(s.speed)});
+  vec2 cid = floor(uv);
+  vec2 f = fract(uv) - 0.5;
+  float h = hash21(cid);
+  float depthFade = smoothstep(0.06, 0.32, r);
+  vec3 cA = proPalette(fract(${r01_f(s.palA)} + h * 0.45 + t * 0.05));
+  vec3 cB = proPalette(${r01_f(s.palB)});
+
+  vec3 col = mix(cB, cA, 0.35) * 0.06;
+  ${s.mode === 0 ? `
+  float rad = mix(0.24, 0.42, 0.4 + 0.6 * h);
+  float d = length(f);
+  float m = 1.0 - smoothstep(rad - 0.04, rad + 0.04, d);
+  float zN = sqrt(max(rad * rad - min(d, rad * 0.999) * min(d, rad * 0.999), 0.0001)) / max(rad, 0.01);
+  vec3 n = normalize(vec3(f / max(rad, 0.01), zN));
+  float diff = 0.25 + 0.75 * max(dot(n, normalize(vec3(0.45, 0.62, 0.64))), 0.0);
+  float spec = pow(max(dot(n, normalize(vec3(0.35, 0.55, 0.90))), 0.0001), 20.0) * 0.92;
+  float fres = pow(max(1.0 - max(n.z, 0.0), 0.0001), 2.3);
+  col += (cA * diff + cB * fres * 0.62 + vec3(0.98) * spec) * m * depthFade + cA * exp(-d * 4.5) * 0.24 * depthFade;
+  ` : `
+  float dBox = sdRoundedBox(f * rot2D(h * 0.6 + sin(t + h * 6.0) * 0.25), vec2(0.36), 0.05);
+  vec2 grad = vec2(dFdx(dBox), dFdy(dBox));
+  col += (shadeBevelShape(dBox, grad, 0.10, cA, cB, 0.94) + cB * exp(-abs(dBox) * 20.0) * 0.38) * depthFade;
+  `}
+  col += mix(cA, vec3(0.98), 0.42) * exp(-r * 6.2) * (0.72 + 0.35 * uBeatPulse);
+${r01_tail}}`),
+
+  // 20. Prismatic Mirror Halls & Infinity Arches (like #432, #478, #215)
+  prismaticMirrorHall: (s) => r01_wrap(`
+void main() {
+  vec2 p = transformOrthoCoords(vUv);
+  float t = uTime * 0.46;
+  float r = length(p);
+  vec3 cA = proPalette(${r01_f(s.palA)});
+  vec3 cB = proPalette(${r01_f(s.palB)});
+  vec3 col = mix(cB, cA, exp(-r * 1.4)) * (0.06 + 0.22 * exp(-abs(p.y) * 3.8));
+
+  // Reflective floor + ceiling subtle perspective lines
+  float py = max(abs(p.y), 0.05);
+  float rz = 0.72 / py;
+  float refGrid = exp(-abs(fract(p.x * rz * 0.65) - 0.5) * 18.0) * exp(-rz * 0.11) * smoothstep(0.05, 0.26, py);
+  col += cB * refGrid * 0.34;
+
+  const int ARCHES = ${s.arches};
+  for (int i = 0; i < ARCHES; i++) {
+    float fi = float(i);
+    float z = fract(fi / float(ARCHES) + t * ${r01_f(s.speed)});
+    float sz = 0.09 * exp(z * 2.75) * mix(0.84, 1.18, uScale);
+    float dArch = abs(${s.shape === 0 ? 'sdRoundedBox(p, vec2(sz * 1.18, sz * 0.78), sz * 0.12)' : s.shape === 1 ? 'sdSquare(p, sz * 0.92)' : 'sdHexagon(p, sz * 0.96)'});
+    float fade = smoothstep(0.05, 0.24, z) * (1.0 - smoothstep(0.84, 1.0, z));
+    vec3 ac = mix(cA, cB, fi / float(ARCHES));
+    col += (renderNeonTube(dArch, mix(0.005, 0.015, uThickness) * z + 0.002, ac) * 0.88 + ac * exp(-dArch * 16.0) * 0.24) * fade;
+  }
+
+  col += mix(cA, vec3(0.98), 0.42) * exp(-r * 8.0) * (0.68 + 0.36 * uBeatPulse);
+${r01_tail}}`)
+};
+const REPLACED_01_SHADERS = Object.fromEntries(
+  REPLACED_01_SPECS.map((spec) => [spec.id, R01_FACTORIES[spec.family](spec)])
+);
+
+
 // ==================== MODULE: js/shaders/generators.glsl.js ====================
 /**
  * AETHER-VJ: 32 Complete Production-Grade GLSL Fragment Shaders
@@ -38941,6 +39878,14 @@ void main() {
   ...EXTRA_SHADERS_RDN_CYB
 ];
 
+// Replace the 161 former 0–1★ slots in-place without shifting indices 0..1015
+for (const [idStr, shaderSrc] of Object.entries(REPLACED_01_SHADERS)) {
+  const idx = Number(idStr);
+  if (idx >= 0 && idx < GENERATOR_SHADERS.length) {
+    GENERATOR_SHADERS[idx] = shaderSrc;
+  }
+}
+
 
 // ==================== MODULE: js/shaders/postfx.glsl.js ====================
 /**
@@ -41025,6 +41970,7 @@ function cornersKey(corners) {
 
 
 
+
 const MAX_CACHED_GENERATOR_PROGRAMS = 64;
 const PREWARM_GENERATOR_LIMIT = 24;
 
@@ -41061,6 +42007,12 @@ const COLOR_POLISH_IDS = new Set([30, 54, 67, 72, 201, 279, 335, 340, 674, 777])
 
 // Generadores excluidos del espejo automático para conservar su fondo original intacto (ej. STR16-368 ANILLO PERFORADO)
 const STAGE_FILL_EXCLUDE_IDS = new Set([367]);
+
+// The 161 replaced 0–1★ shaders are natively full-screen 3D/volumetric: never split-mirror or dim them
+for (const id of REPLACED_01_IDS) {
+  STAGE_FILL_IDS.delete(id);
+  ANTI_WHITE_IDS.delete(id);
+}
 class WebGLRenderer {
   constructor(canvas) {
     this.canvas = canvas;

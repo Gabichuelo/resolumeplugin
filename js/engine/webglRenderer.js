@@ -13,6 +13,7 @@ import { FEEDBACK_COMPOSITE_SHADER_SRC, POSTFX_RACK_SHADER_SRC, SIGNAGE_ZONE_SHA
 import { PALETTES, interpolatePalette } from '../palettes.js';
 import { renderTextCanvas } from './textLayer.js';
 import { writeCornerPinMatrix } from './outputMapping.js';
+import { REPLACED_01_IDS } from '../replaced_01_meta.js';
 
 const MAX_CACHED_GENERATOR_PROGRAMS = 64;
 const PREWARM_GENERATOR_LIMIT = 24;
@@ -50,6 +51,12 @@ const COLOR_POLISH_IDS = new Set([30, 54, 67, 72, 201, 279, 335, 340, 674, 777])
 
 // Generadores excluidos del espejo automático para conservar su fondo original intacto (ej. STR16-368 ANILLO PERFORADO)
 const STAGE_FILL_EXCLUDE_IDS = new Set([367]);
+
+// The 161 replaced 0–1★ shaders are natively full-screen 3D/volumetric: never split-mirror or dim them
+for (const id of REPLACED_01_IDS) {
+  STAGE_FILL_IDS.delete(id);
+  ANTI_WHITE_IDS.delete(id);
+}
 
 export class WebGLRenderer {
   constructor(canvas) {

@@ -8,6 +8,7 @@
  */
 
 import { EXTRA_GENERATORS_200, EXTRA_CURATED_LOOKS_200 } from './state_extra.js';
+import { REPLACED_01_NAMES } from './replaced_01_meta.js';
 
 export const SHAPE_MODES = [
   { id: 0, code: 'AUTO', name: 'Automática', icon: '◈' },
@@ -1390,6 +1391,13 @@ export const GENERATORS = [
   },
   ...EXTRA_GENERATORS_200
 ];
+
+// Update display names for the 161 replaced 0–1★ loops in-place (preserving id/bank/code)
+for (const gen of GENERATORS) {
+  if (REPLACED_01_NAMES[gen.id]) {
+    gen.name = REPLACED_01_NAMES[gen.id];
+  }
+}
 
 /**
  * Curated Art-Director looks pairing each flagship loop with flattering designer palettes

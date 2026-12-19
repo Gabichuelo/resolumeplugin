@@ -32,6 +32,7 @@ import path from 'path';
 import os from 'os';
 import { exec, execFile, spawn } from 'child_process';
 import { fileURLToPath } from 'url';
+import { REPLACED_01_IDS, REPLACED_01_VERSION } from './js/replaced_01_meta.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -168,6 +169,7 @@ function readRatingsFileSafe(filePath, label) {
       const minRatingFilter = [0, 3, 4, 5].includes(rawMin) ? rawMin : (onlyTop ? 4 : 0);
       return {
         version: 1,
+        replacedVersion: Number(parsed.replacedVersion) || 0,
         updatedAt: parsed.updatedAt || null,
         onlyTopFilter: minRatingFilter >= 4,
         minRatingFilter,
@@ -197,20 +199,39 @@ function loadRatingsFromDisk() {
     }
   }
 
+  const currentReplacedVer = Number(localStore?.replacedVersion || 0);
+  let unlockedReplaced = 0;
+  if (currentReplacedVer < REPLACED_01_VERSION) {
+    for (const id of REPLACED_01_IDS) {
+      const key = String(id);
+      const entry = mergedRatings[key];
+      if (entry && (entry.score === 0 || entry.score === 1)) {
+        delete mergedRatings[key];
+        unlockedReplaced++;
+      }
+    }
+  }
+
   const base = localStore || seedStore;
   const result = {
     version: 1,
+    replacedVersion: Math.max(currentReplacedVer, REPLACED_01_VERSION),
     updatedAt: base ? base.updatedAt : null,
     onlyTopFilter: base ? base.onlyTopFilter : false,
     minRatingFilter: base ? base.minRatingFilter : 0,
     ratings: mergedRatings
   };
 
-  if (addedFromSeed > 0 || (!localStore && seedStore)) {
+  if (addedFromSeed > 0 || unlockedReplaced > 0 || currentReplacedVer < REPLACED_01_VERSION || (!localStore && seedStore)) {
     try {
       fs.writeFileSync(RATINGS_TMP_FILE, JSON.stringify(result, null, 2), 'utf8');
       fs.renameSync(RATINGS_TMP_FILE, RATINGS_FILE);
-      console.log(`[AETHER-VJ] Importadas ${addedFromSeed} valoraciones base desde loop-ratings.default.json.`);
+      if (addedFromSeed > 0) {
+        console.log(`[AETHER-VJ] Importadas ${addedFromSeed} valoraciones base desde loop-ratings.default.json.`);
+      }
+      if (unlockedReplaced > 0) {
+        console.log(`[AETHER-VJ] Desbloqueados ${unlockedReplaced} loops 0–1★ reemplazados (v${REPLACED_01_VERSION}) para re-cata y uso en vivo.`);
+      }
     } catch (err) {
       console.warn('[AETHER-VJ] Error guardando seed en loop-ratings.json:', err.message);
     }

@@ -35,6 +35,7 @@ import { EXTRA_SHADERS_FLX_SPD } from './generators_extra_25.glsl.js';
 import { EXTRA_SHADERS_LNG_VJT } from './generators_extra_26.glsl.js';
 import { EXTRA_SHADERS_LIQ_CSM } from './generators_extra_27.glsl.js';
 import { EXTRA_SHADERS_RDN_CYB } from './generators_extra_28.glsl.js';
+import { REPLACED_01_SHADERS } from './generators_replacements_01.glsl.js';
 
 // ============================================================================
 // BANK A (0..7) [GEO]: ORTHOGRAPHIC 2D GEOMETRY, SQUARES & TRIANGLES
@@ -7373,3 +7374,11 @@ export const GENERATOR_SHADERS = [
   ...EXTRA_SHADERS_LIQ_CSM,
   ...EXTRA_SHADERS_RDN_CYB
 ];
+
+// Replace the 161 former 0–1★ slots in-place without shifting indices 0..1015
+for (const [idStr, shaderSrc] of Object.entries(REPLACED_01_SHADERS)) {
+  const idx = Number(idStr);
+  if (idx >= 0 && idx < GENERATOR_SHADERS.length) {
+    GENERATOR_SHADERS[idx] = shaderSrc;
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T18:43:08.068Z",
+  "updatedAt": "2026-12-19T14:17:39.979Z",
   "onlyTopFilter": false,
   "minRatingFilter": 3,
   "ratings": {
@@ -20,14 +20,6 @@
       "name": "TRIÁNGULOS LIMPIOS",
       "updatedAt": "2026-12-15T15:55:13.252Z"
     },
-    "2": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "GEO-03",
-      "name": "LÍNEAS PARALELAS",
-      "updatedAt": "2026-12-15T15:55:17.549Z"
-    },
     "3": {
       "score": 2,
       "tags": [],
@@ -36,22 +28,6 @@
       "name": "MOSAICO POLIGONAL",
       "updatedAt": "2026-12-15T15:55:32.937Z"
     },
-    "4": {
-      "score": 0,
-      "tags": [],
-      "note": "no tiene mucho sentido el fondo, con la linea, con las formas",
-      "code": "GEO-05",
-      "name": "ESTILO BAUHAUS",
-      "updatedAt": "2026-12-15T15:55:52.581Z"
-    },
-    "5": {
-      "score": 0,
-      "tags": [],
-      "note": "los rombos no hacen nada??? el fondo es feo",
-      "code": "GEO-06",
-      "name": "CUBOS ISOMÉTRICOS",
-      "updatedAt": "2026-12-15T15:56:09.851Z"
-    },
     "6": {
       "score": 2,
       "tags": [],
@@ -59,167 +35,6 @@
       "code": "GEO-07",
       "name": "CRUCES TÉCNICAS",
       "updatedAt": "2026-12-15T15:56:23.014Z"
-    },
-    "7": {
-      "score": 0,
-      "tags": [],
-      "note": "el fondo no cuadra",
-      "code": "GEO-08",
-      "name": "BLOQUES CONTRASTE",
-      "updatedAt": "2026-12-15T15:56:34.212Z"
-    },
-    "8": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "KIN-09",
-      "name": "LÍNEAS FINO⟷GRUESO",
-      "updatedAt": "2026-12-15T15:56:36.790Z"
-    },
-    "9": {
-      "score": 0,
-      "tags": [],
-      "note": "no pega nada todo que interviene",
-      "code": "KIN-10",
-      "name": "BARRIDO IZQ➔DER",
-      "updatedAt": "2026-12-15T15:56:51.581Z"
-    },
-    "10": {
-      "score": 0,
-      "tags": [],
-      "note": "las lineas no estan mal, pero el fondo es feo",
-      "code": "KIN-11",
-      "name": "ONDAS ACORDEÓN",
-      "updatedAt": "2026-12-15T15:57:02.601Z"
-    },
-    "11": {
-      "score": 0,
-      "tags": [],
-      "note": "se ven los cortes de las sombras, y no queda muy bien",
-      "code": "KIN-12",
-      "name": "PÉNDULO DE BARRAS",
-      "updatedAt": "2026-12-15T15:57:18.695Z"
-    },
-    "12": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "KIN-13",
-      "name": "PANELES MÓVILES",
-      "updatedAt": "2026-12-15T15:57:25.236Z"
-    },
-    "13": {
-      "score": 0,
-      "tags": [],
-      "note": "las flechas estan bien, pero... el fondo no tiene nada que ver",
-      "code": "KIN-14",
-      "name": "FLECHAS IZQ➔DER",
-      "updatedAt": "2026-12-15T15:57:41.302Z"
-    },
-    "14": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "KIN-15",
-      "name": "ESCÁNER X/Y",
-      "updatedAt": "2026-12-15T15:58:07.021Z"
-    },
-    "15": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "KIN-16",
-      "name": "PISTAS DIGITALES",
-      "updatedAt": "2026-12-15T15:58:09.854Z"
-    },
-    "16": {
-      "score": 0,
-      "tags": [
-        "repetitivo"
-      ],
-      "note": "",
-      "code": "FLT-17",
-      "name": "MARCOS PLANOS",
-      "updatedAt": "2026-12-15T15:58:20.994Z"
-    },
-    "17": {
-      "score": 1,
-      "tags": [
-        "pulir_colores",
-        "repetitivo"
-      ],
-      "note": "",
-      "code": "FLT-18",
-      "name": "BLOQUES MONDRIAN",
-      "updatedAt": "2026-12-15T15:58:32.234Z"
-    },
-    "18": {
-      "score": 0,
-      "tags": [
-        "repetitivo"
-      ],
-      "note": "",
-      "code": "FLT-19",
-      "name": "LÍNEA ⟷ RELLENO",
-      "updatedAt": "2026-12-15T15:58:36.680Z"
-    },
-    "19": {
-      "score": 0,
-      "tags": [
-        "repetitivo"
-      ],
-      "note": "",
-      "code": "FLT-20",
-      "name": "BANDAS PLANAS",
-      "updatedAt": "2026-12-15T15:58:39.680Z"
-    },
-    "20": {
-      "score": 0,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "FLT-21",
-      "name": "CAPAS PLANAS",
-      "updatedAt": "2026-12-15T15:58:46.605Z"
-    },
-    "21": {
-      "score": 0,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "FLT-22",
-      "name": "CÁPSULAS PLANAS",
-      "updatedAt": "2026-12-15T15:58:54.188Z"
-    },
-    "22": {
-      "score": 0,
-      "tags": [
-        "repetitivo"
-      ],
-      "note": "",
-      "code": "FLT-23",
-      "name": "UNIÓN DE 2 FORMAS",
-      "updatedAt": "2026-12-15T15:58:57.037Z"
-    },
-    "23": {
-      "score": 0,
-      "tags": [
-        "repetitivo"
-      ],
-      "note": "",
-      "code": "FLT-24",
-      "name": "SÍMBOLOS PLANOS",
-      "updatedAt": "2026-12-15T15:58:59.110Z"
-    },
-    "24": {
-      "score": 1,
-      "tags": [],
-      "note": "fa lla el fondo",
-      "code": "SPC-25",
-      "name": "CUBO / HIPERCUBO 3D",
-      "updatedAt": "2026-12-15T15:59:12.320Z"
     },
     "25": {
       "score": 2,
@@ -273,17 +88,6 @@
       "name": "TERRENO 3D LÁSER",
       "updatedAt": "2026-12-15T16:07:07.564Z"
     },
-    "31": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos",
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "SPC-32",
-      "name": "PISTONES 3D",
-      "updatedAt": "2026-12-15T16:07:26.530Z"
-    },
     "32": {
       "score": 2,
       "tags": [],
@@ -301,42 +105,6 @@
       "code": "MIN-34",
       "name": "ECLIPSE GEOMÉTRICO",
       "updatedAt": "2026-12-15T16:08:02.453Z"
-    },
-    "34": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "MIN-35",
-      "name": "METRÓNOMO ESCENA",
-      "updatedAt": "2026-12-15T16:08:11.354Z"
-    },
-    "35": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "MIN-36",
-      "name": "ESCALERA BAUHAUS",
-      "updatedAt": "2026-12-15T16:08:18.954Z"
-    },
-    "36": {
-      "score": 1,
-      "tags": [],
-      "note": "no está mal pero le falta alguna dinamica",
-      "code": "MIN-37",
-      "name": "ONDA DE CÍRCULOS",
-      "updatedAt": "2026-12-15T23:54:50.996Z"
-    },
-    "37": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "MIN-38",
-      "name": "ARCOS MONUMENTALES",
-      "updatedAt": "2026-12-15T23:54:54.033Z"
     },
     "38": {
       "score": 2,
@@ -368,27 +136,6 @@
       "name": "CORTINA DE ESCENA",
       "updatedAt": "2026-12-15T23:55:24.455Z"
     },
-    "41": {
-      "score": 0,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "MOT-42",
-      "name": "MARCO 4 ESQUINAS",
-      "updatedAt": "2026-12-15T23:55:32.187Z"
-    },
-    "42": {
-      "score": 0,
-      "tags": [
-        "sombras_cortes",
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "MOT-43",
-      "name": "CASCADA VERTICAL",
-      "updatedAt": "2026-12-15T23:55:40.178Z"
-    },
     "43": {
       "score": 3,
       "tags": [],
@@ -397,28 +144,6 @@
       "name": "DIAMANTE EXPANSIVO",
       "updatedAt": "2026-12-15T23:55:47.040Z"
     },
-    "44": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "MOT-45",
-      "name": "ESPEJO HORIZONTAL",
-      "updatedAt": "2026-12-15T23:55:52.479Z"
-    },
-    "45": {
-      "score": 0,
-      "tags": [
-        "mejorar_graficos",
-        "huecos_negros",
-        "sombras_cortes"
-      ],
-      "note": "",
-      "code": "MOT-46",
-      "name": "CARRUSEL MARCOS",
-      "updatedAt": "2026-12-15T23:55:58.193Z"
-    },
     "46": {
       "score": 2,
       "tags": [],
@@ -426,17 +151,6 @@
       "code": "MOT-47",
       "name": "CINTAS KINETIC",
       "updatedAt": "2026-12-15T23:56:02.191Z"
-    },
-    "47": {
-      "score": 0,
-      "tags": [
-        "mejorar_graficos",
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "MOT-48",
-      "name": "TÓTEM CENTRAL",
-      "updatedAt": "2026-12-15T23:56:09.937Z"
     },
     "48": {
       "score": 3,
@@ -520,16 +234,6 @@
       "name": "HOLO ADN 3D",
       "updatedAt": "2026-12-15T23:57:00.506Z"
     },
-    "57": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "HOLO-58",
-      "name": "AFTERLIFE PORTAL",
-      "updatedAt": "2026-12-15T23:57:06.268Z"
-    },
     "58": {
       "score": 2,
       "tags": [
@@ -539,36 +243,6 @@
       "code": "HOLO-59",
       "name": "COLUMNAS 3D",
       "updatedAt": "2026-12-15T23:57:08.793Z"
-    },
-    "59": {
-      "score": 0,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "HOLO-60",
-      "name": "CYBER BUSTO 3D",
-      "updatedAt": "2026-12-15T23:57:14.228Z"
-    },
-    "60": {
-      "score": 0,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "HOLO-61",
-      "name": "LÁSERES ESTADIO",
-      "updatedAt": "2026-12-15T23:57:18.862Z"
-    },
-    "61": {
-      "score": 0,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "HOLO-62",
-      "name": "AGUJERO NEGRO",
-      "updatedAt": "2026-12-15T23:57:23.180Z"
     },
     "62": {
       "score": 3,
@@ -597,14 +271,6 @@
       "code": "ART-65",
       "name": "FILAMENTOS SEDA",
       "updatedAt": "2026-12-15T23:57:40.889Z"
-    },
-    "65": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "ART-66",
-      "name": "NEBULOSA CÓSMICA",
-      "updatedAt": "2026-12-15T23:57:44.795Z"
     },
     "66": {
       "score": 2,
@@ -918,16 +584,6 @@
       "name": "MANDELBULB 3D",
       "updatedAt": "2026-12-16T00:01:01.276Z"
     },
-    "100": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "PIX-101",
-      "name": "NUDO MARMOLADO",
-      "updatedAt": "2026-12-16T00:01:07.642Z"
-    },
     "101": {
       "score": 3,
       "tags": [
@@ -1128,22 +784,6 @@
       "name": "ESPEJO MORPH",
       "updatedAt": "2026-12-16T00:02:37.520Z"
     },
-    "124": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "NEO-125",
-      "name": "ESCALERA NEÓN",
-      "updatedAt": "2026-12-16T00:02:40.465Z"
-    },
-    "125": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "NEO-126",
-      "name": "CÚPULA NEÓN",
-      "updatedAt": "2026-12-16T00:02:42.875Z"
-    },
     "126": {
       "score": 2,
       "tags": [],
@@ -1162,22 +802,6 @@
       "name": "CINTAS NEÓN",
       "updatedAt": "2026-12-16T00:02:51.551Z"
     },
-    "128": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "LAS-129",
-      "name": "ABANICO LÁSER X2",
-      "updatedAt": "2026-12-16T00:02:53.269Z"
-    },
-    "129": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "LAS-130",
-      "name": "PIRÁMIDE LÁSER",
-      "updatedAt": "2026-12-16T00:02:57.437Z"
-    },
     "130": {
       "score": 4,
       "tags": [],
@@ -1195,22 +819,6 @@
       "code": "LAS-132",
       "name": "LIQUID SKY",
       "updatedAt": "2026-12-16T00:03:04.511Z"
-    },
-    "132": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "LAS-133",
-      "name": "QUAD LÁSER",
-      "updatedAt": "2026-12-16T00:03:06.330Z"
-    },
-    "133": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "LAS-134",
-      "name": "ESTRELLA LÁSER",
-      "updatedAt": "2026-12-16T00:03:08.458Z"
     },
     "134": {
       "score": 3,
@@ -1344,16 +952,6 @@
       "name": "CINTA ISO 3D",
       "updatedAt": "2026-12-16T00:03:48.545Z"
     },
-    "150": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "PRZ-151",
-      "name": "DIAMANTE JOYA",
-      "updatedAt": "2026-12-16T00:03:50.878Z"
-    },
     "151": {
       "score": 3,
       "tags": [],
@@ -1381,17 +979,6 @@
       "code": "DOT-154",
       "name": "OCÉANO PUNTOS",
       "updatedAt": "2026-12-16T00:04:03.755Z"
-    },
-    "154": {
-      "score": 0,
-      "tags": [
-        "huecos_negros",
-        "sombras_cortes"
-      ],
-      "note": "",
-      "code": "DOT-155",
-      "name": "PUNTOS A LÍNEAS",
-      "updatedAt": "2026-12-16T00:04:07.629Z"
     },
     "155": {
       "score": 2,
@@ -1435,22 +1022,6 @@
       "name": "MATRIZ EQ ESPEJO",
       "updatedAt": "2026-12-16T00:04:19.820Z"
     },
-    "160": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "STR-161",
-      "name": "METEORITOS",
-      "updatedAt": "2026-12-16T00:04:21.918Z"
-    },
-    "161": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "STR-162",
-      "name": "ESTALLIDO SPARKS",
-      "updatedAt": "2026-12-16T00:04:27.839Z"
-    },
     "162": {
       "score": 3,
       "tags": [],
@@ -1459,14 +1030,6 @@
       "name": "BRASAS FLOTANTES",
       "updatedAt": "2026-12-16T00:04:29.998Z"
     },
-    "163": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "STR-164",
-      "name": "DOBLE COMETA",
-      "updatedAt": "2026-12-16T00:04:33.868Z"
-    },
     "164": {
       "score": 3,
       "tags": [],
@@ -1474,30 +1037,6 @@
       "code": "STR-165",
       "name": "GALAXIA 3D",
       "updatedAt": "2026-12-16T00:04:35.452Z"
-    },
-    "165": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "STR-166",
-      "name": "CHOQUE SPARKS",
-      "updatedAt": "2026-12-16T00:04:45.487Z"
-    },
-    "166": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "STR-167",
-      "name": "NEBULOSA GLITTER",
-      "updatedAt": "2026-12-16T00:04:48.605Z"
-    },
-    "167": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "STR-168",
-      "name": "ARO DE CHISPAS",
-      "updatedAt": "2026-12-16T00:04:50.537Z"
     },
     "168": {
       "score": 4,
@@ -1635,62 +1174,6 @@
       "name": "BÓVEDA METAL",
       "updatedAt": "2026-12-16T00:05:23.115Z"
     },
-    "185": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "ARC-186",
-      "name": "COLUMNAS LED",
-      "updatedAt": "2026-12-16T00:05:24.720Z"
-    },
-    "186": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "ARC-187",
-      "name": "BLINDERS LED",
-      "updatedAt": "2026-12-16T00:05:26.768Z"
-    },
-    "187": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "ARC-188",
-      "name": "VENTANALES 3D",
-      "updatedAt": "2026-12-16T00:05:28.087Z"
-    },
-    "188": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "ARC-189",
-      "name": "LAMAS VIVAS",
-      "updatedAt": "2026-12-16T00:05:29.600Z"
-    },
-    "189": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "ARC-190",
-      "name": "PUENTE TRUSS",
-      "updatedAt": "2026-12-16T00:05:31.201Z"
-    },
-    "190": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "ARC-191",
-      "name": "AZULEJOS 3D",
-      "updatedAt": "2026-12-16T00:05:32.575Z"
-    },
-    "191": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "ARC-192",
-      "name": "PASARELA ARCOS",
-      "updatedAt": "2026-12-16T00:05:38.371Z"
-    },
     "192": {
       "score": 2,
       "tags": [],
@@ -1743,16 +1226,6 @@
       "name": "WARP LÍNEAS",
       "updatedAt": "2026-12-16T00:05:51.002Z"
     },
-    "198": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "OPT2-199",
-      "name": "CUBOS ESCHER",
-      "updatedAt": "2026-12-16T00:05:53.925Z"
-    },
     "199": {
       "score": 3,
       "tags": [],
@@ -1778,14 +1251,6 @@
       "code": "REL-202",
       "name": "HEX MAPPING 3D",
       "updatedAt": "2026-12-16T00:06:04.343Z"
-    },
-    "202": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "REL-203",
-      "name": "MURO VOXEL 3D",
-      "updatedAt": "2026-12-16T00:06:07.592Z"
     },
     "203": {
       "score": 3,
@@ -1907,14 +1372,6 @@
       "name": "CINTAS CRISTAL",
       "updatedAt": "2026-12-16T00:06:39.305Z"
     },
-    "218": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "FLW-219",
-      "name": "RED PLEXUS 3D",
-      "updatedAt": "2026-12-16T00:06:40.950Z"
-    },
     "219": {
       "score": 2,
       "tags": [],
@@ -1964,14 +1421,6 @@
       "code": "STG-225",
       "name": "LÁSERES SKYWARD",
       "updatedAt": "2026-12-16T00:07:01.528Z"
-    },
-    "225": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "STG-226",
-      "name": "MOVING HEADS 3D",
-      "updatedAt": "2026-12-16T00:07:04.118Z"
     },
     "226": {
       "score": 3,
@@ -2191,14 +1640,6 @@
       "name": "GEO CORRIDOR",
       "updatedAt": "2026-12-16T00:07:54.943Z"
     },
-    "253": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "HEX16-254",
-      "name": "PASILLO ESPEJO",
-      "updatedAt": "2026-12-16T00:07:56.632Z"
-    },
     "254": {
       "score": 2,
       "tags": [],
@@ -2278,14 +1719,6 @@
       "code": "HEX16-264",
       "name": "FRAGMENTOS 3D",
       "updatedAt": "2026-12-16T00:08:12.869Z"
-    },
-    "264": {
-      "score": 1,
-      "tags": [],
-      "note": "modificar lo que tiene en el medio",
-      "code": "WLP16-265",
-      "name": "COMPUERTA HAZARD",
-      "updatedAt": "2026-12-16T00:08:23.632Z"
     },
     "265": {
       "score": 2,
@@ -2494,14 +1927,6 @@
       "code": "TLK16-290",
       "name": "RADAR ANILLOS",
       "updatedAt": "2026-12-16T00:09:34.256Z"
-    },
-    "290": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "TLK16-291",
-      "name": "ARCOS HORIZONTE",
-      "updatedAt": "2026-12-16T00:09:35.904Z"
     },
     "291": {
       "score": 2,
@@ -2720,24 +2145,6 @@
       "name": "BURBUJA ÓPTICA",
       "updatedAt": "2026-12-16T00:19:42.237Z"
     },
-    "317": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "HUD16-318",
-      "name": "ORBE PLASMA",
-      "updatedAt": "2026-12-16T00:19:44.608Z"
-    },
-    "318": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "HUD16-319",
-      "name": "TELEMETRÍA ◇",
-      "updatedAt": "2026-12-16T00:19:47.798Z"
-    },
     "319": {
       "score": 3,
       "tags": [
@@ -2757,16 +2164,6 @@
       "code": "HUD16-321",
       "name": "TURBINA TAGI",
       "updatedAt": "2026-12-16T00:20:02.310Z"
-    },
-    "321": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "HUD16-322",
-      "name": "MOTOR XRAD",
-      "updatedAt": "2026-12-16T00:20:04.561Z"
     },
     "322": {
       "score": 2,
@@ -2801,25 +2198,6 @@
       "code": "HUD16-326",
       "name": "MURO DATOS",
       "updatedAt": "2026-12-16T00:20:18.842Z"
-    },
-    "326": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "HUD16-327",
-      "name": "CIRCUITO RADIAL",
-      "updatedAt": "2026-12-16T00:20:21.112Z"
-    },
-    "327": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos",
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "HUD16-328",
-      "name": "ASPAS HEX",
-      "updatedAt": "2026-12-16T00:20:27.260Z"
     },
     "328": {
       "score": 4,
@@ -2959,22 +2337,6 @@
       "name": "OCTAEDRO 3D",
       "updatedAt": "2026-12-16T00:21:48.172Z"
     },
-    "344": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SCU16-345",
-      "name": "JAULA GIRO 3D",
-      "updatedAt": "2026-12-16T00:21:50.033Z"
-    },
-    "345": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SCU16-346",
-      "name": "SACACORCHOS",
-      "updatedAt": "2026-12-16T00:21:51.850Z"
-    },
     "346": {
       "score": 3,
       "tags": [],
@@ -3073,22 +2435,6 @@
       "name": "ESCALERA 3D",
       "updatedAt": "2026-12-16T00:22:35.191Z"
     },
-    "358": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "SCU16-359",
-      "name": "VÉRTEBRAS 3D",
-      "updatedAt": "2026-12-16T00:22:39.880Z"
-    },
-    "359": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SCU16-360",
-      "name": "HÉLICE RUBÍ",
-      "updatedAt": "2026-12-16T00:22:43.218Z"
-    },
     "360": {
       "score": 4,
       "tags": [],
@@ -3104,14 +2450,6 @@
       "code": "STR16-362",
       "name": "EMANACIÓN ☆",
       "updatedAt": "2026-12-16T00:22:49.001Z"
-    },
-    "362": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "STR16-363",
-      "name": "GLOBO ESTRELLA",
-      "updatedAt": "2026-12-16T00:22:50.694Z"
     },
     "363": {
       "score": 2,
@@ -3157,30 +2495,6 @@
       "name": "ANILLO PERFORADO",
       "updatedAt": "2026-12-16T00:23:11.735Z"
     },
-    "368": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "STR16-369",
-      "name": "ÓRBITAS LÁSER",
-      "updatedAt": "2026-12-16T00:23:17.003Z"
-    },
-    "369": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "STR16-370",
-      "name": "BARRAS DIAGONAL",
-      "updatedAt": "2026-12-16T00:23:20.753Z"
-    },
-    "370": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "STR16-371",
-      "name": "MARCO DENTADO",
-      "updatedAt": "2026-12-16T00:23:22.600Z"
-    },
     "371": {
       "score": 2,
       "tags": [],
@@ -3189,14 +2503,6 @@
       "name": "CUBO CHISPAS",
       "updatedAt": "2026-12-16T00:23:40.364Z"
     },
-    "372": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "STR16-373",
-      "name": "ORIGAMI 3D",
-      "updatedAt": "2026-12-16T00:23:43.935Z"
-    },
     "373": {
       "score": 4,
       "tags": [],
@@ -3204,16 +2510,6 @@
       "code": "STR16-374",
       "name": "CHEVRON WIRE",
       "updatedAt": "2026-12-16T00:23:46.691Z"
-    },
-    "374": {
-      "score": 1,
-      "tags": [
-        "sombras_cortes"
-      ],
-      "note": "",
-      "code": "STR16-375",
-      "name": "FLECHAS CLUB",
-      "updatedAt": "2026-12-16T00:23:50.726Z"
     },
     "375": {
       "score": 2,
@@ -3375,14 +2671,6 @@
       "name": "NUDO MERCURIO",
       "updatedAt": "2026-12-16T00:24:56.904Z"
     },
-    "394": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "FER16-395",
-      "name": "METAL LÍQUIDO",
-      "updatedAt": "2026-12-16T00:25:06.506Z"
-    },
     "395": {
       "score": 3,
       "tags": [],
@@ -3411,32 +2699,6 @@
       "name": "COSTILLAS CROMO",
       "updatedAt": "2026-12-16T00:25:18.636Z"
     },
-    "398": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "FER16-399",
-      "name": "ABISMO BIO",
-      "updatedAt": "2026-12-16T00:25:21.276Z"
-    },
-    "399": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "FER16-400",
-      "name": "FLORES CROMO",
-      "updatedAt": "2026-12-16T00:25:27.273Z"
-    },
-    "400": {
-      "score": 1,
-      "tags": [
-        "sombras_cortes"
-      ],
-      "note": "",
-      "code": "FER16-401",
-      "name": "ANÉMONA BIO",
-      "updatedAt": "2026-12-16T00:25:31.552Z"
-    },
     "401": {
       "score": 3,
       "tags": [],
@@ -3444,16 +2706,6 @@
       "code": "FER16-402",
       "name": "TÚNEL ANÉMONA",
       "updatedAt": "2026-12-16T00:25:37.755Z"
-    },
-    "402": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "FER16-403",
-      "name": "TOPO 4D",
-      "updatedAt": "2026-12-16T00:25:42.169Z"
     },
     "403": {
       "score": 4,
@@ -3499,30 +2751,6 @@
       "name": "LAZOS MAGNÉTICO",
       "updatedAt": "2026-12-16T00:26:04.180Z"
     },
-    "408": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SAC16-409",
-      "name": "△ ESPIRÓGRAFO",
-      "updatedAt": "2026-12-16T00:26:08.272Z"
-    },
-    "409": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SAC16-410",
-      "name": "PENTAGRAMA",
-      "updatedAt": "2026-12-16T00:26:09.969Z"
-    },
-    "410": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SAC16-411",
-      "name": "METATRÓN",
-      "updatedAt": "2026-12-16T00:26:11.758Z"
-    },
     "411": {
       "score": 2,
       "tags": [],
@@ -3530,14 +2758,6 @@
       "code": "SAC16-412",
       "name": "HEX NODOS",
       "updatedAt": "2026-12-16T00:26:13.865Z"
-    },
-    "412": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SAC16-413",
-      "name": "TRI-PRISMA",
-      "updatedAt": "2026-12-16T00:26:16.546Z"
     },
     "413": {
       "score": 2,
@@ -3557,14 +2777,6 @@
       "name": "FLOR VIDA 3D",
       "updatedAt": "2026-12-16T00:26:27.743Z"
     },
-    "415": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SAC16-416",
-      "name": "COPO FRACTAL",
-      "updatedAt": "2026-12-16T00:26:32.405Z"
-    },
     "416": {
       "score": 2,
       "tags": [],
@@ -3572,14 +2784,6 @@
       "code": "SAC16-417",
       "name": "HIPER-FRACTAL",
       "updatedAt": "2026-12-16T00:26:36.708Z"
-    },
-    "417": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SAC16-418",
-      "name": "MENGER 3D",
-      "updatedAt": "2026-12-16T00:26:41.821Z"
     },
     "418": {
       "score": 2,
@@ -3765,16 +2969,6 @@
       "name": "PLACA ÁMBAR",
       "updatedAt": "2026-12-16T00:27:47.398Z"
     },
-    "440": {
-      "score": 1,
-      "tags": [
-        "sombras_cortes"
-      ],
-      "note": "",
-      "code": "LAS16-441",
-      "name": "ABANICO LÁSER",
-      "updatedAt": "2026-12-16T00:27:50.935Z"
-    },
     "441": {
       "score": 3,
       "tags": [],
@@ -3783,14 +2977,6 @@
       "name": "CIELO LÁSER",
       "updatedAt": "2026-12-16T00:27:52.926Z"
     },
-    "442": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "LAS16-443",
-      "name": "HAZ HORIZONTE",
-      "updatedAt": "2026-12-16T00:27:54.839Z"
-    },
     "443": {
       "score": 3,
       "tags": [],
@@ -3798,22 +2984,6 @@
       "code": "LAS16-444",
       "name": "LÁSER CARMESÍ",
       "updatedAt": "2026-12-16T00:27:57.042Z"
-    },
-    "444": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "LAS16-445",
-      "name": "CRUCE PRISMA",
-      "updatedAt": "2026-12-16T00:27:59.479Z"
-    },
-    "445": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "LAS16-446",
-      "name": "CONOS LÁSER",
-      "updatedAt": "2026-12-16T00:28:01.410Z"
     },
     "446": {
       "score": 2,
@@ -3927,14 +3097,6 @@
       "name": "PLANETA LAVA",
       "updatedAt": "2026-12-16T00:28:34.663Z"
     },
-    "460": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "COS16-461",
-      "name": "NEBULOSA FUEGO",
-      "updatedAt": "2026-12-16T00:28:38.563Z"
-    },
     "461": {
       "score": 2,
       "tags": [],
@@ -3958,54 +3120,6 @@
       "code": "COS16-464",
       "name": "OBSIDIANA ROJO",
       "updatedAt": "2026-12-16T00:28:44.140Z"
-    },
-    "464": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "COS16-465",
-      "name": "ROSA FUEGO",
-      "updatedAt": "2026-12-16T00:28:46.165Z"
-    },
-    "465": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "COS16-466",
-      "name": "HUMO ESPECTRAL",
-      "updatedAt": "2026-12-16T00:28:48.234Z"
-    },
-    "466": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "COS16-467",
-      "name": "PRISMA NOVA",
-      "updatedAt": "2026-12-16T00:28:49.934Z"
-    },
-    "467": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "COS16-468",
-      "name": "BOKEH ORO",
-      "updatedAt": "2026-12-16T00:28:52.186Z"
-    },
-    "468": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "COS16-469",
-      "name": "BOKEH FILAS",
-      "updatedAt": "2026-12-16T00:28:54.995Z"
-    },
-    "469": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "COS16-470",
-      "name": "BOKEH PÍXELES",
-      "updatedAt": "2026-12-16T00:28:57.490Z"
     },
     "470": {
       "score": 2,
@@ -4087,22 +3201,6 @@
       "name": "CUBO + ARCOS",
       "updatedAt": "2026-12-16T00:30:11.470Z"
     },
-    "480": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "ARC16-481",
-      "name": "PRISMA LÁSER",
-      "updatedAt": "2026-12-16T00:30:13.547Z"
-    },
-    "481": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "ARC16-482",
-      "name": "TEMPLO NEÓN",
-      "updatedAt": "2026-12-16T00:30:18.893Z"
-    },
     "482": {
       "score": 3,
       "tags": [],
@@ -4134,22 +3232,6 @@
       "code": "ARC16-486",
       "name": "ARENA MATRIZ",
       "updatedAt": "2026-12-16T00:30:44.280Z"
-    },
-    "486": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "ARC16-487",
-      "name": "PIRÁMIDE PORTAL",
-      "updatedAt": "2026-12-16T00:30:48.867Z"
-    },
-    "487": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "ARC16-488",
-      "name": "MONOLITO 3D",
-      "updatedAt": "2026-12-16T00:30:50.871Z"
     },
     "488": {
       "score": 4,
@@ -4319,62 +3401,6 @@
       "name": "CONO DORADO",
       "updatedAt": "2026-12-16T00:31:51.646Z"
     },
-    "509": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "AUD16-510",
-      "name": "VU METER NEÓN",
-      "updatedAt": "2026-12-16T00:31:54.072Z"
-    },
-    "510": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "AUD16-511",
-      "name": "QUAD VU AZUL",
-      "updatedAt": "2026-12-16T00:31:55.964Z"
-    },
-    "511": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "AUD16-512",
-      "name": "TORRES ALTAVOZ",
-      "updatedAt": "2026-12-16T00:31:57.816Z"
-    },
-    "512": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "AUD16-513",
-      "name": "ENGRANAJES 3D",
-      "updatedAt": "2026-12-16T00:31:59.864Z"
-    },
-    "513": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "AUD16-514",
-      "name": "RELOJERÍA ACERO",
-      "updatedAt": "2026-12-16T00:32:01.466Z"
-    },
-    "514": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "AUD16-515",
-      "name": "BOBINAS TESLA",
-      "updatedAt": "2026-12-16T00:32:03.140Z"
-    },
-    "515": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "AUD16-516",
-      "name": "CÁMARA TESLA",
-      "updatedAt": "2026-12-16T00:32:06.903Z"
-    },
     "516": {
       "score": 4,
       "tags": [],
@@ -4391,38 +3417,6 @@
       "name": "REJILLA CRT",
       "updatedAt": "2026-12-16T00:32:11.715Z"
     },
-    "518": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "AUD16-519",
-      "name": "TURBINA VIOLETA",
-      "updatedAt": "2026-12-16T00:32:16.208Z"
-    },
-    "519": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "AUD16-520",
-      "name": "PISTÓN PLATA",
-      "updatedAt": "2026-12-16T00:32:18.872Z"
-    },
-    "520": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SPH16-521",
-      "name": "ESFERA VIDRIERA",
-      "updatedAt": "2026-12-16T00:32:20.669Z"
-    },
-    "521": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SPH16-522",
-      "name": "BOLA + MARCOS",
-      "updatedAt": "2026-12-16T00:32:22.748Z"
-    },
     "522": {
       "score": 3,
       "tags": [],
@@ -4430,30 +3424,6 @@
       "code": "SPH16-523",
       "name": "SUELO DISCO",
       "updatedAt": "2026-12-16T00:32:24.697Z"
-    },
-    "523": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SPH16-524",
-      "name": "ESFERA PÚAS",
-      "updatedAt": "2026-12-16T00:32:27.052Z"
-    },
-    "524": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SPH16-525",
-      "name": "BOMBILLAS LED",
-      "updatedAt": "2026-12-16T00:32:30.831Z"
-    },
-    "525": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SPH16-526",
-      "name": "ADN BOMBILLAS",
-      "updatedAt": "2026-12-16T00:32:32.829Z"
     },
     "526": {
       "score": 2,
@@ -4495,16 +3465,6 @@
       "name": "PANAL PERLAS",
       "updatedAt": "2026-12-16T12:20:02.740Z"
     },
-    "530": {
-      "score": 1,
-      "tags": [
-        "mucho_blanco"
-      ],
-      "note": "",
-      "code": "SPH16-531",
-      "name": "GEODÉSICAS 3D",
-      "updatedAt": "2026-12-16T12:20:08.693Z"
-    },
     "531": {
       "score": 4,
       "tags": [],
@@ -4520,25 +3480,6 @@
       "code": "SPH16-533",
       "name": "TÚNEL △ DISCO",
       "updatedAt": "2026-12-16T12:20:17.420Z"
-    },
-    "533": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SPH16-534",
-      "name": "ROMBOS MOSAICO",
-      "updatedAt": "2026-12-16T12:20:20.140Z"
-    },
-    "534": {
-      "score": 1,
-      "tags": [
-        "huecos_negros",
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "SPH16-535",
-      "name": "ÓRBITA ESMERALDA",
-      "updatedAt": "2026-12-16T12:20:23.204Z"
     },
     "535": {
       "score": 3,
@@ -4580,14 +3521,6 @@
       "name": "ESTRELLA ORO",
       "updatedAt": "2026-12-16T12:20:37.693Z"
     },
-    "539": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "POL16-540",
-      "name": "DOBLE △ CRISTAL",
-      "updatedAt": "2026-12-16T12:20:40.613Z"
-    },
     "540": {
       "score": 2,
       "tags": [
@@ -4615,26 +3548,6 @@
       "code": "POL16-543",
       "name": "HIPERCUBO CIAN",
       "updatedAt": "2026-12-16T12:20:48.197Z"
-    },
-    "543": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "POL16-544",
-      "name": "HACES ESMERALDA",
-      "updatedAt": "2026-12-16T12:20:50.781Z"
-    },
-    "544": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "POL16-545",
-      "name": "GIRO CRISTAL",
-      "updatedAt": "2026-12-16T12:20:52.782Z"
     },
     "545": {
       "score": 2,
@@ -4742,47 +3655,6 @@
       "code": "ORG16-556",
       "name": "AXONES ORO",
       "updatedAt": "2026-12-16T12:21:56.486Z"
-    },
-    "556": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos"
-      ],
-      "note": "",
-      "code": "ORG16-557",
-      "name": "NÚCLEO CELULAR",
-      "updatedAt": "2026-12-16T12:21:59.225Z"
-    },
-    "557": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "ORG16-558",
-      "name": "CINTAS BLANCAS",
-      "updatedAt": "2026-12-16T12:22:04.293Z"
-    },
-    "558": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos",
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "ORG16-559",
-      "name": "TURBINA FUEGO",
-      "updatedAt": "2026-12-16T12:22:08.397Z"
-    },
-    "559": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "ORG16-560",
-      "name": "CORAL BIOLUM",
-      "updatedAt": "2026-12-16T12:22:11.670Z"
     },
     "560": {
       "score": 4,
@@ -4971,26 +3843,6 @@
       "name": "DISCO CORONA",
       "updatedAt": "2026-12-16T12:23:05.977Z"
     },
-    "581": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "DSC16-582",
-      "name": "DISCO GEMELAS",
-      "updatedAt": "2026-12-16T12:23:09.472Z"
-    },
-    "582": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "DSC16-583",
-      "name": "DISCO JAULA",
-      "updatedAt": "2026-12-16T12:23:11.590Z"
-    },
     "583": {
       "score": 2,
       "tags": [],
@@ -5024,22 +3876,6 @@
       "code": "DSP16-587",
       "name": "MATE ESCÁNER",
       "updatedAt": "2026-12-16T12:23:19.166Z"
-    },
-    "587": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "DSP16-588",
-      "name": "LADRILLOS 3D",
-      "updatedAt": "2026-12-16T12:23:20.927Z"
-    },
-    "588": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "DSP16-589",
-      "name": "CASCADA MATE",
-      "updatedAt": "2026-12-16T12:23:22.463Z"
     },
     "589": {
       "score": 3,
@@ -5216,22 +4052,6 @@
       "name": "PRISMA WIRE",
       "updatedAt": "2026-12-16T12:32:13.797Z"
     },
-    "608": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "EDG16-609",
-      "name": "NUDO TORO 3D",
-      "updatedAt": "2026-12-16T12:32:15.316Z"
-    },
-    "609": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "EDG16-610",
-      "name": "MÖBIUS 3D",
-      "updatedAt": "2026-12-16T12:32:16.588Z"
-    },
     "610": {
       "score": 2,
       "tags": [
@@ -5319,16 +4139,6 @@
       "name": "POLYFLOW MALLA",
       "updatedAt": "2026-12-16T12:33:03.061Z"
     },
-    "619": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "PLX16-620",
-      "name": "CONSTELACIÓN 3D",
-      "updatedAt": "2026-12-16T12:33:05.326Z"
-    },
     "620": {
       "score": 2,
       "tags": [
@@ -5375,16 +4185,6 @@
       "name": "CAMPO DIPOLO",
       "updatedAt": "2026-12-16T12:33:20.724Z"
     },
-    "625": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "PLX16-626",
-      "name": "TORO PLEXUS",
-      "updatedAt": "2026-12-16T12:33:22.677Z"
-    },
     "626": {
       "score": 2,
       "tags": [
@@ -5415,16 +4215,6 @@
       "code": "PLX16-629",
       "name": "MANDALA ◇ PLX",
       "updatedAt": "2026-12-16T12:33:38.189Z"
-    },
-    "629": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "PLX16-630",
-      "name": "ESFERA PLEXUS",
-      "updatedAt": "2026-12-16T12:33:43.620Z"
     },
     "630": {
       "score": 4,
@@ -5593,14 +4383,6 @@
       "name": "BLANCO & ORO",
       "updatedAt": "2026-12-16T12:34:59.894Z"
     },
-    "646": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "WHT16-647",
-      "name": "CUBO + TORO 3D",
-      "updatedAt": "2026-12-16T12:35:02.020Z"
-    },
     "647": {
       "score": 3,
       "tags": [
@@ -5630,14 +4412,6 @@
       "name": "OCÉANO PLACAS",
       "updatedAt": "2026-12-16T12:37:46.254Z"
     },
-    "650": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SYN16-651",
-      "name": "CRISTAL SÓNICO",
-      "updatedAt": "2026-12-16T12:37:49.244Z"
-    },
     "651": {
       "score": 5,
       "tags": [],
@@ -5645,49 +4419,6 @@
       "code": "SYN16-652",
       "name": "TAMBOR ESPACIAL",
       "updatedAt": "2026-12-16T12:37:51.635Z"
-    },
-    "652": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "SYN16-653",
-      "name": "VISOR PORTAL",
-      "updatedAt": "2026-12-16T12:37:53.180Z"
-    },
-    "653": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "SYN16-654",
-      "name": "DISCO TORCIDO",
-      "updatedAt": "2026-12-16T12:37:54.821Z"
-    },
-    "654": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "SYN16-655",
-      "name": "NÚCLEO ORBITAL",
-      "updatedAt": "2026-12-16T12:38:29.183Z"
-    },
-    "655": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "SYN16-656",
-      "name": "VUELO PCB",
-      "updatedAt": "2026-12-16T12:38:42.510Z"
-    },
-    "656": {
-      "score": 1,
-      "tags": [
-        "huecos_negros",
-        "sombras_cortes"
-      ],
-      "note": "",
-      "code": "SYN16-657",
-      "name": "CIRCUITO PULSO",
-      "updatedAt": "2026-12-16T12:39:20.123Z"
     },
     "657": {
       "score": 3,
@@ -5706,16 +4437,6 @@
       "code": "SYN16-659",
       "name": "VUELO CUBOS",
       "updatedAt": "2026-12-16T12:39:31.498Z"
-    },
-    "659": {
-      "score": 0,
-      "tags": [
-        "repetitivo"
-      ],
-      "note": "",
-      "code": "SYN16-660",
-      "name": "MURO SERVIDOR",
-      "updatedAt": "2026-12-16T12:39:34.002Z"
     },
     "660": {
       "score": 3,
@@ -5983,30 +4704,6 @@
       "code": "WRM16-690",
       "name": "ESPIRAL LATERAL",
       "updatedAt": "2026-12-17T18:18:13.781Z"
-    },
-    "690": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "WRM16-691",
-      "name": "VECTOR BAUHAUS",
-      "updatedAt": "2026-12-17T18:18:17.921Z"
-    },
-    "691": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "WRM16-692",
-      "name": "MIRA VECTOR",
-      "updatedAt": "2026-12-17T18:18:22.128Z"
-    },
-    "692": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "WRM16-693",
-      "name": "BIT BLASTER",
-      "updatedAt": "2026-12-17T18:18:24.286Z"
     },
     "693": {
       "score": 3,
@@ -6348,14 +5045,6 @@
       "name": "BÓVEDA MECHA",
       "updatedAt": "2026-12-17T18:20:40.141Z"
     },
-    "733": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "MCH16-734",
-      "name": "STAR WAR GATE",
-      "updatedAt": "2026-12-17T18:20:42.108Z"
-    },
     "734": {
       "score": 3,
       "tags": [],
@@ -6393,16 +5082,6 @@
       "name": "BEAT SHUTTLE",
       "updatedAt": "2026-12-17T18:20:54.664Z"
     },
-    "738": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "MCH16-739",
-      "name": "SAPPHIRE BLOBS",
-      "updatedAt": "2026-12-17T18:20:57.943Z"
-    },
     "739": {
       "score": 2,
       "tags": [
@@ -6412,16 +5091,6 @@
       "code": "MCH16-740",
       "name": "PAN GROW 3D",
       "updatedAt": "2026-12-17T18:21:00.364Z"
-    },
-    "740": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "MCH16-741",
-      "name": "PISTÓN ZOOM",
-      "updatedAt": "2026-12-17T18:21:02.722Z"
     },
     "741": {
       "score": 2,
@@ -7112,14 +5781,6 @@
       "name": "ELEMENT CHEVRON",
       "updatedAt": "2026-12-17T18:25:15.795Z"
     },
-    "819": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "TUN16-820",
-      "name": "FLAT CIRCLE",
-      "updatedAt": "2026-12-17T18:25:18.353Z"
-    },
     "820": {
       "score": 3,
       "tags": [],
@@ -7284,14 +5945,6 @@
       "name": "NEO-GLITCH II",
       "updatedAt": "2026-12-17T18:26:26.085Z"
     },
-    "838": {
-      "score": 0,
-      "tags": [],
-      "note": "",
-      "code": "DKM16-839",
-      "name": "NEO-GLITCH SCAN",
-      "updatedAt": "2026-12-17T18:26:29.248Z"
-    },
     "839": {
       "score": 2,
       "tags": [
@@ -7302,14 +5955,6 @@
       "code": "DKM16-840",
       "name": "MONOLITO MATE",
       "updatedAt": "2026-12-17T18:26:35.991Z"
-    },
-    "840": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "TRC16-841",
-      "name": "AETHER PLUME",
-      "updatedAt": "2026-12-17T18:26:39.932Z"
     },
     "841": {
       "score": 4,
@@ -7334,14 +5979,6 @@
       "code": "TRC16-844",
       "name": "CLUSTER STRIPS",
       "updatedAt": "2026-12-17T18:26:51.204Z"
-    },
-    "844": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "TRC16-845",
-      "name": "CUBE TRAILS",
-      "updatedAt": "2026-12-17T18:26:55.160Z"
     },
     "845": {
       "score": 3,
@@ -7751,14 +6388,6 @@
       "code": "FLX16-891",
       "name": "SPARSE LAMP",
       "updatedAt": "2026-12-17T18:29:38.654Z"
-    },
-    "891": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "FLX16-892",
-      "name": "MOVING HEADS",
-      "updatedAt": "2026-12-17T18:29:44.543Z"
     },
     "892": {
       "score": 2,
@@ -8408,14 +7037,6 @@
       "name": "CONE SWING",
       "updatedAt": "2026-12-17T18:33:27.332Z"
     },
-    "966": {
-      "score": 1,
-      "tags": [],
-      "note": "",
-      "code": "LIQ16-967",
-      "name": "CUTOUT SHELL",
-      "updatedAt": "2026-12-17T18:33:29.471Z"
-    },
     "967": {
       "score": 3,
       "tags": [
@@ -8599,27 +7220,6 @@
       "code": "RDN16-989",
       "name": "EMITTER CLUSTER",
       "updatedAt": "2026-12-17T18:34:32.521Z"
-    },
-    "989": {
-      "score": 1,
-      "tags": [
-        "mejorar_graficos",
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "RDN16-990",
-      "name": "RAD CRYSTAL",
-      "updatedAt": "2026-12-17T18:34:51.115Z"
-    },
-    "990": {
-      "score": 1,
-      "tags": [
-        "huecos_negros"
-      ],
-      "note": "",
-      "code": "RDN16-991",
-      "name": "LIGHT BOKEH",
-      "updatedAt": "2026-12-17T18:34:58.140Z"
     },
     "991": {
       "score": 2,
@@ -8859,5 +7459,6 @@
       "name": "SILVERLIGHT",
       "updatedAt": "2026-12-17T18:43:08.068Z"
     }
-  }
+  },
+  "replacedVersion": 1
 }
