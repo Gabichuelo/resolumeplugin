@@ -224,17 +224,31 @@ const SHADER_LIQ16_BARREL_ROLL_GEL = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.42;
-  vec3 col = vec3(0.02, 0.04, 0.10);
   vec3 cMag = mix(vec3(0.92, 0.18, 0.98), proPalette(0.84), 0.32);
   vec3 cCyan = proPalette(0.54);
+  // Niebla de estudio magenta/cian suave para profundidad 3D
+  float mist = proFbm(p * 1.4 + vec2(t * 0.10, -t * 0.08));
+  vec3 col = mix(cMag, cCyan, smoothstep(-0.9, 0.9, p.x)) * (0.06 + 0.16 * smoothstep(0.2, 0.8, mist));
 
-  for (int i = 0; i < 2; i++) {
+  // 4 anillos de gel cristalino 3D (2 en segundo plano + 2 protagonistas)
+  for (int i = 0; i < 4; i++) {
     float fi = float(i);
-    vec2 center = vec2((fi - 0.5) * 0.85, 0.15 * sin(t + fi * 1.8));
-    vec2 qp = (p - center) * rot2D(t * 0.55 * (fi < 0.5 ? 1.0 : -1.0));
-    float dRing = abs(sdRoundedBox(qp, vec2(0.28, 0.34), 0.08)) - 0.07;
+    float isFg = step(1.5, fi);
+    float pairIdx = mod(fi, 2.0);
+    float xOff = mix(0.62, 0.46, isFg);
+    vec2 center = vec2((pairIdx - 0.5) * 2.0 * xOff, mix(0.32, 0.14, isFg) * sin(t * (0.8 + 0.25 * isFg) + fi * 1.7));
+    vec2 qp = (p - center) * rot2D(t * (0.38 + 0.22 * isFg) * (pairIdx < 0.5 ? 1.0 : -1.0) + fi * 0.6);
+    vec2 sz = mix(vec2(0.42, 0.48), vec2(0.29, 0.35), isFg) * (1.0 + 0.04 * uBeatPulse);
+    float thick = mix(0.052, 0.072, isFg);
+    float dRing = abs(sdRoundedBox(qp, sz, 0.09)) - thick;
     vec2 grad = vec2(dFdx(dRing), dFdy(dRing));
-    col = mix(col, shadeBevelShape(dRing, grad, 0.06, mix(cMag, cCyan, fi), vec3(0.98), 0.92), flatFill(dRing));
+    vec3 ringTint = mix(cMag, cCyan, fract(fi * 0.37 + 0.15));
+    float mask = 1.0 - smoothstep(-0.008, 0.010, dRing);
+    float alpha = mix(0.55, 0.96, isFg);
+    col += ringTint * exp(-max(dRing, 0.0) * 14.0) * mix(0.18, 0.38, isFg);
+    vec3 gelCol = shadeBevelShape(dRing, grad, mix(0.045, 0.068, isFg), ringTint, vec3(0.98), 0.94);
+    float fresRim = exp(-abs(dRing) * 28.0) * 0.45;
+    col = mix(col, gelCol + vec3(0.96) * fresRim, mask * alpha);
   }
 
   vec3 color = proGrade(col);
@@ -318,14 +332,43 @@ const SHADER_CSM16_ARMAGGEDON_COMET = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.44;
-  vec2 head = vec2(-0.18, -0.08);
-  vec2 q = (p - head) * rot2D(-0.48);
+  vec2 head = vec2(-0.18, -0.06) + 0.04 * vec2(sin(t * 0.9), cos(t * 0.7));
+  vec2 q = (p - head) * rot2D(-0.46);
   float rHead = length(q);
-  vec3 cFire = mix(vec3(1.0, 0.34, 0.04), proPalette(0.08), 0.28);
-  float tailN = proFbm(vec2(q.x * 2.2 - t * 1.4, q.y * 4.5));
-  float tailMask = exp(-abs(q.y) * (5.5 - 2.5 * clamp(q.x, 0.0, 1.0))) * step(-0.1, q.x) * exp(-q.x * 0.9);
-  vec3 col = cFire * (tailMask * (0.45 + 0.95 * tailN) + exp(-abs(rHead - 0.20) * 18.0) * 1.15);
-  col += vec3(0.18, 0.06, 0.02) * flatFill(rHead - 0.20);
+  float orbR = 0.21 * mix(0.85, 1.15, uScale);
+
+  vec3 cCore = mix(vec3(1.0, 0.88, 0.52), proPalette(0.12), 0.22);
+  vec3 cFire = mix(vec3(1.0, 0.34, 0.05), proPalette(0.06), 0.28);
+  vec3 cSmoke = proPalette(0.76);
+
+  // Fondo estelar profundo sutil
+  vec2 sp = p * 22.0 + vec2(t * 0.8, 0.0);
+  float star = smoothstep(0.90, 0.99, hash21(floor(sp))) * exp(-length(fract(sp) - 0.5) * 9.0);
+  vec3 col = cSmoke * 0.06 + vec3(0.95, 0.92, 0.98) * star * 0.55;
+
+  // Cola de plasma turbulenta multicapa con fade suave (sin step duro)
+  float tailStart = smoothstep(-0.16, 0.16, q.x);
+  float spread = mix(5.2, 2.1, clamp(q.x * 0.65, 0.0, 1.0));
+  float n1 = proFbm(vec2(q.x * 2.0 - t * 1.5, q.y * 4.2));
+  float n2 = proFbm(vec2(q.x * 4.4 - t * 2.6, q.y * 8.5 + 3.1));
+  float tailEnv = exp(-abs(q.y) * spread) * tailStart * exp(-max(q.x, 0.0) * 0.78);
+  col += mix(cSmoke, cFire, smoothstep(0.15, 0.75, n1)) * tailEnv * (0.45 + 0.90 * n1 + 0.45 * n2) * (0.90 + 0.22 * uBeatPulse);
+
+  // Chispas de brasas arrastradas por la estela
+  vec2 ep = vec2(q.x * 6.5 - t * 3.8, q.y * 9.0);
+  float ember = smoothstep(0.82, 0.96, hash21(floor(ep))) * exp(-length(fract(ep) - 0.5) * 8.5) * tailEnv * 1.4;
+  col += cCore * ember;
+
+  // Núcleo del cometa 3D incandescente con corona Fresnel anti-aliased
+  float orbMask = 1.0 - smoothstep(orbR - 0.018, orbR + 0.018, rHead);
+  float rC = min(rHead, orbR * 0.999);
+  float z = sqrt(max(orbR * orbR - rC * rC, 0.0001));
+  vec3 n = normalize(vec3(q, z));
+  float lava = proFbm(n.xy * 5.0 + vec2(-t * 1.2, t * 0.6));
+  float fres = pow(max(1.0 - max(n.z, 0.0), 0.0001), 2.1);
+  vec3 orbCol = mix(vec3(0.24, 0.06, 0.03), cFire, smoothstep(0.22, 0.78, lava)) + cCore * fres * 1.15;
+  col += cFire * exp(-max(rHead - orbR, 0.0) * 7.5) * (0.85 + 0.30 * uBeatPulse);
+  col = mix(col, orbCol, orbMask);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

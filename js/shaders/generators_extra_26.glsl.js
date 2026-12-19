@@ -79,17 +79,28 @@ const SHADER_LNG16_LINE_CAGE_SYMMETRY = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.42;
-  vec2 ap = abs(p);
-  vec3 col = vec3(0.0);
-  float w = mix(0.005, 0.014, uThickness);
+  float r = length(p);
+  float w = mix(0.005, 0.015, uThickness);
+  // Fondo radial suave + núcleo de plasma central
+  vec3 col = proPalette(0.64) * (0.04 + 0.26 * exp(-r * 2.8));
+  col += mix(proPalette(0.16), vec3(0.98), 0.38) * exp(-r * 9.0) * (0.68 + 0.38 * uBeatPulse);
 
+  // Jaula giroscópica 3D con anillos inclinados, sombreado de profundidad y chispas en órbita
   for (int i = 0; i < 6; i++) {
     float fi = float(i);
-    float rx = 0.36 + fi * 0.09;
-    float ry = 0.28 + 0.14 * sin(t * 0.8 + fi * 0.6);
-    float dOval = abs(length(ap / vec2(rx, ry)) - 1.0) * min(rx, ry);
+    vec2 qp = p * rot2D(fi * 0.52 + t * 0.22 * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0));
+    float rx = (0.36 + fi * 0.095) * mix(0.86, 1.16, uScale);
+    float ry = max(0.16, 0.26 + 0.16 * sin(t * 0.85 + fi * 0.65));
+    float dOval = abs(length(qp / vec2(rx, ry)) - 1.0) * min(rx, ry);
+    float depth = 0.58 + 0.42 * smoothstep(-ry, ry, qp.y);
     vec3 lc = mix(proPalette(0.16), proPalette(0.58), fi / 5.0);
-    col += renderNeonTube(dOval, w, lc) * 0.72;
+    col += (renderNeonTube(dOval, w * (0.65 + 0.35 * depth), lc) * 0.82 + lc * exp(-dOval * 16.0) * 0.18) * depth;
+
+    // Chispa luminosa orbitando por cada anillo
+    float sparkA = t * (1.2 + fi * 0.22) * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) + fi * 1.4;
+    vec2 sparkPos = vec2(cos(sparkA) * rx, sin(sparkA) * ry);
+    float dSpark = length(qp - sparkPos);
+    col += mix(lc, vec3(0.98), 0.62) * exp(-dSpark * 22.0) * (0.78 + 0.32 * uBeatPulse);
   }
 
   vec3 color = proGrade(col);

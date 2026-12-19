@@ -14,13 +14,31 @@ const SHADER_EQX16_BEATEN_CONTRAST = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.48;
-  float cols = 12.0 + floor(uScale * 10.0);
+  float cols = 11.0 + floor(uScale * 9.0);
   float cid = floor(p.x * cols);
   float fx = abs(fract(p.x * cols) - 0.5);
-  float amp = 0.16 + (0.48 + 0.25 * uAudioFFT.x) * pow(max(0.5 + 0.5 * sin(cid * 0.75 - t * 2.6), 0.0001), 1.6);
-  float dBar = max(fx - mix(0.18, 0.36, uThickness), abs(p.y) - amp);
-  vec3 cEq = mix(vec3(0.95), proPalette(fract(abs(cid) * 0.08 + 0.15)), 0.65);
-  vec3 col = cEq * flatFill(dBar) + renderNeonTube(abs(dBar), 0.015, cEq) * 0.72;
+  float peakPhase = 0.5 + 0.5 * sin(cid * 0.75 - t * 2.6);
+  float amp = 0.14 + (0.44 + 0.24 * uAudioFFT.x + 0.10 * uBeatPulse) * pow(max(peakPhase, 0.0001), 1.5);
+  float barW = mix(0.20, 0.38, uThickness);
+  float dBar = max(fx - barW, abs(p.y) - amp);
+
+  vec3 cEq = proPalette(fract(abs(cid) * 0.08 + 0.15 + t * 0.04));
+  vec3 cCap = mix(vec3(0.98), proPalette(fract(abs(cid) * 0.08 + 0.55)), 0.35);
+  // Fondo de escenario sutil
+  vec3 col = proPalette(0.66) * (0.04 + 0.18 * exp(-abs(p.y) * 3.0));
+
+  // Columnas LED de cristal 3D biseladas con segmentos horizontales y reflejo espejo
+  float barMask = 1.0 - smoothstep(-0.010, 0.012, dBar);
+  vec2 grad = vec2(dFdx(dBar), dFdy(dBar));
+  float ledSeg = 0.65 + 0.35 * smoothstep(0.08, 0.32, abs(fract(p.y * 12.0) - 0.5));
+  vec3 bar3D = shadeBevelShape(dBar, grad, 0.06, cEq * ledSeg, vec3(0.98), 0.90);
+  col += cEq * exp(-max(dBar, 0.0) * 14.0) * 0.42;
+  col = mix(col, bar3D, barMask);
+
+  // Tapas flotantes de pico (peak-hold LED caps)
+  float dCap = max(fx - barW, abs(abs(p.y) - (amp + 0.075)) - 0.018);
+  col += cCap * (1.0 - smoothstep(-0.006, 0.008, dCap)) + cCap * exp(-max(dCap, 0.0) * 22.0) * 0.45;
+  col += cEq * exp(-abs(p.y) * 18.0) * 0.35 * (0.8 + 0.4 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -227,15 +245,23 @@ const SHADER_EQX16_ECHOLINE_HORIZON = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.44;
-  vec3 col = vec3(0.0);
-  float w = mix(0.004, 0.012, uThickness);
-  vec3 cEcho = proPalette(0.54);
+  vec3 col = mix(proPalette(0.68), proPalette(0.52), smoothstep(-1.0, 1.0, p.y)) * 0.06;
+  float w = mix(0.005, 0.013, uThickness);
 
+  // Cortinas volumétricas 3D de osciloscopio estéreo con profundidad en perspectiva
   for (int i = 0; i < 8; i++) {
     float fi = float(i);
-    float yLine = (fi - 3.5) * 0.16;
-    float echoWave = sin(p.x * 4.0 - t * (1.8 + fi * 0.1)) * 0.10 * exp(-abs(p.x) * 0.8);
-    col += renderNeonTube(abs(p.y - (yLine + echoWave)), w * 0.75, cEcho) * (1.0 - fi * 0.06);
+    float depth = fi / 7.0;
+    float yLine = (fi - 3.5) * 0.17;
+    float env = exp(-abs(p.x) * (0.65 + 0.18 * (1.0 - depth)));
+    float echoWave = (sin(p.x * 4.0 - t * (1.7 + fi * 0.12)) * 0.11 + cos(p.x * 8.2 + t * 1.1 - fi * 0.5) * 0.035) * env * (1.0 + 0.35 * uBeatPulse + 0.25 * uAudioFFT.x);
+    float dy = p.y - (yLine + echoWave);
+    float d = abs(dy);
+    vec3 cEcho = proPalette(fract(0.52 + depth * 0.34 + t * 0.03));
+    // Cortina de energía translúcida debajo de cada onda
+    float curtain = exp(-max(-dy, 0.0) * 14.0) * (1.0 - smoothstep(-0.01, 0.02, dy)) * 0.32;
+    col += cEcho * curtain * (0.55 + 0.45 * depth);
+    col += renderNeonTube(d, w * (0.58 + 0.42 * depth), mix(cEcho, vec3(0.95), 0.20)) * (0.50 + 0.52 * depth);
   }
 
   vec3 color = proGrade(col);

@@ -250,16 +250,27 @@ const SHADER_NEO_SCULPT_RIBBONS = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.34;
-  vec3 col = vec3(0.0);
-  float w = mix(0.008, 0.032, uThickness);
+  // Fondo terciopelo oscuro con degradado suave para profundidad
+  vec3 col = mix(proPalette(0.68), proPalette(0.12), smoothstep(-1.0, 1.0, p.y)) * 0.06;
+  float w = mix(0.010, 0.034, uThickness);
   float num = 5.0 + floor(uComplexity * 4.0);
   for (int i = 0; i < 9; i++) {
     float fi = float(i);
     if (fi >= num) break;
-    float yCurve = 0.45 * sin(p.x * (1.8 + fi * 0.25) - t + fi * 0.8) * cos(t * 0.3 + fi * 0.4);
-    float d = abs(p.y - yCurve);
-    vec3 cRib = proPalette(fract(fi * 0.15 + p.x * 0.15 + t * 0.05));
-    col += renderNeonTube(d, w * (0.65 + 0.35 * sin(t + fi)), cRib) * 0.72;
+    float phase = fi / max(num, 1.0);
+    float freq = 1.65 + fi * 0.22 + uScale * 0.45;
+    float yCurve = (0.42 * sin(p.x * freq - t + fi * 0.82) + 0.12 * cos(p.x * freq * 1.9 + t * 0.65 - fi)) * (0.72 + 0.28 * cos(t * 0.32 + fi * 0.45));
+    float dy = p.y - yCurve;
+    float d = abs(dy);
+    float depth = 0.55 + 0.45 * sin(t * 0.5 + fi * 1.1);
+    vec3 cRib = proPalette(fract(fi * 0.14 + p.x * 0.16 + t * 0.05));
+    // Cuerpo sedoso translúcido con brillo especular superior en cada cinta 3D
+    float silkBody = exp(-d * 6.8) * (0.28 + 0.20 * smoothstep(-0.18, 0.18, dy));
+    float crest = exp(-abs(dy - 0.022) * 38.0) * 0.42;
+    col += cRib * (silkBody * depth + crest) * (0.85 + 0.25 * uBeatPulse);
+    col += renderNeonTube(d, w * (0.68 + 0.32 * depth), mix(cRib, vec3(1.0), 0.18)) * (0.58 + 0.32 * depth);
+    // Resplandor ambiental en el borde inferior para efecto volumétrico
+    col += proPalette(fract(phase + 0.35)) * exp(-max(-dy, 0.0) * 14.0) * (1.0 - smoothstep(-0.02, 0.06, dy)) * 0.10;
   }
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -1308,25 +1319,44 @@ const SHADER_DOT_SPHERE_3D = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.30;
-  float rad = mix(0.55, 0.88, uScale);
+  float rad = mix(0.56, 0.86, uScale);
   float r = length(p);
-  vec3 col = vec3(0.0);
-  if (r < rad) {
-    float z = sqrt(max(rad * rad - r * r, 0.0001));
-    vec3 sp = normalize(vec3(p.x, p.y, z));
-    float cY = cos(t * 0.7), sY = sin(t * 0.7);
-    sp.xz = mat2(cY, -sY, sY, cY) * sp.xz;
-    float rings = floor(10.0 + uComplexity * 10.0);
-    float latId = floor((sp.y * 0.5 + 0.5) * rings);
-    float latF = fract((sp.y * 0.5 + 0.5) * rings) - 0.5;
-    float lonPerRing = max(6.0, floor(rings * 2.0 * sqrt(max(1.0 - sp.y * sp.y, 0.05))));
-    float lonF = fract((atan(sp.z, sp.x) / TAU + 0.5) * lonPerRing) - 0.5;
-    float dDot = length(vec2(lonF, latF));
-    float dSize = mix(0.14, 0.36, uThickness);
-    float mask = smoothstep(dSize * 1.2, dSize * 0.3, dDot);
-    vec3 cDot = proPalette(fract(latId / rings + t * 0.08));
-    col += cDot * mask * (0.35 + 0.65 * z / rad);
-  }
+
+  // Fondo estelar sutil + halo ambiental detrás de la esfera
+  vec2 sp = p * 22.0 + vec2(t * 0.2, 0.0);
+  float star = smoothstep(0.89, 0.99, hash21(floor(sp))) * exp(-length(fract(sp) - 0.5) * 9.0);
+  vec3 col = proPalette(0.64) * (0.05 + 0.32 * exp(-max(r - rad * 0.8, 0.0) * 3.0)) + vec3(0.92, 0.96, 1.0) * star * 0.45;
+
+  // Anillo orbital inclinado trasero
+  vec2 rp = p * rot2D(-0.28);
+  float dOrbit = abs(length(rp / vec2(rad * 1.48, rad * 0.42)) - 1.0) * rad * 0.42;
+  float backMask = 1.0 - smoothstep(-0.04, 0.04, rp.y);
+  col += renderNeonTube(dOrbit, 0.008, proPalette(0.16)) * backMask * 0.65;
+
+  // Esfera LED 3D con núcleo de cristal oscuro, Fresnel y borde anti-aliased
+  float sphMask = 1.0 - smoothstep(rad - 0.016, rad + 0.016, r);
+  float rC = min(r, rad * 0.999);
+  float z = sqrt(max(rad * rad - rC * rC, 0.0001));
+  vec3 n = normalize(vec3(p.x, p.y, z));
+  vec3 nR = rot3Y(rot3X(n, 0.24 * sin(t * 0.4)), t * 0.72);
+  float rings = floor(10.0 + uComplexity * 10.0);
+  float latVal = (nR.y * 0.5 + 0.5) * rings;
+  float latId = floor(latVal);
+  float latF = fract(latVal) - 0.5;
+  float lonPerRing = max(6.0, floor(rings * 2.0 * sqrt(max(1.0 - nR.y * nR.y, 0.05))));
+  float lonF = fract((atan(nR.z, nR.x) / TAU + 0.5) * lonPerRing) - 0.5;
+  float dDot = length(vec2(lonF, latF));
+  float dSize = mix(0.15, 0.36, uThickness);
+  float dotMask = 1.0 - smoothstep(dSize * 0.32, dSize * 1.15, dDot);
+  float fres = pow(max(1.0 - max(n.z, 0.0), 0.0001), 2.6);
+  float spec = pow(max(dot(n, normalize(vec3(0.45, 0.55, 0.72))), 0.0001), 20.0) * 0.55;
+  vec3 cDot = proPalette(fract(latId / max(rings, 1.0) + t * 0.08));
+  vec3 sphCol = vec3(0.03, 0.04, 0.08) + cDot * dotMask * (0.45 + 0.65 * n.z) * (0.90 + 0.28 * uBeatPulse) + proPalette(0.58) * fres * 0.85 + vec3(0.95) * spec;
+  col = mix(col, sphCol, sphMask);
+
+  // Anillo orbital delantero
+  col += renderNeonTube(dOrbit, 0.009, proPalette(0.16)) * (1.0 - backMask) * 0.88;
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();
@@ -1430,21 +1460,32 @@ const SHADER_DOT_CHROME_BALLS_3D = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.30;
-  vec2 gp = p * mix(2.4, 5.8, uScale);
+  vec2 gp = p * mix(2.4, 5.4, uScale);
   vec2 cid = floor(gp);
   vec2 f = fract(gp) - 0.5;
-  float wave = 0.5 + 0.5 * sin(length(cid) * 0.7 - t * 2.4);
-  float rad = mix(0.18, 0.44, uThickness * 0.5 + wave * 0.5);
+  float wave = 0.5 + 0.5 * sin(length(cid) * 0.75 - t * 2.4 + 0.5 * uBeatPulse);
+  float rad = mix(0.20, 0.43, uThickness * 0.45 + wave * 0.55);
   float d = length(f);
-  vec3 col = vec3(0.0);
-  if (d < rad) {
-    float z = sqrt(max(rad * rad - d * d, 0.0001)) / rad;
-    vec3 n = vec3(f / max(rad, 0.01), z);
-    float diff = max(dot(n, normalize(vec3(0.45, 0.65, 0.6))), 0.15);
-    float spec = pow(max(dot(n, normalize(vec3(0.35, 0.55, 0.85))), 0.0001), 12.0) * 0.55;
-    vec3 cBall = proPalette(fract(wave * 0.5 + hash21(cid) * 0.25));
-    col = cBall * diff + vec3(0.86) * spec * cBall;
-  }
+
+  vec3 cBall = proPalette(fract(wave * 0.45 + hash21(cid) * 0.28 + t * 0.03));
+  vec3 cRim = proPalette(fract(wave * 0.45 + 0.48));
+  // Resplandor ambiental suave bajo cada esfera cromada
+  vec3 col = cBall * exp(-d * 3.8) * (0.28 + 0.22 * wave);
+
+  // Esfera metálica/iridiscente 3D con borde anti-aliased, doble luz y Fresnel
+  float ballMask = 1.0 - smoothstep(rad - 0.024, rad + 0.024, d);
+  float dC = min(d, rad * 0.999);
+  float z = sqrt(max(rad * rad - dC * dC, 0.0001)) / max(rad, 0.01);
+  vec3 n = normalize(vec3(f / max(rad, 0.01), z));
+  vec3 lKey = normalize(vec3(0.48, 0.68, 0.58));
+  vec3 lFill = normalize(vec3(-0.62, -0.35, 0.42));
+  float diff = 0.20 + 0.80 * max(dot(n, lKey), 0.0);
+  float fill = 0.35 * max(dot(n, lFill), 0.0);
+  float spec = pow(max(dot(n, normalize(lKey + vec3(0.0, 0.0, 1.0))), 0.0001), 22.0) * 0.92;
+  float fres = pow(max(1.0 - max(n.z, 0.0), 0.0001), 2.4);
+  vec3 ballCol = cBall * diff + cRim * (fill + fres * 0.78) + mix(cBall, vec3(0.98), 0.65) * spec * (0.85 + 0.35 * uBeatPulse);
+  col = mix(col, ballCol, ballMask);
+
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
   color *= computeStrobeGain();

@@ -432,22 +432,30 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.42;
   float w = mix(0.005, 0.015, uThickness);
-  float open = 0.18 + 0.42 * (0.5 + 0.5 * sin(t * 1.15));
+  float open = 0.20 + 0.40 * (0.5 + 0.5 * sin(t * 1.10));
   vec3 c1 = proPalette(0.08);
   vec3 c2 = proPalette(0.56);
 
-  // Core reactor behind parted shutter gates
+  // Reactor volumétrico de plasma giratorio tras las compuertas
   float r = length(p);
-  vec3 col = c2 * exp(-r * 3.8) * (0.65 + 0.45 * uBeatPulse);
-  col += renderNeonTube(abs(r - 0.28), w, c2);
+  float a = atan(p.y, p.x);
+  float rays = 0.5 + 0.5 * sin(a * 12.0 - t * 2.2);
+  vec3 col = c2 * exp(-r * 2.6) * (0.68 + 0.42 * rays + 0.40 * uBeatPulse);
+  col += renderNeonTube(abs(r - 0.28), w, c2) * 0.95;
+  col += renderNeonTube(abs(r - 0.44), w * 0.72, mix(c2, c1, 0.45)) * (0.45 + 0.55 * sin(a * 6.0 + t * 1.8));
+  col += mix(c2, vec3(0.95), 0.45) * exp(-r * 9.0) * (0.75 + 0.35 * uBeatPulse);
 
-  // Left & Right chamfered geometric shutter gates
+  // Compuertas blindadas 3D de acero cepillado con bisel especular
   vec2 ap = vec2(abs(p.x) - open, p.y);
   float dGate = sdBox2D(ap - vec2(0.55, 0.0), vec2(0.55, 0.78));
   dGate = max(dGate, (0.16 - ap.x) * 0.707 + abs(ap.y) * 0.707 - 0.48);
-  float mask = flatFill(dGate);
-  col = mix(col, vec3(0.035, 0.04, 0.055), mask);
-  col += renderNeonTube(abs(dGate), w * 1.15, c1) * 1.05;
+  vec2 grad = vec2(dFdx(dGate), dFdy(dGate));
+  float mask = 1.0 - smoothstep(-0.008, 0.010, dGate);
+  float brushed = 0.88 + 0.12 * sin(p.y * 160.0 + hash11(floor(p.y * 65.0)) * 6.0);
+  vec3 armor = shadeBevelShape(dGate, grad, 0.09, vec3(0.06, 0.07, 0.10) * brushed, c1, 0.88);
+  float slit = exp(-abs(mod(abs(p.y), 0.28) - 0.14) * 32.0) * (1.0 - smoothstep(0.18, 0.42, abs(ap.x - 0.18)));
+  col = mix(col, armor + c1 * slit * 0.48, mask);
+  col += renderNeonTube(abs(dGate), w * 1.12, c1) * 1.02;
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -460,21 +468,28 @@ const SHADER_EDG16_POLIBLAST_BURST = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.48;
-  vec3 col = vec3(0.0);
-  float w = mix(0.004, 0.013, uThickness);
-  const int SHARDS = 12;
+  float r = length(p);
+  float w = mix(0.004, 0.012, uThickness);
+  // Vórtice central luminoso para profundidad de explosión 3D
+  vec3 col = mix(proPalette(0.56), proPalette(0.08), smoothstep(0.0, 1.1, r)) * (0.06 + 0.34 * exp(-r * 3.0)) * (0.85 + 0.35 * uBeatPulse);
+  col += mix(vec3(0.98), proPalette(0.14), 0.45) * exp(-r * 11.0) * 0.72;
 
+  const int SHARDS = 12;
   for (int i = 0; i < SHARDS; i++) {
     float fi = float(i);
     float z = fract(fi / float(SHARDS) * 0.5 + t * 0.32 + hash11(fi));
-    float ang = fi * TAU / float(SHARDS) + sin(t * 0.5 + fi) * 0.25;
-    vec2 center = vec2(cos(ang), sin(ang)) * (0.10 + z * 0.95);
-    vec2 qp = (p - center) * rot2D(ang + t * 1.1);
-    float dPoly = sdEquilateralTriangle(qp, 0.06 + z * 0.14);
-    float env = smoothstep(0.05, 0.20, z) * (1.0 - smoothstep(0.80, 1.0, z));
+    float ang = fi * TAU / float(SHARDS) + sin(t * 0.5 + fi) * 0.24;
+    vec2 center = vec2(cos(ang), sin(ang)) * (0.10 + z * 0.96);
+    vec2 qp = (p - center) * rot2D(ang + t * 1.15);
+    float dPoly = sdEquilateralTriangle(qp, 0.065 + z * 0.145);
+    float env = smoothstep(0.05, 0.22, z) * (1.0 - smoothstep(0.78, 0.98, z));
     vec3 edgeCol = mix(proPalette(0.08), proPalette(0.56), fract(fi * 0.31));
-    col += vec3(0.04, 0.045, 0.06) * flatFill(dPoly) * env;
-    col += renderNeonTube(abs(dPoly), w, edgeCol) * env * 0.92;
+    // Facetas cristal/metal 3D biseladas
+    vec2 grad = vec2(dFdx(dPoly), dFdy(dPoly));
+    float fillMask = (1.0 - smoothstep(-0.006, 0.008, dPoly)) * env;
+    vec3 shardCol = shadeBevelShape(dPoly, grad, 0.045, edgeCol * 0.26, edgeCol, 0.92);
+    col = mix(col, shardCol, fillMask * 0.82);
+    col += renderNeonTube(abs(dPoly), w, edgeCol) * env * 0.96;
   }
 
   vec3 color = proGrade(col);
@@ -873,15 +888,36 @@ void main() {
   vec2 poleB = vec2( 0.55, -0.22 * sin(t * 0.7));
   vec3 cA = proPalette(0.14);
   vec3 cB = proPalette(0.58);
-  vec3 col = cA * exp(-length(p - poleA) * 5.5) * 0.95 + cB * exp(-length(p - poleB) * 5.5) * 0.95;
+  vec3 cMid = mix(cA, cB, smoothstep(-0.65, 0.65, p.x));
 
+  // Nebulosa magnética ambiental suave en toda la pantalla
+  float neb = proFbm(p * 1.8 + vec2(t * 0.12, -t * 0.08));
+  vec3 col = cMid * (0.06 + 0.14 * smoothstep(0.2, 0.8, neb));
+
+  float dA = length(p - poleA);
+  float dB = length(p - poleB);
   float fieldAng = atan(p.y - poleA.y, p.x - poleA.x) - atan(p.y - poleB.y, p.x - poleB.x);
   float fluxLines = abs(fract(fieldAng / PI * (4.0 + floor(uComplexity * 5.0)) - t * 0.25) - 0.5);
-  float potential = length(p - poleA) + length(p - poleB);
-  float nodeGrid = exp(-fluxLines * 24.0) * (1.0 - smoothstep(0.6, 2.2, potential));
-  col += mix(cA, cB, smoothstep(-0.6, 0.6, p.x)) * nodeGrid * 0.88;
-  float dots = exp(-abs(fract(potential * 4.5 - t * 0.9) - 0.5) * 28.0) * nodeGrid;
-  col += vec3(0.95) * dots * 0.85;
+  float potential = dA + dB;
+  float ribbon = exp(-fluxLines * 10.0) * (1.0 - smoothstep(0.65, 2.35, potential));
+  float nodeGrid = exp(-fluxLines * 24.0) * (1.0 - smoothstep(0.60, 2.25, potential));
+  col += cMid * (ribbon * 0.34 + nodeGrid * 0.96) * (0.85 + 0.25 * uBeatPulse);
+
+  // Perlas luminosas de energía viajando por las líneas de flujo
+  float dots = exp(-abs(fract(potential * 4.5 - t * 0.9) - 0.5) * 26.0) * nodeGrid;
+  col += mix(cMid, vec3(0.98), 0.62) * dots * 1.05;
+
+  // Orbes polares 3D con brillo Fresnel y halo volumétrico
+  col += cA * exp(-dA * 3.8) * 0.72 + cB * exp(-dB * 3.8) * 0.72;
+  float orbR = 0.13;
+  float mA = 1.0 - smoothstep(orbR - 0.015, orbR + 0.015, dA);
+  float mB = 1.0 - smoothstep(orbR - 0.015, orbR + 0.015, dB);
+  float zA = sqrt(max(orbR * orbR - min(dA, orbR * 0.999) * min(dA, orbR * 0.999), 0.0001)) / orbR;
+  float zB = sqrt(max(orbR * orbR - min(dB, orbR * 0.999) * min(dB, orbR * 0.999), 0.0001)) / orbR;
+  vec3 orbACol = cA * (0.45 + 0.55 * zA) + vec3(0.98) * pow(max(1.0 - zA, 0.0001), 2.2) * 0.85;
+  vec3 orbBCol = cB * (0.45 + 0.55 * zB) + vec3(0.98) * pow(max(1.0 - zB, 0.0001), 2.2) * 0.85;
+  col = mix(col, orbACol, mA);
+  col = mix(col, orbBCol, mB);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -970,8 +1006,10 @@ const SHADER_PLX16_ECHOPLEX_LINEZ = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.48;
-  vec3 col = vec3(0.0);
-  float w = mix(0.003, 0.011, uThickness);
+  float r = length(p);
+  float w = mix(0.004, 0.012, uThickness);
+  // Fondo prismático sutil y núcleo diamante central luminoso
+  vec3 col = mix(proPalette(0.64), proPalette(0.16), smoothstep(0.0, 1.2, r)) * (0.04 + 0.26 * exp(-r * 2.8));
   int rays = 14 + int(uComplexity * 10.0);
 
   for (int i = 0; i < 24; i++) {
@@ -980,11 +1018,19 @@ void main() {
     float ang = fi * TAU / float(rays) + sin(t * 0.45 + fi * 0.2) * 0.15;
     vec2 dir = vec2(cos(ang), sin(ang));
     float dRay = abs(dot(p, vec2(-dir.y, dir.x)));
-    float pulse = fract(length(p) * 1.8 - t * 0.85 + hash11(fi));
-    float packet = exp(-abs(pulse - 0.5) * 10.0) * smoothstep(0.05, 0.35, length(p));
-    vec3 rc = proPalette(fract(fi / float(rays) + 0.15));
-    col += renderNeonTube(dRay, w * 0.55, rc) * (0.28 + 0.72 * packet);
+    float pulse = fract(r * 1.7 - t * 0.85 + hash11(fi));
+    float packet = exp(-abs(pulse - 0.5) * 10.0) * smoothstep(0.05, 0.32, r);
+    vec3 rc = proPalette(fract(fi / float(rays) + 0.15 + t * 0.03));
+    float shaft = exp(-dRay * 18.0) * 0.22;
+    col += (renderNeonTube(dRay, w * 0.58, rc) + rc * shaft) * (0.28 + 0.78 * packet * (1.0 + 0.35 * uBeatPulse));
   }
+
+  // Halos prismáticos concéntricos y lente central
+  float ringA = abs(r - (0.32 + 0.04 * sin(t * 1.4)));
+  float ringB = abs(r - (0.64 + 0.05 * cos(t * 1.1)));
+  col += proPalette(0.56) * exp(-ringA * 26.0) * 0.42 + proPalette(0.14) * exp(-ringB * 22.0) * 0.32;
+  float diamond = abs(p.x) + abs(p.y);
+  col += mix(vec3(0.98), proPalette(0.16), 0.38) * exp(-diamond * 12.0) * (0.85 + 0.35 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -1092,18 +1138,31 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.52;
   vec2 qp = p * rot2D(0.35 + 0.25 * uRotation);
-  float lanes = 6.0 + floor(uScale * 8.0);
-  float laneY = floor(qp.y * lanes);
-  float localY = abs(fract(qp.y * lanes) - 0.5);
-  float dir = (mod(abs(laneY), 2.0) < 0.5) ? 1.0 : -1.0;
-  float speedOff = t * (1.2 + 0.8 * hash11(laneY)) * dir + hash11(laneY * 3.7) * 5.0;
-  float seg = fract(qp.x * 1.4 - speedOff);
-  float beamLen = smoothstep(0.05, 0.25, seg) * (1.0 - smoothstep(0.45, 0.85, seg));
-  float headNode = exp(-length(vec2(seg - 0.82, localY * 0.25)) * 16.0);
-  float lineGlow = exp(-localY * mix(22.0, 9.0, uThickness)) * beamLen;
+  // Fondo atmosférico diagonal tipo prisma suave
+  vec3 col = mix(proPalette(0.62), proPalette(0.84), smoothstep(-1.0, 1.0, qp.y)) * (0.05 + 0.04 * uBeatPulse);
 
-  vec3 lc = proPalette(fract(hash11(laneY) * 0.65));
-  vec3 col = lc * lineGlow * 0.92 + vec3(0.95) * headNode * 0.75;
+  // Dos capas de profundidad (fondo parallax suave + primer plano nítido) con feathering vertical
+  for (int layer = 0; layer < 2; layer++) {
+    float fl = float(layer);
+    float lanes = (layer == 0) ? (5.0 + floor(uScale * 5.0)) : (7.0 + floor(uScale * 7.0));
+    vec2 lp = qp + vec2(fl * 2.13, fl * 0.37);
+    float laneY = floor(lp.y * lanes);
+    float localY = abs(fract(lp.y * lanes) - 0.5);
+    float laneFeather = 1.0 - smoothstep(0.30, 0.49, localY);
+    float dir = (mod(abs(laneY + fl), 2.0) < 0.5) ? 1.0 : -1.0;
+    float spd = (layer == 0) ? (0.75 + 0.55 * hash11(laneY + 9.0)) : (1.2 + 0.85 * hash11(laneY));
+    float speedOff = t * spd * dir + hash11(laneY * 3.7 + fl * 11.3) * 5.0;
+    float seg = fract(lp.x * (layer == 0 ? 1.05 : 1.45) - speedOff);
+    float wrapFade = smoothstep(0.05, 0.20, seg) * (1.0 - smoothstep(0.84, 0.98, seg));
+    float beamLen = smoothstep(0.06, 0.32, seg) * (1.0 - smoothstep(0.55, 0.88, seg));
+    float headNode = exp(-length(vec2(seg - 0.78, localY * 0.28)) * (layer == 0 ? 11.0 : 15.0)) * wrapFade;
+    float sharpness = (layer == 0) ? mix(13.0, 6.5, uThickness) : mix(22.0, 9.5, uThickness);
+    float lineGlow = exp(-localY * sharpness) * beamLen * laneFeather;
+    float amp = (layer == 0) ? 0.45 : (0.92 + 0.22 * uBeatPulse);
+
+    vec3 lc = proPalette(fract(hash11(laneY + fl * 5.1) * 0.65 + fl * 0.22));
+    col += (lc * lineGlow * amp + mix(lc, vec3(0.98), 0.55) * headNode * laneFeather * (layer == 0 ? 0.32 : 0.72));
+  }
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

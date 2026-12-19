@@ -903,10 +903,23 @@ float fer405_voronoiEdge(vec2 x, float t) {
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.46;
-  float edge = fer405_voronoiEdge(p * (3.2 + uScale * 3.0), t);
-  float w = mix(0.025, 0.075, uThickness);
-  vec3 cAqua = mix(vec3(0.35, 0.92, 0.98), proPalette(0.45), 0.35);
-  vec3 col = renderNeonTube(edge, w, cAqua) * (0.9 + 0.3 * uBeatPulse);
+  float sc = 3.0 + uScale * 2.8;
+  // Cáusticas bioluminiscentes 3D en doble capa parallax
+  float edge = fer405_voronoiEdge(p * sc + vec2(t * 0.14, -t * 0.10), t);
+  float edgeBg = fer405_voronoiEdge(p * sc * 0.62 - vec2(t * 0.11, t * 0.08) + 2.7, t * 0.72);
+  float w = mix(0.022, 0.068, uThickness);
+  vec3 cAqua = mix(vec3(0.28, 0.94, 1.0), proPalette(0.45), 0.32);
+  vec3 cDeep = mix(vec3(0.05, 0.18, 0.42), proPalette(0.68), 0.40);
+  vec3 cSpec = mix(vec3(0.88, 0.98, 1.0), proPalette(0.18), 0.22);
+
+  // Subsurface scattering interior + cresta especular cristalina 3D
+  float pulse = 0.65 + 0.35 * sin(length(p) * 3.8 - t * 2.4);
+  float sss = exp(-edge * 3.6);
+  float ridge = pow(max(1.0 - clamp(edge * 2.6, 0.0, 1.0), 0.0001), 4.5);
+  vec3 col = cDeep * (0.28 + 0.62 * exp(-edgeBg * 2.8)) + cAqua * exp(-edgeBg * 8.5) * 0.34;
+  col += cAqua * sss * (0.42 + 0.24 * pulse);
+  col += renderNeonTube(edge, w * 0.72, cAqua) * (0.85 + 0.32 * uBeatPulse);
+  col += cSpec * ridge * (0.65 + 0.35 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

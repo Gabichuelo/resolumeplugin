@@ -406,13 +406,27 @@ const SHADER_RAD16_SAMILOT_SILK = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.40;
-  vec2 center = p - vec2(-0.32, 0.12);
-  float a = atan(center.y, center.x);
-  float r = length(center);
-  float folds = sin(a * 4.0 + r * 3.0 - t * 1.1) + 0.5 * cos(a * 9.0 - t * 0.8);
+  vec2 c = p - vec2(-0.28, 0.10);
+  float eps = 0.018;
+  // Pliegues 3D de seda fundida con normales analíticas por diferencias finitas
+  float aC = atan(c.y, c.x), rC = length(c);
+  float hC = sin(aC * 4.0 + rC * 3.2 - t * 1.1) + 0.55 * cos(aC * 9.0 - rC * 1.5 - t * 0.8);
+  vec2 cX = c + vec2(eps, 0.0);
+  vec2 cY = c + vec2(0.0, eps);
+  float hX = sin(atan(cX.y, cX.x) * 4.0 + length(cX) * 3.2 - t * 1.1) + 0.55 * cos(atan(cX.y, cX.x) * 9.0 - length(cX) * 1.5 - t * 0.8);
+  float hY = sin(atan(cY.y, cY.x) * 4.0 + length(cY) * 3.2 - t * 1.1) + 0.55 * cos(atan(cY.y, cY.x) * 9.0 - length(cY) * 1.5 - t * 0.8);
+  vec3 n = normalize(vec3((hC - hX) * 12.0, (hC - hY) * 12.0, 1.0));
+  vec3 lDir = normalize(vec3(0.45, 0.62, 0.68));
+  float diff = 0.24 + 0.76 * max(dot(n, lDir), 0.0);
+  float spec = pow(max(dot(n, normalize(lDir + vec3(0.0, 0.0, 1.0))), 0.0001), 22.0) * 0.92;
+  float fres = pow(max(1.0 - max(n.z, 0.0), 0.0001), 2.3);
+
   vec3 cHot = mix(vec3(1.0, 0.28, 0.08), proPalette(0.08), 0.30);
-  vec3 cCool = mix(vec3(0.16, 0.86, 0.98), proPalette(0.54), 0.30);
-  vec3 col = mix(cHot, cCool, smoothstep(-0.6, 0.6, p.x + 0.25 * folds)) * (0.55 + 0.45 * smoothstep(-1.0, 1.0, folds));
+  vec3 cCool = mix(vec3(0.14, 0.86, 1.0), proPalette(0.54), 0.30);
+  float blend = smoothstep(-0.65, 0.65, p.x + 0.28 * hC);
+  vec3 base = mix(cHot, cCool, blend);
+  vec3 rimCol = mix(cCool, cHot, blend);
+  vec3 col = base * diff * (0.42 + 0.58 * smoothstep(-1.3, 1.3, hC)) + rimCol * fres * 0.62 + vec3(0.98) * spec * (0.88 + 0.28 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -456,9 +470,26 @@ const SHADER_RAD16_RADIAL_PHOTONS = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.44;
-  float f = proFbm(p * rot2D(t * 0.15) * 2.2);
-  float sw = 0.5 + 0.5 * sin(p.x * 2.6 - p.y * 1.8 + f * 3.5 - t * 1.2);
-  vec3 col = mix(proPalette(0.84), proPalette(0.16), sw) * (0.55 + 0.45 * sin(f * 6.0 + t));
+  float sc = 1.45 + 0.75 * uScale;
+  vec2 q = p * rot2D(t * 0.12) * sc;
+  // Plasma seda líquida 3D con domain-warping de doble pasada y normales por diferencias finitas
+  vec2 warp = vec2(proFbm(q + vec2(t * 0.18, -t * 0.12)), proFbm(q + vec2(-t * 0.14, t * 0.16) + 5.2));
+  float hC = proFbm(q + warp * 1.45 + vec2(0.0, -t * 0.15));
+  float eps = 0.025;
+  float hX = proFbm(q + vec2(eps, 0.0) + warp * 1.45 + vec2(0.0, -t * 0.15));
+  float hY = proFbm(q + vec2(0.0, eps) + warp * 1.45 + vec2(0.0, -t * 0.15));
+  vec3 n = normalize(vec3((hC - hX) * 14.0, (hC - hY) * 14.0, 1.0));
+  vec3 lightDir = normalize(vec3(0.45, 0.60, 0.72));
+  vec3 halfVec = normalize(lightDir + vec3(0.0, 0.0, 1.0));
+  float diff = 0.30 + 0.70 * max(dot(n, lightDir), 0.0);
+  float spec = pow(max(dot(n, halfVec), 0.0001), 22.0) * 0.85;
+  float fres = pow(max(1.0 - max(n.z, 0.0), 0.0001), 2.5);
+
+  float band = 0.5 + 0.5 * sin(hC * 8.5 + p.x * 1.6 - p.y * 1.2 - t * 1.1);
+  vec3 cBase = mix(proPalette(0.84), proPalette(0.16), smoothstep(0.12, 0.88, band));
+  vec3 cRim = proPalette(fract(0.52 + hC * 0.45));
+  float valley = smoothstep(0.20, 0.78, hC);
+  vec3 col = cBase * diff * (0.28 + 0.78 * valley) + cRim * fres * 0.55 + mix(cRim, vec3(0.98), 0.45) * spec * (0.85 + 0.35 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

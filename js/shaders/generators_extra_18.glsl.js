@@ -461,38 +461,52 @@ const SHADER_WRM16_DEATHSTAR_TRENCH = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.55;
-  vec3 col = vec3(0.0);
 
-  // Perspective Death Star metallic canyon trench (left wall, right wall, floor & exhaust horizon)
+  // Perspective Death Star metallic canyon trench with smooth anti-aliased wall/floor/sky blending
   vec2 q = p + vec2(0.0, 0.06);
   float absX = abs(q.x);
-  float z = 0.72 / max(max(absX * 0.75, abs(q.y)), 0.04);
+  float z = 0.72 / max(max(absX * 0.75, abs(q.y)), 0.045);
   float travel = z + t * 3.2;
 
-  bool isSideWall = (absX * 0.78 > abs(q.y)) && (q.y < 0.48);
-  bool isFloor = (q.y < 0.0) && !isSideWall;
-  vec2 wallUv = isSideWall ? vec2(travel, q.y * z) : vec2(q.x * z * 1.5, travel);
+  float diag = absX * 0.78 - abs(q.y);
+  float sideBlend = smoothstep(-0.04, 0.04, diag);
+  float rimMask = 1.0 - smoothstep(0.42, 0.54, q.y);
+  float wallWeight = sideBlend * rimMask;
+  float floorWeight = (1.0 - sideBlend) * (1.0 - smoothstep(-0.03, 0.05, q.y));
+  float trenchMask = clamp(wallWeight + floorWeight, 0.0, 1.0);
+  float skyMask = 1.0 - trenchMask;
+
+  vec2 wallUvW = vec2(travel, q.y * z);
+  vec2 wallUvF = vec2(q.x * z * 1.5, travel);
+  vec2 wallUv = mix(wallUvF, wallUvW, wallWeight / max(trenchMask, 0.001));
   vec2 cid = floor(wallUv * 1.6);
   vec2 f = fract(wallUv * 1.6) - 0.5;
   float panelEdge = min(0.5 - abs(f.x), 0.5 - abs(f.y));
   float panelHeight = hash21(cid);
-  float fog = exp(-z * 0.09) * smoothstep(0.03, 0.16, length(q));
+  float fog = exp(-z * 0.085) * smoothstep(0.02, 0.22, length(q));
 
-  vec3 metalBase = vec3(0.06, 0.07, 0.09) * (0.65 + 0.65 * panelHeight);
   vec3 cLaser = proPalette(0.10);
   vec3 cTrench = proPalette(0.54);
+  vec3 cNeb = proPalette(0.76);
 
-  if (isSideWall || isFloor) {
-    col = metalBase * fog + cTrench * exp(-panelEdge * 22.0) * 0.48 * fog;
-    // Turret / targeting neon laser slits rushing past
-    float slit = step(0.86, panelHeight) * exp(-abs(f.x) * 18.0);
-    col += cLaser * slit * fog * 1.15;
-  } else {
-    // Open starfield sky above canyon trench
-    vec2 starCell = floor(p * 32.0);
-    float star = step(0.95, hash21(starCell)) * exp(-length(fract(p * 32.0) - 0.5) * 8.0);
-    col = vec3(0.95) * star + cTrench * exp(-abs(p.y - 0.25) * 4.0) * 0.22;
-  }
+  // Paneles metálicos biselados con rendijas láser suavizadas
+  float bevelShade = 0.65 + 0.35 * smoothstep(0.0, 0.14, panelEdge);
+  vec3 metalBase = vec3(0.06, 0.075, 0.105) * (0.65 + 0.75 * panelHeight) * bevelShade;
+  float slit = smoothstep(0.78, 0.94, panelHeight) * exp(-abs(f.x) * 16.0);
+  vec3 trenchCol = metalBase * fog + cTrench * exp(-panelEdge * 18.0) * 0.52 * fog + cLaser * slit * fog * 1.05;
+
+  // Cielo abierto con nebulosa suave y estrellas anti-aliased
+  vec2 sp = p * 26.0;
+  vec2 sid = floor(sp);
+  vec2 sf = fract(sp) - 0.5;
+  float sh = hash21(sid);
+  float star = smoothstep(0.88, 0.99, sh) * exp(-length(sf) * 9.0);
+  float neb = proFbm(p * 1.8 + vec2(0.0, t * 0.06));
+  vec3 skyCol = vec3(0.96, 0.97, 1.0) * star * 0.90 + mix(cTrench, cNeb, 0.5 + 0.5 * neb) * (0.10 + 0.22 * exp(-abs(p.y - 0.18) * 3.5));
+
+  // Bruma volumétrica en el horizonte y las esquinas para eliminar cualquier corte brusco
+  float horizonGlow = exp(-length(q * vec2(0.8, 1.4)) * 3.2) * (0.42 + 0.24 * uBeatPulse);
+  vec3 col = trenchCol * trenchMask + skyCol * skyMask + mix(cTrench, cLaser, 0.35) * horizonGlow * 0.55;
 
   // Overhead targeting laser gate frames
   for (int i = 0; i < 4; i++) {
@@ -500,8 +514,8 @@ void main() {
     float gz = fract(fi * 0.25 + t * 0.42);
     float sc = 0.08 * exp(gz * 2.8);
     float dFrame = abs(max(abs(q.x) - sc * 0.95, abs(q.y) - sc * 0.68));
-    float env = smoothstep(0.05, 0.25, gz) * (1.0 - smoothstep(0.85, 1.0, gz));
-    col += renderNeonTube(dFrame, 0.006, cLaser) * env * 0.72;
+    float env = smoothstep(0.05, 0.25, gz) * (1.0 - smoothstep(0.82, 0.99, gz));
+    col += renderNeonTube(dFrame, mix(0.005, 0.011, uThickness), cLaser) * env * 0.72;
   }
 
   vec3 color = proGrade(col);

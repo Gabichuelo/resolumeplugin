@@ -5280,33 +5280,43 @@ void main() {
   float t = uTime * 0.61;
 
   float r = length(p);
-  vec3 color = vec3(0.0);
+  // Fondo atmosférico sutil para evitar cortes secos con el negro puro
+  vec3 color = mix(proPalette(0.62), proPalette(0.84), smoothstep(0.0, 1.35, r)) * (0.045 + 0.025 * uBeatPulse);
 
-  // 3 capas de discos bokeh desplazándose en túnel cilíndrico alrededor de vacío central
+  // 3 capas de discos bokeh desplazándose en túnel cilíndrico sin bordes de celda
   for (int layer = 0; layer < 3; layer++) {
     float fl = float(layer);
-    float scaleG = (5.5 - fl * 1.35) * (0.85 + 0.30 * uScale);
-    vec2 radialMove = p * (1.0 - fract(t * (0.18 + fl * 0.07)) * 0.45) * scaleG;
-    vec2 g = radialMove + vec2(fl * 4.7, -t * (0.35 + fl * 0.20));
+    float scaleG = (5.2 - fl * 1.25) * (0.85 + 0.30 * uScale);
+    float phase = fract(t * (0.16 + fl * 0.06));
+    vec2 radialMove = p * (1.0 - phase * 0.42) * scaleG;
+    vec2 g = radialMove + vec2(fl * 4.7, -t * (0.32 + fl * 0.18));
     vec2 cid = floor(g);
     vec2 cf = fract(g) - 0.5;
 
     float hSeed = hash21(cid + fl * 19.3);
-    vec2 off = (vec2(hash21(cid * 1.7 + fl), hash21(cid * 2.3 - fl)) - 0.5) * 0.52;
+    vec2 off = (vec2(hash21(cid * 1.7 + fl), hash21(cid * 2.3 - fl)) - 0.5) * 0.42;
     float d = length(cf - off);
 
-    float edgeDist = smoothstep(0.14, 0.85, r);
-    float discRad = mix(0.12, 0.34, fract(hSeed * 3.7)) * (0.65 + 0.65 * edgeDist) * (0.75 + 0.45 * uThickness);
-    float softEdge = mix(0.03, 0.16, edgeDist);
-    float disc = (1.0 - smoothstep(discRad - softEdge, discRad + softEdge, d)) * step(0.46 - 0.14 * uComplexity, hSeed);
+    float edgeDist = smoothstep(0.10, 0.88, r);
+    float discRad = mix(0.11, 0.28, fract(hSeed * 3.7)) * (0.68 + 0.52 * edgeDist) * (0.78 + 0.40 * uThickness);
+    float softEdge = mix(0.05, 0.18, edgeDist);
+    float cellFade = 1.0 - smoothstep(0.30, 0.49, max(abs(cf.x), abs(cf.y)));
+    float spawnFade = smoothstep(0.34 - 0.14 * uComplexity, 0.62 - 0.14 * uComplexity, hSeed);
+    float disc = (1.0 - smoothstep(max(discRad - softEdge, 0.001), discRad + softEdge, d)) * spawnFade * cellFade;
+    float halo = exp(-d * 4.2) * spawnFade * cellFade * 0.28;
 
-    vec3 pCol = mix(proPalette(fract(hSeed * 1.9 + fl * 0.24)), vec3(1.0), 0.25);
-    color += pCol * disc * (0.42 + 0.28 * fl) * edgeDist * (0.88 + 0.20 * uBeatPulse);
+    vec3 pCol = mix(proPalette(fract(hSeed * 1.9 + fl * 0.24)), vec3(0.95, 0.96, 1.0), 0.20);
+    color += pCol * (disc * (0.42 + 0.24 * fl) + halo) * (0.20 + 0.80 * edgeDist) * (0.88 + 0.22 * uBeatPulse);
   }
 
-  // Centro circular sereno oscuro con micropartículas lejanas
-  float stars = step(0.975, hash21(floor(p * 65.0 + t * 2.0))) * smoothstep(0.35, 0.05, r) * 0.38;
-  color += proPalette(0.84) * stars;
+  // Centro luminoso suave con polvo de estrellas anti-aliased (sin smoothstep invertido ni step duro)
+  vec2 sp = p * 28.0 + vec2(sin(t * 0.2) * 1.5, t * 0.45);
+  vec2 sid = floor(sp);
+  vec2 sf = fract(sp) - 0.5;
+  float sh = hash21(sid + 7.13);
+  float starGlow = exp(-length(sf) * 9.5) * smoothstep(0.86, 0.98, sh);
+  float coreFade = 1.0 - smoothstep(0.05, 0.48, r);
+  color += proPalette(0.84) * (starGlow * coreFade * 0.85 + exp(-r * 3.2) * 0.14);
 
   color = proGrade(color);
   color = applyGlobalSweep(color);

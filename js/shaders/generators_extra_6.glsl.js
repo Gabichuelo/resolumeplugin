@@ -100,17 +100,31 @@ const SHADER_TLK16_TOPO_MERCURY_RIBBONS = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.40;
+  float sc = mix(1.5, 3.3, uScale);
+  vec2 driftA = vec2(t * 0.35, -t * 0.25);
+  vec2 driftB = vec2(t * 0.40, t * 0.30);
 
-  float field = snoise2D(p * mix(1.5, 3.4, uScale) + vec2(t * 0.35, -t * 0.25));
-  field += 0.45 * snoise2D(p * 3.2 - vec2(t * 0.4, t * 0.3));
-  float bands = mix(6.0, 16.0, uComplexity);
-  float dLine = abs(fract(field * bands) - 0.5);
-  float w = mix(0.03, 0.12, uThickness);
-  float contour = smoothstep(w, w * 0.2, dLine);
-  float glow = exp(-dLine * 16.0) * 0.45;
+  // Relieve topográfico 3D con sombreado direccional y especular mercurio
+  float fC = snoise2D(p * sc + driftA) + 0.45 * snoise2D(p * 3.1 - driftB);
+  float eps = 0.018;
+  float fX = snoise2D((p + vec2(eps, 0.0)) * sc + driftA) + 0.45 * snoise2D((p + vec2(eps, 0.0)) * 3.1 - driftB);
+  float fY = snoise2D((p + vec2(0.0, eps)) * sc + driftA) + 0.45 * snoise2D((p + vec2(0.0, eps)) * 3.1 - driftB);
+  vec3 n = normalize(vec3((fC - fX) * 16.0, (fC - fY) * 16.0, 1.0));
+  vec3 lDir = normalize(vec3(0.42, 0.62, 0.66));
+  float diff = 0.25 + 0.75 * max(dot(n, lDir), 0.0);
+  float spec = pow(max(dot(n, normalize(lDir + vec3(0.0, 0.0, 1.0))), 0.0001), 18.0) * 0.72;
 
-  vec3 cLine = mix(vec3(0.90, 0.95, 1.0), proPalette(fract(field * 0.6 + 0.2)), 0.45);
-  vec3 col = cLine * (contour + glow) * (0.85 + 0.25 * uBeatPulse);
+  float elev = smoothstep(-1.1, 1.1, fC);
+  vec3 terrain = mix(proPalette(0.68), proPalette(0.18), elev) * (0.14 + 0.38 * diff) + vec3(0.92, 0.96, 1.0) * spec * 0.45;
+
+  float bands = mix(6.0, 15.0, uComplexity);
+  float dLine = abs(fract(fC * bands) - 0.5);
+  float w = mix(0.035, 0.125, uThickness);
+  float contour = 1.0 - smoothstep(w * 0.20, w, dLine);
+  float glow = exp(-dLine * 16.0) * 0.48;
+
+  vec3 cLine = mix(vec3(0.92, 0.96, 1.0), proPalette(fract(fC * 0.55 + 0.2)), 0.52);
+  vec3 col = terrain + cLine * (contour + glow) * (0.85 + 0.28 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -246,33 +260,40 @@ const SHADER_TLK16_GEODESIC_ARCS_3D = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.46;
-  vec3 col = vec3(0.0);
-
   float r = length(p);
   float a = atan(p.y, p.x);
+  vec3 col = proPalette(0.66) * (0.04 + 0.16 * exp(-r * 2.2));
 
-  // Outer rotating concentric neon arcs
+  // Outer rotating concentric neon arcs with seam-free fades
   const int ARCS = 6;
   for (int i = 0; i < ARCS; i++) {
     float fi = float(i);
-    float rad = (0.42 + fi * 0.12) * mix(0.8, 1.2, uScale);
+    float rad = (0.42 + fi * 0.12) * mix(0.82, 1.18, uScale);
     float spin = t * (0.4 + fi * 0.12) * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0);
-    float arcGate = smoothstep(0.1, 0.25, fract((a + spin) * 2.0 / TAU));
+    float arcPhase = fract((a + spin) * 2.0 / TAU);
+    float arcGate = smoothstep(0.06, 0.22, arcPhase) * (1.0 - smoothstep(0.78, 0.94, arcPhase));
     float dArc = abs(r - rad);
-    col += renderNeonTube(dArc, mix(0.005, 0.018, uThickness), proPalette(fract(0.18 + fi * 0.14))) * arcGate * 0.78;
+    vec3 ac = proPalette(fract(0.18 + fi * 0.14));
+    col += (renderNeonTube(dArc, mix(0.005, 0.017, uThickness), ac) * 0.76 + ac * exp(-dArc * 18.0) * 0.16) * arcGate;
   }
 
-  // Central 3D geodesic sphere wireframe
-  float sphR = 0.34 * mix(0.8, 1.2, uScale);
-  if (r < sphR) {
-    float z = sqrt(max(sphR * sphR - r * r, 0.0001));
-    vec3 n = normalize(vec3(p, z));
-    vec3 nR = rot3Y(rot3X(n, 0.35), t * 0.8);
-    float lon = abs(fract(atan(nR.z, nR.x) * 6.0 / TAU) - 0.5);
-    float lat = abs(fract(asin(clamp(nR.y, -0.99, 0.99)) * 4.0 / PI) - 0.5);
-    float wire = smoothstep(0.08, 0.02, min(lon, lat));
-    col += mix(proPalette(0.62), vec3(1.0), 0.35) * (0.25 + 0.85 * wire) * (0.5 + 0.5 * n.z);
-  }
+  // Central 3D geodesic sphere wireframe with anti-aliased edge, Fresnel rim & outer halo
+  float sphR = 0.36 * mix(0.82, 1.18, uScale);
+  float sphMask = 1.0 - smoothstep(sphR - 0.018, sphR + 0.018, r);
+  float rClamped = min(r, sphR * 0.999);
+  float z = sqrt(max(sphR * sphR - rClamped * rClamped, 0.0001));
+  vec3 n = normalize(vec3(p, z));
+  vec3 nR = rot3Y(rot3X(n, 0.35 + 0.12 * sin(t * 0.4)), t * 0.75);
+  float lon = abs(fract(atan(nR.z, nR.x) * 6.0 / TAU) - 0.5);
+  float lat = abs(fract(asin(clamp(nR.y, -0.99, 0.99)) * 4.0 / PI) - 0.5);
+  float wire = 1.0 - smoothstep(0.022, 0.082, min(lon, lat));
+  float diff = 0.30 + 0.70 * max(dot(n, normalize(vec3(0.4, 0.5, 0.8))), 0.0);
+  float fresnel = pow(max(1.0 - max(n.z, 0.0), 0.0001), 2.4);
+  vec3 cSph = mix(proPalette(0.62), proPalette(0.18), fresnel * 0.45);
+  vec3 sphCol = cSph * (0.14 * diff + 0.95 * wire * (0.45 + 0.55 * n.z)) + mix(cSph, vec3(0.96), 0.38) * fresnel * (0.75 + 0.35 * uBeatPulse);
+  float outerHalo = exp(-max(r - sphR, 0.0) * 8.5) * 0.42;
+  col = col + proPalette(0.58) * outerHalo * (1.0 - sphMask);
+  col = mix(col, sphCol, sphMask);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
@@ -287,18 +308,30 @@ void main() {
   float t = uTime * 0.44;
   float r = length(p);
   float a = atan(p.y, p.x);
-  vec3 col = vec3(0.0);
+  vec3 col = proPalette(0.64) * (0.04 + 0.24 * exp(-r * 3.8));
+
+  // Núcleo central luminoso anti-aliased
+  col += mix(proPalette(0.16), vec3(0.96), 0.30) * exp(-r * 10.5) * (0.55 + 0.45 * uBeatPulse);
 
   const int RINGS = 7;
   for (int i = 0; i < RINGS; i++) {
     float fi = float(i);
-    float rad = (0.12 + fi * 0.125) * mix(0.8, 1.2, uScale);
+    float rad = (0.13 + fi * 0.125) * mix(0.82, 1.18, uScale);
     float spin = t * (0.45 + fi * 0.08) * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0);
     float segs = 4.0 + floor(uComplexity * 6.0);
-    float segMask = smoothstep(0.08, 0.14, fract((a + spin) * segs / TAU));
-    float dRing = abs(r - rad) - mix(0.012, 0.036, uThickness);
-    float pulse = 0.55 + 0.45 * sin(t * 2.4 - fi * 0.7);
-    col += proPalette(fract(0.12 + fi * 0.12)) * (flatFill(dRing) + exp(-max(dRing, 0.0) * 24.0) * 0.4) * segMask * pulse;
+    float segPhase = fract((a + spin) * segs / TAU);
+    float segMask = smoothstep(0.06, 0.16, segPhase) * (1.0 - smoothstep(0.84, 0.94, segPhase));
+    float thick = mix(0.014, 0.036, uThickness);
+    float dRing = abs(r - rad) - thick;
+    float edgeMask = 1.0 - smoothstep(-0.008, 0.010, dRing);
+    // Perfil metálico biselado 3D a través de cada anillo
+    float profile = clamp((r - rad) / max(thick, 0.001), -1.0, 1.0);
+    float bevel = 0.52 + 0.48 * cos(profile * PI * 0.5);
+    float specRim = exp(-abs(profile - 0.55) * 9.0) * 0.55;
+    float glow = exp(-max(dRing, 0.0) * 20.0) * 0.36;
+    float pulse = 0.58 + 0.42 * sin(t * 2.4 - fi * 0.7);
+    vec3 rc = proPalette(fract(0.12 + fi * 0.12));
+    col += (rc * (edgeMask * bevel * 0.92 + glow) + vec3(0.95) * edgeMask * specRim) * segMask * pulse * (0.88 + 0.28 * uBeatPulse);
   }
 
   vec3 color = proGrade(col);

@@ -697,18 +697,34 @@ const SHADER_FRX16_GOURDYNE_FLOOR = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.44;
-  float py = abs(p.y) + 0.08;
+  float py = abs(p.y) + 0.055;
   float z = 0.85 / py;
   vec2 uv = vec2(p.x * z, z + t * 1.8);
-  // Recursive fractal circuit floor modulation
-  vec2 g = uv * 1.4;
+
+  // Sustrato metálico oscuro + circuitos fractales dorados biselados
+  vec2 g = uv * (1.25 + 0.45 * uScale);
   for (int i = 0; i < 3; i++) {
     g = abs(fract(g) - 0.5) * 2.0;
   }
   float trace = min(g.x, g.y);
-  float fog = exp(-z * 0.11) * smoothstep(0.08, 0.28, py);
-  vec3 cGold = mix(vec3(0.96, 0.72, 0.18), proPalette(0.14), 0.35);
-  vec3 col = cGold * exp(-trace * 9.0) * fog * 1.15;
+  float gridLine = min(abs(fract(uv.x * 0.5) - 0.5), abs(fract(uv.y * 0.5) - 0.5));
+  float fog = exp(-z * 0.095) * smoothstep(0.055, 0.24, py);
+
+  vec3 cGold = mix(vec3(0.98, 0.74, 0.20), proPalette(0.14), 0.32);
+  vec3 cCyan = proPalette(0.56);
+  vec3 cMetal = vec3(0.05, 0.055, 0.085) + cCyan * exp(-gridLine * 16.0) * 0.16;
+
+  // Paquetes de datos luminosos viajando por el circuito en perspectiva
+  float packet = exp(-abs(fract(uv.y * 0.22 - t * 0.85) - 0.5) * 14.0);
+  float bevelCore = 1.0 - smoothstep(0.02, 0.11, trace);
+  float traceGlow = exp(-trace * 8.5);
+  vec3 col = cMetal * fog;
+  col += cGold * (traceGlow * 1.05 + bevelCore * 0.55) * fog;
+  col += mix(cGold, vec3(1.0, 0.96, 0.82), 0.55) * packet * traceGlow * fog * (0.90 + 0.45 * uBeatPulse);
+
+  // Bruma luminosa en el horizonte para eliminar la franja negra en p.y == 0
+  float horizonMist = exp(-abs(p.y) * 5.8);
+  col += mix(cGold, cCyan, 0.42 + 0.18 * sin(t * 0.6)) * horizonMist * (0.42 + 0.22 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

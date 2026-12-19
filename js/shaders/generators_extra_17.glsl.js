@@ -259,15 +259,27 @@ const SHADER_WHT16_MORPH_RIBBONS = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.42;
-  float bands = 5.0 + floor(uScale * 6.0);
-  float yWarp = p.y + 0.22 * sin(p.x * 2.1 - t * 1.15);
+  float bands = 5.0 + floor(uScale * 5.5);
+  float yWarp = p.y + 0.22 * sin(p.x * 2.1 - t * 1.15) + 0.08 * cos(p.x * 4.2 + t * 0.72);
   float coord = yWarp * bands;
   float bid = floor(coord);
   float fy = fract(coord) - 0.5;
-  float bevel = (1.0 - smoothstep(0.12, 0.48, abs(fy)));
-  float shade = 0.48 + 0.52 * sin(fy * PI + 0.9);
-  vec3 col = vec3(0.86, 0.89, 0.94) * shade * bevel + proPalette(0.55) * (1.0 - bevel) * 0.16;
-  col *= 0.85 + 0.15 * sin(bid * 0.7 + t);
+  // Cintas cromadas/satinadas iridiscentes con normal cilíndrica y brillo especular
+  float mask = 1.0 - smoothstep(0.32, 0.48, abs(fy));
+  float ny = clamp(fy / 0.42, -1.0, 1.0);
+  float nz = sqrt(max(1.0 - ny * ny, 0.0001));
+  vec3 n = normalize(vec3(0.18 * cos(p.x * 2.1 - t * 1.15), ny, nz));
+  vec3 lDir = normalize(vec3(0.35, 0.58, 0.74));
+  float diff = 0.26 + 0.74 * max(dot(n, lDir), 0.0);
+  float spec = pow(max(dot(n, normalize(lDir + vec3(0.0, 0.0, 1.0))), 0.0001), 24.0) * 0.92;
+  float fres = pow(max(1.0 - max(n.z, 0.0), 0.0001), 2.3);
+
+  vec3 cBand = mix(vec3(0.76, 0.82, 0.92), proPalette(fract(bid * 0.14 + p.x * 0.12 + t * 0.06)), 0.52);
+  vec3 cRim = proPalette(fract(bid * 0.14 + 0.48));
+  vec3 cCrevice = mix(vec3(0.03, 0.06, 0.16), proPalette(0.66) * 0.28, 0.55);
+  float wave = 0.82 + 0.18 * sin(bid * 0.7 + t * 1.2 + p.x * 1.5);
+  vec3 ribbonCol = (cBand * diff + cRim * fres * 0.62 + vec3(0.98) * spec) * wave * (0.90 + 0.22 * uBeatPulse);
+  vec3 col = mix(cCrevice, ribbonCol, mask);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

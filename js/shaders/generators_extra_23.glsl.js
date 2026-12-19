@@ -462,16 +462,29 @@ const SHADER_TRC16_ELECTRIC_CHASE = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.46;
-  vec3 cIce = mix(vec3(0.48, 0.86, 1.0), proPalette(0.54), 0.35);
-  vec3 col = vec3(0.0);
-  for (int i = 0; i < 6; i++) {
+  vec3 cIce = mix(vec3(0.45, 0.88, 1.0), proPalette(0.54), 0.35);
+  vec3 cVio = mix(vec3(0.62, 0.32, 1.0), proPalette(0.78), 0.38);
+  float r = length(p);
+  vec3 col = mix(cIce, cVio, smoothstep(-1.0, 1.0, p.y)) * (0.05 + 0.16 * exp(-r * 2.2));
+
+  // Haces láser aurora/glaciar volumétricos en doble capa con refracción
+  float accum = 0.0;
+  for (int i = 0; i < 8; i++) {
     float fi = float(i);
-    float angle = fi * 0.14 - 0.35 + 0.1 * sin(t * 0.8 + fi);
+    float angle = fi * 0.16 - 0.56 + 0.12 * sin(t * 0.78 + fi * 0.9);
     vec2 dir = vec2(cos(angle), sin(angle));
     float dLine = abs(dot(p, vec2(-dir.y, dir.x)));
-    float streak = exp(-dLine * (14.0 - 4.0 * uThickness));
-    col += cIce * streak * (0.45 + 0.55 * sin(length(p) * 5.0 - t * 2.2 + fi)) * 0.52;
+    float core = exp(-dLine * (26.0 - 7.0 * uThickness));
+    float haze = exp(-dLine * (7.5 - 2.0 * uThickness)) * 0.38;
+    float pulse = 0.42 + 0.58 * sin(r * 5.2 - t * 2.3 + fi * 1.1);
+    vec3 bc = mix(cIce, cVio, fi / 7.0);
+    col += bc * (core * 0.95 + haze) * pulse * (0.58 + 0.25 * uBeatPulse);
+    accum += core * pulse;
   }
+
+  // Destellos cáusticos donde se cruzan los haces + núcleo brillante suave
+  float flare = pow(max(accum * 0.45, 0.0001), 2.2);
+  col += mix(vec3(0.96, 0.98, 1.0), cIce, 0.35) * (flare * 0.55 + exp(-r * 7.5) * 0.28);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

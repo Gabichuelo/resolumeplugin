@@ -415,23 +415,43 @@ const SHADER_RBG16_LED_ECG_HEARTBEAT = `${COMMON_GLSL_HEADER}
 void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.48;
-  vec3 cRuby = mix(vec3(0.98, 0.12, 0.18), proPalette(0.04), 0.30);
+  vec3 cRuby = mix(vec3(0.98, 0.12, 0.22), proPalette(0.04), 0.30);
+  vec3 cRose = mix(vec3(1.0, 0.58, 0.72), proPalette(0.84), 0.32);
 
-  // Analytical glowing heart silhouette + crisp LED ECG waveform across center
+  // Heartbeat SDF con relleno volumétrico 3D, borde Fresnel y ondas de eco por beat
   vec2 hp = p * vec2(1.0, 1.15) - vec2(0.0, -0.10);
-  float beat = 1.0 + 0.08 * sin(t * 3.8) + 0.10 * uBeatPulse;
+  float beat = 1.0 + 0.08 * sin(t * 3.8) + 0.11 * uBeatPulse;
   hp /= beat;
   float hX = abs(hp.x);
   float heartY = hp.y - sqrt(max(hX, 0.0001)) * 0.55;
-  float dHeart = abs(length(vec2(hX, heartY)) - 0.42);
-  vec3 col = renderNeonTube(dHeart, mix(0.008, 0.020, uThickness), cRuby) * 0.92;
+  float sdf = length(vec2(hX, heartY)) - 0.42;
+  float dHeart = abs(sdf);
 
-  // ECG heartbeat pulse spike scrolling inside
-  float xWrap = fract(p.x * 0.65 - t * 0.75);
+  // Atmósfera de escenario suave
+  vec3 col = cRuby * exp(-max(sdf, 0.0) * 3.1) * (0.28 + 0.18 * uBeatPulse);
+  // Ondas de eco expansivas alrededor del corazón
+  for (int i = 0; i < 3; i++) {
+    float ep = fract(t * 0.55 + float(i) * 0.333);
+    float echoD = abs(sdf - ep * 0.65);
+    float echoFade = (1.0 - ep) * smoothstep(0.0, 0.12, ep);
+    col += cRuby * exp(-echoD * 28.0) * echoFade * 0.48;
+  }
+
+  // Interior rubí translúcido 3D con brillo Fresnel suave
+  float coreMask = 1.0 - smoothstep(-0.02, 0.04, sdf);
+  float innerGlow = pow(max(1.0 - clamp(abs(sdf) / 0.42, 0.0, 1.0), 0.0001), 1.8);
+  vec3 coreFill = mix(cRuby * 0.22, cRose * 0.65, innerGlow * 0.65) * coreMask;
+  col += coreFill * (0.85 + 0.28 * uBeatPulse);
+  col += renderNeonTube(dHeart, mix(0.009, 0.022, uThickness), cRuby) * 0.96;
+
+  // Onda ECG con envolvente suave (sin step duro en p.x) y estela luminosa
+  float xWrap = fract(p.x * 0.62 - t * 0.72);
   float spike = exp(-pow(max(abs(xWrap - 0.5) * 14.0, 0.0001), 2.0)) * 0.28
               - exp(-pow(max(abs(xWrap - 0.56) * 18.0, 0.0001), 2.0)) * 0.14;
+  float ecgEnv = 1.0 - smoothstep(0.32, 0.58, abs(p.x));
   float dEcg = abs(p.y - spike);
-  col += renderNeonTube(dEcg, 0.008, vec3(1.0, 0.65, 0.68)) * step(abs(p.x), 0.45);
+  float trail = smoothstep(0.15, 0.50, xWrap) * (1.0 - smoothstep(0.50, 0.66, xWrap));
+  col += (renderNeonTube(dEcg, 0.008, vec3(1.0, 0.70, 0.75)) + cRose * exp(-dEcg * 14.0) * (0.28 + 0.42 * trail)) * ecgEnv;
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);

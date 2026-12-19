@@ -996,20 +996,25 @@ void main() {
   vec2 p = transformOrthoCoords(vUv);
   float t = uTime * 0.44;
   vec2 qp = p * rot2D(0.45 + 0.12 * sin(t * 0.4));
-  float dens = 4.0 + floor(uScale * 6.0);
+  float dens = 4.0 + floor(uScale * 5.5);
   vec2 g = qp * dens + vec2(t * 0.35, -t * 0.25);
   vec2 cid = floor(g);
   vec2 f = fract(g) - 0.5;
 
-  float dCube = sdRoundedBox(f, vec2(0.41), 0.06);
-  vec3 cubeCol = shadeBevelShape(dCube, normalize(f + 0.0001), 0.12, vec3(0.08, 0.09, 0.14), proPalette(0.15), 0.95);
+  // Monolitos obsidiana 3D biselados con reflejos metálicos cálidos/fríos
+  float dCube = sdRoundedBox(f, vec2(0.415), 0.065);
+  vec3 rimTint = (mod(cid.x + cid.y, 2.0) < 0.5) ? proPalette(0.16) : proPalette(0.58);
+  vec3 cubeCol = shadeBevelShape(dCube, normalize(f + 0.0001), 0.13, vec3(0.06, 0.075, 0.12), rimTint, 0.96);
+  float borderRim = exp(-abs(dCube) * 34.0) * 0.42;
 
+  // Cruces de energía empotradas con máscara suave (sin step duro) y halo luminoso
   float crossD = min(abs(f.x), abs(f.y));
-  float slitMask = step(max(abs(f.x), abs(f.y)), 0.34);
-  float w = mix(0.02, 0.055, uThickness);
-  float pulse = 0.55 + 0.45 * sin(cid.x * 0.8 + cid.y * 0.6 - t * 3.2);
+  float slitMask = 1.0 - smoothstep(0.28, 0.37, max(abs(f.x), abs(f.y)));
+  float w = mix(0.022, 0.056, uThickness);
+  float pulse = 0.52 + 0.48 * sin(cid.x * 0.8 + cid.y * 0.6 - t * 3.2);
   vec3 slitCol = (mod(cid.x + cid.y, 2.0) < 0.5) ? proPalette(0.32) : proPalette(0.84);
-  vec3 col = cubeCol + slitCol * flatStroke(crossD, w) * slitMask * pulse * (0.95 + 0.4 * uBeatPulse);
+  float crossGlow = exp(-crossD * 14.0) * 0.52 + flatStroke(crossD, w) * 0.95;
+  vec3 col = cubeCol + rimTint * borderRim * 0.55 + slitCol * crossGlow * slitMask * pulse * (0.95 + 0.42 * uBeatPulse);
 
   vec3 color = proGrade(col);
   color = applyGlobalSweep(color);
