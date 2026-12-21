@@ -91,7 +91,7 @@ body.clean-output-active #console-ui-overlay {
   transition: opacity 0.2s ease;
 }
 
-body.clean-output-active:hover .minimal-restore-pill {
+body.clean-output-active.mouse-active .minimal-restore-pill {
   opacity: 1;
   pointer-events: auto;
 }

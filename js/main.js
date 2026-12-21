@@ -61,6 +61,28 @@ class AetherVJApplication {
     if (this.state.uiHidden) {
       document.body.classList.add('clean-output-active');
     }
+    if (this.isKiosk) {
+      document.body.classList.add('kiosk-mode');
+    }
+
+    // Mostrar la píldora "MOSTRAR CONTROLES" solo 2s al mover el ratón real (evita que quede fija por :hover en kiosco)
+    let mouseIdleTimer = null;
+    let lastMouseX = -1;
+    let lastMouseY = -1;
+    document.addEventListener('mousemove', (e) => {
+      if (lastMouseX >= 0 && Math.hypot(e.clientX - lastMouseX, e.clientY - lastMouseY) < 6) return;
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      document.body.classList.add('mouse-active');
+      if (mouseIdleTimer) clearTimeout(mouseIdleTimer);
+      mouseIdleTimer = setTimeout(() => {
+        document.body.classList.remove('mouse-active');
+      }, 2000);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => {
+      if (mouseIdleTimer) clearTimeout(mouseIdleTimer);
+      document.body.classList.remove('mouse-active');
+    }, { passive: true });
 
     this.lastFrameTime = performance.now();
     this.fpsAccumTime = 0;
