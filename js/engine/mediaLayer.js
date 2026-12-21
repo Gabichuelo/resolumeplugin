@@ -44,6 +44,7 @@ export class MediaLayer {
     this.allowAudio = (stateKey === 'media'); // Zona 2 siempre muda por defecto
     this.suppressAudio = false;               // true en consola maestra si hay ventana de proyector abierta
     this.audioBlocked = false;
+    this._playPending = false;
     this._lastReplaySeq = 0;
     this._boundUnlockAudio = null;
   }
@@ -96,26 +97,34 @@ export class MediaLayer {
   }
 
   _safePlay(v) {
-    if (!v) return;
+    if (!v || this._playPending) return;
     const m = this.state[this.stateKey];
     this._applyAudioState(v, m);
+    this._playPending = true;
     const p = v.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch((err) => {
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        if (this.video === v) this._playPending = false;
+      }).catch((err) => {
         if (this.video !== v) return;
-        if (!v.muted && err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
+        this._playPending = false;
+        // Solo marcar bloqueo si es realmente NotAllowedError; nunca por AbortError al cargar/buscar
+        if (!v.muted && err && err.name === 'NotAllowedError') {
           this.audioBlocked = true;
           this._ensureAudioUnlockListener();
           v.muted = true;
           v.play().catch(() => {});
         }
       });
+    } else {
+      this._playPending = false;
     }
   }
 
   restartVideo() {
     const v = this.video;
     if (!v) return;
+    this._playPending = false;
     try { v.currentTime = 0; } catch (_) {}
     this.dirty = true;
     this._safePlay(v);
@@ -257,6 +266,7 @@ export class MediaLayer {
     this.dirty = false;
     this.lastError = '';
     this._rvfcActive = false;
+    this._playPending = false;
     this.gifToken += 1;
 
     if (this.video) {
@@ -265,6 +275,7 @@ export class MediaLayer {
         this.video.removeAttribute('src');
         this.video.srcObject = null;
         this.video.load();
+        this.video.remove();
       } catch (_) {}
       this.video = null;
     }
@@ -291,13 +302,17 @@ export class MediaLayer {
     v.defaultMuted = !wantAudio;
     v.loop = Boolean(this.singleLoop);
     v.playsInline = true;
-    v.autoplay = true;
+    v.autoplay = false;
     v.preload = 'auto';
     v.crossOrigin = 'anonymous';
     if (!wantAudio) {
       v.setAttribute('muted', '');
     }
     v.setAttribute('playsinline', '');
+    v.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;left:-9999px;top:-9999px;';
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.appendChild(v);
+    }
     return v;
   }
 
