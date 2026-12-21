@@ -1312,14 +1312,14 @@ const requestHandler = async (req, res) => {
       return { sink, leftVol, rightVol, volume, muted, output, monoLeft };
     };
 
-    const audioEnvPrefix = 'U=$(id -nu 1000 2>/dev/null || whoami); [ "$(id -u)" = "0" ] && P="sudo -u $U env XDG_RUNTIME_DIR=/run/user/1000" || P="env XDG_RUNTIME_DIR=/run/user/1000";';
+    const audioEnvPrefix = 'U=$(id -nu 1000 2>/dev/null || whoami); [ "$(id -u)" = "0" ] && P="sudo -u $U env XDG_RUNTIME_DIR=/run/user/1000" || P="env XDG_RUNTIME_DIR=/run/user/1000"';
     const readStateScript = [
       audioEnvPrefix,
       'S=$($P pactl get-default-sink 2>/dev/null || $P pactl list short sinks 2>/dev/null | awk "NR==1{print \\$2}")',
       'echo "SINK=$S"',
       'echo "VOL=$($P pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | tr "\\n" " ")"',
       'echo "MUTE=$($P pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | awk "{print \\$2}")"'
-    ].join(' ; ');
+    ].join('\n');
 
     const runLinuxAudio = (script) => new Promise((resolve) => {
       execFile('bash', ['-c', script], { timeout: 7000, maxBuffer: 256 * 1024 }, (err, stdout, stderr) => {
@@ -1414,7 +1414,7 @@ const requestHandler = async (req, res) => {
         cmds.push('echo "VOL=$($P pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | tr "\\n" " ")"');
         cmds.push('echo "MUTE=$($P pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | awk "{print \\$2}")"');
 
-        const { stdout, stderr, err } = await runLinuxAudio(cmds.join(' ; '));
+        const { stdout, stderr, err } = await runLinuxAudio(cmds.join('\n'));
         if (err && !stdout.includes('SINK=')) {
           sendJson(res, 200, { ok: false, supported: true, error: (stderr || err.message || 'No se pudo cambiar el audio').trim() });
           return;
