@@ -1290,6 +1290,143 @@ const requestHandler = async (req, res) => {
     return;
   }
 
+  // 2a-quinquies. Control de audio maestro de Linux (volumen 0–150% Boost, silencio, salida Minijack/HDMI y mono 1 Canon)
+  if (pathname === '/api/system-audio') {
+    const parseLinuxAudioOutput = (stdout = '') => {
+      const lines = String(stdout).split(/\r?\n/);
+      let sink = '';
+      let volLine = '';
+      let muteLine = '';
+      for (const line of lines) {
+        if (line.startsWith('SINK=')) sink = line.slice(5).trim();
+        else if (line.startsWith('VOL=')) volLine = line.slice(4).trim();
+        else if (line.startsWith('MUTE=')) muteLine = line.slice(5).trim().toLowerCase();
+      }
+      const pcts = Array.from(volLine.matchAll(/(\d+)\s*%/g)).map((m) => parseInt(m[1], 10));
+      const leftVol = pcts.length > 0 ? pcts[0] : 100;
+      const rightVol = pcts.length > 1 ? pcts[1] : leftVol;
+      const volume = Math.max(0, Math.min(150, Math.max(leftVol, rightVol)));
+      const muted = /^(yes|si|sí|true|1)$/.test(muteLine);
+      const output = /hdmi/i.test(sink) ? 'hdmi' : 'analog';
+      const monoLeft = (leftVol > 0 && rightVol === 0);
+      return { sink, leftVol, rightVol, volume, muted, output, monoLeft };
+    };
+
+    const audioEnvPrefix = 'U=$(id -nu 1000 2>/dev/null || whoami); [ "$(id -u)" = "0" ] && P="sudo -u $U env XDG_RUNTIME_DIR=/run/user/1000" || P="env XDG_RUNTIME_DIR=/run/user/1000";';
+    const readStateScript = [
+      audioEnvPrefix,
+      'S=$($P pactl get-default-sink 2>/dev/null || $P pactl list short sinks 2>/dev/null | awk "NR==1{print \\$2}")',
+      'echo "SINK=$S"',
+      'echo "VOL=$($P pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | tr "\\n" " ")"',
+      'echo "MUTE=$($P pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | awk "{print \\$2}")"'
+    ].join(' ; ');
+
+    const runLinuxAudio = (script) => new Promise((resolve) => {
+      execFile('bash', ['-c', script], { timeout: 7000, maxBuffer: 256 * 1024 }, (err, stdout, stderr) => {
+        resolve({ err, stdout: stdout || '', stderr: stderr || '' });
+      });
+    });
+
+    if (req.method === 'GET') {
+      const pin = req.headers['x-aether-pin'] || parsedUrl.searchParams.get('pin') || '';
+      const authorized = local || verifyPinRole(pin) === 'admin';
+      if (!authorized) {
+        sendJson(res, 403, { ok: false, error: 'PIN de técnico requerido' });
+        return;
+      }
+      if (process.platform !== 'linux') {
+        sendJson(res, 200, { ok: true, supported: false, volume: 100, leftVol: 100, rightVol: 100, muted: false, output: 'analog', monoLeft: false, sink: '' });
+        return;
+      }
+      const { stdout, stderr, err } = await runLinuxAudio(readStateScript);
+      if (err && !stdout.includes('SINK=')) {
+        sendJson(res, 200, { ok: false, supported: true, error: (stderr || err.message || 'No se pudo leer el audio').trim() });
+        return;
+      }
+      sendJson(res, 200, { ok: true, supported: true, ...parseLinuxAudioOutput(stdout) });
+      return;
+    }
+
+    if (req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req, 4096);
+        const authorized = local || verifyPinRole(body.pin || req.headers['x-aether-pin'] || '') === 'admin';
+        if (!authorized) {
+          sendJson(res, 403, { ok: false, error: 'PIN de técnico requerido' });
+          return;
+        }
+        const vol = (body.volume !== undefined && Number.isFinite(Number(body.volume)))
+          ? Math.max(0, Math.min(150, Math.round(Number(body.volume))))
+          : null;
+        const mute = (typeof body.mute === 'boolean') ? body.mute : null;
+        const output = (body.output === 'analog' || body.output === 'hdmi') ? body.output : null;
+        const monoLeft = (typeof body.monoLeft === 'boolean') ? body.monoLeft : null;
+
+        if (process.platform !== 'linux') {
+          sendJson(res, 200, {
+            ok: true,
+            supported: false,
+            volume: vol !== null ? vol : 100,
+            leftVol: vol !== null ? vol : 100,
+            rightVol: (monoLeft ? 0 : (vol !== null ? vol : 100)),
+            muted: Boolean(mute),
+            output: output || 'analog',
+            monoLeft: Boolean(monoLeft),
+            sink: ''
+          });
+          return;
+        }
+
+        const curRes = await runLinuxAudio(readStateScript);
+        const cur = parseLinuxAudioOutput(curRes.stdout);
+        const targetVol = vol !== null ? vol : cur.volume;
+        const targetOutput = output || cur.output;
+        const effectiveMono = (monoLeft !== null) ? monoLeft : cur.monoLeft;
+
+        const cmds = [audioEnvPrefix];
+        if (output === 'analog') {
+          cmds.push('C=$($P pactl list cards short 2>/dev/null | awk "NR==1{print \\$1}")');
+          cmds.push('($P pactl set-card-profile "$C" output:analog-stereo+input:analog-stereo 2>/dev/null || $P pactl set-card-profile "$C" output:analog-stereo 2>/dev/null || true)');
+          cmds.push('amixer -c 0 sset Master 100% unmute 2>/dev/null || true; amixer -c 0 sset PCM 100% unmute 2>/dev/null || true; amixer -c 0 sset Headphone unmute 2>/dev/null || true; amixer -c 0 sset "Line Out" 100% unmute 2>/dev/null || true');
+          cmds.push('S=$($P pactl get-default-sink 2>/dev/null || $P pactl list short sinks 2>/dev/null | awk "NR==1{print \\$2}")');
+          cmds.push('($P pactl set-sink-port "$S" analog-output-lineout 2>/dev/null || $P pactl set-sink-port "$S" analog-output-headphones 2>/dev/null || true)');
+        } else if (output === 'hdmi') {
+          cmds.push('C=$($P pactl list cards short 2>/dev/null | awk "NR==1{print \\$1}")');
+          cmds.push('PROF=$($P pactl list cards 2>/dev/null | grep -oE "output:hdmi-stereo[^:]*" | head -n 1)');
+          cmds.push('[ -n "$PROF" ] && $P pactl set-card-profile "$C" "$PROF" 2>/dev/null || true');
+        } else if (vol !== null && targetOutput !== 'hdmi') {
+          cmds.push('amixer -c 0 sset Master 100% unmute 2>/dev/null || true; amixer -c 0 sset PCM 100% unmute 2>/dev/null || true; amixer -c 0 sset Headphone unmute 2>/dev/null || true; amixer -c 0 sset "Line Out" 100% unmute 2>/dev/null || true');
+        }
+
+        if (mute !== null) {
+          cmds.push(`$P pactl set-sink-mute @DEFAULT_SINK@ ${mute ? '1' : '0'} 2>/dev/null || true`);
+        } else if (vol !== null && vol > 0) {
+          cmds.push('$P pactl set-sink-mute @DEFAULT_SINK@ 0 2>/dev/null || true');
+        }
+
+        if (vol !== null || monoLeft !== null) {
+          const rightPct = effectiveMono ? 0 : targetVol;
+          cmds.push(`$P pactl set-sink-volume @DEFAULT_SINK@ ${targetVol}% ${rightPct}% 2>/dev/null || true`);
+        }
+
+        cmds.push('S=$($P pactl get-default-sink 2>/dev/null || $P pactl list short sinks 2>/dev/null | awk "NR==1{print \\$2}")');
+        cmds.push('echo "SINK=$S"');
+        cmds.push('echo "VOL=$($P pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | tr "\\n" " ")"');
+        cmds.push('echo "MUTE=$($P pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | awk "{print \\$2}")"');
+
+        const { stdout, stderr, err } = await runLinuxAudio(cmds.join(' ; '));
+        if (err && !stdout.includes('SINK=')) {
+          sendJson(res, 200, { ok: false, supported: true, error: (stderr || err.message || 'No se pudo cambiar el audio').trim() });
+          return;
+        }
+        sendJson(res, 200, { ok: true, supported: true, ...parseLinuxAudioOutput(stdout) });
+      } catch (err) {
+        sendJson(res, 400, { ok: false, error: err.message });
+      }
+      return;
+    }
+  }
+
   // 2a-sexies. Configuración y actualización puntual vía Punto Wi-Fi del móvil (con auto-retorno a AETHER-VJ)
   if (req.method === 'GET' && pathname === '/api/wifi-phone-config') {
     const role = local ? 'admin' : verifyPinRole(req.headers['x-aether-pin']);
