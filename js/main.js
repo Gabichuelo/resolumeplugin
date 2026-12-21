@@ -226,6 +226,12 @@ class AetherVJApplication {
     this.autopilot.update(dt);
 
     // 2.5 Update Advertising Kiosk / Signage Player (loops or timed carousel)
+    if (this.media) {
+      // Si hay ventana de proyector abierta, solo ella saca audio para evitar eco doble
+      this.media.suppressAudio = Boolean(
+        this.syncBridge && this.syncBridge.projectorWindow && !this.syncBridge.projectorWindow.closed
+      );
+    }
     if (this.signagePlayer) {
       this.signagePlayer.update(dt);
     }

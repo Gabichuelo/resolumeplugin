@@ -2418,12 +2418,19 @@ export function createInitialState() {
       mirror: false,          // Espejo horizontal (cámara)
       beatZoom: 0.0,          // Golpe de zoom con el bombo
       speed: 1.0,             // Velocidad de reproducción
+      paused: false,          // Pausa real del vídeo en el fotograma actual
+      audioEnabled: false,    // Sacar audio del vídeo por el PC / proyector
+      audioVolume: 1.0,       // Volumen del vídeo (0.0 .. 1.0)
+      replaySeq: 0,           // Sube para reiniciar el vídeo actual desde 0:00
       cameraId: '',
       version: 0
     },
     signage: {
       enabled: false,         // true = Modo Kiosco Publicidad (arranca solo al encender el Mini-PC)
       vjBackground: false,    // false = Fondo Negro puro | true = Loops VJ detrás de PNGs transparentes
+      manualMode: false,      // true = Presentación Manual (fotos fijas, vídeos se pausan al terminar)
+      audioEnabled: false,    // true = Sacar audio de los vídeos de Publicidad/Presentación
+      audioVolume: 1.0,       // Volumen del audio de vídeo (0.0 .. 1.0)
       useAllMedia: true,      // true = reproduce todos los vídeos/fotos de /media/ | false = solo playlist
       playlist: [],           // [{ url, kind, name }] cuando useAllMedia=false o para ordenar elementos
       slideSeconds: 8,        // segundos por foto/GIF en el carrusel (2..300)
@@ -2434,6 +2441,11 @@ export function createInitialState() {
       transProgress: 0.0,     // progreso GPU (0 = visible, 1 = oculto)
       transDir: 0.0,          // -1 = saliendo, +1 = entrando
       paused: false,
+      videoEnded: false,      // true cuando un vídeo en modo manual llegó al final y está en pausa
+      videoTime: 0,           // Segundo actual del vídeo
+      videoDuration: 0,       // Duración total del vídeo en segundos
+      currentKind: '',        // 'video' | 'image' | 'gif'
+      audioBlocked: false,    // true si el navegador bloqueó autoplay con sonido hasta hacer 1 clic
       currentIndex: 0,
       totalItems: 0,
       currentName: '',
@@ -2452,6 +2464,10 @@ export function createInitialState() {
       mirror: false,
       beatZoom: 0.0,
       speed: 1.0,
+      paused: false,          // Pausa real del vídeo en el fotograma actual
+      audioEnabled: false,    // Sacar audio del vídeo por el PC / proyector
+      audioVolume: 1.0,       // Volumen del vídeo (0.0 .. 1.0)
+      replaySeq: 0,           // Sube para reiniciar el vídeo actual desde 0:00
       cameraId: '',
       version: 0
     },

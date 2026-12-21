@@ -4147,12 +4147,19 @@ for (const gen of GENERATORS) {
       mirror: false,          // Espejo horizontal (cámara)
       beatZoom: 0.0,          // Golpe de zoom con el bombo
       speed: 1.0,             // Velocidad de reproducción
+      paused: false,          // Pausa real del vídeo en el fotograma actual
+      audioEnabled: false,    // Sacar audio del vídeo por el PC / proyector
+      audioVolume: 1.0,       // Volumen del vídeo (0.0 .. 1.0)
+      replaySeq: 0,           // Sube para reiniciar el vídeo actual desde 0:00
       cameraId: '',
       version: 0
     },
     signage: {
       enabled: false,         // true = Modo Kiosco Publicidad (arranca solo al encender el Mini-PC)
       vjBackground: false,    // false = Fondo Negro puro | true = Loops VJ detrás de PNGs transparentes
+      manualMode: false,      // true = Presentación Manual (fotos fijas, vídeos se pausan al terminar)
+      audioEnabled: false,    // true = Sacar audio de los vídeos de Publicidad/Presentación
+      audioVolume: 1.0,       // Volumen del audio de vídeo (0.0 .. 1.0)
       useAllMedia: true,      // true = reproduce todos los vídeos/fotos de /media/ | false = solo playlist
       playlist: [],           // [{ url, kind, name }] cuando useAllMedia=false o para ordenar elementos
       slideSeconds: 8,        // segundos por foto/GIF en el carrusel (2..300)
@@ -4163,6 +4170,11 @@ for (const gen of GENERATORS) {
       transProgress: 0.0,     // progreso GPU (0 = visible, 1 = oculto)
       transDir: 0.0,          // -1 = saliendo, +1 = entrando
       paused: false,
+      videoEnded: false,      // true cuando un vídeo en modo manual llegó al final y está en pausa
+      videoTime: 0,           // Segundo actual del vídeo
+      videoDuration: 0,       // Duración total del vídeo en segundos
+      currentKind: '',        // 'video' | 'image' | 'gif'
+      audioBlocked: false,    // true si el navegador bloqueó autoplay con sonido hasta hacer 1 clic
       currentIndex: 0,
       totalItems: 0,
       currentName: '',
@@ -4181,6 +4193,10 @@ for (const gen of GENERATORS) {
       mirror: false,
       beatZoom: 0.0,
       speed: 1.0,
+      paused: false,          // Pausa real del vídeo en el fotograma actual
+      audioEnabled: false,    // Sacar audio del vídeo por el PC / proyector
+      audioVolume: 1.0,       // Volumen del vídeo (0.0 .. 1.0)
+      replaySeq: 0,           // Sube para reiniciar el vídeo actual desde 0:00
       cameraId: '',
       version: 0
     },
@@ -44788,6 +44804,9 @@ class Persistence {
       signage: st.signage ? {
         enabled: Boolean(st.signage.enabled),
         vjBackground: Boolean(st.signage.vjBackground),
+        manualMode: Boolean(st.signage.manualMode),
+        audioEnabled: Boolean(st.signage.audioEnabled),
+        audioVolume: Math.max(0, Math.min(1, Number(st.signage.audioVolume ?? 1.0))),
         useAllMedia: st.signage.useAllMedia !== false,
         playlist: Array.isArray(st.signage.playlist) ? st.signage.playlist.slice(0, 200) : [],
         slideSeconds: Math.max(2, Math.min(300, Number(st.signage.slideSeconds) || 8)),
@@ -44873,6 +44892,10 @@ class Persistence {
       const sg = cfg.signage;
       st.signage.enabled = Boolean(sg.enabled);
       st.signage.vjBackground = Boolean(sg.vjBackground);
+      st.signage.manualMode = Boolean(sg.manualMode);
+      st.signage.audioEnabled = Boolean(sg.audioEnabled);
+      st.signage.audioVolume = Math.max(0, Math.min(1, Number(sg.audioVolume ?? 1.0)));
+      st.signage.videoEnded = false;
       st.signage.useAllMedia = sg.useAllMedia !== false;
       st.signage.slideSeconds = Math.max(2, Math.min(300, Number(sg.slideSeconds) || 8));
       st.signage.fit = [0, 1, 2].includes(Number(sg.fit)) ? Number(sg.fit) : 0;
@@ -45284,6 +45307,84 @@ class MediaLayer {
     this.singleLoop = true;
     this.onVideoEnded = null;
     this.onMediaError = null;
+    this.allowAudio = (stateKey === 'media'); // Zona 2 siempre muda por defecto
+    this.suppressAudio = false;               // true en consola maestra si hay ventana de proyector abierta
+    this.audioBlocked = false;
+    this._lastReplaySeq = 0;
+    this._boundUnlockAudio = null;
+  }
+
+  _wantsAudio(m) {
+    return Boolean(this.allowAudio && !this.suppressAudio && m && m.audioEnabled);
+  }
+
+  _ensureAudioUnlockListener() {
+    if (this._boundUnlockAudio || typeof window === 'undefined') return;
+    this._boundUnlockAudio = () => {
+      const m = this.state[this.stateKey];
+      if (!this.audioBlocked || !this._wantsAudio(m)) {
+        this._removeAudioUnlockListener();
+        return;
+      }
+      this.audioBlocked = false;
+      if (this.video) {
+        this._applyAudioState(this.video, m);
+        if (!m.paused && !this.video.ended) {
+          this.video.play().catch(() => {});
+        }
+      }
+      this._removeAudioUnlockListener();
+    };
+    window.addEventListener('pointerdown', this._boundUnlockAudio, { passive: true });
+    window.addEventListener('keydown', this._boundUnlockAudio, { passive: true });
+  }
+
+  _removeAudioUnlockListener() {
+    if (!this._boundUnlockAudio || typeof window === 'undefined') return;
+    window.removeEventListener('pointerdown', this._boundUnlockAudio);
+    window.removeEventListener('keydown', this._boundUnlockAudio);
+    this._boundUnlockAudio = null;
+  }
+
+  _applyAudioState(v, m) {
+    if (!v) return;
+    const wantAudio = this._wantsAudio(m);
+    const vol = Math.max(0, Math.min(1, Number(m && m.audioVolume !== undefined ? m.audioVolume : 1.0)));
+    if (Math.abs(v.volume - vol) > 0.005) {
+      try { v.volume = vol; } catch (_) {}
+    }
+    if (!wantAudio) {
+      if (!v.muted) v.muted = true;
+      this.audioBlocked = false;
+    } else if (!this.audioBlocked) {
+      if (v.muted) v.muted = false;
+    }
+  }
+
+  _safePlay(v) {
+    if (!v) return;
+    const m = this.state[this.stateKey];
+    this._applyAudioState(v, m);
+    const p = v.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch((err) => {
+        if (this.video !== v) return;
+        if (!v.muted && err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
+          this.audioBlocked = true;
+          this._ensureAudioUnlockListener();
+          v.muted = true;
+          v.play().catch(() => {});
+        }
+      });
+    }
+  }
+
+  restartVideo() {
+    const v = this.video;
+    if (!v) return;
+    try { v.currentTime = 0; } catch (_) {}
+    this.dirty = true;
+    this._safePlay(v);
   }
 
   get isPlaying() {
@@ -45305,6 +45406,7 @@ class MediaLayer {
       this.currentKey = key;
       this._teardown();
       const m = this.state[this.stateKey];
+      this._lastReplaySeq = Number(m && m.replaySeq) || 0;
       if (key) {
         if (m.source === 'camera') {
           this._startCamera(m.cameraId);
@@ -45318,7 +45420,7 @@ class MediaLayer {
       }
     }
 
-    // Velocidad de reproducción en vivo y bucle único/lista
+    // Velocidad de reproducción en vivo, bucle único/lista, audio, reinicio y pausa real
     const m = this.state[this.stateKey];
     if (this.video && m && m.source === 'file') {
       const rate = Math.max(0.25, Math.min(2.0, Number(m.speed) || 1.0));
@@ -45328,6 +45430,21 @@ class MediaLayer {
       const wantLoop = Boolean(this.singleLoop);
       if (this.video.loop !== wantLoop) {
         this.video.loop = wantLoop;
+      }
+      this._applyAudioState(this.video, m);
+      const rSeq = Number(m.replaySeq) || 0;
+      if (rSeq !== this._lastReplaySeq) {
+        this._lastReplaySeq = rSeq;
+        if (!m.paused) {
+          this.restartVideo();
+        }
+      }
+      if (m.paused) {
+        if (!this.video.paused) {
+          try { this.video.pause(); } catch (_) {}
+        }
+      } else if (this.video.paused && !this.video.ended && this.ready) {
+        this._safePlay(this.video);
       }
     }
   }
@@ -45342,8 +45459,8 @@ class MediaLayer {
       const v = this.video;
       if (v.readyState < 2 || v.videoWidth === 0) return null;
       const m = this.state[this.stateKey];
-      if (v.paused && m && m.source === 'file') {
-        v.play().catch(() => {});
+      if (v.paused && !v.ended && m && m.source === 'file' && !m.paused) {
+        this._safePlay(v);
       }
       this.width = v.videoWidth;
       this.height = v.videoHeight;
@@ -45435,14 +45552,17 @@ class MediaLayer {
 
   _createVideoElement() {
     const v = document.createElement('video');
-    v.muted = true;
-    v.defaultMuted = true;
+    const wantAudio = this._wantsAudio(this.state[this.stateKey]);
+    v.muted = !wantAudio;
+    v.defaultMuted = !wantAudio;
     v.loop = Boolean(this.singleLoop);
     v.playsInline = true;
     v.autoplay = true;
     v.preload = 'auto';
     v.crossOrigin = 'anonymous';
-    v.setAttribute('muted', '');
+    if (!wantAudio) {
+      v.setAttribute('muted', '');
+    }
     v.setAttribute('playsinline', '');
     return v;
   }
@@ -45467,7 +45587,10 @@ class MediaLayer {
       this.height = v.videoHeight;
       this.ready = true;
       this.dirty = true;
-      v.play().catch(() => {});
+      const m = this.state[this.stateKey];
+      if (!(m && m.paused)) {
+        this._safePlay(v);
+      }
     };
     v.onended = () => {
       if (this.video !== v || v.loop) return;
@@ -45752,7 +45875,16 @@ class SignagePlayer {
     if (this.media) {
       this.media.onVideoEnded = () => {
         const sg = this._sg();
-        if (sg && sg.enabled && !sg.paused) {
+        const m = this._med();
+        if (!sg || !sg.enabled) return;
+        if (sg.manualMode) {
+          sg.paused = true;
+          sg.videoEnded = true;
+          sg.remainingSec = 0;
+          if (m) m.paused = true;
+          return;
+        }
+        if (!sg.paused) {
           this.next(false);
         }
       };
@@ -45776,6 +45908,9 @@ class SignagePlayer {
     this.loadingElapsed = 0;
     sg.transProgress = 0.0;
     sg.transDir = 0.0;
+    sg.videoEnded = false;
+    sg.videoTime = 0;
+    sg.videoDuration = 0;
 
     const m = this._med();
     if (sg.enabled) {
@@ -45786,6 +45921,9 @@ class SignagePlayer {
         m.beatZoom = 0;
         m.mirror = false;
         m.speed = 1.0;
+        m.paused = false;
+        m.audioEnabled = Boolean(sg.audioEnabled);
+        m.audioVolume = Math.max(0, Math.min(1, Number(sg.audioVolume ?? 1.0)));
         m.fit = [0, 1, 2].includes(Number(sg.fit)) ? Number(sg.fit) : 0;
         m.opacity = 1.0;
       }
@@ -45794,6 +45932,8 @@ class SignagePlayer {
       if (this.media) this.media.singleLoop = true;
       if (m) {
         m.opacity = 1.0;
+        m.paused = false;
+        m.audioEnabled = false;
         // En Zona 2: al apagarla, liberar inmediatamente su decodificador de vídeo/imagen
         if (this.mediaKey !== 'media') {
           m.enabled = false;
@@ -45815,11 +45955,16 @@ class SignagePlayer {
     sg.currentIndex = safeIdx;
     sg.totalItems = items.length;
     sg.currentName = item.name || item.url.split('/').pop() || '';
+    sg.currentKind = item.kind || 'video';
+    sg.paused = false;
+    sg.videoEnded = false;
+    sg.videoTime = 0;
+    sg.videoDuration = 0;
     this.slideElapsed = 0;
     this.loadingElapsed = 0;
 
     if (this.media) {
-      this.media.singleLoop = (items.length === 1 && item.kind === 'video');
+      this.media.singleLoop = (!sg.manualMode && items.length === 1 && item.kind === 'video');
     }
 
     m.source = 'file';
@@ -45831,9 +45976,39 @@ class SignagePlayer {
     m.beatZoom = 0;
     m.mirror = false;
     m.speed = 1.0;
+    m.paused = false;
+    m.audioEnabled = Boolean(sg.audioEnabled);
+    m.audioVolume = Math.max(0, Math.min(1, Number(sg.audioVolume ?? 1.0)));
     m.fit = [0, 1, 2].includes(Number(sg.fit)) ? Number(sg.fit) : 0;
     m.enabled = true;
     m.version = (m.version || 0) + 1;
+  }
+
+  setPaused(paused) {
+    const sg = this._sg();
+    const m = this._med();
+    if (!sg) return;
+    const wantPaused = Boolean(paused);
+    if (!wantPaused && sg.videoEnded) {
+      this.replayCurrent();
+      return;
+    }
+    sg.paused = wantPaused;
+    if (m) m.paused = wantPaused;
+  }
+
+  replayCurrent() {
+    const sg = this._sg();
+    const m = this._med();
+    if (!sg || !m) return;
+    sg.paused = false;
+    sg.videoEnded = false;
+    this.slideElapsed = 0;
+    m.paused = false;
+    m.replaySeq = (Number(m.replaySeq) || 0) + 1;
+    if (this.media && this.media.video) {
+      this.media.restartVideo();
+    }
   }
 
   goTo(index, immediate = false) {
@@ -45854,6 +46029,10 @@ class SignagePlayer {
       }
       return;
     }
+
+    sg.paused = false;
+    sg.videoEnded = false;
+    if (m) m.paused = false;
 
     const trans = Number.isFinite(Number(sg.transition))
       ? Math.max(0, Math.min(6, Math.round(Number(sg.transition))))
@@ -45935,9 +46114,14 @@ class SignagePlayer {
     }
     const curItem = items[sg.currentIndex] || items[0];
     sg.currentName = curItem.name || '';
+    sg.currentKind = curItem.kind || 'video';
+    sg.audioBlocked = Boolean(this.media && this.media.audioBlocked);
     if (this.media) {
-      this.media.singleLoop = (items.length === 1 && curItem.kind === 'video');
+      this.media.singleLoop = (!sg.manualMode && items.length === 1 && curItem.kind === 'video');
     }
+    m.audioEnabled = Boolean(sg.audioEnabled);
+    m.audioVolume = Math.max(0, Math.min(1, Number(sg.audioVolume ?? 1.0)));
+    m.paused = Boolean(sg.paused);
 
     // Gestión de transición GPU (out -> swap -> in)
     const halfFade = Math.max(0.05, (Math.max(0, Math.min(3, Number(sg.fadeSeconds) || 0.7))) * 0.5);
@@ -45968,6 +46152,36 @@ class SignagePlayer {
     } else {
       sg.transProgress = 0.0;
       sg.transDir = 0.0;
+    }
+
+    // Actualizar progreso de vídeo tanto en modo automático como en modo manual
+    if (curItem.kind === 'video') {
+      const v = this.media ? this.media.video : null;
+      if (v && Number.isFinite(v.duration) && v.duration > 0) {
+        sg.videoTime = Math.floor(v.currentTime || 0);
+        sg.videoDuration = Math.floor(v.duration);
+        sg.remainingSec = Math.max(0, Math.ceil(v.duration - (v.currentTime || 0)));
+        if (v.ended && sg.manualMode && !sg.videoEnded) {
+          sg.videoEnded = true;
+          sg.paused = true;
+          m.paused = true;
+        }
+        this.loadingElapsed = 0;
+      } else {
+        sg.videoTime = 0;
+        sg.videoDuration = 0;
+        sg.remainingSec = 0;
+      }
+    } else {
+      sg.videoTime = 0;
+      sg.videoDuration = 0;
+    }
+
+    // Modo Presentación Manual: fotos fijas y vídeos congelados al final hasta pulsar Siguiente/Repetir
+    if (sg.manualMode) {
+      this.slideElapsed = 0;
+      if (curItem.kind !== 'video') sg.remainingSec = 0;
+      return;
     }
 
     if (sg.paused) return;
@@ -47188,7 +47402,17 @@ class SyncBridge {
               sg.fadeSeconds = 0.7;
             }
           } else if (cmd.prop === 'paused') {
-            sg.paused = Boolean(cmd.value);
+            if (player) player.setPaused(Boolean(cmd.value));
+            else sg.paused = Boolean(cmd.value);
+          } else if (!isZ2 && cmd.prop === 'manualMode') {
+            sg.manualMode = Boolean(cmd.value);
+            sg.videoEnded = false;
+          } else if (!isZ2 && cmd.prop === 'audioEnabled') {
+            sg.audioEnabled = Boolean(cmd.value);
+            if (medTarget) medTarget.audioEnabled = sg.audioEnabled;
+          } else if (!isZ2 && cmd.prop === 'audioVolume') {
+            sg.audioVolume = clampNum(cmd.value, 0, 1, 1.0);
+            if (medTarget) medTarget.audioVolume = sg.audioVolume;
           } else if (!isZ2 && cmd.prop === 'vjBackground') {
             sg.vjBackground = Boolean(cmd.value);
           } else if (isZ2 && cmd.prop === 'x') {
@@ -47238,6 +47462,11 @@ class SyncBridge {
           if (typeof cmd.url === 'string') player.goToUrl(cmd.url);
           else player.goTo(Number(cmd.index) || 0, true);
         }
+        break;
+      }
+      case 'SIGNAGE_REPLAY': {
+        const player = Number(cmd.zone) === 2 ? this.signage2 : this.signage;
+        if (player) player.replayCurrent();
         break;
       }
       case 'SIGNAGE_REFRESH_LIBRARY': {

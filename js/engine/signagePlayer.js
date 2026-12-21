@@ -125,7 +125,16 @@ export class SignagePlayer {
     if (this.media) {
       this.media.onVideoEnded = () => {
         const sg = this._sg();
-        if (sg && sg.enabled && !sg.paused) {
+        const m = this._med();
+        if (!sg || !sg.enabled) return;
+        if (sg.manualMode) {
+          sg.paused = true;
+          sg.videoEnded = true;
+          sg.remainingSec = 0;
+          if (m) m.paused = true;
+          return;
+        }
+        if (!sg.paused) {
           this.next(false);
         }
       };
@@ -149,6 +158,9 @@ export class SignagePlayer {
     this.loadingElapsed = 0;
     sg.transProgress = 0.0;
     sg.transDir = 0.0;
+    sg.videoEnded = false;
+    sg.videoTime = 0;
+    sg.videoDuration = 0;
 
     const m = this._med();
     if (sg.enabled) {
@@ -159,6 +171,9 @@ export class SignagePlayer {
         m.beatZoom = 0;
         m.mirror = false;
         m.speed = 1.0;
+        m.paused = false;
+        m.audioEnabled = Boolean(sg.audioEnabled);
+        m.audioVolume = Math.max(0, Math.min(1, Number(sg.audioVolume ?? 1.0)));
         m.fit = [0, 1, 2].includes(Number(sg.fit)) ? Number(sg.fit) : 0;
         m.opacity = 1.0;
       }
@@ -167,6 +182,8 @@ export class SignagePlayer {
       if (this.media) this.media.singleLoop = true;
       if (m) {
         m.opacity = 1.0;
+        m.paused = false;
+        m.audioEnabled = false;
         // En Zona 2: al apagarla, liberar inmediatamente su decodificador de vídeo/imagen
         if (this.mediaKey !== 'media') {
           m.enabled = false;
@@ -188,11 +205,16 @@ export class SignagePlayer {
     sg.currentIndex = safeIdx;
     sg.totalItems = items.length;
     sg.currentName = item.name || item.url.split('/').pop() || '';
+    sg.currentKind = item.kind || 'video';
+    sg.paused = false;
+    sg.videoEnded = false;
+    sg.videoTime = 0;
+    sg.videoDuration = 0;
     this.slideElapsed = 0;
     this.loadingElapsed = 0;
 
     if (this.media) {
-      this.media.singleLoop = (items.length === 1 && item.kind === 'video');
+      this.media.singleLoop = (!sg.manualMode && items.length === 1 && item.kind === 'video');
     }
 
     m.source = 'file';
@@ -204,9 +226,39 @@ export class SignagePlayer {
     m.beatZoom = 0;
     m.mirror = false;
     m.speed = 1.0;
+    m.paused = false;
+    m.audioEnabled = Boolean(sg.audioEnabled);
+    m.audioVolume = Math.max(0, Math.min(1, Number(sg.audioVolume ?? 1.0)));
     m.fit = [0, 1, 2].includes(Number(sg.fit)) ? Number(sg.fit) : 0;
     m.enabled = true;
     m.version = (m.version || 0) + 1;
+  }
+
+  setPaused(paused) {
+    const sg = this._sg();
+    const m = this._med();
+    if (!sg) return;
+    const wantPaused = Boolean(paused);
+    if (!wantPaused && sg.videoEnded) {
+      this.replayCurrent();
+      return;
+    }
+    sg.paused = wantPaused;
+    if (m) m.paused = wantPaused;
+  }
+
+  replayCurrent() {
+    const sg = this._sg();
+    const m = this._med();
+    if (!sg || !m) return;
+    sg.paused = false;
+    sg.videoEnded = false;
+    this.slideElapsed = 0;
+    m.paused = false;
+    m.replaySeq = (Number(m.replaySeq) || 0) + 1;
+    if (this.media && this.media.video) {
+      this.media.restartVideo();
+    }
   }
 
   goTo(index, immediate = false) {
@@ -227,6 +279,10 @@ export class SignagePlayer {
       }
       return;
     }
+
+    sg.paused = false;
+    sg.videoEnded = false;
+    if (m) m.paused = false;
 
     const trans = Number.isFinite(Number(sg.transition))
       ? Math.max(0, Math.min(6, Math.round(Number(sg.transition))))
@@ -308,9 +364,14 @@ export class SignagePlayer {
     }
     const curItem = items[sg.currentIndex] || items[0];
     sg.currentName = curItem.name || '';
+    sg.currentKind = curItem.kind || 'video';
+    sg.audioBlocked = Boolean(this.media && this.media.audioBlocked);
     if (this.media) {
-      this.media.singleLoop = (items.length === 1 && curItem.kind === 'video');
+      this.media.singleLoop = (!sg.manualMode && items.length === 1 && curItem.kind === 'video');
     }
+    m.audioEnabled = Boolean(sg.audioEnabled);
+    m.audioVolume = Math.max(0, Math.min(1, Number(sg.audioVolume ?? 1.0)));
+    m.paused = Boolean(sg.paused);
 
     // Gestión de transición GPU (out -> swap -> in)
     const halfFade = Math.max(0.05, (Math.max(0, Math.min(3, Number(sg.fadeSeconds) || 0.7))) * 0.5);
@@ -341,6 +402,36 @@ export class SignagePlayer {
     } else {
       sg.transProgress = 0.0;
       sg.transDir = 0.0;
+    }
+
+    // Actualizar progreso de vídeo tanto en modo automático como en modo manual
+    if (curItem.kind === 'video') {
+      const v = this.media ? this.media.video : null;
+      if (v && Number.isFinite(v.duration) && v.duration > 0) {
+        sg.videoTime = Math.floor(v.currentTime || 0);
+        sg.videoDuration = Math.floor(v.duration);
+        sg.remainingSec = Math.max(0, Math.ceil(v.duration - (v.currentTime || 0)));
+        if (v.ended && sg.manualMode && !sg.videoEnded) {
+          sg.videoEnded = true;
+          sg.paused = true;
+          m.paused = true;
+        }
+        this.loadingElapsed = 0;
+      } else {
+        sg.videoTime = 0;
+        sg.videoDuration = 0;
+        sg.remainingSec = 0;
+      }
+    } else {
+      sg.videoTime = 0;
+      sg.videoDuration = 0;
+    }
+
+    // Modo Presentación Manual: fotos fijas y vídeos congelados al final hasta pulsar Siguiente/Repetir
+    if (sg.manualMode) {
+      this.slideElapsed = 0;
+      if (curItem.kind !== 'video') sg.remainingSec = 0;
+      return;
     }
 
     if (sg.paused) return;

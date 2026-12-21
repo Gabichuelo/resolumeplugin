@@ -1015,7 +1015,17 @@ export class SyncBridge {
               sg.fadeSeconds = 0.7;
             }
           } else if (cmd.prop === 'paused') {
-            sg.paused = Boolean(cmd.value);
+            if (player) player.setPaused(Boolean(cmd.value));
+            else sg.paused = Boolean(cmd.value);
+          } else if (!isZ2 && cmd.prop === 'manualMode') {
+            sg.manualMode = Boolean(cmd.value);
+            sg.videoEnded = false;
+          } else if (!isZ2 && cmd.prop === 'audioEnabled') {
+            sg.audioEnabled = Boolean(cmd.value);
+            if (medTarget) medTarget.audioEnabled = sg.audioEnabled;
+          } else if (!isZ2 && cmd.prop === 'audioVolume') {
+            sg.audioVolume = clampNum(cmd.value, 0, 1, 1.0);
+            if (medTarget) medTarget.audioVolume = sg.audioVolume;
           } else if (!isZ2 && cmd.prop === 'vjBackground') {
             sg.vjBackground = Boolean(cmd.value);
           } else if (isZ2 && cmd.prop === 'x') {
@@ -1065,6 +1075,11 @@ export class SyncBridge {
           if (typeof cmd.url === 'string') player.goToUrl(cmd.url);
           else player.goTo(Number(cmd.index) || 0, true);
         }
+        break;
+      }
+      case 'SIGNAGE_REPLAY': {
+        const player = Number(cmd.zone) === 2 ? this.signage2 : this.signage;
+        if (player) player.replayCurrent();
         break;
       }
       case 'SIGNAGE_REFRESH_LIBRARY': {

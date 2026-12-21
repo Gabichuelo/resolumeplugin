@@ -41,6 +41,84 @@ export class MediaLayer {
     this.singleLoop = true;
     this.onVideoEnded = null;
     this.onMediaError = null;
+    this.allowAudio = (stateKey === 'media'); // Zona 2 siempre muda por defecto
+    this.suppressAudio = false;               // true en consola maestra si hay ventana de proyector abierta
+    this.audioBlocked = false;
+    this._lastReplaySeq = 0;
+    this._boundUnlockAudio = null;
+  }
+
+  _wantsAudio(m) {
+    return Boolean(this.allowAudio && !this.suppressAudio && m && m.audioEnabled);
+  }
+
+  _ensureAudioUnlockListener() {
+    if (this._boundUnlockAudio || typeof window === 'undefined') return;
+    this._boundUnlockAudio = () => {
+      const m = this.state[this.stateKey];
+      if (!this.audioBlocked || !this._wantsAudio(m)) {
+        this._removeAudioUnlockListener();
+        return;
+      }
+      this.audioBlocked = false;
+      if (this.video) {
+        this._applyAudioState(this.video, m);
+        if (!m.paused && !this.video.ended) {
+          this.video.play().catch(() => {});
+        }
+      }
+      this._removeAudioUnlockListener();
+    };
+    window.addEventListener('pointerdown', this._boundUnlockAudio, { passive: true });
+    window.addEventListener('keydown', this._boundUnlockAudio, { passive: true });
+  }
+
+  _removeAudioUnlockListener() {
+    if (!this._boundUnlockAudio || typeof window === 'undefined') return;
+    window.removeEventListener('pointerdown', this._boundUnlockAudio);
+    window.removeEventListener('keydown', this._boundUnlockAudio);
+    this._boundUnlockAudio = null;
+  }
+
+  _applyAudioState(v, m) {
+    if (!v) return;
+    const wantAudio = this._wantsAudio(m);
+    const vol = Math.max(0, Math.min(1, Number(m && m.audioVolume !== undefined ? m.audioVolume : 1.0)));
+    if (Math.abs(v.volume - vol) > 0.005) {
+      try { v.volume = vol; } catch (_) {}
+    }
+    if (!wantAudio) {
+      if (!v.muted) v.muted = true;
+      this.audioBlocked = false;
+    } else if (!this.audioBlocked) {
+      if (v.muted) v.muted = false;
+    }
+  }
+
+  _safePlay(v) {
+    if (!v) return;
+    const m = this.state[this.stateKey];
+    this._applyAudioState(v, m);
+    const p = v.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch((err) => {
+        if (this.video !== v) return;
+        if (!v.muted && err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
+          this.audioBlocked = true;
+          this._ensureAudioUnlockListener();
+          v.muted = true;
+          v.play().catch(() => {});
+        }
+      });
+    }
+  }
+
+  restartVideo() {
+    const v = this.video;
+    if (!v) return;
+    try { v.currentTime = 0; } catch (_) {}
+    this.dirty = true;
+    this._safePlay(v);
   }
 
   get isPlaying() {
@@ -62,6 +140,7 @@ export class MediaLayer {
       this.currentKey = key;
       this._teardown();
       const m = this.state[this.stateKey];
+      this._lastReplaySeq = Number(m && m.replaySeq) || 0;
       if (key) {
         if (m.source === 'camera') {
           this._startCamera(m.cameraId);
@@ -75,7 +154,7 @@ export class MediaLayer {
       }
     }
 
-    // Velocidad de reproducción en vivo y bucle único/lista
+    // Velocidad de reproducción en vivo, bucle único/lista, audio, reinicio y pausa real
     const m = this.state[this.stateKey];
     if (this.video && m && m.source === 'file') {
       const rate = Math.max(0.25, Math.min(2.0, Number(m.speed) || 1.0));
@@ -85,6 +164,21 @@ export class MediaLayer {
       const wantLoop = Boolean(this.singleLoop);
       if (this.video.loop !== wantLoop) {
         this.video.loop = wantLoop;
+      }
+      this._applyAudioState(this.video, m);
+      const rSeq = Number(m.replaySeq) || 0;
+      if (rSeq !== this._lastReplaySeq) {
+        this._lastReplaySeq = rSeq;
+        if (!m.paused) {
+          this.restartVideo();
+        }
+      }
+      if (m.paused) {
+        if (!this.video.paused) {
+          try { this.video.pause(); } catch (_) {}
+        }
+      } else if (this.video.paused && !this.video.ended && this.ready) {
+        this._safePlay(this.video);
       }
     }
   }
@@ -99,8 +193,8 @@ export class MediaLayer {
       const v = this.video;
       if (v.readyState < 2 || v.videoWidth === 0) return null;
       const m = this.state[this.stateKey];
-      if (v.paused && m && m.source === 'file') {
-        v.play().catch(() => {});
+      if (v.paused && !v.ended && m && m.source === 'file' && !m.paused) {
+        this._safePlay(v);
       }
       this.width = v.videoWidth;
       this.height = v.videoHeight;
@@ -192,14 +286,17 @@ export class MediaLayer {
 
   _createVideoElement() {
     const v = document.createElement('video');
-    v.muted = true;
-    v.defaultMuted = true;
+    const wantAudio = this._wantsAudio(this.state[this.stateKey]);
+    v.muted = !wantAudio;
+    v.defaultMuted = !wantAudio;
     v.loop = Boolean(this.singleLoop);
     v.playsInline = true;
     v.autoplay = true;
     v.preload = 'auto';
     v.crossOrigin = 'anonymous';
-    v.setAttribute('muted', '');
+    if (!wantAudio) {
+      v.setAttribute('muted', '');
+    }
     v.setAttribute('playsinline', '');
     return v;
   }
@@ -224,7 +321,10 @@ export class MediaLayer {
       this.height = v.videoHeight;
       this.ready = true;
       this.dirty = true;
-      v.play().catch(() => {});
+      const m = this.state[this.stateKey];
+      if (!(m && m.paused)) {
+        this._safePlay(v);
+      }
     };
     v.onended = () => {
       if (this.video !== v || v.loop) return;
