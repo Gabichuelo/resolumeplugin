@@ -296,7 +296,11 @@ export class AutopilotBrain {
       WIZ_W12_64: Array.from({ length: 64 }, (_, i) => 888 + i),
       WIZ_W13_64: Array.from({ length: 64 }, (_, i) => 952 + i),
       WIZ_W14_64: Array.from({ length: 64 }, (_, i) => 1016 + i),
-      WIZ_W15_64: Array.from({ length: 64 }, (_, i) => 1080 + i)
+      WIZ_W15_64: Array.from({ length: 64 }, (_, i) => 1080 + i),
+      WIZ_W16_19: Array.from({ length: 256 }, (_, i) => 1144 + i),
+      WIZ_W20_23: Array.from({ length: 256 }, (_, i) => 1400 + i),
+      WIZ_W24_27: Array.from({ length: 256 }, (_, i) => 1656 + i),
+      WIZ_W28_29: Array.from({ length: 128 }, (_, i) => 1912 + i)
     };
     const EXTRA_STUDIO_BANKS = new Set([
       'NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2',
@@ -314,7 +318,14 @@ export class AutopilotBrain {
       'FLX16', 'SPD16', 'LNG16', 'VJT16',
       'LIQ16', 'CSM16', 'RDN16', 'CYB16',
       'LSR16', 'FRF16', 'SRF16', 'SCR16',
-      'HTN16', 'ELN16', 'CST16', 'GBO16'
+      'HTN16', 'ELN16', 'CST16', 'GBO16',
+      'TNT16', 'STF16', 'VTX16', 'CHV16', 'MTR16', 'MOD16', 'PHN16', 'KLD16',
+      'ENF16', 'TMW16', 'PLY16', 'FTC16', 'BTM16', 'RTR16', 'RCS16', 'VCT16',
+      'LQD16', 'TRB16', 'PYR16', 'PCB16', 'GLS16', 'CRY16', 'SLK16', 'CMT16',
+      'FRC16', 'DUP16', 'PTN16', 'CBZ16', 'STL16', 'D7016', 'GLT16', 'NRN16',
+      'GLD16', 'BKH16', 'TRS16', 'AFT16', 'MCN16', 'OCN16', 'STRT16', 'IMP16',
+      'MLQ16', 'ORG216', 'RPL16', 'AMP16', 'BSK16', 'LBR16', 'ILR16', 'CHK16',
+      'VJK16', 'MRR16', 'ENT16', 'SFT16', 'COS216', 'HEX216', 'WRP216', 'FIN16'
     ]);
     if (WIZ_POOLS[bankPool]) return GENERATORS.filter((g) => WIZ_POOLS[bankPool].includes(g.id)).map((g) => g.id);
     if (bankPool === 'PRO_MIX') {

@@ -39,6 +39,10 @@ import { EXTRA_SHADERS_LSR_FRF } from './generators_extra_29.glsl.js';
 import { EXTRA_SHADERS_SRF_SCR } from './generators_extra_30.glsl.js';
 import { EXTRA_SHADERS_HTN_ELN } from './generators_extra_31.glsl.js';
 import { EXTRA_SHADERS_CST_GBO } from './generators_extra_32.glsl.js';
+import { EXTRA_SHADERS_W16_W19 } from './generators_extra_33.glsl.js';
+import { EXTRA_SHADERS_W20_W23 } from './generators_extra_34.glsl.js';
+import { EXTRA_SHADERS_W24_W27 } from './generators_extra_35.glsl.js';
+import { EXTRA_SHADERS_W28_W29 } from './generators_extra_36.glsl.js';
 import { REPLACED_01_SHADERS } from './generators_replacements_01.glsl.js';
 
 // ============================================================================
@@ -7382,7 +7386,12 @@ export const GENERATOR_SHADERS = [
   ...EXTRA_SHADERS_SRF_SCR,
   // MEGA-BANKS OLEADA 15 (1080..1143) [HTN16, ELN16, CST16, GBO16]: +64 Loops (Total 1144)
   ...EXTRA_SHADERS_HTN_ELN,
-  ...EXTRA_SHADERS_CST_GBO
+  ...EXTRA_SHADERS_CST_GBO,
+  // MEGA-BANKS OLEADAS 16..29 2000+ EDITION (1144..2039): +896 5-Star Loops (Total 2040)
+  ...EXTRA_SHADERS_W16_W19,
+  ...EXTRA_SHADERS_W20_W23,
+  ...EXTRA_SHADERS_W24_W27,
+  ...EXTRA_SHADERS_W28_W29
 ];
 
 // Replace the 161 former 0–1★ slots in-place without shifting indices 0..1015

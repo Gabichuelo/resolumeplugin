@@ -1510,8 +1510,89 @@
   { id: 1141, bank: 'GBO16', code: 'GBO16-1142', name: 'MARCOS NEÓN STACK ROJO-ORO', shortName: 'STACK FRAMES', category: 'STACK / MARCO', description: 'Cuadrados concéntricos rojo y ámbar pulsando al ritmo.' },
   { id: 1142, bank: 'GBO16', code: 'GBO16-1143', name: 'ONDAS DE ANILLOS AZUL-CIAN', shortName: 'STACK RIPPLES', category: 'STACK / ONDA', description: 'Ondas circulares expansivas azul eléctrico y turquesa.' },
   { id: 1143, bank: 'GBO16', code: 'GBO16-1144', name: 'CUERDAS LÁSER STACK', shortName: 'STACK STRINGS', category: 'STACK / CUERDAS', description: 'Doce filamentos armónicos oscilando en onda paralela.' }
-];const EXTRA_CURATED_LOOKS_200 = {};
-for (let id = 120; id < 1144; id++) {
+];
+
+// --- EXPANSIÓN 2000+ EDITION: OLEADAS 16..29 (56 MEGA-BANCOS x16 = +896 LOOPS, IDs 1144..2039) ---
+const SE2K_BANKS = [
+  ['TNT16', 'TÚNEL / TECH', 'TÚNEL DIAMANTE', 'VITRAL LED', 'GIRO TURBO', 'REJILLA HEX'],
+  ['STF16', 'STAGE / LED', 'MURO CHEVRON', 'ROMBO ESCENA', 'ESTALLIDO LED', 'ARCO PULSO'],
+  ['VTX16', 'VÓRTICE / PLASMA', 'VÓRTICE CROMO', 'ESPIRAL MAGMA', 'TURBULENCIA', 'OJO CÓSMICO'],
+  ['CHV16', 'RIG / CHEVRON', 'BÓVEDA CHEVRON', 'PUENTE LÁSER', 'COMPÁS LED', 'CASCADA ARCO'],
+  ['MTR16', 'CIUDAD / 3D', 'TÚNEL URBANO', 'CAÑÓN NEÓN', 'RASCACIELOS', 'HORIZONTE 3D'],
+  ['MOD16', 'AUDIO / ONDA', 'ONDA ESPECTRO', 'CRESTA SONORA', 'MODULACIÓN', 'ECUADOR 3D'],
+  ['PHN16', 'FOTÓN / MANDALA', 'COPO FOTÓN', 'FLOR NEÓN', 'ROTOR HEX', 'DESTELLO KLD'],
+  ['KLD16', 'CALEIDO / 3D', 'CRISTAL KALEIDO', 'ESPEJO RUBÍ', 'PRISMA REAL', 'ESTRUCTURA'],
+  ['ENF16', 'FLUJO / CROMO', 'ESPIRAL PLATA', 'ONDA ENERGÍA', 'CINTA CROMO', 'MERCURIO'],
+  ['TMW16', 'WARP / TIEMPO', 'SALTO TEMPORAL', 'CRONO TÚNEL', 'PULSO LUZ', 'VÓRTICE HIPER'],
+  ['PLY16', 'POLI / CRISTAL', 'ALFOMBRA 3D', 'FACETA NEÓN', 'POLIFLUJO', 'PRISMA VELO'],
+  ['FTC16', 'FUTURO / CIUDAD', 'BULEVAR HEX', 'TORRES CIAN', 'ARCO CYBER', 'AVENIDA 3D'],
+  ['BTM16', 'BEAT / EQ', 'SALA EQ', 'PULSO BAJO', 'FRANJA SUB', 'MOTOR BEAT'],
+  ['RTR16', 'RETRO / 80S', 'HORIZONTE 80S', 'SOL SYNTHWAVE', 'CARRIL NEÓN', 'CROMO RETRO'],
+  ['RCS16', 'RECURSIÓN / 3D', 'ABISMO ANIDADO', 'BUCLE INFINITO', 'GIRO AXIAL', 'TORSIÓN'],
+  ['VCT16', 'VECTOR / HUD', 'TRINCHERA HUD', 'TELEMETRÍA', 'VECTOR LÁSER', 'MALLA RUTA'],
+  ['LQD16', 'LÍQUIDO / CÁUSTICA', 'BIOLUM ABISAL', 'SEDA ACUÁTICA', 'CÁUSTICA 3D', 'AGUA VIVA'],
+  ['TRB16', 'TURBINA / HUD', 'TURBINA IRIS', 'ROTOR SCI-FI', 'ANILLO JET', 'COMPÁS 3D'],
+  ['PYR16', 'PIRO / FUEGO', 'CÁMARA FUEGO', 'TORMENTA BRASA', 'LLAMA CUÁDRUPLE', 'SOL ÍGNEO'],
+  ['PCB16', 'CYBER / PCB', 'PLACA COBALTO', 'BUS DE DATOS', 'PUNTOS VÍA', 'NODO CHIP'],
+  ['GLS16', 'VIDRIERA / 3D', 'VITRAL GÓTICO', 'ROMBO CRISTAL', 'CATEDRAL LUZ', 'CÚPULA ORO'],
+  ['CRY16', 'CRISTAL / 3D', 'GRUTA CRISTAL', 'ESQUIRLA 3D', 'PRISMA HIELO', 'DIAMANTE'],
+  ['SLK16', 'SEDA / FILIGRANA', 'FILIGRANA 3D', 'LAZO LUMINOSO', 'VELO ARMÓNICO', 'CINTA ORO'],
+  ['CMT16', 'CIMÁTICA / ONDA', 'ONDA ESTACIONARIA', 'COPO SAGRADO', 'RESONANCIA', 'MANDALA'],
+  ['FRC16', 'FRACTAL / ÓRBITA', 'ÓRBITA JULIA', 'TÚNEL FRACTAL', 'TRAMPA LUZ', 'ESPIRAL M'],
+  ['DUP16', 'DUPLI / GIRO', 'GIROSCOPIO 3D', 'ANILLOS DOBLES', 'HEX MÚLTIPLE', 'CÁMARA X'],
+  ['PTN16', 'PATRÓN / ESCHER', 'MOSAICO ESCHER', 'BALDOSA NEÓN', 'TRAMA TECH', 'BÓVEDA GEO'],
+  ['CBZ16', 'CUBO / VOXEL', 'CAÑÓN VOXEL', 'BLOQUES BISEL', 'TORRE CUBO', 'PILA LUZ'],
+  ['STL16', 'ESTELAR / COSMOS', 'DISCO ACRECIÓN', 'NEBULOSA VELO', 'WARP ASTRAL', 'SUPER NOVA'],
+  ['D7016', 'DISCO / 70S', 'SALA ESPEJO', 'PISTA NEÓN', 'REFLEJO DISCO', 'BOLA LUZ'],
+  ['GLT16', 'GLITCH / DATA', 'PASILLO DATA', 'SEÑAL RGB', 'PULSO CYBER', 'CÓDIGO 3D'],
+  ['NRN16', 'NEURAL / AXÓN', 'RED SINÁPTICA', 'AUTOPISTA AXÓN', 'NODO MENTE', 'PULSO BIO'],
+  ['GLD16', 'ORO / LUXURY', 'TÚNEL DORADO', 'FIBONACCI ORO', 'MARCO ÁMBAR', 'CORONA LUZ'],
+  ['BKH16', 'BOKEH / ESPIRAL', 'ESPIRAL BOKEH', 'HALO PERLAS', 'LLUVIA LUZ', 'HÉLICE'],
+  ['TRS16', 'STAGE / TRUSS', 'JAULA TRUSS', 'ARCO CABEZA', 'TORRE LÁSER', 'ESTADIO'],
+  ['AFT16', 'BRILLO / HALO', 'RESPLANDOR', 'CÁMARA CALOR', 'ONDA SUAVE', 'CENTRO LUZ'],
+  ['MCN16', 'MECHA / IRIS', 'IRIS HIDRÁULICO', 'COMPUERTA 3D', 'CÁMARA ACERO', 'ENGRANAJE'],
+  ['OCN16', 'OCÉANO / CÁUSTICA', 'CÚPULA MARINA', 'TURQUESA 3D', 'ABISMO SOL', 'CORRIENTE'],
+  ['STRT16', 'ESTRATOSFERA / RAYOS', 'CORREDOR LUZ', 'PISTA SUPERSON', 'HAZ CELESTE', 'NUBE LUZ'],
+  ['IMP16', 'IMPACTO / ONDA', 'ONDA CHOQUE', 'ANILLO BLAST', 'PULSO RADIAL', 'ESTALLIDO'],
+  ['MLQ16', 'MOLÉCULA / ÁTOMO', 'ÓRBITA ATÓMICA', 'RED CRISTAL', 'NÚCLEO VIVO', 'PROTÓN 3D'],
+  ['ORG216', 'ORIGAMI / 3D', 'ORIGAMI CHEVRON', 'PLIEGUE 3D', 'BÓVEDA FACETA', 'HOJA LUZ'],
+  ['RPL16', 'RIPLE / AGUA', 'OCÉANO ONDAS', 'ESPEJO LÍQUIDO', 'CONCÉNTRICO', 'PULSO AGUA'],
+  ['AMP16', 'AMORFO / BIO', 'BÓVEDA ORGÁNICA', 'PULSO BIO 3D', 'CÁMARA VIVA', 'CORAL'],
+  ['BSK16', 'BASS / SUB', 'MURO SUBWOOFER', 'MATRIZ VU 3D', 'BOMBOS LED', 'ONDA GRAVE'],
+  ['LBR16', 'LUZ / PINCEL', 'CALIGRAFÍA LUZ', 'TRAZO NEÓN', 'ANILLO PINCEL', 'VELO'],
+  ['ILR16', 'MONORRAÍL / TURBO', 'RAÍL ILIUM', 'PUERTA TURBO', 'PASAJE VELOZ', 'VECTOR'],
+  ['CHK16', 'CHAKRA / TEMPLO', 'LOTO CHAKRA', 'TEMPLO PRISMA', 'AURA COLOR', 'ESENCIA'],
+  ['VJK16', 'TOOLKIT / 3D', 'MALLA DEFORM', 'ROMBOS REBOTE', 'SALA LÍNEA', 'VORTEX TK'],
+  ['MRR16', 'ESPEJO / CROMO', 'SALA ESPEJOS', 'PLACAS CROMO', 'PASILLO REFLEJ', 'INFINITO'],
+  ['ENT16', 'CUÁNTICO / TRENZA', 'HILOS CUÁNTIC', 'RED TRENZADA', 'NODO ENTANGLE', 'MALLA LUZ'],
+  ['SFT16', 'ROMBO / RIG', 'TORRE ROMBOS', 'ESTACA CRISTAL', 'MARCO LED', 'DIAMANTE'],
+  ['COS216', 'GALAXIA / WARP', 'GALAXIA GIRO', 'POZO GRAVEDAD', 'BRAZO ESTELAR', 'COSMOS'],
+  ['HEX216', 'HEX / RADIOS', 'PANAL RADIOS', 'HEX EXTRUIDO', 'TÚNEL ORO-HEX', 'CELDAS 3D'],
+  ['WRP216', 'HIPER / WORMHOLE', 'COSENO WARP', 'AGUJERO LUZ', 'PASO HIPER', 'CURVA'],
+  ['FIN16', 'FINALE / 2000+', 'CORONA 2000', 'TITÁN HEX', 'SUPERNOVA PRO', 'APOTEOSIS']
+];
+const SE2K_ADJS = ['ALFA', 'BETA', 'GAMMA', 'DELTA', 'ÉTER', 'PULSO', 'CROMO', 'NEÓN', 'ORO', 'ÁRTICO', 'RUBÍ', 'VÍTREO', 'HIPER', 'SOLAR', 'ASTRAL', 'OMEGA'];
+const SE2K_SHAPES = ['HEX', 'ROMBO', 'CUADRO', 'PRISMA'];
+let se2kId = 1144;
+for (const [bank, cat, n0, n1, n2, n3] of SE2K_BANKS) {
+  const names = [n0, n1, n2, n3];
+  for (let i = 0; i < 16; i++) {
+    const base = names[i % 4];
+    const adj = SE2K_ADJS[i];
+    const sh = SE2K_SHAPES[i % 4];
+    EXTRA_GENERATORS_200.push({
+      id: se2kId,
+      bank,
+      code: `${bank}-${se2kId + 1}`,
+      name: `${base} ${adj}`,
+      shortName: `${base} ${adj}`,
+      category: cat,
+      description: `Visual 5 estrellas calibrado (${sh}): cobertura 16:9 total, pupila luminosa centrada y control de saturación anti-quemado.`
+    });
+    se2kId++;
+  }
+}const EXTRA_CURATED_LOOKS_200 = {};
+for (let id = 120; id < 2040; id++) {
   const bankIdx = Math.floor((id - 120) / 8);
   const presetPalettes = [
     [16, 20, 22, 14], // NEO
@@ -1644,7 +1725,7 @@ for (let id = 120; id < 1144; id++) {
     [27, 22, 14, 18]  // GBO16 B
   ];
   EXTRA_CURATED_LOOKS_200[id] = {
-    palettes: presetPalettes[bankIdx] || [20, 22, 24, 27],
+    palettes: presetPalettes[bankIdx % presetPalettes.length] || [20, 22, 24, 27],
     speed: [0.18, 0.38],
     scale: [0.24, 0.52],
     complexity: [0.32, 0.66],
@@ -3467,9 +3548,9 @@ for (const gen of GENERATORS) {
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (1144 LOOPS PRO)',
+    title: 'TODO EN AUTO (2040 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 1144 loops en 72 súper-familias (Dark Matters, Trazadores 3D, Templos, Blinders, Speed Tunnels, VJ Toolkit 2, Liquid 3D, Cosmos, Cyber Cubes, Láser Stage, Ferrofluid, Surface Map, Sacred Mandala, Hyper Tunnels, Electric Neon, Constellation y Gobo Minimal) ~18 horas sin repetir.',
+    desc: 'Recorre los 2040 loops en 128 súper-familias (incluyendo +896 visuales 5★ calibrados: Túneles LED, Stage Chevron, Vórtices, Vidrieras, Cristales, PCB, Galaxias, Hiper-Warp y Finale 2000+) ~32 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -3678,7 +3759,7 @@ for (const gen of GENERATORS) {
     id: 'MEGA_PACK_W15_64',
     icon: '🌀',
     title: 'OLEADA 15: HYPER TUNNELS, NEON, CONSTELLATION & GOBO (64)',
-    badge: 'NUEVO 1144',
+    badge: 'OLEADA 15',
     desc: '64 estilos únicos x16: HTN16 Hiper-Túneles Sci-Fi, ELN16 Neón Eléctrico, CST16 Constelaciones HUD y GBO16 Gobos/Minimal.',
     pool: 'WIZ_W15_64',
     mode: 'CLUB_DYNAMIC',
@@ -3688,6 +3769,66 @@ for (const gen of GENERATORS) {
     styleMode: 0,
     startGen: 1080,
     palettes: [16, 18, 20, 24, 27, 29]
+  },
+  {
+    id: 'MEGA_PACK_W16_19',
+    icon: '🚀',
+    title: 'OLEADAS 16–19: TÚNELES, STAGE, KALEIDO & RETRO (256)',
+    badge: '256 PRO',
+    desc: '256 loops 5★ x16: TNT16, STF16, VTX16, CHV16, MTR16, MOD16, PHN16, KLD16, ENF16, TMW16, PLY16, FTC16, BTM16, RTR16, RCS16 y VCT16.',
+    pool: 'WIZ_W16_19',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 1144,
+    palettes: [16, 18, 20, 24, 27, 29]
+  },
+  {
+    id: 'MEGA_PACK_W20_23',
+    icon: '💎',
+    title: 'OLEADAS 20–23: TURBINAS, VITRALES, FRACTALES & NEURAL (256)',
+    badge: '256 PRO',
+    desc: '256 loops 5★ x16: LQD16, TRB16, PYR16, PCB16, GLS16, CRY16, SLK16, CMT16, FRC16, DUP16, PTN16, CBZ16, STL16, D7016, GLT16 y NRN16.',
+    pool: 'WIZ_W20_23',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 1400,
+    palettes: [16, 18, 22, 24, 27, 29]
+  },
+  {
+    id: 'MEGA_PACK_W24_27',
+    icon: '✨',
+    title: 'OLEADAS 24–27: ORO, BOKEH, OCÉANO, SUBS & ILIUM (256)',
+    badge: '256 PRO',
+    desc: '256 loops 5★ x16: GLD16, BKH16, TRS16, AFT16, MCN16, OCN16, STRT16, IMP16, MLQ16, ORG216, RPL16, AMP16, BSK16, LBR16, ILR16 y CHK16.',
+    pool: 'WIZ_W24_27',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 1656,
+    palettes: [14, 16, 20, 24, 27, 29]
+  },
+  {
+    id: 'MEGA_PACK_W28_29',
+    icon: '👑',
+    title: 'OLEADAS 28–29: ESPEJOS, GALAXIAS, HEX & FINALE 2040 (128)',
+    badge: 'FINALE 2040',
+    desc: '128 loops 5★ showstopper: VJK16, MRR16, ENT16, SFT16, COS216, HEX216, WRP216 y FIN16 Corona 2000+.',
+    pool: 'WIZ_W28_29',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 1912,
+    palettes: [14, 16, 20, 22, 27, 29]
   },
   {
     id: 'PACK_48_LOOPS_248',
@@ -4217,7 +4358,63 @@ for (const gen of GENERATORS) {
   { id: 'G_HTN16', label: '🌀 HTN16 HYPER TUNNEL', title: '🌀 HTN16 HYPER TUNNEL (16): IRIS TRANSFORMER, EQ DORADO, VÓRTICE LAVA & HUD TÁCTICO', color: '#06b6d4', banks: ['HTN16'] },
   { id: 'G_ELN16', label: '⚡ ELN16 ELECTRIC NEON', title: '⚡ ELN16 ELECTRIC NEON (16): CINTAS PLASMA, CUBOS DISCO, DIPOLO & ÓRBITAS CROMO', color: '#ec4899', banks: ['ELN16'] },
   { id: 'G_CST16', label: '🛰️ CST16 CONSTELLATION', title: '🛰️ CST16 CONSTELLATION (16): MARCOS HUD CIAN-MAGENTA, PLEXUS 3D & ORBES EQ', color: '#2dd4bf', banks: ['CST16'] },
-  { id: 'G_GBO16', label: '🎞️ GBO16 GOBO & MINIMAL', title: '🎞️ GBO16 GOBO & MINIMAL (16): OBTURADORES ÓPTICOS, MANDALAS, MINIMAL & STACK', color: '#f8fafc', banks: ['GBO16'] }
+  { id: 'G_GBO16', label: '🎞️ GBO16 GOBO & MINIMAL', title: '🎞️ GBO16 GOBO & MINIMAL (16): OBTURADORES ÓPTICOS, MANDALAS, MINIMAL & STACK', color: '#f8fafc', banks: ['GBO16'] },
+  { id: 'G_TNT16', label: '💎 TNT16 TUNNEL TECH', title: '💎 TNT16 TUNNEL TECH (16): VITRALES DIAMANTE, GIRO TURBO & HEX LED', color: '#38bdf8', banks: ['TNT16'] },
+  { id: 'G_STF16', label: '🎛️ STF16 STAGE FLASH', title: '🎛️ STF16 STAGE FLASH (16): MUROS CHEVRON LED & ROMBOS ESCÉNICOS', color: '#a855f7', banks: ['STF16'] },
+  { id: 'G_VTX16', label: '🌪️ VTX16 PLASMA VORTEX', title: '🌪️ VTX16 PLASMA VORTEX (16): VÓRTICES CROMO, MAGMA & OJO CÓSMICO', color: '#f43f5e', banks: ['VTX16'] },
+  { id: 'G_CHV16', label: '⚡ CHV16 CHEVRON RIG', title: '⚡ CHV16 CHEVRON RIG (16): BÓVEDAS CHEVRON, PUENTES LÁSER & COMPÁS LED', color: '#22c55e', banks: ['CHV16'] },
+  { id: 'G_MTR16', label: '🏙️ MTR16 METROPOLIS', title: '🏙️ MTR16 METROPOLIS (16): TÚNELES URBANOS, CAÑONES NEÓN & RASCACIELOS', color: '#ef4444', banks: ['MTR16'] },
+  { id: 'G_MOD16', label: '🌊 MOD16 SURFACE EQ', title: '🌊 MOD16 SURFACE EQ (16): ONDAS ESPECTRO, CRESTAS SONORAS & MODULACIÓN', color: '#06b6d4', banks: ['MOD16'] },
+  { id: 'G_PHN16', label: '❄️ PHN16 PHOTON TRAIL', title: '❄️ PHN16 PHOTON TRAIL (16): COPO FOTÓN, FLOR NEÓN & ROTOR HEX', color: '#818cf8', banks: ['PHN16'] },
+  { id: 'G_KLD16', label: '🔮 KLD16 CRYSTAL KLD', title: '🔮 KLD16 CRYSTAL KLD (16): CALEIDOSCOPIOS BISELADOS, RUBÍ & PRISMA REAL', color: '#f59e0b', banks: ['KLD16'] },
+  { id: 'G_ENF16', label: '✨ ENF16 ENERGY FLOW', title: '✨ ENF16 ENERGY FLOW (16): ESPIRALES PLATA, CINTAS CROMO & MERCURIO', color: '#2dd4bf', banks: ['ENF16'] },
+  { id: 'G_TMW16', label: '⏱️ TMW16 TIME WARP', title: '⏱️ TMW16 TIME WARP (16): SALTO TEMPORAL, CRONO TÚNEL & PULSO LUZ', color: '#ec4899', banks: ['TMW16'] },
+  { id: 'G_PLY16', label: '🔷 PLY16 POLYFLOW 3D', title: '🔷 PLY16 POLYFLOW 3D (16): ALFOMBRA CRISTAL, FACETAS NEÓN & PRISMA', color: '#10b981', banks: ['PLY16'] },
+  { id: 'G_FTC16', label: '🌆 FTC16 FUTURE CITY', title: '🌆 FTC16 FUTURE CITY (16): BULEVAR HEX, TORRES CIAN & ARCO CYBER', color: '#0ea5e9', banks: ['FTC16'] },
+  { id: 'G_BTM16', label: '🥁 BTM16 BEAT MECH', title: '🥁 BTM16 BEAT MECH (16): SALA EQ, PULSO BAJO & MOTOR RÍTMICO', color: '#fb923c', banks: ['BTM16'] },
+  { id: 'G_RTR16', label: '🌅 RTR16 RETRO 80S', title: '🌅 RTR16 RETRO 80S (16): HORIZONTE SYNTHWAVE, SOL & CARRIL NEÓN', color: '#e879f9', banks: ['RTR16'] },
+  { id: 'G_RCS16', label: '♾️ RCS16 RECURSIVE', title: '♾️ RCS16 RECURSIVE (16): ABISMO ANIDADO, BUCLE INFINITO & GIRO AXIAL', color: '#eab308', banks: ['RCS16'] },
+  { id: 'G_VCT16', label: '🛰️ VCT16 VECTOR TECH', title: '🛰️ VCT16 VECTOR TECH (16): TRINCHERA HUD, TELEMETRÍA & LÁSER', color: '#3b82f6', banks: ['VCT16'] },
+  { id: 'G_LQD16', label: '💧 LQD16 LIQUID 8', title: '💧 LQD16 LIQUID 8 (16): BIOLUM ABISAL, SEDA ACUÁTICA & CÁUSTICA 3D', color: '#06b6d4', banks: ['LQD16'] },
+  { id: 'G_TRB16', label: '🌀 TRB16 TURBINE HUD', title: '🌀 TRB16 TURBINE HUD (16): TURBINAS IRIS, ROTOR SCI-FI & ANILLO JET', color: '#38bdf8', banks: ['TRB16'] },
+  { id: 'G_PYR16', label: '🔥 PYR16 PYRO CHAMBER', title: '🔥 PYR16 PYRO CHAMBER (16): CÁMARA FUEGO, TORMENTA BRASA & SOL ÍGNEO', color: '#f97316', banks: ['PYR16'] },
+  { id: 'G_PCB16', label: '🟩 PCB16 CIRCUIT 3D', title: '🟩 PCB16 CIRCUIT 3D (16): PLACA COBALTO, BUS DE DATOS & PUNTOS VÍA', color: '#4ade80', banks: ['PCB16'] },
+  { id: 'G_GLS16', label: '🪟 GLS16 STAINED GLASS', title: '🪟 GLS16 STAINED GLASS (16): VITRAL GÓTICO, ROMBO CRISTAL & CATEDRAL', color: '#c084fc', banks: ['GLS16'] },
+  { id: 'G_CRY16', label: '💎 CRY16 CRYSTAL CAVE', title: '💎 CRY16 CRYSTAL CAVE (16): GRUTA CRISTAL, ESQUIRLAS 3D & DIAMANTE', color: '#60a5fa', banks: ['CRY16'] },
+  { id: 'G_SLK16', label: '🎀 SLK16 SILK FILIGREE', title: '🎀 SLK16 SILK FILIGREE (16): FILIGRANA 3D, LAZOS & VELO ARMÓNICO', color: '#f472b6', banks: ['SLK16'] },
+  { id: 'G_CMT16', label: '✳️ CMT16 CYMATICS', title: '✳️ CMT16 CYMATICS (16): ONDA ESTACIONARIA, COPO SAGRADO & MANDALA', color: '#22d3ee', banks: ['CMT16'] },
+  { id: 'G_FRC16', label: '🧬 FRC16 FRACTAL TRAP', title: '🧬 FRC16 FRACTAL TRAP (16): ÓRBITA JULIA, TÚNEL FRACTAL & TRAMPA LUZ', color: '#a855f7', banks: ['FRC16'] },
+  { id: 'G_DUP16', label: '🔄 DUP16 DUPLICAXION', title: '🔄 DUP16 DUPLICAXION (16): GIROSCOPIO 3D, ANILLOS DOBLES & HEX MÚLTIPLE', color: '#facc15', banks: ['DUP16'] },
+  { id: 'G_PTN16', label: '🧩 PTN16 PATTERN TECH', title: '🧩 PTN16 PATTERN TECH (16): MOSAICO ESCHER, BALDOSA NEÓN & TRAMA TECH', color: '#fb7185', banks: ['PTN16'] },
+  { id: 'G_CBZ16', label: '🧊 CBZ16 CUBIZM VOXEL', title: '🧊 CBZ16 CUBIZM VOXEL (16): CAÑÓN VOXEL, BLOQUES BISEL & PILA LUZ', color: '#84cc16', banks: ['CBZ16'] },
+  { id: 'G_STL16', label: '🌌 STL16 STELLARIS', title: '🌌 STL16 STELLARIS (16): DISCO ACRECIÓN, NEBULOSA VELO & SUPERNOVA', color: '#6366f1', banks: ['STL16'] },
+  { id: 'G_D7016', label: '🪩 D7016 DISCO 70S', title: '🪩 D7016 DISCO 70S (16): SALA ESPEJO, PISTA NEÓN & REFLEJO DISCO', color: '#f43f5e', banks: ['D7016'] },
+  { id: 'G_GLT16', label: '📡 GLT16 GLITCH DATA', title: '📡 GLT16 GLITCH DATA (16): PASILLO DATA, SEÑAL RGB & PULSO CYBER', color: '#fb923c', banks: ['GLT16'] },
+  { id: 'G_NRN16', label: '🧠 NRN16 NEURAL NET', title: '🧠 NRN16 NEURAL NET (16): RED SINÁPTICA, AUTOPISTA AXÓN & NODO BIO', color: '#14b8a6', banks: ['NRN16'] },
+  { id: 'G_GLD16', label: '🏆 GLD16 GOLD LUXURY', title: '🏆 GLD16 GOLD LUXURY (16): TÚNEL DORADO, FIBONACCI ORO & CORONA LUZ', color: '#f59e0b', banks: ['GLD16'] },
+  { id: 'G_BKH16', label: '✨ BKH16 BOKEH SPIRAL', title: '✨ BKH16 BOKEH SPIRAL (16): ESPIRAL BOKEH, HALO PERLAS & HÉLICE', color: '#c084fc', banks: ['BKH16'] },
+  { id: 'G_TRS16', label: '🏗️ TRS16 STAGE TRUSS', title: '🏗️ TRS16 STAGE TRUSS (16): JAULA TRUSS, ARCO CABEZA & TORRE LÁSER', color: '#38bdf8', banks: ['TRS16'] },
+  { id: 'G_AFT16', label: '🌤️ AFT16 AFTERGLOW', title: '🌤️ AFT16 AFTERGLOW (16): RESPLANDOR, CÁMARA CALOR & CENTRO LUZ', color: '#fb923c', banks: ['AFT16'] },
+  { id: 'G_MCN16', label: '⚙️ MCN16 MECHANOID', title: '⚙️ MCN16 MECHANOID (16): IRIS HIDRÁULICO, COMPUERTA 3D & ENGRANAJE', color: '#60a5fa', banks: ['MCN16'] },
+  { id: 'G_OCN16', label: '🌊 OCN16 OCEAN VAULT', title: '🌊 OCN16 OCEAN VAULT (16): CÚPULA MARINA, TURQUESA 3D & CORRIENTE', color: '#2dd4bf', banks: ['OCN16'] },
+  { id: 'G_STRT16', label: '🌠 STRT16 STRATOSPHERE', title: '🌠 STRT16 STRATOSPHERE (16): CORREDOR LUZ, PISTA SUPERSON & HAZ', color: '#3b82f6', banks: ['STRT16'] },
+  { id: 'G_IMP16', label: '💥 IMP16 IMPAKT SHOCK', title: '💥 IMP16 IMPAKT SHOCK (16): ONDA CHOQUE, ANILLO BLAST & ESTALLIDO', color: '#f43f5e', banks: ['IMP16'] },
+  { id: 'G_MLQ16', label: '⚛️ MLQ16 MOLEQULAR', title: '⚛️ MLQ16 MOLEQULAR (16): ÓRBITA ATÓMICA, RED CRISTAL & PROTÓN 3D', color: '#34d399', banks: ['MLQ16'] },
+  { id: 'G_ORG216', label: '📄 ORG216 ORIGAMI 3D', title: '📄 ORG216 ORIGAMI 3D (16): ORIGAMI CHEVRON, PLIEGUE & BÓVEDA FACETA', color: '#e879f9', banks: ['ORG216'] },
+  { id: 'G_RPL16', label: '🫧 RPL16 RIPPLE OCEAN', title: '🫧 RPL16 RIPPLE OCEAN (16): OCÉANO ONDAS, ESPEJO LÍQUIDO & PULSO', color: '#818cf8', banks: ['RPL16'] },
+  { id: 'G_AMP16', label: '🫧 AMP16 AMORPHIX', title: '🫧 AMP16 AMORPHIX (16): BÓVEDA ORGÁNICA, PULSO BIO 3D & CORAL', color: '#4ade80', banks: ['AMP16'] },
+  { id: 'G_BSK16', label: '🔊 BSK16 BASS KICK', title: '🔊 BSK16 BASS KICK (16): MURO SUBWOOFER, MATRIZ VU 3D & BOMBOS LED', color: '#ef4444', banks: ['BSK16'] },
+  { id: 'G_LBR16', label: '🖌️ LBR16 LIGHT BRUSH', title: '🖌️ LBR16 LIGHT BRUSH (16): CALIGRAFÍA LUZ, TRAZO NEÓN & ANILLO', color: '#f472b6', banks: ['LBR16'] },
+  { id: 'G_ILR16', label: '🚄 ILR16 ILIUM RAIL', title: '🚄 ILR16 ILIUM RAIL (16): RAÍL ILIUM, PUERTA TURBO & PASAJE VELOZ', color: '#22d3ee', banks: ['ILR16'] },
+  { id: 'G_CHK16', label: '🪷 CHK16 CHAKRA LOTUS', title: '🪷 CHK16 CHAKRA LOTUS (16): LOTO CHAKRA, TEMPLO PRISMA & AURA COLOR', color: '#eab308', banks: ['CHK16'] },
+  { id: 'G_VJK16', label: '🎛️ VJK16 TOOLKIT 1', title: '🎛️ VJK16 TOOLKIT 1 (16): MALLA DEFORM, ROMBOS REBOTE & SALA LÍNEA', color: '#38bdf8', banks: ['VJK16'] },
+  { id: 'G_MRR16', label: '🪞 MRR16 MIRROR ROOM', title: '🪞 MRR16 MIRROR ROOM (16): SALA ESPEJOS, PLACAS CROMO & INFINITO', color: '#cbd5e1', banks: ['MRR16'] },
+  { id: 'G_ENT16', label: '🕸️ ENT16 ENTANGLED', title: '🕸️ ENT16 ENTANGLED (16): HILOS CUÁNTICOS, RED TRENZADA & MALLA', color: '#2dd4bf', banks: ['ENT16'] },
+  { id: 'G_SFT16', label: '💠 SFT16 DIAMOND RIG', title: '💠 SFT16 DIAMOND RIG (16): TORRE ROMBOS, ESTACA CRISTAL & MARCO LED', color: '#e879f9', banks: ['SFT16'] },
+  { id: 'G_COS216', label: '🌠 COS216 GALAXY WARP', title: '🌠 COS216 GALAXY WARP (16): GALAXIA GIRO, POZO GRAVEDAD & COSMOS', color: '#818cf8', banks: ['COS216'] },
+  { id: 'G_HEX216', label: '⬡ HEX216 HEX RADIOS', title: '⬡ HEX216 HEX RADIOS (16): PANAL RADIOS, HEX EXTRUIDO & ORO-HEX 3D', color: '#22d3ee', banks: ['HEX216'] },
+  { id: 'G_WRP216', label: '🕳️ WRP216 HYPER WARP', title: '🕳️ WRP216 HYPER WARP (16): COSENO WARP, AGUJERO LUZ & PASO HIPER', color: '#fb7185', banks: ['WRP216'] },
+  { id: 'G_FIN16', label: '👑 FIN16 2000 FINALE', title: '👑 FIN16 2000 FINALE (16): CORONA 2000, TITÁN HEX, SUPERNOVA & APOTEOSIS', color: '#fbbf24', banks: ['FIN16'] }
 ];const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];function getResolvedBankGroups() {
   const mappedBanks = new Set();
   const groups = [];
@@ -4593,7 +4790,7 @@ for (const gen of GENERATORS) {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
       loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 568)
-      lapTotalLoops: 1144,      // Total de loops en la vuelta actual (1144 en modo ALL)
+      lapTotalLoops: 2040,      // Total de loops en la vuelta actual (2040 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
@@ -35339,6 +35536,1053 @@ const EXTRA_SHADERS_CST_GBO = [
 ];
 
 
+// ==================== MODULE: js/shaders/generators_extra_33.glsl.js ====================
+/**
+ * AETHER-VJ: Extra Shaders Pack 33 — Waves 16..19 (Indices 1144..1399, +256 loops)
+ *   8 distinct 5★ full-frame GLSL ES 3.00 architectures calibrated against loop-ratings.default.json:
+ *   - Wave 16 (1144..1207): TNT16, STF16, VTX16, CHV16
+ *   - Wave 17 (1208..1271): MTR16, MOD16, PHN16, KLD16
+ *   - Wave 18 (1272..1335): ENF16, TMW16, PLY16, FTC16
+ *   - Wave 19 (1336..1399): BTM16, RTR16, RCS16, VCT16
+ *   Every shader enforces: full 16:9 coverage, centered glowing pupil, anti-whiteout filmic roll-off,
+ *   zero inverted smoothstep, guarded pow/div, zero reserved GLSL keywords.
+ *   All top-level identifiers prefixed w33_/W33_.
+ */
+
+const w33_f = (n) => Number(n).toFixed(4);
+const w33_tail = `
+  col = col / (1.0 + col * 0.44);
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+`;
+const w33_wrap = (body) => `${COMMON_GLSL_HEADER}\n${body}\n${w33_tail}\n}\n`;
+
+const w33_sdf = (sh, v, r) => {
+  if (sh === 0) return `sdHexagon(${v}, ${r})`;
+  if (sh === 1) return `sdDiamond(${v}, ${r})`;
+  if (sh === 2) return `sdSquare(${v}, ${r})`;
+  if (sh === 3) return `sdEquilateralTriangle(${v}, ${r} * 1.12)`;
+  if (sh === 4) return `sdRoundedBox(${v}, vec2(${r} * 0.90), ${r} * 0.22)`;
+  return `sdCircle(${v}, ${r})`;
+};
+
+const W33_ARCH = [
+  // 0: Stained LED Portal Tunnel (TNL/TNT16/GLS calibrated)
+  (p) => w33_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w33_f(p.spd)};
+  float rLen = max(length(uv), 0.001);
+  float ang = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w33_f(p.palA)});
+  vec3 cB = proPalette(${w33_f(p.palB)});
+  vec3 cC = proPalette(${w33_f(p.palC)});
+  float ambient = 0.09 + 0.16 * (0.5 + 0.5 * sin(ang * ${w33_f(p.folds)} + t * 0.8 - rLen * 2.5));
+  vec3 col = mix(cB, cA, exp(-rLen * 1.35)) * ambient;
+  float depthZ = ${w33_f(p.depth)} / max(rLen + 0.06, 0.06) + t * ${w33_f(p.dir * p.zSpd)};
+  vec2 tuv = vec2((ang + PI) / TAU * ${w33_f(p.cols)} + sin(depthZ * 0.35) * ${w33_f(p.twist)}, depthZ);
+  vec2 cid = floor(tuv);
+  vec2 cell = fract(tuv) - 0.5;
+  float tileD = ${w33_sdf(p.shape, 'cell', '0.39')};
+  vec2 grad = vec2(dFdx(tileD), dFdy(tileD));
+  float h = hash21(cid);
+  vec3 tc = mix(cA, mix(cB, cC, h), 0.5 + 0.5 * sin(depthZ * 0.45 + cid.x * 0.3));
+  vec3 bev = shadeBevelShape(tileD, grad, 0.06, tc * 0.18, tc, 0.82);
+  float led = (1.0 - smoothstep(0.08, 0.24, length(fract(cell * 2.0) - 0.5))) * flatFill(tileD);
+  float rim = 1.0 - smoothstep(0.006, 0.045, abs(tileD));
+  float env = smoothstep(0.08, 0.42, rLen);
+  col += (bev * (0.45 + 0.55 * h) + tc * (led * 0.34 + rim * 0.65)) * env * (0.78 + 0.34 * uBeatPulse);
+  float ring = abs(fract(depthZ * 0.25) - 0.5);
+  col += mix(cA, cC, 0.5) * (1.0 - smoothstep(0.02, 0.09, ring)) * env * 0.38;
+  col += mix(cA, cC, 0.35) * exp(-rLen * 3.1) * (0.72 + 0.42 * uBeatPulse);
+  col += cB * exp(-rLen * 7.5) * 0.55;`),
+
+  // 1: Curved Concert LED Chevron Stage Wall (RIG/STF16 calibrated)
+  (p) => w33_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w33_f(p.spd)};
+  vec2 ap = vec2(abs(uv.x), uv.y);
+  float curve = 1.0 + 0.22 * uv.x * uv.x;
+  vec2 wp = vec2(uv.x * (1.0 + 0.18 * abs(uv.y)), uv.y * curve);
+  vec3 cA = proPalette(${w33_f(p.palA)});
+  vec3 cB = proPalette(${w33_f(p.palB)});
+  vec3 cC = proPalette(${w33_f(p.palC)});
+  vec2 g = wp * ${w33_f(p.cols * 0.65 + 4.0)} * mix(0.82, 1.24, uScale);
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  float chev = abs(ap.x * ${w33_f(0.8 + p.twist * 0.8)} + uv.y * ${w33_f(p.dir * 0.9)} - t * ${w33_f(p.zSpd * 0.7)});
+  float wave = pow(max(0.5 + 0.5 * sin(chev * ${w33_f(p.folds * 1.4)}), 0.0001), 2.2);
+  float dotM = 1.0 - smoothstep(0.18, 0.38, length(f));
+  float panelD = sdRoundedBox(f, vec2(0.40), 0.05);
+  vec3 ledCol = mix(cA, cB, 0.5 + 0.5 * sin(cid.y * 0.25 - t));
+  vec3 col = mix(cB, cA, 0.4) * 0.11 + ledCol * (dotM * (0.28 + 0.85 * wave) + flatFill(panelD) * wave * 0.32);
+  float w = mix(0.008, 0.022, uThickness);
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float z = fract(fi / 6.0 + t * ${w33_f(p.zSpd * 0.22)});
+    float rad = 0.14 * exp(z * 2.35);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.82, 1.0, z));
+    col += renderNeonTube(abs(${w33_sdf(p.shape, 'uv', 'rad')}), w, mix(cA, cC, z)) * env * 0.48;
+  }
+  col += mix(cA, cC, 0.4) * exp(-length(uv) * 2.8) * (0.68 + 0.40 * uBeatPulse);`),
+
+  // 2: Chromatic Swirling Plasma Vortex (VTX16/WRM calibrated)
+  (p) => w33_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w33_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w33_f(p.palA)});
+  vec3 cB = proPalette(${w33_f(p.palB)});
+  vec3 cC = proPalette(${w33_f(p.palC)});
+  float sw = a + ${w33_f(p.twist * 2.2)} * log(r + 0.12) - t * ${w33_f(p.dir * 0.65)};
+  vec2 wp = vec2(cos(sw), sin(sw)) * r * ${w33_f(2.2 + p.cols * 0.12)};
+  float n1 = proFbm(wp + vec2(t * 0.25, -t * 0.18));
+  float n2 = proFbm(wp * 1.7 + vec2(n1 * 1.8, -t * 0.28));
+  float arms = pow(max(0.5 + 0.5 * sin(sw * ${w33_f(p.folds)} + n1 * 3.8), 0.0001), 2.4);
+  float rings = 0.5 + 0.5 * sin(${w33_f(p.depth * 3.5)} / (r + 0.14) - t * ${w33_f(p.zSpd * 1.8)});
+  vec3 vc = mix(cA, mix(cB, cC, n2), arms);
+  vec3 col = vc * (0.20 + 0.72 * arms * (0.55 + 0.45 * n2) + 0.34 * rings * (1.0 - smoothstep(0.05, 1.4, r)));
+  col += renderNeonTube(abs(r - (0.30 + 0.12 * sin(a * ${w33_f(p.folds)} + t))), mix(0.006, 0.018, uThickness), cC) * 0.42;
+  col += mix(cA, cC, 0.5) * exp(-r * 2.9) * (0.78 + 0.42 * uBeatPulse);
+  col += cA * exp(-r * 6.5) * 0.52;`),
+
+  // 3: Architectural Metropolis / Skyline Canyon Tunnel (MTR16/FTC16 calibrated)
+  (p) => w33_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w33_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w33_f(p.palA)});
+  vec3 cB = proPalette(${w33_f(p.palB)});
+  vec3 cC = proPalette(${w33_f(p.palC)});
+  float sides = ${w33_f(Math.max(4, p.folds))};
+  float sec = TAU / sides;
+  float ma = abs(mod(a + t * ${w33_f(p.dir * 0.08)}, sec) - sec * 0.5);
+  float polyR = max(cos(ma) * r, 0.001);
+  vec2 cuv = vec2(a / TAU * ${w33_f(p.cols * 1.4)}, ${w33_f(p.depth * 1.1)} / (polyR + 0.05) + t * ${w33_f(p.zSpd * 1.6)});
+  vec2 cid = floor(cuv);
+  vec2 f = fract(cuv) - 0.5;
+  float h = hash21(cid);
+  float bldg = flatFill(sdRoundedBox(f, vec2(0.36 + 0.08 * h, 0.34), 0.03));
+  float win = step(0.35, fract(f.x * 3.0)) * step(0.40, fract(f.y * 4.0)) * bldg;
+  float trim = 1.0 - smoothstep(0.01, 0.06, abs(sdSquare(f, 0.40)));
+  vec3 wallC = mix(cB * 0.28, cA, 0.25 + 0.75 * h);
+  float env = smoothstep(0.06, 0.38, polyR);
+  vec3 col = mix(cB, cA, exp(-r * 1.4)) * 0.14;
+  col += (wallC * bldg * (0.45 + 0.55 * (0.5 + f.y)) + mix(cA, cC, h) * (win * 0.58 + trim * 0.55)) * env;
+  col += mix(cC, cA, 0.4) * exp(-r * 3.2) * (0.78 + 0.42 * uBeatPulse);`),
+
+  // 4: 3D Audio-Reactive Surface Modulation & EQ Wave Ridges (MOD16/BTM16 calibrated)
+  (p) => w33_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w33_f(p.spd)};
+  vec3 cA = proPalette(${w33_f(p.palA)});
+  vec3 cB = proPalette(${w33_f(p.palB)});
+  vec3 cC = proPalette(${w33_f(p.palC)});
+  float r = length(uv);
+  vec3 col = mix(cB, cA, exp(-r * 1.3)) * 0.13;
+  float w = mix(0.004, 0.012, uThickness);
+  float rows = ${w33_f(Math.min(12, Math.max(7, p.cols)))};
+  for (int i = 0; i < 11; i++) {
+    float fi = float(i);
+    float u = fi / 10.0;
+    float yBase = mix(-0.78, 0.78, u);
+    float freq = ${w33_f(2.6 + p.twist * 2.2)} + fi * 0.32;
+    float amp = (0.09 + 0.07 * sin(fi + t)) * (0.72 + 0.58 * uAudioFFT.x);
+    float wave = yBase + amp * sin(uv.x * freq + t * ${w33_f(p.dir * 1.4)} + fi * 0.65)
+               + 0.04 * cos(uv.x * (freq * 1.9) - t * 1.1);
+    float d = abs(uv.y - wave);
+    vec3 lc = mix(cA, mix(cB, cC, u), 0.5 + 0.5 * sin(uv.x * 1.5 + fi));
+    float fill = (1.0 - smoothstep(0.0, 0.12, max(wave - uv.y, 0.0))) * step(uv.y, wave);
+    col += lc * (fill * 0.14 + (1.0 - smoothstep(0.002, w * 2.4, d)) * 0.72);
+  }
+  vec2 eqG = vec2(uv.x * rows * 1.4, uv.y * 4.5);
+  float eqBar = hash11(floor(eqG.x));
+  float eqM = step(abs(fract(eqG.x) - 0.5), 0.30) * (1.0 - smoothstep(0.0, 0.08, abs(uv.y) - (0.08 + 0.32 * eqBar * (0.7 + 0.5 * uAudioFFT.y))));
+  col += mix(cB, cC, eqBar) * eqM * 0.24;
+  col += mix(cA, cC, 0.35) * exp(-r * 3.1) * (0.65 + 0.38 * uBeatPulse);`),
+
+  // 5: Cymatic Kaleidoscope & Beveled Crystal Mandala (PHN16/KLD16 calibrated)
+  (p) => w33_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w33_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w33_f(p.palA)});
+  vec3 cB = proPalette(${w33_f(p.palB)});
+  vec3 cC = proPalette(${w33_f(p.palC)});
+  float folds = ${w33_f(Math.max(5, p.folds))};
+  float sec = TAU / folds;
+  float ma = abs(mod(a + t * ${w33_f(p.dir * 0.14)}, sec) - sec * 0.5);
+  vec2 kp = vec2(cos(ma), sin(ma)) * r * mix(0.84, 1.24, uScale);
+  vec3 col = mix(cB, cA, exp(-r * 1.4)) * 0.12;
+  float w = mix(0.004, 0.013, uThickness);
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float rad = 0.18 + fi * 0.15 + 0.03 * sin(t * 1.2 + fi);
+    vec2 qp = kp * rot2D(fi * ${w33_f(p.twist * 0.45)} + sin(t * 0.35) * 0.22);
+    float dS = ${w33_sdf(p.shape, 'qp', 'rad')};
+    vec2 grad = vec2(dFdx(dS), dFdy(dS));
+    vec3 lc = mix(cA, mix(cB, cC, fi / 5.0), 0.5 + 0.5 * cos(fi + t * 0.5));
+    col += shadeBevelShape(abs(dS) - 0.032, grad, 0.024, lc * 0.20, lc, 0.85) * 0.42;
+    col += renderNeonTube(abs(dS), w, lc) * 0.45;
+  }
+  float cym = abs(sin(kp.x * 16.0 - t) * cos(kp.y * 16.0 + t * 0.8));
+  col += cC * (1.0 - smoothstep(0.02, 0.14, cym)) * 0.32;
+  col += mix(cA, cC, 0.5) * exp(-r * 3.0) * (0.76 + 0.40 * uBeatPulse);`),
+
+  // 6: Glossy Energy Flow Ribbons & Chromatic Warp (ENF16/TMW16 calibrated)
+  (p) => w33_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w33_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w33_f(p.palA)});
+  vec3 cB = proPalette(${w33_f(p.palB)});
+  vec3 cC = proPalette(${w33_f(p.palC)});
+  vec2 warp = vec2(
+    sin(uv.y * ${w33_f(2.4 + p.twist)} + t * ${w33_f(p.dir * 0.8)}),
+    cos(uv.x * ${w33_f(2.4 + p.twist)} - t * 0.65)
+  ) * 0.24;
+  vec2 qp = uv + warp;
+  float qr = max(length(qp), 0.001);
+  float z = ${w33_f(p.depth * 1.4)} / (qr + 0.09) + t * ${w33_f(p.zSpd * 1.7)};
+  float rib = sin(z * 3.2 + sin(a * ${w33_f(p.folds)} + t * 0.7) * 1.6);
+  float spec = pow(max(0.5 + 0.5 * rib, 0.0001), 4.0);
+  float sheen = pow(max(abs(cos(z * 3.2 - a * 2.0)), 0.0001), 10.0);
+  vec3 base = mix(cA, mix(cB, cC, 0.5 + 0.5 * sin(z * 0.55 + a)), 0.5 + 0.5 * rib);
+  vec3 col = base * (0.18 + 0.82 * spec) + mix(base, cC, 0.5) * sheen * 0.48;
+  float streaks = pow(max(0.5 + 0.5 * sin(a * ${w33_f(p.cols * 2.0)} + t), 0.0001), 8.0) * smoothstep(0.16, 0.85, r);
+  col += mix(cA, cC, 0.5) * streaks * 0.55;
+  col += mix(cA, cC, 0.4) * exp(-r * 2.9) * (0.78 + 0.42 * uBeatPulse);`),
+
+  // 7: Synthwave Retro Horizon / Recursive Vector Corridor (RTR16/RCS16/VCT16/PLY16 calibrated)
+  (p) => w33_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w33_f(p.spd)};
+  vec3 cA = proPalette(${w33_f(p.palA)});
+  vec3 cB = proPalette(${w33_f(p.palB)});
+  vec3 cC = proPalette(${w33_f(p.palC)});
+  float r = length(uv);
+  float py = max(abs(uv.y) + 0.04, 0.04);
+  vec2 g = vec2(uv.x / py * ${w33_f(0.8 + p.twist * 0.5)}, ${w33_f(p.depth * 0.75)} / py + t * ${w33_f(p.dir * p.zSpd * 1.9)});
+  vec2 gf = abs(fract(g) - 0.5);
+  float gridL = 1.0 - smoothstep(0.015, 0.085, min(gf.x, gf.y));
+  float horizMask = smoothstep(0.02, 0.24, abs(uv.y));
+  vec3 col = mix(cB, cA, exp(-abs(uv.y) * 2.5)) * 0.16;
+  col += mix(cA, cB, 0.5 + 0.5 * sin(g.y * 0.45)) * gridL * horizMask * 0.85;
+  float sunD = length(uv) - 0.34;
+  float stripes = step(0.18, fract((uv.y + 0.34) * 9.0 - t * 0.35));
+  vec3 sunC = mix(cC, cA, clamp(uv.y * 2.0 + 0.5, 0.0, 1.0));
+  col += sunC * flatFill(sunD) * mix(1.0, stripes, 1.0 - smoothstep(-0.25, 0.06, uv.y)) * 0.82;
+  float w = mix(0.005, 0.014, uThickness);
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float z = fract(fi / 6.0 + t * ${w33_f(p.zSpd * 0.26)});
+    float rad = 0.12 * exp(z * 2.45);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
+    col += renderNeonTube(abs(${w33_sdf(p.shape, 'uv', 'rad')}), w, mix(cA, cC, z)) * env * 0.44;
+  }
+  col += cC * exp(-r * 3.0) * (0.68 + 0.36 * uBeatPulse);`)
+];
+
+const W33_BANK_SPECS = [
+  // Wave 16 (1144..1207)
+  { arch: 0, basePal: 0.52, spd: 0.46, depth: 0.90, folds: 6, cols: 14, shapes: [1, 0, 2, 4] }, // TNT16
+  { arch: 1, basePal: 0.72, spd: 0.48, depth: 0.85, folds: 5, cols: 10, shapes: [1, 2, 0, 3] }, // STF16
+  { arch: 2, basePal: 0.86, spd: 0.44, depth: 0.95, folds: 6, cols: 12, shapes: [5, 0, 1, 2] }, // VTX16
+  { arch: 1, basePal: 0.42, spd: 0.52, depth: 0.92, folds: 8, cols: 12, shapes: [3, 1, 0, 4] }, // CHV16
+  // Wave 17 (1208..1271)
+  { arch: 3, basePal: 0.96, spd: 0.46, depth: 0.95, folds: 6, cols: 12, shapes: [2, 4, 0, 1] }, // MTR16
+  { arch: 4, basePal: 0.58, spd: 0.48, depth: 0.85, folds: 6, cols: 10, shapes: [0, 2, 1, 5] }, // MOD16
+  { arch: 5, basePal: 0.68, spd: 0.42, depth: 0.90, folds: 8, cols: 12, shapes: [1, 0, 3, 5] }, // PHN16
+  { arch: 5, basePal: 0.14, spd: 0.44, depth: 0.92, folds: 6, cols: 14, shapes: [0, 1, 4, 2] }, // KLD16
+  // Wave 18 (1272..1335)
+  { arch: 6, basePal: 0.48, spd: 0.46, depth: 0.90, folds: 5, cols: 10, shapes: [5, 0, 4, 1] }, // ENF16
+  { arch: 6, basePal: 0.82, spd: 0.54, depth: 1.05, folds: 7, cols: 14, shapes: [2, 1, 0, 5] }, // TMW16
+  { arch: 5, basePal: 0.34, spd: 0.45, depth: 0.88, folds: 7, cols: 12, shapes: [3, 0, 1, 2] }, // PLY16
+  { arch: 3, basePal: 0.54, spd: 0.50, depth: 1.00, folds: 8, cols: 14, shapes: [0, 2, 4, 1] }, // FTC16
+  // Wave 19 (1336..1399)
+  { arch: 4, basePal: 0.06, spd: 0.52, depth: 0.90, folds: 5, cols: 11, shapes: [2, 4, 1, 0] }, // BTM16
+  { arch: 7, basePal: 0.88, spd: 0.46, depth: 0.92, folds: 6, cols: 10, shapes: [2, 1, 3, 0] }, // RTR16
+  { arch: 0, basePal: 0.24, spd: 0.48, depth: 0.98, folds: 8, cols: 16, shapes: [0, 2, 3, 1] }, // RCS16
+  { arch: 7, basePal: 0.60, spd: 0.50, depth: 0.96, folds: 5, cols: 12, shapes: [1, 2, 0, 4] }  // VCT16
+];
+const EXTRA_SHADERS_W16_W19 = [];
+for (let bi = 0; bi < W33_BANK_SPECS.length; bi++) {
+  const b = W33_BANK_SPECS[bi];
+  for (let i = 0; i < 16; i++) {
+    // Mix secondary architectures inside each 16-loop bank so nothing feels repetitive
+    const archIdx = (i % 4 === 3) ? ((b.arch + 2 + (i >> 2)) % W33_ARCH.length) : b.arch;
+    const params = {
+      palA: (b.basePal + i * 0.055) % 1.0,
+      palB: (b.basePal + 0.31 + i * 0.043) % 1.0,
+      palC: (b.basePal + 0.62 + i * 0.037) % 1.0,
+      spd: b.spd + (i % 5) * 0.032,
+      zSpd: 0.85 + (i % 6) * 0.14,
+      dir: (i % 2 === 0) ? 1.0 : -1.0,
+      depth: b.depth + (i % 4) * 0.12,
+      folds: b.folds + (i % 4),
+      cols: b.cols + (i % 5) * 2,
+      twist: 0.25 + (i % 7) * 0.18,
+      shape: b.shapes[i % 4]
+    };
+    EXTRA_SHADERS_W16_W19.push(W33_ARCH[archIdx](params));
+  }
+}
+
+
+// ==================== MODULE: js/shaders/generators_extra_34.glsl.js ====================
+/**
+ * AETHER-VJ: Extra Shaders Pack 34 — Waves 20..23 (Indices 1400..1655, +256 loops)
+ *   8 distinct 5★ full-frame GLSL ES 3.00 architectures calibrated against loop-ratings.default.json:
+ *   - Wave 20 (1400..1463): LQD16, TRB16, PYR16, PCB16
+ *   - Wave 21 (1464..1527): GLS16, CRY16, SLK16, CMT16
+ *   - Wave 22 (1528..1591): FRC16, DUP16, PTN16, CBZ16
+ *   - Wave 23 (1592..1655): STL16, D7016, GLT16, NRN16
+ *   All top-level identifiers prefixed w34_/W34_.
+ */
+
+const w34_f = (n) => Number(n).toFixed(4);
+const w34_tail = `
+  col = col / (1.0 + col * 0.44);
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+`;
+const w34_wrap = (body) => `${COMMON_GLSL_HEADER}\n${body}\n${w34_tail}\n}\n`;
+
+const w34_sdf = (sh, v, r) => {
+  if (sh === 0) return `sdHexagon(${v}, ${r})`;
+  if (sh === 1) return `sdDiamond(${v}, ${r})`;
+  if (sh === 2) return `sdSquare(${v}, ${r})`;
+  if (sh === 3) return `sdEquilateralTriangle(${v}, ${r} * 1.12)`;
+  if (sh === 4) return `sdRoundedBox(${v}, vec2(${r} * 0.90), ${r} * 0.22)`;
+  return `sdCircle(${v}, ${r})`;
+};
+
+const W34_ARCH = [
+  // 0: Bioluminescent Caustic Liquid Tunnel (LQD16 calibrated)
+  (p) => w34_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w34_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w34_f(p.palA)});
+  vec3 cB = proPalette(${w34_f(p.palB)});
+  vec3 cC = proPalette(${w34_f(p.palC)});
+  vec2 tuv = vec2(a / TAU * ${w34_f(p.folds * 2.0)}, ${w34_f(p.depth)} / (r + 0.09) + t * ${w34_f(p.dir * p.zSpd)});
+  float n1 = snoise2D(tuv * 1.35 + vec2(t * 0.22, -t * 0.16));
+  float n2 = snoise2D(tuv * 2.25 + vec2(n1 * 1.4, t * 0.28));
+  float caus = pow(max(1.0 - abs(n1 + n2 * 0.6) * 1.15, 0.0001), 3.0);
+  float depthFade = smoothstep(0.06, 0.42, r);
+  vec3 col = mix(cB, cA, exp(-r * 1.3)) * 0.14;
+  col += mix(cA, mix(cB, cC, caus), 0.5 + 0.5 * n1) * (0.28 + 0.95 * caus) * depthFade;
+  col += mix(cA, cC, 0.45) * exp(-r * 3.0) * (0.76 + 0.40 * uBeatPulse);`),
+
+  // 1: Counter-Rotating Jet Turbine HUD Iris Tunnel (5★ TNL/TRB16 calibrated)
+  (p) => w34_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w34_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w34_f(p.palA)});
+  vec3 cB = proPalette(${w34_f(p.palB)});
+  vec3 cC = proPalette(${w34_f(p.palC)});
+  vec3 col = mix(cB, cA, exp(-r * 1.4)) * 0.13;
+  float w = mix(0.004, 0.012, uThickness);
+  for (int i = 0; i < 8; i++) {
+    float fi = float(i);
+    float z = fract(fi / 8.0 + t * ${w34_f(p.dir * p.zSpd * 0.24)});
+    float rad = 0.11 * exp(z * 2.55);
+    float spin = t * ${w34_f(0.28 + p.twist * 0.35)} * ((mod(fi, 2.0) < 0.5) ? 1.0 : -1.0);
+    float seg = step(0.18, sin((a + spin) * ${w34_f(p.folds * 2.0)} + fi));
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
+    float dRing = abs(${w34_sdf(p.shape, 'uv * rot2D(spin * 0.4)', 'rad')});
+    vec3 lc = mix(cA, mix(cB, cC, z), 0.5 + 0.5 * mod(fi, 2.0));
+    col += renderNeonTube(dRing, w, lc) * (0.28 + 0.72 * seg) * env * 0.72;
+  }
+  float spoke = pow(max(0.5 + 0.5 * sin(a * ${w34_f(p.folds * 2.0)} + t * 0.6), 0.0001), 10.0) * smoothstep(0.18, 0.65, r);
+  col += cC * spoke * 0.42;
+  col += mix(cA, cC, 0.4) * exp(-r * 3.1) * (0.82 + 0.42 * uBeatPulse);`),
+
+  // 2: 4-Way Volumetric Fire & Ember Vortex Chamber (PYR16 calibrated)
+  (p) => w34_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w34_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = mix(vec3(1.0, 0.22, 0.05), proPalette(${w34_f(p.palA)}), 0.38);
+  vec3 cB = mix(vec3(1.0, 0.68, 0.12), proPalette(${w34_f(p.palB)}), 0.35);
+  vec3 cC = proPalette(${w34_f(p.palC)});
+  float folds = ${w34_f(Math.max(4, p.folds))};
+  float ma = abs(mod(a + t * ${w34_f(p.dir * 0.22)}, TAU / folds) - PI / folds);
+  vec2 kp = vec2(cos(ma), sin(ma)) * r * 2.8;
+  float flame = proFbm(vec2(kp.x - t * ${w34_f(p.zSpd * 0.8)}, kp.y * 1.6));
+  float jet = exp(-abs(kp.y) * (3.2 + 2.2 * (1.0 - flame))) * (0.45 + 0.85 * flame);
+  vec3 col = mix(cA, cB, clamp(flame * 1.3, 0.0, 1.0)) * (0.14 + jet * 1.15);
+  float ember = pow(max(sin(kp.x * 22.0 - t * 3.5) * cos(kp.y * 18.0), 0.0001), 6.0);
+  col += mix(cB, cC, 0.35) * ember * 0.55;
+  col += mix(cB, cC, 0.3) * exp(-r * 2.8) * (0.80 + 0.45 * uBeatPulse);`),
+
+  // 3: Glowing Cobalt/Emerald PCB Circuit Trace Tunnel (5★ GOB16-PCB/PCB16 calibrated)
+  (p) => w34_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w34_f(p.spd)};
+  float r = max(max(abs(uv.x), abs(uv.y)), 0.06);
+  vec2 cuv = vec2((abs(uv.x) > abs(uv.y) ? uv.y : uv.x) / r * ${w34_f(p.cols * 0.45 + 2.0)}, ${w34_f(p.depth)} / r + t * ${w34_f(p.dir * p.zSpd * 1.4)});
+  vec2 cid = floor(cuv);
+  vec2 f = fract(cuv) - 0.5;
+  float h = hash21(cid);
+  vec3 cA = proPalette(${w34_f(p.palA)});
+  vec3 cB = proPalette(${w34_f(p.palB)});
+  vec3 cC = proPalette(${w34_f(p.palC)});
+  float tr = (h > 0.5) ? abs(f.x - f.y) : abs(f.x + f.y);
+  float line = 1.0 - smoothstep(0.02, 0.08, tr);
+  float via = 1.0 - smoothstep(0.07, 0.14, length(f));
+  float pulse = 0.4 + 0.6 * sin(cuv.y * 1.4 - t * 3.2 + h * 6.0);
+  float env = smoothstep(0.08, 0.35, r);
+  vec3 tc = mix(cA, cB, h);
+  vec3 col = mix(cB, cA, exp(-length(uv) * 1.4)) * 0.12;
+  col += (tc * (line * 0.72 + via * 0.85) * pulse + cC * (1.0 - smoothstep(0.02, 0.06, min(abs(f.x) - 0.44, abs(f.y) - 0.44))) * 0.18) * env;
+  col += mix(cA, cC, 0.45) * exp(-length(uv) * 3.2) * (0.76 + 0.42 * uBeatPulse);`),
+
+  // 4: Gothic Stained-Glass Diamond/Hex Cathedral Tunnel (5★ HYT16-VIDRIERA/GLS16 calibrated)
+  (p) => w34_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w34_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w34_f(p.palA)});
+  vec3 cB = proPalette(${w34_f(p.palB)});
+  vec3 cC = proPalette(${w34_f(p.palC)});
+  vec2 tuv = vec2(a / TAU * ${w34_f(p.folds * 2.0)}, ${w34_f(p.depth * 0.9)} / (r + 0.07) + t * ${w34_f(p.dir * p.zSpd * 1.25)});
+  vec2 cid = floor(tuv);
+  vec2 f = fract(tuv) - 0.5;
+  float dPan = sdDiamond(f, 0.44);
+  vec2 grad = vec2(dFdx(dPan), dFdy(dPan));
+  float h = hash21(cid);
+  vec3 glass = mix(cA, mix(cB, cC, h), 0.5 + 0.5 * sin(cid.y * 0.4 + cid.x * 0.7));
+  vec3 col = mix(cB, cA, exp(-r * 1.3)) * 0.12;
+  float glow = smoothstep(0.06, 0.34, r);
+  col += (shadeBevelShape(dPan, grad, 0.06, glass * 0.25, glass, 0.88) * 0.85 + glass * (1.0 - smoothstep(0.01, 0.06, abs(dPan))) * 0.65) * glow;
+  col += mix(cC, cA, 0.45) * exp(-r * 2.9) * (0.82 + 0.40 * uBeatPulse);`),
+
+  // 5: 3D Layered Luminous Silk Filigree Ribbons (5★ ORG16-FILIGRANA/SLK16 calibrated)
+  (p) => w34_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w34_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w34_f(p.palA)});
+  vec3 cB = proPalette(${w34_f(p.palB)});
+  vec3 cC = proPalette(${w34_f(p.palC)});
+  vec3 col = mix(cB, cA, exp(-r * 1.35)) * 0.12;
+  float w = mix(0.003, 0.009, uThickness);
+  for (int i = 0; i < 8; i++) {
+    float fi = float(i);
+    float curve = 0.18 + fi * 0.088 + 0.075 * sin(a * ${w34_f(p.folds)} + t * ${w34_f(p.dir * 0.9)} + fi * 0.85)
+                + 0.045 * cos(a * ${w34_f(p.folds + 2)} - t * 0.7 + fi);
+    float d = abs(r - curve);
+    vec3 lc = mix(cA, mix(cB, cC, fi / 7.0), 0.5 + 0.5 * sin(a * 2.0 + fi));
+    col += renderNeonTube(d, w, lc) * 0.46;
+  }
+  col += mix(cA, cC, 0.45) * exp(-r * 3.0) * (0.72 + 0.40 * uBeatPulse);`),
+
+  // 6: Orbit-Trap Fractal Luminous Tunnel (FRC16/DUP16 calibrated)
+  (p) => w34_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w34_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  vec3 cA = proPalette(${w34_f(p.palA)});
+  vec3 cB = proPalette(${w34_f(p.palB)});
+  vec3 cC = proPalette(${w34_f(p.palC)});
+  vec2 z = uv * mix(1.05, 1.65, uScale);
+  vec2 c = vec2(${w34_f(0.32 * Math.cos(p.palA * 6.283))}, ${w34_f(0.32 * Math.sin(p.palB * 6.283))}) + 0.08 * vec2(sin(t * 0.35), cos(t * 0.28));
+  float trap = 1e5;
+  for (int i = 0; i < 8; i++) {
+    z = vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y) + c;
+    trap = min(trap, min(abs(length(z) - 0.85), abs(z.x * z.y) * 1.4));
+    if (dot(z, z) > 16.0) break;
+  }
+  float glow = exp(-trap * 4.5);
+  vec3 fc = mix(cA, mix(cB, cC, clamp(glow, 0.0, 1.0)), clamp(log(max(length(z), 0.1)) * 0.35, 0.0, 1.0));
+  vec3 col = mix(cB, cA, exp(-r * 1.3)) * 0.12 + fc * (0.24 + 0.95 * glow);
+  col += mix(cA, cC, 0.45) * exp(-r * 3.1) * (0.72 + 0.38 * uBeatPulse);`),
+
+  // 7: 3D Synaptic Axon Web & Chromatic Data Corridor (NRN16/GLT16/D7016/CBZ16 calibrated)
+  (p) => w34_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w34_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w34_f(p.palA)});
+  vec3 cB = proPalette(${w34_f(p.palB)});
+  vec3 cC = proPalette(${w34_f(p.palC)});
+  vec2 tuv = vec2(a / TAU * ${w34_f(p.cols)}, ${w34_f(p.depth * 1.1)} / (r + 0.08) + t * ${w34_f(p.dir * p.zSpd * 1.35)});
+  vec2 cid = floor(tuv);
+  vec2 f = fract(tuv) - 0.5;
+  vec2 pt = (hash22(cid) - 0.5) * 0.52;
+  float node = exp(-length(f - pt) * 14.0);
+  float pulse = 0.45 + 0.55 * sin(cid.y * 0.9 - t * 3.0 + hash21(cid) * 6.0);
+  vec2 gf = abs(f);
+  float axon = 1.0 - smoothstep(0.015, 0.075, min(abs(f.x - pt.x), abs(f.y - pt.y)));
+  float frameD = 1.0 - smoothstep(0.01, 0.055, min(abs(gf.x - 0.46), abs(gf.y - 0.46)));
+  float env = smoothstep(0.07, 0.36, r);
+  vec3 col = mix(cB, cA, exp(-r * 1.35)) * 0.14;
+  col += (mix(cA, cC, pulse) * node * 1.1 + mix(cB, cA, pulse) * axon * 0.48 + cC * frameD * 0.22) * env;
+  col += mix(cA, cC, 0.45) * exp(-r * 3.0) * (0.78 + 0.42 * uBeatPulse);`)
+];
+
+const W34_BANK_SPECS = [
+  // Wave 20 (1400..1463)
+  { arch: 0, basePal: 0.48, spd: 0.44, depth: 0.92, folds: 5, cols: 12, shapes: [5, 0, 4, 1] }, // LQD16
+  { arch: 1, basePal: 0.56, spd: 0.50, depth: 0.96, folds: 6, cols: 14, shapes: [0, 2, 1, 5] }, // TRB16
+  { arch: 2, basePal: 0.04, spd: 0.52, depth: 0.90, folds: 4, cols: 12, shapes: [1, 3, 5, 2] }, // PYR16
+  { arch: 3, basePal: 0.38, spd: 0.48, depth: 0.95, folds: 6, cols: 14, shapes: [2, 4, 0, 1] }, // PCB16
+  // Wave 21 (1464..1527)
+  { arch: 4, basePal: 0.80, spd: 0.46, depth: 0.94, folds: 6, cols: 12, shapes: [1, 0, 4, 2] }, // GLS16
+  { arch: 4, basePal: 0.62, spd: 0.48, depth: 0.98, folds: 8, cols: 16, shapes: [0, 1, 3, 4] }, // CRY16
+  { arch: 5, basePal: 0.72, spd: 0.42, depth: 0.88, folds: 5, cols: 12, shapes: [5, 0, 1, 4] }, // SLK16
+  { arch: 5, basePal: 0.44, spd: 0.44, depth: 0.92, folds: 8, cols: 14, shapes: [0, 5, 1, 3] }, // CMT16
+  // Wave 22 (1528..1591)
+  { arch: 6, basePal: 0.76, spd: 0.44, depth: 0.92, folds: 6, cols: 12, shapes: [5, 1, 0, 4] }, // FRC16
+  { arch: 1, basePal: 0.18, spd: 0.48, depth: 0.95, folds: 7, cols: 14, shapes: [0, 4, 2, 1] }, // DUP16
+  { arch: 3, basePal: 0.90, spd: 0.46, depth: 0.90, folds: 6, cols: 12, shapes: [2, 0, 1, 4] }, // PTN16
+  { arch: 4, basePal: 0.28, spd: 0.48, depth: 0.92, folds: 4, cols: 14, shapes: [2, 4, 1, 0] }, // CBZ16
+  // Wave 23 (1592..1655)
+  { arch: 6, basePal: 0.54, spd: 0.44, depth: 0.96, folds: 6, cols: 12, shapes: [5, 0, 1, 4] }, // STL16
+  { arch: 1, basePal: 0.86, spd: 0.50, depth: 0.90, folds: 6, cols: 12, shapes: [1, 5, 0, 2] }, // D7016
+  { arch: 7, basePal: 0.96, spd: 0.52, depth: 0.98, folds: 5, cols: 14, shapes: [2, 1, 4, 0] }, // GLT16
+  { arch: 7, basePal: 0.46, spd: 0.46, depth: 0.94, folds: 6, cols: 12, shapes: [5, 0, 2, 1] }  // NRN16
+];
+const EXTRA_SHADERS_W20_W23 = [];
+for (let bi = 0; bi < W34_BANK_SPECS.length; bi++) {
+  const b = W34_BANK_SPECS[bi];
+  for (let i = 0; i < 16; i++) {
+    const archIdx = (i % 4 === 3) ? ((b.arch + 3 + (i >> 2)) % W34_ARCH.length) : b.arch;
+    const params = {
+      palA: (b.basePal + i * 0.058) % 1.0,
+      palB: (b.basePal + 0.29 + i * 0.041) % 1.0,
+      palC: (b.basePal + 0.61 + i * 0.033) % 1.0,
+      spd: b.spd + (i % 5) * 0.031,
+      zSpd: 0.85 + (i % 6) * 0.13,
+      dir: (i % 2 === 0) ? 1.0 : -1.0,
+      depth: b.depth + (i % 4) * 0.11,
+      folds: b.folds + (i % 4),
+      cols: b.cols + (i % 5) * 2,
+      twist: 0.22 + (i % 7) * 0.17,
+      shape: b.shapes[i % 4]
+    };
+    EXTRA_SHADERS_W20_W23.push(W34_ARCH[archIdx](params));
+  }
+}
+
+
+// ==================== MODULE: js/shaders/generators_extra_35.glsl.js ====================
+/**
+ * AETHER-VJ: Extra Shaders Pack 35 — Waves 24..27 (Indices 1656..1911, +256 loops)
+ *   8 distinct 5★ full-frame GLSL ES 3.00 architectures calibrated against loop-ratings.default.json:
+ *   - Wave 24 (1656..1719): GLD16, BKH16, TRS16, AFT16
+ *   - Wave 25 (1720..1783): MCN16, OCN16, STRT16, IMP16
+ *   - Wave 26 (1784..1847): MLQ16, ORG216, RPL16, AMP16
+ *   - Wave 27 (1848..1911): BSK16, LBR16, ILR16, CHK16
+ *   All top-level identifiers prefixed w35_/W35_.
+ */
+
+const w35_f = (n) => Number(n).toFixed(4);
+const w35_tail = `
+  col = col / (1.0 + col * 0.44);
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+`;
+const w35_wrap = (body) => `${COMMON_GLSL_HEADER}\n${body}\n${w35_tail}\n}\n`;
+
+const w35_sdf = (sh, v, r) => {
+  if (sh === 0) return `sdHexagon(${v}, ${r})`;
+  if (sh === 1) return `sdDiamond(${v}, ${r})`;
+  if (sh === 2) return `sdSquare(${v}, ${r})`;
+  if (sh === 3) return `sdEquilateralTriangle(${v}, ${r} * 1.12)`;
+  if (sh === 4) return `sdRoundedBox(${v}, vec2(${r} * 0.90), ${r} * 0.22)`;
+  return `sdCircle(${v}, ${r})`;
+};
+
+const W35_ARCH = [
+  // 0: Luxury Gold Square / Fibonacci Spiral Tunnel (5★ SQR16/GLD16 calibrated)
+  (p) => w35_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w35_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  vec3 cA = mix(vec3(1.0, 0.78, 0.16), proPalette(${w35_f(p.palA)}), 0.36);
+  vec3 cB = mix(vec3(0.95, 0.42, 0.08), proPalette(${w35_f(p.palB)}), 0.38);
+  vec3 cC = proPalette(${w35_f(p.palC)});
+  vec3 col = mix(cB, cA, exp(-r * 1.4)) * 0.12;
+  float w = mix(0.005, 0.015, uThickness);
+  for (int i = 0; i < 9; i++) {
+    float fi = float(i);
+    float z = fract(fi / 9.0 + t * ${w35_f(p.dir * p.zSpd * 0.24)});
+    float rad = 0.09 * exp(z * 2.65);
+    vec2 qp = uv * rot2D(z * ${w35_f(p.twist * 1.8)} + sin(t * 0.4) * 0.18);
+    float dF = abs(${w35_sdf(p.shape, 'qp', 'rad')});
+    float env = smoothstep(0.04, 0.18, z) * (1.0 - smoothstep(0.84, 1.0, z));
+    vec3 lc = mix(cB, cA, z);
+    col += renderNeonTube(dF, w * (0.65 + 0.55 * z), lc) * env * 0.72;
+  }
+  float a = atan(uv.y, uv.x);
+  float goldRays = pow(max(0.5 + 0.5 * sin(a * ${w35_f(p.folds * 2.0)} + log(r + 0.08) * 3.2 - t), 0.0001), 7.0);
+  col += mix(cA, cC, 0.35) * goldRays * smoothstep(0.12, 0.65, r) * 0.48;
+  col += mix(cA, cC, 0.3) * exp(-r * 3.0) * (0.82 + 0.42 * uBeatPulse);`),
+
+  // 1: Deep Luminous Bokeh Spiral Helix Tunnel (5★ TUN16-BOKEH/BKH16 calibrated)
+  (p) => w35_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w35_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w35_f(p.palA)});
+  vec3 cB = proPalette(${w35_f(p.palB)});
+  vec3 cC = proPalette(${w35_f(p.palC)});
+  vec3 col = mix(cB, cA, exp(-r * 1.3)) * 0.13;
+  vec2 tuv = vec2((a / TAU) * ${w35_f(p.cols)} + log(r + 0.08) * ${w35_f(p.twist * 1.5)}, ${w35_f(p.depth)} / (r + 0.09) + t * ${w35_f(p.dir * p.zSpd * 1.2)});
+  vec2 cid = floor(tuv);
+  vec2 f = fract(tuv) - 0.5;
+  float h = hash21(cid);
+  float dDot = length(f);
+  float bokeh = (1.0 - smoothstep(0.12, 0.38, dDot)) * (0.45 + 0.55 * sin(t * 2.0 + h * 10.0));
+  float ring = (1.0 - smoothstep(0.0, 0.09, abs(dDot - 0.28))) * 0.6;
+  vec3 bc = mix(cA, mix(cB, cC, h), 0.5 + 0.5 * sin(cid.y * 0.35 + t));
+  float env = smoothstep(0.06, 0.38, r);
+  col += bc * (bokeh * 0.85 + ring * 0.55) * (0.45 + 0.55 * h) * env;
+  col += mix(cA, cC, 0.45) * exp(-r * 2.9) * (0.76 + 0.42 * uBeatPulse);`),
+
+  // 2: 3D Concert Truss Cage & Moving-Head Beam Arches (TRS16/ILR16 calibrated)
+  (p) => w35_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w35_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w35_f(p.palA)});
+  vec3 cB = proPalette(${w35_f(p.palB)});
+  vec3 cC = proPalette(${w35_f(p.palC)});
+  vec3 col = mix(cB, cA, exp(-r * 1.4)) * 0.12;
+  float w = mix(0.004, 0.012, uThickness);
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float z = fract(fi / 6.0 + t * ${w35_f(p.dir * p.zSpd * 0.28)});
+    float rad = 0.12 * exp(z * 2.55);
+    float dBox = abs(${w35_sdf(p.shape, 'uv', 'rad')});
+    float env = smoothstep(0.04, 0.18, z) * (1.0 - smoothstep(0.84, 1.0, z));
+    col += renderNeonTube(dBox, w, mix(cA, cB, z)) * env * 0.65;
+  }
+  float beams = pow(max(0.5 + 0.5 * sin(a * ${w35_f(p.folds * 2.0)} + sin(t * 0.9) * 1.4), 0.0001), 9.0);
+  float rails = pow(max(abs(sin(a * 4.0)), 0.0001), 16.0);
+  col += cC * beams * exp(-r * 0.65) * (0.55 + 0.45 * uBeatPulse);
+  col += mix(cA, cB, 0.5) * rails * smoothstep(0.10, 0.45, r) * 0.55;
+  col += mix(cA, cC, 0.45) * exp(-r * 3.1) * (0.80 + 0.42 * uBeatPulse);`),
+
+  // 3: Hydraulic Industrial Iris & Mechanical Chamber (MCN16/IMP16 calibrated)
+  (p) => w35_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w35_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w35_f(p.palA)});
+  vec3 cB = proPalette(${w35_f(p.palB)});
+  vec3 cC = proPalette(${w35_f(p.palC)});
+  float blades = ${w35_f(Math.max(5, p.folds))};
+  float sec = TAU / blades;
+  float twistA = a + r * ${w35_f(p.twist * 1.4)} - t * ${w35_f(p.dir * 0.35)};
+  float ma = abs(mod(twistA, sec) - sec * 0.5);
+  float iris = smoothstep(0.14, 0.52, r) * (0.45 + 0.55 * cos(ma * blades));
+  float shock = pow(max(0.5 + 0.5 * sin(r * 16.0 - t * ${w35_f(p.zSpd * 2.8)} + uBeatPulse * 1.2), 0.0001), 5.0);
+  float ticks = step(0.35, fract(a / TAU * ${w35_f(p.cols * 2.0)})) * (1.0 - smoothstep(0.015, 0.06, abs(r - 0.52)));
+  vec3 col = mix(cB, cA, exp(-r * 1.3)) * 0.14;
+  col += mix(cA, cB, iris) * (iris * 0.48 + shock * 0.55) + cC * ticks * 0.65;
+  col += renderNeonTube(abs(r - (0.30 + 0.05 * sin(t * 2.0))), mix(0.006, 0.016, uThickness), cC) * 0.72;
+  col += mix(cA, cC, 0.4) * exp(-r * 3.0) * (0.80 + 0.42 * uBeatPulse);`),
+
+  // 4: Sunlit Underwater Caustic Vault / Ocean Wave Tunnel (OCN16/RPL16/AFT16 calibrated)
+  (p) => w35_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w35_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w35_f(p.palA)});
+  vec3 cB = proPalette(${w35_f(p.palB)});
+  vec3 cC = proPalette(${w35_f(p.palC)});
+  float ripple = sin(r * ${w35_f(14.0 + p.cols * 0.6)} - t * ${w35_f(p.dir * p.zSpd * 2.2)})
+               + 0.5 * cos(a * ${w35_f(p.folds)} + r * 6.0 - t * 1.3);
+  float caus = pow(max(0.5 + 0.5 * ripple, 0.0001), 3.0);
+  float godRay = pow(max(0.5 + 0.5 * sin(a * ${w35_f(p.folds * 2.0)} + t * 0.45), 0.0001), 6.0) * exp(-r * 0.85);
+  vec3 wc = mix(cA, mix(cB, cC, caus), 0.5 + 0.5 * sin(r * 3.0 - t));
+  vec3 col = mix(cB, cA, exp(-r * 1.25)) * 0.16 + wc * (caus * 0.78 + godRay * 0.58);
+  col += mix(cA, cC, 0.4) * exp(-r * 2.8) * (0.76 + 0.40 * uBeatPulse);`),
+
+  // 5: Folding 3D Origami Chevron Tunnel (ORG216/STRT16 calibrated)
+  (p) => w35_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w35_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w35_f(p.palA)});
+  vec3 cB = proPalette(${w35_f(p.palB)});
+  vec3 cC = proPalette(${w35_f(p.palC)});
+  float fold = abs(fract(a / TAU * ${w35_f(p.folds * 2.0)} + ${w35_f(p.twist)} * log(r + 0.1)) - 0.5) * 2.0;
+  float depth = fract(${w35_f(p.depth * 1.2)} / (r + 0.09) + t * ${w35_f(p.dir * p.zSpd * 0.85)});
+  float facet = smoothstep(0.05, 0.95, fold) * (0.45 + 0.55 * depth);
+  float seam = 1.0 - smoothstep(0.0, 0.09, abs(fold - 0.5));
+  float ring = 1.0 - smoothstep(0.0, 0.08, abs(depth - 0.5));
+  vec3 fc = mix(cB, cA, facet);
+  float env = smoothstep(0.07, 0.34, r);
+  vec3 col = mix(cB, cA, exp(-r * 1.3)) * 0.14;
+  col += (fc * 0.58 + mix(cA, cC, depth) * (seam * 0.48 + ring * 0.65)) * env;
+  col += mix(cA, cC, 0.45) * exp(-r * 2.9) * (0.78 + 0.42 * uBeatPulse);`),
+
+  // 6: Raymarched Atomic / Organic Bio-Vault Chamber (MLQ16/AMP16 calibrated)
+  (p) => w35_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w35_f(p.spd)};
+  vec3 cA = proPalette(${w35_f(p.palA)});
+  vec3 cB = proPalette(${w35_f(p.palB)});
+  vec3 cC = proPalette(${w35_f(p.palC)});
+  vec3 ro = vec3(0.0, 0.0, t * ${w35_f(p.dir * 1.2)});
+  vec3 rd = normalize(vec3(uv, 1.4));
+  float acc = 0.0;
+  vec3 col = mix(cB, cA, exp(-length(uv) * 1.3)) * 0.12;
+  float td = 0.4;
+  for (int i = 0; i < 16; i++) {
+    vec3 pos = ro + rd * td;
+    pos.xy *= rot2D(td * ${w35_f(0.14 + p.twist * 0.16)});
+    vec3 cell = fract(pos * 0.85) - 0.5;
+    float dOrb = length(cell) - (0.14 + 0.05 * sin(pos.z + t));
+    float dShell = abs(length(pos.xy) - 1.25) - 0.18;
+    float d = min(abs(dOrb), abs(dShell));
+    float g = exp(-d * 11.0) * exp(-td * 0.22);
+    col += mix(cA, mix(cB, cC, fract(td * 0.15)), 0.5 + 0.5 * sin(pos.z * 0.8)) * g * 0.24;
+    acc += g;
+    td += max(0.16, d * 0.72);
+    if (td > 6.0) break;
+  }
+  col += mix(cA, cC, 0.4) * exp(-length(uv) * 2.9) * (0.74 + 0.40 * uBeatPulse);`),
+
+  // 7: Stadium Subwoofer VU Matrix & Chakra Lotus Tunnel (BSK16/LBR16/CHK16 calibrated)
+  (p) => w35_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w35_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w35_f(p.palA)});
+  vec3 cB = proPalette(${w35_f(p.palB)});
+  vec3 cC = proPalette(${w35_f(p.palC)});
+  float petals = ${w35_f(Math.max(5, p.folds))};
+  float sub = 0.75 + 0.55 * uAudioFFT.x;
+  vec3 col = mix(cB, cA, exp(-r * 1.35)) * 0.14;
+  float w = mix(0.004, 0.013, uThickness);
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float rr = (0.16 + fi * 0.13) * mix(0.86, 1.18, uScale);
+    float wave = 0.06 * sin(a * petals + t * ${w35_f(p.dir * 1.2)} + fi * 0.9) * sub;
+    float dRing = abs(r - rr - wave);
+    col += renderNeonTube(dRing, w, mix(cA, mix(cB, cC, fi / 5.0), 0.5 + 0.5 * cos(fi))) * 0.56;
+  }
+  vec2 g = uv * vec2(12.0, 9.0);
+  float h = hash11(floor(g.x));
+  float vu = step(abs(fract(g.x) - 0.5), 0.32) * (1.0 - smoothstep(0.0, 0.08, abs(uv.y) - (0.15 + 0.35 * h * sub)));
+  col += mix(cB, cC, h) * vu * 0.22;
+  col += mix(cA, cC, 0.4) * exp(-r * 3.0) * (0.80 + 0.44 * uBeatPulse);`)
+];
+
+const W35_BANK_SPECS = [
+  // Wave 24 (1656..1719)
+  { arch: 0, basePal: 0.12, spd: 0.46, depth: 0.92, folds: 6, cols: 12, shapes: [2, 0, 1, 4] }, // GLD16
+  { arch: 1, basePal: 0.78, spd: 0.44, depth: 0.94, folds: 6, cols: 14, shapes: [5, 0, 1, 2] }, // BKH16
+  { arch: 2, basePal: 0.52, spd: 0.50, depth: 0.96, folds: 6, cols: 12, shapes: [2, 1, 0, 3] }, // TRS16
+  { arch: 4, basePal: 0.08, spd: 0.44, depth: 0.88, folds: 5, cols: 12, shapes: [5, 4, 0, 1] }, // AFT16
+  // Wave 25 (1720..1783)
+  { arch: 3, basePal: 0.58, spd: 0.48, depth: 0.92, folds: 8, cols: 14, shapes: [0, 2, 4, 1] }, // MCN16
+  { arch: 4, basePal: 0.46, spd: 0.42, depth: 0.90, folds: 6, cols: 10, shapes: [5, 0, 4, 1] }, // OCN16
+  { arch: 5, basePal: 0.62, spd: 0.52, depth: 0.98, folds: 7, cols: 12, shapes: [1, 3, 0, 2] }, // STRT16
+  { arch: 3, basePal: 0.96, spd: 0.54, depth: 0.95, folds: 6, cols: 16, shapes: [2, 1, 3, 0] }, // IMP16
+  // Wave 26 (1784..1847)
+  { arch: 6, basePal: 0.36, spd: 0.44, depth: 0.94, folds: 6, cols: 12, shapes: [5, 0, 1, 4] }, // MLQ16
+  { arch: 5, basePal: 0.84, spd: 0.46, depth: 0.92, folds: 6, cols: 14, shapes: [3, 1, 0, 2] }, // ORG216
+  { arch: 4, basePal: 0.68, spd: 0.46, depth: 0.90, folds: 8, cols: 12, shapes: [5, 0, 4, 1] }, // RPL16
+  { arch: 6, basePal: 0.22, spd: 0.42, depth: 0.96, folds: 5, cols: 10, shapes: [4, 5, 0, 1] }, // AMP16
+  // Wave 27 (1848..1911)
+  { arch: 7, basePal: 0.02, spd: 0.52, depth: 0.90, folds: 6, cols: 12, shapes: [2, 4, 0, 1] }, // BSK16
+  { arch: 7, basePal: 0.74, spd: 0.46, depth: 0.92, folds: 5, cols: 12, shapes: [5, 1, 0, 4] }, // LBR16
+  { arch: 2, basePal: 0.44, spd: 0.54, depth: 1.02, folds: 8, cols: 14, shapes: [0, 1, 2, 4] }, // ILR16
+  { arch: 7, basePal: 0.16, spd: 0.44, depth: 0.90, folds: 8, cols: 14, shapes: [0, 3, 5, 1] }  // CHK16
+];
+const EXTRA_SHADERS_W24_W27 = [];
+for (let bi = 0; bi < W35_BANK_SPECS.length; bi++) {
+  const b = W35_BANK_SPECS[bi];
+  for (let i = 0; i < 16; i++) {
+    const archIdx = (i % 4 === 3) ? ((b.arch + 2 + (i >> 2)) % W35_ARCH.length) : b.arch;
+    const params = {
+      palA: (b.basePal + i * 0.057) % 1.0,
+      palB: (b.basePal + 0.33 + i * 0.042) % 1.0,
+      palC: (b.basePal + 0.64 + i * 0.035) % 1.0,
+      spd: b.spd + (i % 5) * 0.030,
+      zSpd: 0.85 + (i % 6) * 0.14,
+      dir: (i % 2 === 0) ? 1.0 : -1.0,
+      depth: b.depth + (i % 4) * 0.11,
+      folds: b.folds + (i % 4),
+      cols: b.cols + (i % 5) * 2,
+      twist: 0.24 + (i % 7) * 0.18,
+      shape: b.shapes[i % 4]
+    };
+    EXTRA_SHADERS_W24_W27.push(W35_ARCH[archIdx](params));
+  }
+}
+
+
+// ==================== MODULE: js/shaders/generators_extra_36.glsl.js ====================
+/**
+ * AETHER-VJ: Extra Shaders Pack 36 — Waves 28..29 GRAND FINALE (Indices 1912..2039, +128 loops -> 2,040!)
+ *   8 crowning 5★ signature full-frame GLSL ES 3.00 architectures calibrated to the 52 5★ favorites:
+ *   - Wave 28 (1912..1975): VJK16, MRR16, ENT16, SFT16
+ *   - Wave 29 (1976..2039): COS216, HEX216, WRP216, FIN16 (👑 2000 FINALE)
+ *   All top-level identifiers prefixed w36_/W36_.
+ */
+
+const w36_f = (n) => Number(n).toFixed(4);
+const w36_tail = `
+  col = col / (1.0 + col * 0.44);
+  vec3 color = proGrade(col);
+  color = applyGlobalSweep(color);
+  color *= computeStrobeGain();
+  fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+`;
+const w36_wrap = (body) => `${COMMON_GLSL_HEADER}\n${body}\n${w36_tail}\n}\n`;
+
+const w36_sdf = (sh, v, r) => {
+  if (sh === 0) return `sdHexagon(${v}, ${r})`;
+  if (sh === 1) return `sdDiamond(${v}, ${r})`;
+  if (sh === 2) return `sdSquare(${v}, ${r})`;
+  if (sh === 3) return `sdEquilateralTriangle(${v}, ${r} * 1.12)`;
+  if (sh === 4) return `sdRoundedBox(${v}, vec2(${r} * 0.90), ${r} * 0.22)`;
+  return `sdCircle(${v}, ${r})`;
+};
+
+const W36_ARCH = [
+  // 0: 3D Deform Grid & Bouncing Diamond Room (VJK16 calibrated)
+  (p) => w36_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w36_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  vec3 cA = proPalette(${w36_f(p.palA)});
+  vec3 cB = proPalette(${w36_f(p.palB)});
+  vec3 cC = proPalette(${w36_f(p.palC)});
+  vec2 warp = uv * (1.0 + 0.26 * sin(r * 6.0 - t * 1.4));
+  vec2 g = warp * ${w36_f(p.cols * 0.55 + 3.0)} * mix(0.84, 1.24, uScale);
+  vec2 cid = floor(g);
+  vec2 f = fract(g) - 0.5;
+  float pulse = 0.5 + 0.5 * sin(length(cid) * 0.65 - t * ${w36_f(p.zSpd * 2.0)});
+  float dTile = ${w36_sdf(p.shape, 'f * rot2D(pulse * 0.5)', '0.36')};
+  vec2 grad = vec2(dFdx(dTile), dFdy(dTile));
+  vec3 tc = mix(cA, mix(cB, cC, pulse), 0.5 + 0.5 * sin(cid.x * 0.4 + cid.y * 0.3));
+  vec3 col = mix(cB, cA, exp(-r * 1.35)) * 0.14;
+  col += shadeBevelShape(dTile, grad, 0.06, tc * 0.22, tc, 0.88) * (0.45 + 0.55 * pulse);
+  col += renderNeonTube(abs(dTile), mix(0.005, 0.015, uThickness), tc) * 0.38;
+  col += mix(cA, cC, 0.45) * exp(-r * 2.9) * (0.76 + 0.42 * uBeatPulse);`),
+
+  // 1: Infinite Parallel Mirror-Room Chrome Slabs (5★ TUN16-REFLECTION/MRR16 calibrated)
+  (p) => w36_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w36_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w36_f(p.palA)});
+  vec3 cB = proPalette(${w36_f(p.palB)});
+  vec3 cC = proPalette(${w36_f(p.palC)});
+  float slabs = ${w36_f(p.cols)};
+  float sid = floor((a + PI) / TAU * slabs);
+  float fa = abs(fract((a + PI) / TAU * slabs) - 0.5);
+  float z = ${w36_f(p.depth)} / (r + 0.07) + t * ${w36_f(p.dir * p.zSpd * 1.7)} + hash11(sid) * 4.0;
+  float sheen = 0.35 + 0.65 * sin(z * 1.6);
+  float inSlab = flatFill(fa - 0.34) * smoothstep(0.14, 0.42, r);
+  float edge = (1.0 - smoothstep(0.01, 0.08, abs(fa - 0.34))) * smoothstep(0.14, 0.42, r);
+  vec3 sc = mix(cA, mix(cB, cC, fract(sid / slabs)), 0.5 + 0.5 * sin(z * 0.5));
+  vec3 col = mix(cB, cA, exp(-r * 1.35)) * 0.14;
+  col += sc * (inSlab * sheen * 0.72 + edge * 0.85);
+  col += mix(cA, cC, 0.45) * exp(-r * 2.8) * (0.82 + 0.44 * uBeatPulse);`),
+
+  // 2: Interlaced Quantum Thread & Braided Grid Tunnel (ENT16 calibrated)
+  (p) => w36_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w36_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w36_f(p.palA)});
+  vec3 cB = proPalette(${w36_f(p.palB)});
+  vec3 cC = proPalette(${w36_f(p.palC)});
+  float s1 = abs(fract((a / TAU) * ${w36_f(p.folds)} + log(r + 0.08) * ${w36_f(p.twist)} - t * ${w36_f(p.dir * 0.35)}) - 0.5);
+  float s2 = abs(fract((a / TAU) * ${w36_f(p.folds)} - log(r + 0.08) * ${w36_f(p.twist)} + t * ${w36_f(p.dir * 0.30)}) - 0.5);
+  float w = mix(0.015, 0.045, uThickness);
+  vec3 col = mix(cB, cA, exp(-r * 1.3)) * 0.13;
+  col += cA * (1.0 - smoothstep(0.0, w, s1)) * 0.88 + cB * (1.0 - smoothstep(0.0, w, s2)) * 0.88;
+  float crossG = exp(-(s1 + s2) * 14.0);
+  col += cC * crossG * (0.72 + 0.45 * uBeatPulse);
+  col += mix(cA, cC, 0.45) * exp(-r * 2.9) * (0.78 + 0.40 * uBeatPulse);`),
+
+  // 3: Stacked Diamond LED Stage Tunnel (5★ RIG-ROMBO/SFT16 calibrated)
+  (p) => w36_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w36_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  vec3 cA = proPalette(${w36_f(p.palA)});
+  vec3 cB = proPalette(${w36_f(p.palB)});
+  vec3 cC = proPalette(${w36_f(p.palC)});
+  vec3 col = mix(cB, cA, exp(-r * 1.4)) * 0.12;
+  float w = mix(0.006, 0.018, uThickness);
+  for (int i = 0; i < 8; i++) {
+    float fi = float(i);
+    float z = fract(fi / 8.0 + t * ${w36_f(p.dir * p.zSpd * 0.25)});
+    float rad = 0.10 * exp(z * 2.65);
+    vec2 qp = uv * rot2D(mod(fi, 2.0) * 0.7854 + sin(t * 0.35) * 0.14);
+    float dS = abs(${w36_sdf(p.shape, 'qp', 'rad')});
+    float env = smoothstep(0.04, 0.18, z) * (1.0 - smoothstep(0.84, 1.0, z));
+    vec3 lc = mix(cA, mix(cB, cC, mod(fi, 2.0)), z);
+    col += renderNeonTube(dS, w, lc) * env * 0.78;
+  }
+  col += mix(cA, cC, 0.35) * exp(-r * 3.0) * (0.85 + 0.45 * uBeatPulse);`),
+
+  // 4: Swirling Spiral Galaxy & Gravitational Warp (5★ CSM16-GRAVITY WELL/COS216 calibrated)
+  (p) => w36_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w36_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w36_f(p.palA)});
+  vec3 cB = proPalette(${w36_f(p.palB)});
+  vec3 cC = proPalette(${w36_f(p.palC)});
+  float sw = a + ${w36_f(p.twist * 2.8)} * log(r + 0.09) - t * ${w36_f(p.dir * 0.52)};
+  float arm = pow(max(0.5 + 0.5 * sin(sw * ${w36_f(Math.max(2, p.folds % 5 + 2))}), 0.0001), 3.0);
+  float neb = proFbm(vec2(cos(sw), sin(sw)) * r * 3.5 + vec2(t * 0.18, -t * 0.14));
+  vec3 col = mix(cB, cA, exp(-r * 1.25)) * 0.14;
+  col += mix(cA, mix(cB, cC, neb), arm) * (0.35 + 0.95 * arm * neb) * exp(-r * 0.45);
+  vec2 sg = uv * 18.0;
+  vec2 sh = hash22(floor(sg)) - 0.5;
+  float star = exp(-length(fract(sg) - 0.5 - sh * 0.65) * 18.0) * step(0.68, hash21(floor(sg) + 4.1));
+  col += mix(cC, vec3(1.0), 0.4) * star * (0.65 + 0.5 * sin(t * 3.0 + sh.x * 12.0));
+  col += mix(cA, cC, 0.4) * exp(-r * 2.7) * (0.85 + 0.48 * uBeatPulse);`),
+
+  // 5: Extruded 3D Hex Radio Honeycomb Tunnel (5★ TNL-HEX RADIOS/HEX216 calibrated)
+  (p) => w36_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w36_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w36_f(p.palA)});
+  vec3 cB = proPalette(${w36_f(p.palB)});
+  vec3 cC = proPalette(${w36_f(p.palC)});
+  vec3 col = mix(cB, cA, exp(-r * 1.35)) * 0.14;
+  float w = mix(0.005, 0.014, uThickness);
+  for (int i = 0; i < 8; i++) {
+    float fi = float(i);
+    float z = fract(fi / 8.0 + t * ${w36_f(p.dir * p.zSpd * 0.26)});
+    float rad = 0.095 * exp(z * 2.65);
+    vec2 qp = uv * rot2D(z * ${w36_f(p.twist * 0.65)});
+    float dH = sdHexagon(qp, rad);
+    float band = max(dH, -sdHexagon(qp, rad * 0.87));
+    float spokes = pow(max(0.5 + 0.5 * cos(a * 6.0 + z * 1.2), 0.0001), 16.0);
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
+    vec3 lc = mix(cA, mix(cB, cC, z), 0.5 + 0.5 * mod(fi, 2.0));
+    col += (lc * flatFill(band) * 0.42 + renderNeonTube(abs(dH), w, lc) * 0.65 + cC * spokes * 0.22) * env;
+  }
+  col += mix(cA, cC, 0.45) * exp(-r * 2.9) * (0.85 + 0.45 * uBeatPulse);`),
+
+  // 6: Multi-Layer Cosine Hyper-Warp Wormhole (5★ WRM16-COSENO/WRP216 calibrated)
+  (p) => w36_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w36_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w36_f(p.palA)});
+  vec3 cB = proPalette(${w36_f(p.palB)});
+  vec3 cC = proPalette(${w36_f(p.palC)});
+  float z = ${w36_f(p.depth * 1.2)} / (r + 0.08) + t * ${w36_f(p.dir * p.zSpd * 1.9)};
+  float wave = cos(a * ${w36_f(p.folds)} + sin(z * 0.55) * 1.8) * cos(z * 1.6);
+  float band = pow(max(0.5 + 0.5 * wave, 0.0001), 2.5);
+  float streak = pow(max(0.5 + 0.5 * sin(a * ${w36_f(p.cols * 2.0)} + z * 0.4), 0.0001), 9.0);
+  vec3 wc = mix(cA, mix(cB, cC, band), 0.5 + 0.5 * sin(z * 0.45));
+  vec3 col = mix(cB, cA, exp(-r * 1.3)) * 0.13 + wc * (band * 0.85 + streak * 0.55) * smoothstep(0.06, 0.36, r);
+  col += mix(cA, cC, 0.45) * exp(-r * 2.8) * (0.85 + 0.46 * uBeatPulse);`),
+
+  // 7: 👑 FIN16 2000 FINALE Showstopper (Combined 5★ Beveled Hex + Silk + Laser + Pupil)
+  (p) => w36_wrap(`void main() {
+  vec2 uv = transformOrthoCoords(vUv);
+  float t = uTime * ${w36_f(p.spd)};
+  float r = max(length(uv), 0.001);
+  float a = atan(uv.y, uv.x);
+  vec3 cA = proPalette(${w36_f(p.palA)});
+  vec3 cB = proPalette(${w36_f(p.palB)});
+  vec3 cC = proPalette(${w36_f(p.palC)});
+  vec3 col = mix(cB, cA, exp(-r * 1.3)) * 0.15;
+  // Layer 1: Beveled 3D stained-glass tunnel wall
+  vec2 tuv = vec2(a / TAU * ${w36_f(p.cols)}, ${w36_f(p.depth)} / (r + 0.08) + t * ${w36_f(p.dir * p.zSpd * 1.3)});
+  vec2 f = fract(tuv) - 0.5;
+  float dPan = ${w36_sdf(p.shape, 'f', '0.38')};
+  vec2 grad = vec2(dFdx(dPan), dFdy(dPan));
+  vec3 wc = mix(cA, cB, 0.5 + 0.5 * sin(tuv.y * 0.5 + tuv.x * 0.4));
+  col += shadeBevelShape(dPan, grad, 0.06, wc * 0.22, wc, 0.88) * smoothstep(0.10, 0.44, r) * 0.65;
+  // Layer 2: Counter-rotating neon portal rings
+  float w = mix(0.004, 0.012, uThickness);
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float z = fract(fi / 6.0 + t * ${w36_f(p.zSpd * 0.26)});
+    float rad = 0.11 * exp(z * 2.55);
+    vec2 qp = uv * rot2D(z * ${w36_f(p.twist)} * ((mod(fi, 2.0) < 0.5) ? 1.0 : -1.0));
+    float env = smoothstep(0.04, 0.20, z) * (1.0 - smoothstep(0.84, 1.0, z));
+    col += renderNeonTube(abs(${w36_sdf(p.shape, 'qp', 'rad')}), w, mix(cA, cC, z)) * env * 0.62;
+  }
+  // Layer 3: Sweeping volumetric laser spokes + glowing core
+  float rays = pow(max(0.5 + 0.5 * sin(a * ${w36_f(p.folds * 2.0)} - t * 0.8), 0.0001), 10.0) * smoothstep(0.14, 0.72, r);
+  col += cC * rays * 0.48;
+  col += mix(cA, cC, 0.42) * exp(-r * 2.8) * (0.88 + 0.48 * uBeatPulse);`)
+];
+
+const W36_BANK_SPECS = [
+  // Wave 28 (1912..1975)
+  { arch: 0, basePal: 0.56, spd: 0.46, depth: 0.92, folds: 6, cols: 12, shapes: [1, 0, 2, 4] }, // VJK16
+  { arch: 1, basePal: 0.72, spd: 0.48, depth: 0.94, folds: 6, cols: 14, shapes: [2, 1, 0, 4] }, // MRR16
+  { arch: 2, basePal: 0.42, spd: 0.46, depth: 0.92, folds: 6, cols: 12, shapes: [5, 0, 1, 3] }, // ENT16
+  { arch: 3, basePal: 0.86, spd: 0.50, depth: 0.94, folds: 8, cols: 12, shapes: [1, 2, 0, 3] }, // SFT16
+  // Wave 29 (1976..2039) — GRAND FINALE 2000+
+  { arch: 4, basePal: 0.64, spd: 0.44, depth: 0.96, folds: 5, cols: 14, shapes: [5, 0, 1, 4] }, // COS216
+  { arch: 5, basePal: 0.52, spd: 0.48, depth: 0.95, folds: 6, cols: 12, shapes: [0, 1, 2, 4] }, // HEX216
+  { arch: 6, basePal: 0.90, spd: 0.52, depth: 1.00, folds: 7, cols: 14, shapes: [5, 1, 0, 2] }, // WRP216
+  { arch: 7, basePal: 0.14, spd: 0.48, depth: 0.96, folds: 6, cols: 14, shapes: [0, 1, 2, 4] }  // FIN16
+];
+const EXTRA_SHADERS_W28_W29 = [];
+for (let bi = 0; bi < W36_BANK_SPECS.length; bi++) {
+  const b = W36_BANK_SPECS[bi];
+  for (let i = 0; i < 16; i++) {
+    const archIdx = (bi === 7) ? (i % 2 === 0 ? 7 : ((i + 1) % W36_ARCH.length)) : ((i % 4 === 3) ? ((b.arch + 2 + (i >> 2)) % W36_ARCH.length) : b.arch);
+    const params = {
+      palA: (b.basePal + i * 0.059) % 1.0,
+      palB: (b.basePal + 0.31 + i * 0.043) % 1.0,
+      palC: (b.basePal + 0.63 + i * 0.037) % 1.0,
+      spd: b.spd + (i % 5) * 0.030,
+      zSpd: 0.86 + (i % 6) * 0.14,
+      dir: (i % 2 === 0) ? 1.0 : -1.0,
+      depth: b.depth + (i % 4) * 0.12,
+      folds: b.folds + (i % 4),
+      cols: b.cols + (i % 5) * 2,
+      twist: 0.25 + (i % 7) * 0.19,
+      shape: b.shapes[i % 4]
+    };
+    EXTRA_SHADERS_W28_W29.push(W36_ARCH[archIdx](params));
+  }
+}
+
+
 // ==================== MODULE: js/shaders/generators_replacements_01.glsl.js ====================
 /**
  * AETHER-VJ: 161 5★-Caliber Replacement Shaders (for former 0–1★ slots)
@@ -43310,7 +44554,12 @@ void main() {
   ...EXTRA_SHADERS_SRF_SCR,
   // MEGA-BANKS OLEADA 15 (1080..1143) [HTN16, ELN16, CST16, GBO16]: +64 Loops (Total 1144)
   ...EXTRA_SHADERS_HTN_ELN,
-  ...EXTRA_SHADERS_CST_GBO
+  ...EXTRA_SHADERS_CST_GBO,
+  // MEGA-BANKS OLEADAS 16..29 2000+ EDITION (1144..2039): +896 5-Star Loops (Total 2040)
+  ...EXTRA_SHADERS_W16_W19,
+  ...EXTRA_SHADERS_W20_W23,
+  ...EXTRA_SHADERS_W24_W27,
+  ...EXTRA_SHADERS_W28_W29
 ];
 
 // Replace the 161 former 0–1★ slots in-place without shifting indices 0..1015
@@ -47097,7 +48346,11 @@ function smooth01(t) {
       WIZ_W12_64: Array.from({ length: 64 }, (_, i) => 888 + i),
       WIZ_W13_64: Array.from({ length: 64 }, (_, i) => 952 + i),
       WIZ_W14_64: Array.from({ length: 64 }, (_, i) => 1016 + i),
-      WIZ_W15_64: Array.from({ length: 64 }, (_, i) => 1080 + i)
+      WIZ_W15_64: Array.from({ length: 64 }, (_, i) => 1080 + i),
+      WIZ_W16_19: Array.from({ length: 256 }, (_, i) => 1144 + i),
+      WIZ_W20_23: Array.from({ length: 256 }, (_, i) => 1400 + i),
+      WIZ_W24_27: Array.from({ length: 256 }, (_, i) => 1656 + i),
+      WIZ_W28_29: Array.from({ length: 128 }, (_, i) => 1912 + i)
     };
     const EXTRA_STUDIO_BANKS = new Set([
       'NEO', 'LAS', 'CYB', 'PRZ', 'DOT', 'STR', 'WAV', 'KLD', 'ARC', 'OPT2',
@@ -47115,7 +48368,14 @@ function smooth01(t) {
       'FLX16', 'SPD16', 'LNG16', 'VJT16',
       'LIQ16', 'CSM16', 'RDN16', 'CYB16',
       'LSR16', 'FRF16', 'SRF16', 'SCR16',
-      'HTN16', 'ELN16', 'CST16', 'GBO16'
+      'HTN16', 'ELN16', 'CST16', 'GBO16',
+      'TNT16', 'STF16', 'VTX16', 'CHV16', 'MTR16', 'MOD16', 'PHN16', 'KLD16',
+      'ENF16', 'TMW16', 'PLY16', 'FTC16', 'BTM16', 'RTR16', 'RCS16', 'VCT16',
+      'LQD16', 'TRB16', 'PYR16', 'PCB16', 'GLS16', 'CRY16', 'SLK16', 'CMT16',
+      'FRC16', 'DUP16', 'PTN16', 'CBZ16', 'STL16', 'D7016', 'GLT16', 'NRN16',
+      'GLD16', 'BKH16', 'TRS16', 'AFT16', 'MCN16', 'OCN16', 'STRT16', 'IMP16',
+      'MLQ16', 'ORG216', 'RPL16', 'AMP16', 'BSK16', 'LBR16', 'ILR16', 'CHK16',
+      'VJK16', 'MRR16', 'ENT16', 'SFT16', 'COS216', 'HEX216', 'WRP216', 'FIN16'
     ]);
     if (WIZ_POOLS[bankPool]) return GENERATORS.filter((g) => WIZ_POOLS[bankPool].includes(g.id)).map((g) => g.id);
     if (bankPool === 'PRO_MIX') {
