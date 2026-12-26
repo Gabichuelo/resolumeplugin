@@ -35,6 +35,10 @@ import { EXTRA_SHADERS_FLX_SPD } from './generators_extra_25.glsl.js';
 import { EXTRA_SHADERS_LNG_VJT } from './generators_extra_26.glsl.js';
 import { EXTRA_SHADERS_LIQ_CSM } from './generators_extra_27.glsl.js';
 import { EXTRA_SHADERS_RDN_CYB } from './generators_extra_28.glsl.js';
+import { EXTRA_SHADERS_LSR_FRF } from './generators_extra_29.glsl.js';
+import { EXTRA_SHADERS_SRF_SCR } from './generators_extra_30.glsl.js';
+import { EXTRA_SHADERS_HTN_ELN } from './generators_extra_31.glsl.js';
+import { EXTRA_SHADERS_CST_GBO } from './generators_extra_32.glsl.js';
 import { REPLACED_01_SHADERS } from './generators_replacements_01.glsl.js';
 
 // ============================================================================
@@ -7372,7 +7376,13 @@ export const GENERATOR_SHADERS = [
   ...EXTRA_SHADERS_LNG_VJT,
   // MEGA-BANKS OLEADA 13 FINAL (952..1015) [LIQ16, CSM16, RDN16, CYB16]: +64 Loops (Total 1016)
   ...EXTRA_SHADERS_LIQ_CSM,
-  ...EXTRA_SHADERS_RDN_CYB
+  ...EXTRA_SHADERS_RDN_CYB,
+  // MEGA-BANKS OLEADA 14 (1016..1079) [LSR16, FRF16, SRF16, SCR16]: +64 Loops (Total 1080)
+  ...EXTRA_SHADERS_LSR_FRF,
+  ...EXTRA_SHADERS_SRF_SCR,
+  // MEGA-BANKS OLEADA 15 (1080..1143) [HTN16, ELN16, CST16, GBO16]: +64 Loops (Total 1144)
+  ...EXTRA_SHADERS_HTN_ELN,
+  ...EXTRA_SHADERS_CST_GBO
 ];
 
 // Replace the 161 former 0–1★ slots in-place without shifting indices 0..1015

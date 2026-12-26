@@ -1026,11 +1026,155 @@ export const EXTRA_GENERATORS_200 = [
   { id: 1012, bank: 'CYB16', code: 'CYB16-1013', name: 'HAZ DE CORAZA OSCURA', shortName: 'DARK SHELL BEAM', category: 'CYBER / LÁSER', description: 'Coraza segmentada negra filtrando potente haz blanco azulado.' },
   { id: 1013, bank: 'CYB16', code: 'CYB16-1014', name: 'ANILLOS DEREZED NEÓN', shortName: 'DEREZED RINGS', category: 'CYBER / ANILLOS', description: 'Aros digitales desintegrándose en bloques de luz estilo grid.' },
   { id: 1014, bank: 'CYB16', code: 'CYB16-1015', name: 'MONOLITO PUZZLE BOX', shortName: 'PUZZLE MONOLITH', category: 'CYBER / CUBO', description: 'Cubo rompecabezas mecánico subdividido con juntas doradas.' },
-  { id: 1015, bank: 'CYB16', code: 'CYB16-1016', name: 'CINTAS DE PLATA LUMINOSA', shortName: 'SILVERLIGHT', category: 'CYBER / CINTAS', description: 'Lazos plateados y cromo deslizándose con reflejo quirúrgico.' }
+  { id: 1015, bank: 'CYB16', code: 'CYB16-1016', name: 'CINTAS DE PLATA LUMINOSA', shortName: 'SILVERLIGHT', category: 'CYBER / CINTAS', description: 'Lazos plateados y cromo deslizándose con reflejo quirúrgico.' },
+
+  // --- LASER STAGE BASS (LSR16: 1016..1031) ---
+  { id: 1016, bank: 'LSR16', code: 'LSR16-1017', name: 'PULSO LÁSER AZUL-VERDE', shortName: 'BLUG LASER', category: 'LÁSER / STAGE', description: 'Abanicos láser duales verde-azul barridos sobre bruma.' },
+  { id: 1017, bank: 'LSR16', code: 'LSR16-1018', name: 'CIELO LÁSER CROMÁTICO', shortName: 'CHROMA SKY', category: 'LÁSER / ABANICO', description: 'Cortina de rayos prismáticos en arcoíris sobre humo LED.' },
+  { id: 1018, bank: 'LSR16', code: 'LSR16-1019', name: 'LÁSER CROMÁTICO AL BEAT', shortName: 'CHROMATIC BEAT', category: 'LÁSER / BEAT', description: 'Haces multicolor cruzando el horizonte con pulso central.' },
+  { id: 1019, bank: 'LSR16', code: 'LSR16-1020', name: 'LÁSER CARMESÍ DE ESCENARIO', shortName: 'CRIMSON LASER', category: 'LÁSER / ROJO', description: 'Abanico rojo intenso atravesando neblina volcánica.' },
+  { id: 1020, bank: 'LSR16', code: 'LSR16-1021', name: 'CRUCE CROMÁTICO DE HACES', shortName: 'CROSSING CHROMA', category: 'LÁSER / CRUCE', description: 'Diez haces neón cruzándose en perspectiva simétrica.' },
+  { id: 1021, bank: 'LSR16', code: 'LSR16-1022', name: 'HACES EN LA OSCURIDAD', shortName: 'DARKNESS BEAMS', category: 'LÁSER / MAGENTA', description: 'Batería simétrica de láseres magenta e índigo en negro puro.' },
+  { id: 1022, bank: 'LSR16', code: 'LSR16-1023', name: 'DOBLE LÁSER VERDE-ORO', shortName: 'DUAL LASER', category: 'LÁSER / DUAL', description: 'Cañones gemelos cruzados barriendo desde arriba y abajo.' },
+  { id: 1023, bank: 'LSR16', code: 'LSR16-1024', name: 'LÁSERES DE FUEGO VOLCÁNICO', shortName: 'FIRE LASERS', category: 'LÁSER / FUEGO', description: 'Cortinas ígneas descendentes con humo incandescente.' },
+  { id: 1024, bank: 'LSR16', code: 'LSR16-1025', name: 'RAYOS ESPECTRO COMPLETO', shortName: 'SPECTRUM RAYS', category: 'LÁSER / ARCOÍRIS', description: 'Espectro cromático proyectado hacia abajo desde el horizonte.' },
+  { id: 1025, bank: 'LSR16', code: 'LSR16-1026', name: 'RED DE LÁSERES CRUZADOS', shortName: 'CROSSING WEB', category: 'LÁSER / MALLA', description: 'Jaula tejida de haces láser verde esmeralda en movimiento.' },
+  { id: 1026, bank: 'LSR16', code: 'LSR16-1027', name: 'CASCADA LÁSER CIAN-ÁCIDO', shortName: 'LASER FALLS', category: 'LÁSER / CASCADA', description: 'Abanicos cian superiores cruzados con rayos lima inferiores.' },
+  { id: 1027, bank: 'LSR16', code: 'LSR16-1028', name: 'BATERÍA LÁSER ROJO-BLANCO', shortName: 'RED BEAT LASER', category: 'LÁSER / BLANCO', description: 'Cortinas paralelas carmesí y blanco puro con destello cenital.' },
+  { id: 1028, bank: 'LSR16', code: 'LSR16-1029', name: 'LÁSERES PRIZMA NEÓN', shortName: 'PRIZMA LASERS', category: 'LÁSER / PRISMA', description: 'Geométricos cruces prismáticos en neón multi-paleta.' },
+  { id: 1029, bank: 'LSR16', code: 'LSR16-1030', name: 'LÁSER PULSOTRON ROSA-CIAN', shortName: 'PULSOTRON', category: 'LÁSER / PULSO', description: 'Triángulos láser rosa fucsia sobre horizonte cian reactivo.' },
+  { id: 1030, bank: 'LSR16', code: 'LSR16-1031', name: 'HACES HIELO HACIA EL CIELO', shortName: 'SKYWARD BEAMS', category: 'LÁSER / HIELO', description: 'Ráfagas ascendentes azul glaciar con niebla volumétrica.' },
+  { id: 1031, bank: 'LSR16', code: 'LSR16-1032', name: 'TRIBEAMS ROJO Y AZUL', shortName: 'TRIBEAMS STAGE', category: 'LÁSER / DUAL', description: 'Torretas dobles proyectando haces rojo y azul cobalto.' },
+
+  // --- FERROFLUIDS & 3D GREEBLE CHROME (FRF16: 1032..1047) ---
+  { id: 1032, bank: 'FRF16', code: 'FRF16-1033', name: 'ESCULTURA CROMO ONDULANTE', shortName: 'ADUI SLIP', category: 'FERRO / CROMO', description: 'Relieve cromado líquido simétrico con perlas en órbita.' },
+  { id: 1033, bank: 'FRF16', code: 'FRF16-1034', name: 'CUBO REACTOR ATLAS 3D', shortName: 'ATLAS REACTOR', category: 'FERRO / 3D', description: 'Cubo metálico negro raymarched con deformación orgánica.' },
+  { id: 1034, bank: 'FRF16', code: 'FRF16-1035', name: 'CRUZ FÓTICA DE CROMO', shortName: 'CROSS PHOTIC', category: 'FERRO / ARQ', description: 'Aspas estriadas de plata pulida con tubos de neón hielo.' },
+  { id: 1035, bank: 'FRF16', code: 'FRF16-1036', name: 'TOROIDE TECH DE MERCURIO', shortName: 'DONUT MERCURY', category: 'FERRO / 3D', description: 'Anillo toroidal de mercurio líquido con reflejos especulares.' },
+  { id: 1036, bank: 'FRF16', code: 'FRF16-1037', name: 'MATRIZ DE CUBOS FLUIDOS', shortName: 'FLUID CUBES', category: 'FERRO / MALLA', description: 'Parrilla simétrica de bloques cromados con bordes cian y oro.' },
+  { id: 1037, bank: 'FRF16', code: 'FRF16-1038', name: 'FLUJO GREEBLE LÍQUIDO', shortName: 'GREEBLE FLOW', category: 'FERRO / FLUIDO', description: 'Pliegues metálicos oscuros con costuras de lava naranja.' },
+  { id: 1038, bank: 'FRF16', code: 'FRF16-1039', name: 'PICOS MAGNÉTICOS KURMIR', shortName: 'KURMIR PEAKS', category: 'FERRO / PÚAS', description: 'Montañas de ferrofluido vibrando con grietas incandescentes.' },
+  { id: 1039, bank: 'FRF16', code: 'FRF16-1040', name: 'ONDAS DE MERCURIO LIQUILINE', shortName: 'LIQUILINE', category: 'FERRO / MERCURIO', description: 'Superficie de metal líquido en distorsión especular continua.' },
+  { id: 1040, bank: 'FRF16', code: 'FRF16-1041', name: 'CINTA DENTADA LIQUITECH', shortName: 'LIQUITECH', category: 'FERRO / CINTA', description: 'Serpiente mecánica articulada de cromo sobre negro puro.' },
+  { id: 1041, bank: 'FRF16', code: 'FRF16-1042', name: 'COLISIONADOR LÍQUIDO 3D', shortName: 'LIQUID COLLIDER', category: 'FERRO / ONDA', description: 'Columnas de agua metálica chocando con aros láser cian.' },
+  { id: 1042, bank: 'FRF16', code: 'FRF16-1043', name: 'MARCO PHOTON BOXING', shortName: 'PHOTON BOXING', category: 'FERRO / MARCO', description: 'Marco metálico giratorio rodeado de haces radiales rápidos.' },
+  { id: 1043, bank: 'FRF16', code: 'FRF16-1044', name: 'TÓTEM PROTO TECH ÁMBAR', shortName: 'PROTO TOTEM', category: 'FERRO / TÓTEM', description: 'Silueta biomecánica oscura enmarcada por neón ámbar diagonal.' },
+  { id: 1044, bank: 'FRF16', code: 'FRF16-1045', name: 'CUBO ESFERA SUSTRAÍDA 3D', shortName: 'SPHERE SUB', category: 'FERRO / 3D', description: 'Sólido raymarched cromado perforado por esfera interior.' },
+  { id: 1045, bank: 'FRF16', code: 'FRF16-1046', name: 'CASCADA TECH Y GOTAS', shortName: 'TECH CASCADE', category: 'FERRO / GOTAS', description: 'Galones metálicos superiores sobre lluvia de esferas cromo.' },
+  { id: 1046, bank: 'FRF16', code: 'FRF16-1047', name: 'VÓRTICE THROUGHPUT METAL', shortName: 'THROUGHPUT', category: 'FERRO / TÚNEL', description: 'Túnel líquido plateado convergiendo en pupila luminosa.' },
+  { id: 1047, bank: 'FRF16', code: 'FRF16-1048', name: 'ESPIRAL GREEBLE 3D CARMESÍ', shortName: 'GREEBLE SPIRAL', category: 'FERRO / ESPIRAL', description: 'Vórtice arquitectónico de bloques plata y acento carmesí.' },
+
+  // --- SURFACE MAPPING & SUPERVIBE (SRF16: 1048..1063) ---
+  { id: 1048, bank: 'SRF16', code: 'SRF16-1049', name: 'MALLA BACKSTAGE 3D AZUL', shortName: 'BACKSTAGE GRID', category: 'MAP / 3D', description: 'Baldosas romboidales azul eléctrico en ola radial.' },
+  { id: 1049, bank: 'SRF16', code: 'SRF16-1050', name: 'OLA HEXAGONAL EN RELIEVE', shortName: 'HEX WAVE 3D', category: 'MAP / HEX', description: 'Panal cobalto tridimensional con biseles y ola diagonal.' },
+  { id: 1050, bank: 'SRF16', code: 'SRF16-1051', name: 'CUBOS EN ROTACIÓN FLIP', shortName: 'CUBE FLIP', category: 'MAP / FLIP', description: 'Paneles blancos giratorios con chispas magenta al voltear.' },
+  { id: 1051, bank: 'SRF16', code: 'SRF16-1052', name: 'OLA DE CUBOS ESCÉNICA', shortName: 'CUBE WAVE', category: 'MAP / OLA', description: 'Muro LED índigo pulsando en anillos de profundidad.' },
+  { id: 1052, bank: 'SRF16', code: 'SRF16-1053', name: 'ESPIRAL CÚBICA MULTICOLOR', shortName: 'CUBIC SPIRAL', category: 'MAP / ESPIRAL', description: 'Vórtice de bloques violeta, lima y oro en rotación.' },
+  { id: 1053, bank: 'SRF16', code: 'SRF16-1054', name: 'CIUDAD PARALELA EN FUGA', shortName: 'PARALLEL CITY', category: 'MAP / ARQ', description: 'Pasillo urbano de bloques oscuros con ranuras carmesí.' },
+  { id: 1054, bank: 'SRF16', code: 'SRF16-1055', name: 'ANILLOS HEX PARALELOS 3D', shortName: 'PARALLEL RINGS', category: 'MAP / TÚNEL', description: 'Túnel hexagonal de segmentos verde lima y azul violeta.' },
+  { id: 1055, bank: 'SRF16', code: 'SRF16-1056', name: 'DANZA DE PRISMAS ROJO-CIAN', shortName: 'PRISMA DANCE', category: 'MAP / PRISMA', description: 'Triángulos geométricos giratorios en carmesí y cian.' },
+  { id: 1056, bank: 'SRF16', code: 'SRF16-1057', name: 'TRIÁNGULOS DE MAGMA EN OLA', shortName: 'MAGMA TRIANGLES', category: 'MAP / MAGMA', description: 'Teselado triangular negro con grietas de lava ardiente.' },
+  { id: 1057, bank: 'SRF16', code: 'SRF16-1058', name: 'ORIGAMI BLANCO EN FLIP', shortName: 'WHITE ORIGAMI', category: 'MAP / ORIGAMI', description: 'Paneles triangulares alabastro biselados con luz limpia.' },
+  { id: 1058, bank: 'SRF16', code: 'SRF16-1059', name: 'BLOQUES CALEIDOSCOPIO 3D', shortName: 'KALEIDO BLOCKS', category: 'MAP / KALEIDO', description: 'Espejo octogonal de cubos verdes con foco central.' },
+  { id: 1059, bank: 'SRF16', code: 'SRF16-1060', name: 'ESTRELLA SUPERVIBE ÁCIDA', shortName: 'STAR RAYS', category: 'MAP / ESTRELLA', description: 'Estrella pulsante verde neón proyectando rayos radiales.' },
+  { id: 1060, bank: 'SRF16', code: 'SRF16-1061', name: 'TURBINA DE CUBOS SUPERVIBE', shortName: 'STRAFE 3D', category: 'MAP / TURBINA', description: 'Bloques giratorios luminosos alrededor de núcleo radiante.' },
+  { id: 1061, bank: 'SRF16', code: 'SRF16-1062', name: 'TÚNEL CUADRADO SUPERVIBE', shortName: 'WANDER TUNNEL', category: 'MAP / TÚNEL', description: 'Marcos giratorios verde láser avanzando hacia el espectador.' },
+  { id: 1062, bank: 'SRF16', code: 'SRF16-1063', name: 'NÚCLEO FRAGMENTOS CARMESÍ', shortName: 'CRIMSON SHATTER', category: 'MAP / SHATTER', description: 'Fragmentos rojos rotatorios con destellos en estrella.' },
+  { id: 1063, bank: 'SRF16', code: 'SRF16-1064', name: 'PORTAL PENTAGONAL NEÓN', shortName: 'PENTAGON GATE', category: 'MAP / PORTAL', description: 'Compuerta pentagonal verde neón con radios luminosos.' },
+
+  // --- SACRED GEOMETRY & GEOTILES (SCR16: 1064..1079) ---
+  { id: 1064, bank: 'SCR16', code: 'SCR16-1065', name: 'CÍRCULO TRIANGULAR ESPIRAL', shortName: 'CROP TRIANGLE', category: 'SAGRADA / GEOM', description: 'Triángulos en torsión espiral cian-verde dentro de halo.' },
+  { id: 1065, bank: 'SCR16', code: 'SCR16-1066', name: 'ORBE PENTAGRAMA SOLAR', shortName: 'SOLAR ORB', category: 'SAGRADA / ORBE', description: 'Círculos dorados entrelazados formando estrella pentagonal.' },
+  { id: 1066, bank: 'SCR16', code: 'SCR16-1067', name: 'SELLO HEXAGONAL DE ONDAS', shortName: 'HEX RIPPLE SEAL', category: 'SAGRADA / SELLO', description: 'Hexágono blanco hielo con seis focos de ondas concéntricas.' },
+  { id: 1067, bank: 'SCR16', code: 'SCR16-1068', name: 'MANDALA ESTRELLA ROSA', shortName: 'ROSE MANDALA', category: 'SAGRADA / MANDALA', description: 'Pétalos armónicos magenta, cian y oro en rotación lenta.' },
+  { id: 1068, bank: 'SCR16', code: 'SCR16-1069', name: 'MANDALA OJO ORBITAL', shortName: 'ORBIT EYE', category: 'SAGRADA / ÓRBITA', description: 'Triángulo central violeta rodeado de anillos y lunas.' },
+  { id: 1069, bank: 'SCR16', code: 'SCR16-1070', name: 'ESTRELLA HEX DE METATRÓN', shortName: 'METATRON HEX', category: 'SAGRADA / METATRÓN', description: 'Estrella de David dorada rodeada de hexágonos neón.' },
+  { id: 1070, bank: 'SCR16', code: 'SCR16-1071', name: 'FLOR DE LA VIDA NEÓN', shortName: 'FLOWER OF LIFE', category: 'SAGRADA / FLOR', description: 'Geometría clásica de siete círculos en rosa y violeta.' },
+  { id: 1071, bank: 'SCR16', code: 'SCR16-1072', name: 'SELLO PRISMA TRINIDAD', shortName: 'TRINITY PRISM', category: 'SAGRADA / PRISMA', description: 'Triángulos invertidos en cian y magenta sobre halo central.' },
+  { id: 1072, bank: 'SCR16', code: 'SCR16-1073', name: 'LOTO DORADO EN FLORACIÓN', shortName: 'GOLDEN LOTUS', category: 'SAGRADA / LOTO', description: 'Pétalos simétricos de oro y rubí expandiéndose con el beat.' },
+  { id: 1073, bank: 'SCR16', code: 'SCR16-1074', name: 'ANILLOS YANTRA CYBER', shortName: 'CYBER YANTRA', category: 'SAGRADA / YANTRA', description: 'Aros cian y marco cuadrado carmesí en equilibrio sagrado.' },
+  { id: 1074, bank: 'SCR16', code: 'SCR16-1075', name: 'CRISTAL MERKABA 3D ORO', shortName: 'MERKABA 3D', category: 'SAGRADA / 3D', description: 'Doble octaedro dorado girando sobre retícula hexagonal.' },
+  { id: 1075, bank: 'SCR16', code: 'SCR16-1076', name: 'CATEDRAL HEXAGONAL CARMESÍ', shortName: 'HEX CATHEDRAL', category: 'SAGRADA / ROSÓN', description: 'Rosón gótico radial rojo y violeta con simetría sexta.' },
+  { id: 1076, bank: 'SCR16', code: 'SCR16-1077', name: 'TRIPLE PORTAL SAGRADO', shortName: 'TRIPLE PORTAL', category: 'SAGRADA / PORTAL', description: 'Tres aros concéntricos cian y magenta alineados.' },
+  { id: 1077, bank: 'SCR16', code: 'SCR16-1078', name: 'ASTROLABIO SOLAR DORADO', shortName: 'SUN ASTROLABE', category: 'SAGRADA / ASTRO', description: 'Esfera armilar de oro y cian con cuadrantes en rotación.' },
+  { id: 1078, bank: 'SCR16', code: 'SCR16-1079', name: 'CUBO CALEIDOSCOPIO VIOLETA', shortName: 'VIOLET KALEIDO', category: 'SAGRADA / VIOLETA', description: 'Hexagrama violeta y cian con flor central giratoria.' },
+  { id: 1079, bank: 'SCR16', code: 'SCR16-1080', name: 'VIDRIERA HEXAGONAL GEOTILES', shortName: 'STAINED HEX', category: 'SAGRADA / MALLA', description: 'Mosaico vitral de hexágonos concéntricos multicolor.' },
+
+  // --- HYPER TUNNELS 1 & 2 (HTN16: 1080..1095) ---
+  { id: 1080, bank: 'HTN16', code: 'HTN16-1081', name: 'COMPUERTA TRANSFORMER 3D', shortName: 'TRANSFORMER', category: 'TÚNEL / MECHA', description: 'Iris mecánico segmentado azul-esmeralda con núcleo vivo.' },
+  { id: 1081, bank: 'HTN16', code: 'HTN16-1082', name: 'TÚNEL ESTRUCTURA DE BLOQUES', shortName: 'BLOCK TUNNEL', category: 'TÚNEL / SCI-FI', description: 'Cilindro de placas cian retroiluminadas en fuga rápida.' },
+  { id: 1082, bank: 'HTN16', code: 'HTN16-1083', name: 'TÚNEL ANILLOS DE ENERGÍA', shortName: 'ENERGY RING', category: 'TÚNEL / ENERGÍA', description: 'Conducto eléctrico azul con anillo de luz y pupila blanca.' },
+  { id: 1083, bank: 'HTN16', code: 'HTN16-1084', name: 'TÚNEL ECUALIZADOR DORADO', shortName: 'EQ TUNNEL GOLD', category: 'TÚNEL / AUDIO', description: 'Barras de espectro doradas revistiendo cilindro 3D.' },
+  { id: 1084, bank: 'HTN16', code: 'HTN16-1085', name: 'CORREDOR ÁCIDO INFINITO', shortName: 'FORWARD HALL', category: 'TÚNEL / VERDE', description: 'Marcos cuadrados verde lima en avance continuo.' },
+  { id: 1085, bank: 'HTN16', code: 'HTN16-1086', name: 'PORTAL PULSO LUMINOSO', shortName: 'GLOW PULSE', category: 'TÚNEL / PULSO', description: 'Túnel de plasma rosa y azul con pulsación radial.' },
+  { id: 1086, bank: 'HTN16', code: 'HTN16-1087', name: 'CURVA CYBER NEÓN 3D', shortName: 'HARD TURNS', category: 'TÚNEL / CURVA', description: 'Conducto sinuoso cian y rosa con paneles brillantes.' },
+  { id: 1087, bank: 'HTN16', code: 'HTN16-1088', name: 'MATRIZ HIPER-CAJA NEÓN', shortName: 'HYPER BOX', category: 'TÚNEL / MATRIX', description: 'Malla cúbica infinita cian-magenta con fuga luminosa.' },
+  { id: 1088, bank: 'HTN16', code: 'HTN16-1089', name: 'CÁMARA CUBO AZUL KNOCKOUT', shortName: 'KNOCKOUT CUBE', category: 'TÚNEL / CUBO', description: 'Habitación de baldosas azul cobalto hacia portal central.' },
+  { id: 1089, bank: 'HTN16', code: 'HTN16-1090', name: 'VÓRTICE DE LAVA FUNDIDA', shortName: 'MOLTEN VORTEX', category: 'TÚNEL / LAVA', description: 'Remolino incandescente naranja y oro de alta temperatura.' },
+  { id: 1090, bank: 'HTN16', code: 'HTN16-1091', name: 'ESCLUSA OFF-LIMITS ROJA', shortName: 'AIRLOCK GATE', category: 'TÚNEL / ALERTA', description: 'Compuerta industrial rayada con corona mecánica roja.' },
+  { id: 1091, bank: 'HTN16', code: 'HTN16-1092', name: 'CAPAS HUD EN TORSIÓN', shortName: 'TWISTED HUD', category: 'TÚNEL / HUD', description: 'Aros tácticos segmentados azul y blanco contrarrotatorios.' },
+  { id: 1092, bank: 'HTN16', code: 'HTN16-1093', name: 'HIPER-TÚNEL PRISMA NEÓN', shortName: 'UBER TUNNEL', category: 'TÚNEL / PRISMA', description: 'Pasadizo magenta-cian en torsión hacia estrella central.' },
+  { id: 1093, bank: 'HTN16', code: 'HTN16-1094', name: 'PASILLO VERDE Y ÁMBAR', shortName: 'WHICH WAY HALL', category: 'TÚNEL / PASILLO', description: 'Paredes rayadas verde-ámbar con diagonales láser.' },
+  { id: 1094, bank: 'HTN16', code: 'HTN16-1095', name: 'CARGA DE DATOS EN GIRO', shortName: 'DATA LOAD SPIN', category: 'TÚNEL / ORO', description: 'Marcos rojo y oro pulsante en carrera de profundidad.' },
+  { id: 1095, bank: 'HTN16', code: 'HTN16-1096', name: 'ANILLO TECHNO TURQUESA', shortName: 'TECHNO RING', category: 'TÚNEL / TECHNO', description: 'Segmentos cian y rojo acelerando hacia núcleo turquesa.' },
+
+  // --- ELECTRIC NEON & KINETICA (ELN16: 1096..1111) ---
+  { id: 1096, bank: 'ELN16', code: 'ELN16-1097', name: 'CINTAS DE ARCO VERDE NEÓN', shortName: 'ARC RIBBONS', category: 'NEÓN / ONDA', description: 'Haces sinusoidales verde eléctrico flotando en negro.' },
+  { id: 1097, bank: 'ELN16', code: 'ELN16-1098', name: 'ONDAS PULSO CEREBRAL', shortName: 'BRAIN PULSE', category: 'NEÓN / ESPECTRO', description: 'Diez curvas armónicas arcoíris ondulando en paralelo.' },
+  { id: 1098, bank: 'ELN16', code: 'ELN16-1099', name: 'ESTALLIDO DE ARCOS DISCO', shortName: 'DISCO ARC', category: 'NEÓN / RAYOS', description: 'Filamentos magenta y violeta irradiando desde foco.' },
+  { id: 1099, bank: 'ELN16', code: 'ELN16-1100', name: 'TÚNEL DE CUBOS DISCO', shortName: 'DISCO CUBES', category: 'NEÓN / TÚNEL', description: 'Cañón colorido de bloques neón avanzando al beat.' },
+  { id: 1100, bank: 'ELN16', code: 'ELN16-1101', name: 'RED ELECTROSTÁTICA CRUZADA', shortName: 'STATIC WEB', category: 'NEÓN / MALLA', description: 'Dos rejillas diagonales luminosas con modulación plasma.' },
+  { id: 1101, bank: 'ELN16', code: 'ELN16-1102', name: 'ANILLOS DE FLUJO BICOLOR', shortName: 'FLOW MOTION', category: 'NEÓN / FLUJO', description: 'Turbinas magenta y verde girando hacia el centro.' },
+  { id: 1102, bank: 'ELN16', code: 'ELN16-1103', name: 'ESPIRAL RADIAL COIL', shortName: 'RADIAL COIL', category: 'NEÓN / RESORTE', description: 'Aros encadenados oro-rosa trazando resorte flotante.' },
+  { id: 1103, bank: 'ELN16', code: 'ELN16-1104', name: 'BOKEH ESCÉNICO UFO DUB', shortName: 'UFO DUB', category: 'NEÓN / BOKEH', description: 'Batería simétrica de destellos rojo y azul pulsante.' },
+  { id: 1104, bank: 'ELN16', code: 'ELN16-1105', name: 'ÓRBITAS ASTRO FLUX HIELO', shortName: 'ASTRO FLUX', category: 'NEÓN / ÓRBITA', description: 'Elipses celestes cruzándose como acelerador orbital.' },
+  { id: 1105, bank: 'ELN16', code: 'ELN16-1106', name: 'CUERDAS CÓSMICAS LIMA', shortName: 'COSMIC STRINGS', category: 'NEÓN / CUERDAS', description: 'Filamentos eléctricos lima distorsionados por turbulencia.' },
+  { id: 1106, bank: 'ELN16', code: 'ELN16-1107', name: 'CONO ELÉCTRICO DE PERLAS', shortName: 'ELECTRIC PEARL', category: 'NEÓN / PERLAS', description: 'Embudo radial tapizado de esferas cian y fucsia.' },
+  { id: 1107, bank: 'ELN16', code: 'ELN16-1108', name: 'ARCOS MAGNÉTICOS DIPOLO', shortName: 'DIPOLE ARCS', category: 'NEÓN / CAMPO', description: 'Líneas de campo simétricas azul eléctrico y núcleo vertical.' },
+  { id: 1108, bank: 'ELN16', code: 'ELN16-1109', name: 'PISTA DE CUBOS ELÉCTRICOS', shortName: 'ELECTRO TRACK', category: 'NEÓN / PISTA', description: 'Carriles diagonales azul y rosa con bloques en fuga.' },
+  { id: 1109, bank: 'ELN16', code: 'ELN16-1110', name: 'TRÉBOL GEO FORCE LIMA', shortName: 'GEO FORCE', category: 'NEÓN / FLOR', description: 'Contorno de trébol lima brillante con rayos dorados.' },
+  { id: 1110, bank: 'ELN16', code: 'ELN16-1111', name: 'LAZO ORBITAL CROMO MENTA', shortName: 'ORBITAL LOOP', category: 'NEÓN / CROMO', description: 'Aros cromados verde menta ondulando en órbita limpia.' },
+  { id: 1111, bank: 'ELN16', code: 'ELN16-1112', name: 'JAULA EN LLAMAS GIRATORIA', shortName: 'TWISTED BURN', category: 'NEÓN / FUEGO', description: 'Anillo trenzado incandescente girando sobre núcleo solar.' },
+
+  // --- ORBIT CONSTELLATION HUD (CST16: 1112..1127) ---
+  { id: 1112, bank: 'CST16', code: 'CST16-1113', name: 'MARCO CORBATA NEÓN', shortName: 'BOWTIE FRAME', category: 'HUD / MARCO', description: 'Trazos cian y magenta formando pajarita cibernética.' },
+  { id: 1113, bank: 'CST16', code: 'CST16-1114', name: 'COMPUERTA X CHEVRON', shortName: 'CHEVRON X GATE', category: 'HUD / PUERTA', description: 'Doble flecha simétrica cian-magenta oscilando al beat.' },
+  { id: 1114, bank: 'CST16', code: 'CST16-1115', name: 'TÚNEL RECTANGULAR HUD', shortName: 'RECT HUD', category: 'HUD / TÚNEL', description: 'Marcos rectangulares cian y magenta en profundidad.' },
+  { id: 1115, bank: 'CST16', code: 'CST16-1116', name: 'MALLA PLEXUS CONSTELACIÓN', shortName: 'PLEXUS MESH', category: 'HUD / PLEXUS', description: 'Nodos luminosos turquesa unidos por aristas dinámicas.' },
+  { id: 1116, bank: 'CST16', code: 'CST16-1117', name: 'FILA ENSAMBLE DE CUBOS', shortName: 'CUBE ASSEMBLY', category: 'HUD / CUBOS', description: 'Cuadrados cian y magenta alineados en onda vertical.' },
+  { id: 1117, bank: 'CST16', code: 'CST16-1118', name: 'RADAR DE SEGMENTOS GIRANDO', shortName: 'DASH RADAR', category: 'HUD / RADAR', description: 'Arcos punteados cian y fucsia contrarrotatorios.' },
+  { id: 1118, bank: 'CST16', code: 'CST16-1119', name: 'ONDA ÓRBITA COMPLETA', shortName: 'FULL ORBIT', category: 'HUD / ONDA', description: 'Doble trazo simétrico cian y blanco atravesando la pantalla.' },
+  { id: 1119, bank: 'CST16', code: 'CST16-1120', name: 'ESCALERA DE COMPUERTAS', shortName: 'GATE STAIRS', category: 'HUD / ESCALA', description: 'Barras escalonadas magenta y cian en simetría espejo.' },
+  { id: 1120, bank: 'CST16', code: 'CST16-1121', name: 'ROMBO HORIZONTE BLANCO', shortName: 'DIAMOND RISE', category: 'HUD / ROMBO', description: 'Rombo luminoso blanco hielo con raíles laterales.' },
+  { id: 1121, bank: 'CST16', code: 'CST16-1122', name: 'NÚCLEO ORBE ABSTRACTO', shortName: 'ORB ABSTRACT', category: 'HUD / ORBE', description: 'Esfera magenta brillante dentro de aro graduado cian.' },
+  { id: 1122, bank: 'CST16', code: 'CST16-1123', name: 'OSCILOSCOPIO ORBE BUMP', shortName: 'ORB BUMP', category: 'HUD / SCOPE', description: 'Pulso circular reactivo rodeando núcleo fucsia intenso.' },
+  { id: 1123, bank: 'CST16', code: 'CST16-1124', name: 'ESPECTRO CIRCULAR EQ', shortName: 'ORB EQ', category: 'HUD / AUDIO', description: 'Barras radiales cian bailando alrededor de núcleo blanco.' },
+  { id: 1124, bank: 'CST16', code: 'CST16-1125', name: 'ENLACE DE ORBES GEMELOS', shortName: 'TWIN ORBIT', category: 'HUD / ENLACE', description: 'Dos portales magenta conectados a foco cian central.' },
+  { id: 1125, bank: 'CST16', code: 'CST16-1126', name: 'ORBE RADIAL CON TRIÁNGULO', shortName: 'ORB TRIANGLE', category: 'HUD / TRI', description: 'Triángulo magenta flanqueado por aros satélite cian.' },
+  { id: 1126, bank: 'CST16', code: 'CST16-1127', name: 'ÓRBITA ORGANIZADA EN X', shortName: 'ORBIT X', category: 'HUD / X', description: 'Rombo central cian enmarcado por alas vectoriales magenta.' },
+  { id: 1127, bank: 'CST16', code: 'CST16-1128', name: 'PUNTO DE PERSPECTIVA NEÓN', shortName: 'POINT PERSP', category: 'HUD / ROMBO', description: 'Diamante magenta relleno con anillos satélite blancos.' },
+
+  // --- GOBO EFFECTS & PRO MINIMAL (GBO16: 1128..1143) ---
+  { id: 1128, bank: 'GBO16', code: 'GBO16-1129', name: 'GOBO ESTRELLA MANDALA', shortName: 'GOBO MANDALA', category: 'GOBO / ÓPTICO', description: 'Obturador radial de alto contraste con anillos finos.' },
+  { id: 1129, bank: 'GBO16', code: 'GBO16-1130', name: 'GOBO TÚNEL ÓPTICO B&W', shortName: 'GOBO TUNNEL', category: 'GOBO / TÚNEL', description: 'Círculos concéntricos hipnóticos en blanco y negro.' },
+  { id: 1130, bank: 'GBO16', code: 'GBO16-1131', name: 'GOBO CÚPULA DE PUNTOS', shortName: 'GOBO DOTS', category: 'GOBO / PUNTOS', description: 'Domo radial de perforaciones circulares girando en 3D.' },
+  { id: 1131, bank: 'GBO16', code: 'GBO16-1132', name: 'GOBO CORREDOR 3D SHUTTER', shortName: 'GOBO 3D HALL', category: 'GOBO / 3D', description: 'Perspectiva arquitectónica de rejillas blancas en negro.' },
+  { id: 1132, bank: 'GBO16', code: 'GBO16-1133', name: 'GOBO TELARAÑA FRACTURADA', shortName: 'GOBO WEB', category: 'GOBO / RED', description: 'Espejo octogonal de líneas nítidas de alto impacto.' },
+  { id: 1133, bank: 'GBO16', code: 'GBO16-1134', name: 'GOBO VÓRTICE ESPIRAL', shortName: 'GOBO SWIRL', category: 'GOBO / ESPIRAL', description: 'Remolino óptico nítido girando hacia pupila brillante.' },
+  { id: 1134, bank: 'GBO16', code: 'GBO16-1135', name: 'GOBO MANDALA HEXAGONAL', shortName: 'GOBO HEX', category: 'GOBO / HEX', description: 'Anillos y hexágonos concéntricos estilo proyección LED.' },
+  { id: 1135, bank: 'GBO16', code: 'GBO16-1136', name: 'GOBO CUADRANTE ÓPTICO', shortName: 'GOBO QUAD', category: 'GOBO / QUAD', description: 'Inversión de rombo central y escuadras sobre bandas.' },
+  { id: 1136, bank: 'GBO16', code: 'GBO16-1137', name: 'TÚNEL HEXAGONAL MINIMAL', shortName: 'MIN HEX TUNNEL', category: 'MINIMAL / TÚNEL', description: 'Finos hexágonos blancos girando en negro puro.' },
+  { id: 1137, bank: 'GBO16', code: 'GBO16-1138', name: 'FLOR DE ANILLOS MINIMAL', shortName: 'MIN FLOWER', category: 'MINIMAL / ARO', description: 'Ocho círculos vectoriales rotando en simetría limpia.' },
+  { id: 1138, bank: 'GBO16', code: 'GBO16-1139', name: 'CUBOS WIREFRAME MINIMAL', shortName: 'MIN WIRE CUBE', category: 'MINIMAL / CUBO', description: 'Cubos concéntricos dobles flotando con líneas finas.' },
+  { id: 1139, bank: 'GBO16', code: 'GBO16-1140', name: 'ESCANEO DE ARCO HIELO', shortName: 'MIN ARCH SCAN', category: 'MINIMAL / ARCO', description: 'Arco elíptico cian sobre cortina de líneas verticales.' },
+  { id: 1140, bank: 'GBO16', code: 'GBO16-1141', name: 'OJO DE DIAMANTE MINIMAL', shortName: 'MIN DIAMOND', category: 'MINIMAL / ROMBO', description: 'Rombo lumínico limpio respirando sobre fondo oscuro.' },
+  { id: 1141, bank: 'GBO16', code: 'GBO16-1142', name: 'MARCOS NEÓN STACK ROJO-ORO', shortName: 'STACK FRAMES', category: 'STACK / MARCO', description: 'Cuadrados concéntricos rojo y ámbar pulsando al ritmo.' },
+  { id: 1142, bank: 'GBO16', code: 'GBO16-1143', name: 'ONDAS DE ANILLOS AZUL-CIAN', shortName: 'STACK RIPPLES', category: 'STACK / ONDA', description: 'Ondas circulares expansivas azul eléctrico y turquesa.' },
+  { id: 1143, bank: 'GBO16', code: 'GBO16-1144', name: 'CUERDAS LÁSER STACK', shortName: 'STACK STRINGS', category: 'STACK / CUERDAS', description: 'Doce filamentos armónicos oscilando en onda paralela.' }
 ];
 
 export const EXTRA_CURATED_LOOKS_200 = {};
-for (let id = 120; id < 1016; id++) {
+for (let id = 120; id < 1144; id++) {
   const bankIdx = Math.floor((id - 120) / 8);
   const presetPalettes = [
     [16, 20, 22, 14], // NEO
@@ -1144,7 +1288,23 @@ for (let id = 120; id < 1016; id++) {
     [20, 21, 24, 28], // RDN16 A
     [18, 29, 22, 27], // RDN16 B
     [24, 16, 28, 29], // CYB16 A
-    [22, 20, 27, 18]  // CYB16 B
+    [22, 20, 27, 18], // CYB16 B
+    [22, 16, 24, 14], // LSR16 A
+    [28, 20, 25, 18], // LSR16 B
+    [24, 29, 16, 22], // FRF16 A
+    [20, 27, 18, 25], // FRF16 B
+    [16, 20, 24, 28], // SRF16 A
+    [22, 27, 14, 29], // SRF16 B
+    [27, 25, 22, 16], // SCR16 A
+    [20, 18, 29, 24], // SCR16 B
+    [16, 24, 22, 27], // HTN16 A
+    [28, 20, 25, 14], // HTN16 B
+    [20, 22, 24, 27], // ELN16 A
+    [16, 28, 25, 18], // ELN16 B
+    [16, 24, 20, 29], // CST16 A
+    [22, 18, 28, 27], // CST16 B
+    [29, 16, 24, 20], // GBO16 A
+    [27, 22, 14, 18]  // GBO16 B
   ];
   EXTRA_CURATED_LOOKS_200[id] = {
     palettes: presetPalettes[bankIdx] || [20, 22, 24, 27],

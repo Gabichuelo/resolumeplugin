@@ -1563,9 +1563,9 @@ export const WIZARD_PRESETS = [
   {
     id: 'AUTO_PRO_56',
     icon: '✨',
-    title: 'TODO EN AUTO (1016 LOOPS PRO)',
+    title: 'TODO EN AUTO (1144 LOOPS PRO)',
     badge: 'RECOMENDADO',
-    desc: 'Recorre los 1016 loops en 64 súper-familias (Dark Matters, Trazadores 3D, Templos, Seda/Rayos, Blinders/VU, Speed Tunnels, Cuerdas, VJ Toolkit 2, Liquid 3D, Cosmos/Nebulosas, Radiation/Corazones, Cyber Cubes y más) ~16 horas sin repetir.',
+    desc: 'Recorre los 1144 loops en 72 súper-familias (Dark Matters, Trazadores 3D, Templos, Blinders, Speed Tunnels, VJ Toolkit 2, Liquid 3D, Cosmos, Cyber Cubes, Láser Stage, Ferrofluid, Surface Map, Sacred Mandala, Hyper Tunnels, Electric Neon, Constellation y Gobo Minimal) ~18 horas sin repetir.',
     pool: 'ALL',
     mode: 'CLUB_DYNAMIC',
     triggerBars: 16,
@@ -1744,7 +1744,7 @@ export const WIZARD_PRESETS = [
     id: 'MEGA_PACK_W13_64',
     icon: '🚀',
     title: 'OLEADA 13 FINAL: LIQUID, COSMOS, RADIANT & CYBER (64)',
-    badge: 'FINAL 1016',
+    badge: 'OLEADA 13',
     desc: '64 estilos únicos x16: LIQ16 Esculturas Líquidas, CSM16 Galaxias/Nebulosas, RDN16 Radiación/Corazones y CYB16 Cyber Cubes Dark.',
     pool: 'WIZ_W13_64',
     mode: 'CLUB_DYNAMIC',
@@ -1754,6 +1754,36 @@ export const WIZARD_PRESETS = [
     styleMode: 0,
     startGen: 952,
     palettes: [16, 18, 22, 24, 27, 29]
+  },
+  {
+    id: 'MEGA_PACK_W14_64',
+    icon: '⚡',
+    title: 'OLEADA 14: LASER STAGE, FERROFLUID, SURFACE MAP & SACRED (64)',
+    badge: 'OLEADA 14',
+    desc: '64 estilos únicos x16: LSR16 Abanicos Láser, FRF16 Ferrofluido/Cromo 3D, SRF16 Mapping Hex/Cubos y SCR16 Geometría Sagrada.',
+    pool: 'WIZ_W14_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 1016,
+    palettes: [16, 20, 22, 24, 27, 29]
+  },
+  {
+    id: 'MEGA_PACK_W15_64',
+    icon: '🌀',
+    title: 'OLEADA 15: HYPER TUNNELS, NEON, CONSTELLATION & GOBO (64)',
+    badge: 'NUEVO 1144',
+    desc: '64 estilos únicos x16: HTN16 Hiper-Túneles Sci-Fi, ELN16 Neón Eléctrico, CST16 Constelaciones HUD y GBO16 Gobos/Minimal.',
+    pool: 'WIZ_W15_64',
+    mode: 'CLUB_DYNAMIC',
+    triggerBars: 16,
+    bpm: 126,
+    speed: 0.25,
+    styleMode: 0,
+    startGen: 1080,
+    palettes: [16, 18, 20, 24, 27, 29]
   },
   {
     id: 'PACK_48_LOOPS_248',
@@ -2283,7 +2313,15 @@ export const SUPER_BANKS = [
   { id: 'G_LIQ16', label: '💧 LIQ16 LIQUID 3D', title: '💧 LIQ16 LIQUID 3D (16): GEL SUBMARINO, ONDAS NEÓN, MIEL ORO & ESCULTURAS GLOSSY', color: '#22d3ee', banks: ['LIQ16'] },
   { id: 'G_CSM16', label: '🌌 CSM16 COSMOS NEBULA', title: '🌌 CSM16 COSMOS NEBULA (16): COMETAS, NEBULOSA ÁGUILA/HÉLICE, AGUJEROS NEGROS & HYPERWARP', color: '#a855f7', banks: ['CSM16'] },
   { id: 'G_RDN16', label: '☢️ RDN16 RADIANT & HEARTS', title: '☢️ RDN16 RADIANT & HEARTS (16): MUROS VERDES RADIACIÓN, BOKEH, CRISTAL BIO & CORAZONES 3D', color: '#84cc16', banks: ['RDN16'] },
-  { id: 'G_CYB16', label: '🖤 CYB16 BLACK CYBER', title: '🖤 CYB16 BLACK CYBER (16): CUBOS NEÓN OBSIDIANA, ANTIMATERIA, MATRIZ & PUZZLE MONOLITOS', color: '#f43f5e', banks: ['CYB16'] }
+  { id: 'G_CYB16', label: '🖤 CYB16 BLACK CYBER', title: '🖤 CYB16 BLACK CYBER (16): CUBOS NEÓN OBSIDIANA, ANTIMATERIA, MATRIZ & PUZZLE MONOLITOS', color: '#f43f5e', banks: ['CYB16'] },
+  { id: 'G_LSR16', label: '⚡ LSR16 LASER STAGE', title: '⚡ LSR16 LASER STAGE (16): ABANICOS LÁSER, CRUCES PRISMA, HORIZONTE RGB & TRIBEAMS', color: '#10b981', banks: ['LSR16'] },
+  { id: 'G_FRF16', label: '🧲 FRF16 FERROFLUID 3D', title: '🧲 FRF16 FERROFLUID 3D (16): CROMO LÍQUIDO, PICOS KURMIR, MERCURIO & ESPIRAL GREEBLE', color: '#94a3b8', banks: ['FRF16'] },
+  { id: 'G_SRF16', label: '🧱 SRF16 SURFACE MAP', title: '🧱 SRF16 SURFACE MAP (16): OLAS HEX 3D, ORIGAMI FLIP, MAGMA & PORTALES SUPERVIBE', color: '#3b82f6', banks: ['SRF16'] },
+  { id: 'G_SCR16', label: '🔯 SCR16 SACRED MANDALA', title: '🔯 SCR16 SACRED MANDALA (16): METATRÓN, FLOR DE LA VIDA, MERKABA 3D & VIDRIERAS HEX', color: '#eab308', banks: ['SCR16'] },
+  { id: 'G_HTN16', label: '🌀 HTN16 HYPER TUNNEL', title: '🌀 HTN16 HYPER TUNNEL (16): IRIS TRANSFORMER, EQ DORADO, VÓRTICE LAVA & HUD TÁCTICO', color: '#06b6d4', banks: ['HTN16'] },
+  { id: 'G_ELN16', label: '⚡ ELN16 ELECTRIC NEON', title: '⚡ ELN16 ELECTRIC NEON (16): CINTAS PLASMA, CUBOS DISCO, DIPOLO & ÓRBITAS CROMO', color: '#ec4899', banks: ['ELN16'] },
+  { id: 'G_CST16', label: '🛰️ CST16 CONSTELLATION', title: '🛰️ CST16 CONSTELLATION (16): MARCOS HUD CIAN-MAGENTA, PLEXUS 3D & ORBES EQ', color: '#2dd4bf', banks: ['CST16'] },
+  { id: 'G_GBO16', label: '🎞️ GBO16 GOBO & MINIMAL', title: '🎞️ GBO16 GOBO & MINIMAL (16): OBTURADORES ÓPTICOS, MANDALAS, MINIMAL & STACK', color: '#f8fafc', banks: ['GBO16'] }
 ];
 
 export const DIRECT_PALETTE_IDS = [0, 3, 4, 6, 7, 17, 16, 1];
@@ -2673,7 +2711,7 @@ export function createInitialState() {
       changeEvery: 'LAP',      // 'LAP' = Cambia al completar 1 vuelta entera de loops | 'SCENE' = Cambia en cada loop
       lapsCompleted: 0,        // Vueltas completas de todos los loops de la familia activa
       loopsInCurrentLap: 1,    // Posición del loop actual dentro de la vuelta (ej. 1 / 8 o 1 / 568)
-      lapTotalLoops: 1016,      // Total de loops en la vuelta actual (1016 en modo ALL)
+      lapTotalLoops: 1144,      // Total de loops en la vuelta actual (1144 en modo ALL)
       visitedInLap: [48],      // Loops ya mostrados en la vuelta actual (evita repetir hasta dar la vuelta entera)
       postFxStep: 0,           // Paso actual de combinación de Efectos Opcionales cuando postFx está en AUTO
       shape: false,            // 🤖 AUTO Figura Geométrica (Automática, Cuadrados, Triángulos, Hexágonos, Rombos, Líneas)
